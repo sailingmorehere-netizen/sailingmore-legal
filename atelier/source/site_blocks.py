@@ -837,15 +837,14 @@ def selecteur_langue(langues: list[str], auto: bool = True) -> str:
 #    toucher une seule règle des pages.
 #  · une langue sans traduction retombe sur le français — jamais de breton inventé (règle du site).
 AVIS_CONSTRUCTION = {
-    "fr": "Site en construction — aperçu non public",
-    "en": "Site under construction — not public",
-    "de": "Website im Aufbau — nicht öffentlich",
-    "it": "Sito in costruzione — non pubblico",
-    "es": "Sitio en construcción — no público",
-    "pt": "Site em construção — não público",
-    # Le breton du site n'a pas de texte de page : son choix laisse la page en français avec un
-    # drapeau `bzh` et `lang="br"`. Le bandeau, lui, une phrase fixe, se traduit — sinon le seul
-    # texte breton du site serait son absence (28/11/2026).
+    "fr": "Site en construction — aperçu, à ne pas partager",
+    "en": "Site under construction — preview, do not share",
+    "de": "Website im Aufbau — Vorschau, nicht weitergeben",
+    "it": "Sito in costruzione — anteprima da non condividere",
+    "es": "Sitio en construcción — vista previa, no compartir",
+    "pt": "Site em construção — pré-visualização, não partilhar",
+    # Le breton garde sa phrase telle quelle : « à ne pas partager » n'a pas de traduction
+    # vérifiée, et on n'invente pas de breton (règle du site). Le sens « non public » y est déjà.
     "bzh": "Lec'hienn war sevel — n'eo ket publik",
 }
 
