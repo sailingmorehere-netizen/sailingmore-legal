@@ -843,11 +843,15 @@ AVIS_CONSTRUCTION = {
     "it": "Sito in costruzione — non pubblico",
     "es": "Sitio en construcción — no público",
     "pt": "Site em construção — não público",
+    # Le breton du site n'a pas de texte de page : son choix laisse la page en français avec un
+    # drapeau `bzh` et `lang="br"`. Le bandeau, lui, une phrase fixe, se traduit — sinon le seul
+    # texte breton du site serait son absence (28/11/2026).
+    "bzh": "Lec'hienn war sevel — n'eo ket publik",
 }
 
 _AVIS_CSS = """<style>
 :root{--h-avis:1.6rem}
-.avis-construction{position:sticky;top:var(--h-barre-px,var(--h-barre,3.2rem));z-index:29;display:flex;
+.avis-construction{position:sticky;top:var(--avis-top,var(--h-barre,3.2rem));z-index:29;display:flex;
   align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
   box-sizing:border-box;background:#e23a3e;color:#fff;overflow:hidden;
   font:700 .68rem/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -871,25 +875,61 @@ _AVIS_JS = """<script>
      deux lignes) : une hauteur mesurée une fois pour toutes laissait le bandeau à cheval sur la
      barre des fiches de pavillon (28/11/2026). */
   function caler(){
-    var h = b.offsetHeight, t = h + p.offsetHeight, r = document.documentElement.style;
-    r.setProperty("--h-barre-px", h + "px");
-    r.setProperty("--h-entete", t + "px");
-    if(document.querySelector(".cl.m-carte")) r.setProperty("--barre", t + "px");
+    var h = b.offsetHeight, r = document.documentElement.style;
+    /* Une seule variable, et qui n'appartient qu'au bandeau. Écrire `--h-entete` ici bouclait : sur
+       les fiches de pavillon la feuille de la page fait `header.entete{height:var(--h-entete)}`, donc
+       chaque mesure ajoutait la hauteur du bandeau à la barre — 133, 160, 187, 214 px de suite
+       (28/11/2026). La barre garde ses variables, le bandeau a la sienne. */
+    r.setProperty("--avis-top", h + "px", "important");
+  }
+  /* La barre change de hauteur en défilant : on remesure à chaque défilement, une image sur deux au
+     plus, parce qu'un observateur de taille ne voit pas un changement venu d'une règle `:hover` ou
+     d'une classe posée par un autre script. */
+  var occupe = false, retard = 0;
+  function auDefilement(){
+    if(occupe) return;
+    occupe = true;
+    (window.requestAnimationFrame || function(f){ return setTimeout(f, 16); })(function(){
+      occupe = false; caler();
+    });
+    /* La barre ne prend pas sa nouvelle hauteur d'un coup : elle y va par une transition, donc la
+       mesure prise pendant le défilement lit encore l'ancienne (27 px de retard sur les fiches de
+       pavillon) et plus rien ne la relance une fois le doigt levé (28/11/2026). */
+    clearTimeout(retard);
+    retard = setTimeout(caler, 260);
   }
   /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
      change de langue), la langue détectée ensuite, le français en dernier recours. */
   function langue(){
     var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
             || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    if(l === "br") l = "bzh";  /* le breton se déclare `br` (code IANA), le site le nomme `bzh` */
     var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
     if(!el) return;
     for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
   }
   function tout(){ langue(); caler(); }
   tout(); addEventListener("load", tout); addEventListener("resize", caler);
-  setTimeout(tout, 200); setTimeout(tout, 700);
-  if(window.ResizeObserver){ new ResizeObserver(caler).observe(b); new ResizeObserver(caler).observe(p); }
+  addEventListener("scroll", auDefilement, {passive: true});
+  b.addEventListener("transitionend", caler);
+  b.addEventListener("webkitTransitionEnd", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700); setTimeout(caler, 1500); setTimeout(caler, 3000);
+  /* Les observateurs sont gardés dans une variable : non référencés, le ramasse-miettes peut les
+     emporter et la barre grandit alors sans que personne ne remesure (28/11/2026). */
+  if(window.ResizeObserver){
+    var ro1 = new ResizeObserver(caler), ro2 = new ResizeObserver(caler);
+    ro1.observe(b); ro2.observe(p);
+  }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  /* Le changement de langue est un vrai `change` sur le sélecteur : on l'écoute directement, en
+     capture, plutôt que de compter sur un observateur — non référencé, il peut être ramassé et le
+     bandeau reste alors en français quoi qu'on choisisse (28/11/2026). */
+  document.addEventListener("change", function(e){
+    var c = e.target;
+    if(c && (c.id === "langue-sel" || c.matches && c.matches("[data-sm-langue], .sel-langue"))){
+      setTimeout(langue, 30); setTimeout(langue, 200);
+    }
+  }, true);
   if(window.MutationObserver){
     new MutationObserver(langue)
       .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
@@ -904,12 +944,18 @@ def avis_construction() -> str:
     **Il part complet** — feuille, texte, script — parce qu'il se pose aussi sur des pages dont la
     barre est écrite ailleurs (les fiches de pavillon, `cours.html`) : un bandeau qui compterait sur
     le JS de la barre resterait en français et mal collé sur ces pages-là.
+
+    **Et il part encadré de deux marques** : `accueil_site` retire le bloc d'avant pour le reposer,
+    donc une correction du bandeau arrive sur toutes les pages, y compris celles dont la barre est
+    écrite par un autre générateur — sans marques, la page gardait le bandeau de la construction
+    précédente (28/11/2026).
     """
     spans = "".join(
         f'<span data-l="{l}"{" hidden" if l != "fr" else ""}>{t}</span>'
         for l, t in AVIS_CONSTRUCTION.items()
     )
-    return _AVIS_CSS + f'<p class="avis-construction" role="note">{spans}</p>' + _AVIS_JS
+    return ("<!--avis-debut-->" + _AVIS_CSS + f'<p class="avis-construction" role="note">{spans}</p>'
+            + _AVIS_JS + "<!--avis-fin-->")
 
 
 # La barre, avec sa feuille : les pages écrites ailleurs (404, mentions légales, calendrier, jeux)

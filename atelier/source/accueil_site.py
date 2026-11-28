@@ -1331,6 +1331,15 @@ def miroir_vers_sortie(liste: list[str] | None = None) -> int:
 
 SITE = RACINE / "projets/sailingmore/site"
 
+# Le bandeau « en construction » tel qu'il peut se trouver dans une page : encadré de ses marques
+# (forme actuelle), ou écrit avant elles par le premier passage. Un seul motif pour les deux, et il
+# se retire avant chaque repose : c'est ce qui fait arriver une correction du bandeau sur les pages
+# dont la barre est écrite par un autre générateur (28/11/2026).
+RE_AVIS = re.compile(
+    r"<!--avis-debut-->.*?<!--avis-fin-->"
+    r"|<style>\s*:root\{--h-avis.*?</script>",
+    re.S)
+
 
 def page_accueil(jeu: str, blocs: str = "") -> str:
     """L'accueil habillé, écrit d'un seul endroit : maquette Signal B, carte, mer et héros compris.
@@ -1821,7 +1830,10 @@ def poser_entete_partout() -> int:
         if 'class="entete"' in html:
             # La barre est déjà là, écrite par la page elle-même (fiches de pavillon, cours) : le
             # bandeau « en construction » doit y être aussi, sinon on l'oublie sur ces pages-là.
-            if "avis-construction" not in html and "</header>" in html:
+            # On retire le bloc d'avant (marqué, ou écrit avant les marques) avant de le reposer :
+            # sans ça ces pages gardaient le bandeau de la première construction (28/11/2026).
+            html = RE_AVIS.sub("", html)
+            if "</header>" in html:
                 html = html.replace("</header>", "</header>" + site_blocks.avis_construction(), 1)
             if html != avant:
                 page.write_text(html, encoding="utf-8")
