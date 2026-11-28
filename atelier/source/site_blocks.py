@@ -700,10 +700,12 @@ _LANGUE_CSS = """<style>
 _LANGUE_JS = """<script>
 (function(){
   /* La carte plein écran se cale sous la barre du site : elle en mesure la hauteur réelle.
-     Avant tout le reste — une page sans menu de langues a quand même une carte à caler. */
+     Avant tout le reste — une page sans menu de langues a quand même une carte à caler.
+     Ce qui compte ici, c'est la barre seule ; la hauteur du bandeau « en construction » et la
+     somme des deux sont posées par `avis_construction()`, qui voyage avec le bandeau. */
   function caler(){
-    var b = document.querySelector(".entete"), c = document.querySelector(".cl.m-carte");
-    if(b && c) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
+    var b = document.querySelector(".entete");
+    if(b) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
   }
   caler(); addEventListener("load", caler); addEventListener("resize", caler); setTimeout(caler, 300);
   var sel = document.getElementById("langue-sel"), zone = document.getElementById("langues");
@@ -744,7 +746,9 @@ _LANGUE_JS = """<script>
     a.href = "mailto:" + ad; a.textContent = ad;
     e.appendChild(a);
     e.appendChild(document.createTextNode(" pour proposer la traduction."));
-    h.parentNode.insertBefore(e, h.nextSibling);
+    /* sous le bandeau « site en construction », qui reste collé à la barre */
+    var av = document.querySelector(".avis-construction");
+    h.parentNode.insertBefore(e, av ? av.nextSibling : h.nextSibling);
   }
   function balise(){
     if(bzh() && document.documentElement.lang !== "br") document.documentElement.lang = "br";
@@ -763,7 +767,7 @@ _LANGUE_JS = """<script>
     return st("sm-langue") || "auto";
   }
   function poser(){
-    balise(); encart();
+    balise(); encart(); avis();
     var v = lire(), o = sel.options;
     for(var i = 0; i < o.length; i++){ if(o[i].value === v){ sel.value = v; etiq(v); return; } }
     sel.value = "auto"; etiq("auto");
@@ -777,6 +781,8 @@ _LANGUE_JS = """<script>
     }
     ec("sm-bzh", v === "bzh" ? "1" : null);
     balise(); encart(); etiq(v);
+    /* la langue de la page peut changer sans que `lang` bouge tout de suite */
+    avis(); setTimeout(avis, 150);
   });
   /* la page change de langue sans passer par le menu (auto, bouton, retour arrière) */
   if(window.MutationObserver){
@@ -818,6 +824,92 @@ def selecteur_langue(langues: list[str], auto: bool = True) -> str:
             '<span class="chev" aria-hidden="true"></span>'
             f'<select id="langue-sel" aria-label="Langue du site">{"".join(opts)}</select></div>'
             f'<div class="langues" id="langues" style="display:none" aria-hidden="true">{boutons}</div>')
+
+
+# ── LE BANDEAU « SITE EN CONSTRUCTION » (28/11/2026) ────────────────────────────────────────────
+# Nicolas : « mets maintenant sur la barre menu du site “en gros en construction, vu non public” et
+# traduit pour les langues ». Une seule bande rouge, collée sous la barre, sur toutes les pages : elle
+# part avec `entete_site()`, donc aucune page ne peut l'oublier.
+#  · `top` n'est jamais une valeur en dur : la barre ne mesure pas la même chose partout (48 px sur
+#    téléphone, 3,2 rem ailleurs). Le script de la barre pose `--h-barre-px` en la mesurant.
+#  · sa hauteur est fixe (`--h-avis`) et elle entre dans `--h-entete` : les ancres (`#r10`) et les
+#    barres collantes des pages (recherche des règles, commandes des bateaux) restent dessous, sans
+#    toucher une seule règle des pages.
+#  · une langue sans traduction retombe sur le français — jamais de breton inventé (règle du site).
+AVIS_CONSTRUCTION = {
+    "fr": "Site en construction — aperçu non public",
+    "en": "Site under construction — not public",
+    "de": "Website im Aufbau — nicht öffentlich",
+    "it": "Sito in costruzione — non pubblico",
+    "es": "Sitio en construcción — no público",
+    "pt": "Site em construção — não público",
+}
+
+_AVIS_CSS = """<style>
+:root{--h-avis:1.6rem}
+.avis-construction{position:sticky;top:var(--h-barre-px,var(--h-barre,3.2rem));z-index:29;display:flex;
+  align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
+  box-sizing:border-box;background:#e23a3e;color:#fff;overflow:hidden;
+  font:700 .68rem/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+@media (max-width:600px){:root{--h-avis:1.5rem}
+  .avis-construction{font-size:.59rem;letter-spacing:.06em;padding:0 .35rem}}
+@media (prefers-contrast:more){.avis-construction{background:#fff;color:#8f1114}}
+</style>"""
+
+
+_AVIS_JS = """<script>
+(function(){
+  var p = document.querySelector(".avis-construction"), b = document.querySelector(".entete");
+  if(!p || !b) return;
+  /* La barre n'a plus une hauteur fixe : le bandeau s'y ajoute et se colle sous elle. On mesure la
+     barre (`--h-barre-px`, position du bandeau) et la somme (`--h-entete` : ancres, barres collantes
+     des pages, carte plein écran qui retranche sa hauteur de 100dvh).
+     La hauteur est remesurée à chaque changement de la barre (police qui arrive, menu qui passe sur
+     deux lignes) : une hauteur mesurée une fois pour toutes laissait le bandeau à cheval sur la
+     barre des fiches de pavillon (28/11/2026). */
+  function caler(){
+    var h = b.offsetHeight, t = h + p.offsetHeight, r = document.documentElement.style;
+    r.setProperty("--h-barre-px", h + "px");
+    r.setProperty("--h-entete", t + "px");
+    if(document.querySelector(".cl.m-carte")) r.setProperty("--barre", t + "px");
+  }
+  /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
+     change de langue), la langue détectée ensuite, le français en dernier recours. */
+  function langue(){
+    var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
+            || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
+    if(!el) return;
+    for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
+  }
+  function tout(){ langue(); caler(); }
+  tout(); addEventListener("load", tout); addEventListener("resize", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700);
+  if(window.ResizeObserver){ new ResizeObserver(caler).observe(b); new ResizeObserver(caler).observe(p); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  if(window.MutationObserver){
+    new MutationObserver(langue)
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
+  }
+})();
+</script>"""
+
+
+def avis_construction() -> str:
+    """Le bandeau, un texte par langue écrite du site. La langue de la page choisit le sien.
+
+    **Il part complet** — feuille, texte, script — parce qu'il se pose aussi sur des pages dont la
+    barre est écrite ailleurs (les fiches de pavillon, `cours.html`) : un bandeau qui compterait sur
+    le JS de la barre resterait en français et mal collé sur ces pages-là.
+    """
+    spans = "".join(
+        f'<span data-l="{l}"{" hidden" if l != "fr" else ""}>{t}</span>'
+        for l, t in AVIS_CONSTRUCTION.items()
+    )
+    return _AVIS_CSS + f'<p class="avis-construction" role="note">{spans}</p>' + _AVIS_JS
 
 
 # La barre, avec sa feuille : les pages écrites ailleurs (404, mentions légales, calendrier, jeux)
@@ -901,6 +993,9 @@ def entete_site(actuelle: str, langues: list[str], auto: bool = True) -> str:
     return ('<header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l\u2019accueil">Sailing More</a>'
             f'{selecteur_langue(langues, auto)}'
             f'{menu_site(actuelle)}</header>'
+            # Le bandeau « en construction » suit la barre partout (28/11/2026) : posé ici, il ne
+            # peut manquer à aucune page ; sa feuille voyage avec lui.
+            + avis_construction()
             + _LANGUE_CSS + _MENU_JS + _LANGUE_JS + balises_favoris(actuelle) + balises_comptes(actuelle))
 
 
@@ -1748,13 +1843,13 @@ MENU_CSS = """
 #  · la barre est à 30 : au-dessus du bandeau de cookies (9), sous une éventuelle barre de progression
 #    de lecture, qui devra viser un z-index supérieur à 30.
 BARRE_CSS = """
-:root{--h-entete:3.2rem}
+:root{--h-barre:3.2rem;--h-entete:calc(var(--h-barre) + var(--h-avis,1.6rem))}
 html{scroll-padding-top:calc(var(--h-entete) + .6rem)}
 [id]{scroll-margin-top:calc(var(--h-entete) + .6rem)}
-header.entete{position:sticky;top:0;z-index:30;height:var(--h-entete);flex-wrap:nowrap;
+header.entete{position:sticky;top:0;z-index:30;height:var(--h-barre);flex-wrap:nowrap;
   padding-top:0;padding-bottom:0}
 @media(max-width:600px){
-  :root{--h-entete:48px}
+  :root{--h-barre:48px}
   header.entete{padding-left:.7rem;padding-right:.7rem;gap:.4rem}
   header.entete .nom{white-space:nowrap}
 }

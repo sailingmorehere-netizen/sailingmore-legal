@@ -1819,6 +1819,10 @@ def poser_entete_partout() -> int:
             _, _, queue = reste.partition("<!--entete-fin-->")
             html = tete + queue
         if 'class="entete"' in html:
+            # La barre est déjà là, écrite par la page elle-même (fiches de pavillon, cours) : le
+            # bandeau « en construction » doit y être aussi, sinon on l'oublie sur ces pages-là.
+            if "avis-construction" not in html and "</header>" in html:
+                html = html.replace("</header>", "</header>" + site_blocks.avis_construction(), 1)
             if html != avant:
                 page.write_text(html, encoding="utf-8")
             continue
