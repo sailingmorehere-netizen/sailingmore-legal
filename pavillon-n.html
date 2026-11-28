@@ -523,6 +523,50 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
   <div class="choix" id="choix" role="radiogroup" aria-label="Bateau"></div>
 </div>
 <header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html" aria-current="page">Cours théoriques</a><a href="regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><style>
+:root{--h-avis:1.6rem}
+.avis-construction{position:sticky;top:var(--h-barre-px,var(--h-barre,3.2rem));z-index:29;display:flex;
+  align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
+  box-sizing:border-box;background:#e23a3e;color:#fff;overflow:hidden;
+  font:700 .68rem/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+@media (max-width:600px){:root{--h-avis:1.5rem}
+  .avis-construction{font-size:.59rem;letter-spacing:.06em;padding:0 .35rem}}
+@media (prefers-contrast:more){.avis-construction{background:#fff;color:#8f1114}}
+</style><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu non public</span><span data-l="en" hidden>Site under construction — not public</span><span data-l="de" hidden>Website im Aufbau — nicht öffentlich</span><span data-l="it" hidden>Sito in costruzione — non pubblico</span><span data-l="es" hidden>Sitio en construcción — no público</span><span data-l="pt" hidden>Site em construção — não público</span></p><script>
+(function(){
+  var p = document.querySelector(".avis-construction");
+  if(!p) return;
+  /* La barre n'a plus une hauteur fixe : le bandeau s'y ajoute et se colle sous elle. On mesure la
+     barre (`--h-barre-px`, position du bandeau) et la somme (`--h-entete` : ancres, barres collantes
+     des pages, carte plein écran qui retranche sa hauteur de 100dvh). */
+  function caler(){
+    var b = document.querySelector(".entete");
+    if(!b) return;
+    var h = b.offsetHeight, t = h + p.offsetHeight, r = document.documentElement.style;
+    r.setProperty("--h-barre-px", h + "px");
+    r.setProperty("--h-entete", t + "px");
+    if(document.querySelector(".cl.m-carte")) r.setProperty("--barre", t + "px");
+  }
+  /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
+     change de langue), la langue détectée ensuite, le français en dernier recours. */
+  function langue(){
+    var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
+            || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
+    if(!el) return;
+    for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
+  }
+  function tout(){ langue(); caler(); }
+  tout(); addEventListener("load", tout); addEventListener("resize", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700);
+  if(window.MutationObserver){
+    new MutationObserver(langue)
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
+  }
+})();
+</script><style>
 /* La langue : une pastille du site, pas un contrôle du système (Nicolas, 23/11/2026 : « pour la barre
    des langues il faut un truc plus joli »). Plus de cadre blanc : un globe, le code de la langue en
    capitales comme les libellés de la barre, le filet rouge de MENU dessous, et le <select> natif posé
@@ -642,6 +686,10 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 })();
 </script><div class="page">
 <h1>Pavillon November (N)</h1><div class="pav-fiche"><img class="pav-grande" src="pavillons/n.svg" width="240" height="160" alt="Pavillon November"><dl><dt>Code</dt><dd>N — November</dd><dt>Forme</dt><dd>carré</dd><dt>Dessin (source anglaise)</dt><dd>Chequy of sixteen azure and argent</dd><dt>Sens dans le code</dt><dd>Non (négatif).</dd></dl></div><p class="pav-en"><b>In English</b> — Negative.</p><p class="pav-nav"><a href="pavillon-m.html">← Mike</a> · <a href="cours.html#ch13-fr">Tous les pavillons</a> · <a href="pavillon-o.html">Oscar →</a></p></div>
+
+
+
+
 
 
 
