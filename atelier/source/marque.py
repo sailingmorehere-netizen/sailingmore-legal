@@ -98,13 +98,13 @@ RESEAUX = [
 
 # Les quatre formules du site, reprises de site_blocks.PACKS (blocs-parite-2026-11-20.md).
 FORMULES = [
-    {"cle": "p1", "nom": "Essai une semaine", "prix": 440, "prix_affiche": "440 €",
+    {"cle": "p1", "nom": "Essai une semaine", "prix": 150, "prix_affiche": "150 €",
      "comprend": "2 publications · 1 concours", "duree": "7 j", "publications": 2, "concours": 1},
-    {"cle": "p2", "nom": "Présence un mois", "prix": 890, "prix_affiche": "890 €",
+    {"cle": "p2", "nom": "Présence un mois", "prix": 605, "prix_affiche": "605 €",
      "comprend": "4 publications · 2 concours", "duree": "30 j", "publications": 4, "concours": 2},
-    {"cle": "p3", "nom": "Parité un mois", "prix": 1390, "prix_affiche": "1 390 €",
+    {"cle": "p3", "nom": "Parité un mois", "prix": 790, "prix_affiche": "790 €",
      "comprend": "5 publications · 2 concours", "duree": "30 j", "publications": 5, "concours": 2},
-    {"cle": "p4", "nom": "Trimestre", "prix": 3900, "prix_affiche": "3 900 €",
+    {"cle": "p4", "nom": "Trimestre", "prix": 1800, "prix_affiche": "1 800 €",
      "comprend": "12 publications · 6 concours", "duree": "90 j", "publications": 12, "concours": 6},
 ]
 

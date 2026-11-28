@@ -1700,10 +1700,10 @@ def formulaire_kit(adresse: str = "hello.sailingmore" + "@" + "gmail.com") -> st
 
 
 PACKS = (
-    ("p1_nom", "p1_ce", "440 €", "Essai une semaine", "2 publications · 1 concours", 2, 1, "7 j"),
-    ("p2_nom", "p2_ce", "890 €", "Présence un mois", "4 publications · 2 concours", 4, 2, "30 j"),
-    ("p3_nom", "p3_ce", "1 390 €", "Parité un mois", "5 publications · 2 concours", 5, 2, "30 j"),
-    ("p4_nom", "p4_ce", "3 900 €", "Trimestre", "12 publications · 6 concours", 12, 6, "90 j"),
+    ("p1_nom", "p1_ce", "150 €", "Essai une semaine", "2 publications · 1 concours", 2, 1, "7 j"),
+    ("p2_nom", "p2_ce", "605 €", "Présence un mois", "4 publications · 2 concours", 4, 2, "30 j"),
+    ("p3_nom", "p3_ce", "790 €", "Parité un mois", "5 publications · 2 concours", 5, 2, "30 j"),
+    ("p4_nom", "p4_ce", "1 800 €", "Trimestre", "12 publications · 6 concours", 12, 6, "90 j"),
 )
 """
 Les quatre blocs de la grille (Nicolas, 20/11/2026, 21 h 40 : « 1 » — les quatre blocs aux prix du
@@ -1763,7 +1763,7 @@ def detail_packs(fr: dict | None = None) -> str:
 
 # Nicolas, 21/11/2026 : l'engagement six mois disparaît, et l'année passe de 8 900 à 6 000 €.
 HORS_GRILLE = (
-    ("h2_nom", "h2_ce", "6 000 €", "Douze mois",
+    ("h2_nom", "h2_ce", "5 400 €", "Douze mois",
      "l'année entière, concours et publications répartis"),
     ("h3_nom", "h3_ce", "sur devis", "Sur mesure",
      "un budget plus gros, ou un événement : on écrit la formule ensemble"),

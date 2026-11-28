@@ -189,14 +189,15 @@ a{color:#fff;text-decoration:none}
 .filtres{position:relative;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.7rem}
 /* Le sommaire : la même idée que le « Table of Contents » du site officiel — on montre les parties,
    on ne cache pas les règles. Un bouton, une liste de neuf lignes, un saut. (23/11/2026) */
-.som-p{position:absolute;left:0;top:calc(100% + .3rem);z-index:45;min-width:min(22rem,92vw);
-  background:#0a1f33;border:1px solid rgba(255,255,255,.16);border-radius:3px;padding:.35rem;
-  box-shadow:0 18px 40px rgba(0,0,0,.45);display:grid;gap:.1rem}
-.som-p a{display:flex;justify-content:space-between;gap:1rem;color:#dbe6ef;font-size:.8rem;
-  padding:.42rem .5rem;border-radius:2px}
-.som-p a:hover,.som-p a:focus-visible{background:rgba(255,255,255,.08);color:#fff}
-.som-p a b{font-weight:500}
-.som-p a span{color:#8aa0b4;font-variant-numeric:tabular-nums;font-size:.74rem}
+.som-p{position:absolute;left:0;top:calc(100% + .3rem);z-index:45;width:min(52rem,100%);box-sizing:border-box;
+  background:#0a1f33;border:1px solid rgba(255,255,255,.16);border-radius:3px;padding:.6rem;
+  box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.som-p[hidden]{display:none}
+.som-p .cases{padding:0;max-width:none;margin:0}
+.som-p .case{color:#eef3f7;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.som-p .case .v{margin-top:auto;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:#8aa0b4;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.som-p .cases{grid-template-columns:1fr}.som-p{max-height:70vh;overflow-y:auto}}
 .puce.som{border-color:rgba(226,58,62,.55);color:#fff}
 .puce.som[aria-expanded="true"]{background:rgba(226,58,62,.18);border-color:var(--rouge)}
 .filtres .etiq{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:#8aa0b4;
@@ -301,7 +302,8 @@ svg.sc{display:block;width:100%;height:auto;background:#071c31;border:1px solid 
 JS = r"""
 (function(){
   var data = JSON.parse(document.getElementById('donnees-regles').textContent);
-  var UI = data.ui, LANGUES = data.langues, PARTIES = data.parties, THEMES = data.themes, REGLES = data.regles;
+  var SOM_ICONES = data.som_icones;
+  var UI = data.ui,LANGUES = data.langues, PARTIES = data.parties, THEMES = data.themes, REGLES = data.regles;
   var champ = document.getElementById('champ-q');
   var liste = document.getElementById('liste-regles');
   var compte = document.getElementById('compte-regles');
@@ -377,9 +379,13 @@ JS = r"""
       if(!rs.length) return;
       var bornes = (k === 'defs' || k === 'app') ? String(rs.length)
                  : (rs[0].num + '–' + rs[rs.length - 1].num);
-      h += '<a href="#p' + esc(k) + '"><b>' + esc(nomPartie(k)) + '</b><span>' + esc(bornes) + '</span></a>';
+      var u = UI[lang];
+      h += '<a class="case" href="#p' + esc(k) + '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '
+        + 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+        + SOM_ICONES[k] + '</svg><b>' + esc(nomPartie(k)) + '</b><span class="l">' + esc(u.som_d[k])
+        + '</span><span class="v">' + esc(bornes + ' ' + u.som_art) + '</span></a>';
     });
-    somP.innerHTML = h;
+    somP.innerHTML = '<div class="cases">' + h + '</div>';
     somB.textContent = UI[lang].sommaire;
     somB.setAttribute('aria-label', UI[lang].sommaire);
   }
@@ -643,7 +649,7 @@ def verifier(d: dict) -> list[str]:
     """Contrôle de structure, en lecture seule : six langues partout, résumés de 25 mots ou plus, une règle
     numérotée = au moins un exemple (deux pour 10 à 19, 31, 42, 44, 61), pas de doublon, renvois existants."""
     pb: list[str] = []
-    if d.get("langues") != LANGUES:
+    if sorted(d.get("langues") or []) != sorted(LANGUES):  # l'ordre vient de site_blocks, pas du JSON
         pb.append(f"« langues » vaut {d.get('langues')}, attendu {LANGUES}")
     for k in ("libelle", "corrections", "pdf", "consulte_le"):
         if not d.get("edition", {}).get(k):
@@ -761,6 +767,81 @@ def comptes(d: dict) -> str:
 # --------------------------------------------------------------------------------------------------
 
 ORDRE_PARTIES = ["defs", "1", "2", "3", "4", "5", "6", "7", "app"]
+
+# Le sommaire en blocs (28/11/2026) : une ligne de description par partie, dans les six langues,
+# et l'icône de chaque bloc. Les blocs réutilisent `.cases` / `.case` de site_blocks.CASES_CSS.
+SOM_DESC = {
+    "fr": {"defs": "Les mots qui ont un sens précis : bord, route, place, obstacle…",
+           "1": "Sécurité, sportivité, acceptation des règles : le socle.",
+           "2": "Bâbord-tribord, dépassement, bouées : qui doit céder la route.",
+           "3": "Le départ, le parcours, l'arrivée, le temps limite.",
+           "4": "Ce que chaque équipier doit faire avant et pendant l'épreuve.",
+           "5": "Réclamations, réparations, auditions et appels.",
+           "6": "S'inscrire, s'engager, gérer les décisions du comité.",
+           "7": "Avis de course, instructions, rôle du comité de course.",
+           "app": "Les compléments : match racing, planche, arbitrage, tableaux."},
+    "en": {"defs": "Words with a precise meaning: tack, room, obstruction…",
+           "1": "Safety, sportsmanship, accepting the rules: the foundation.",
+           "2": "Port-starboard, overtaking, marks: who must keep clear.",
+           "3": "The start, the course, the finish, the time limit.",
+           "4": "What each crew member must do before and during the event.",
+           "5": "Protests, redress, hearings and appeals.",
+           "6": "Entering, committing, handling committee decisions.",
+           "7": "Notice of race, sailing instructions, race committee role.",
+           "app": "The extras: match racing, windsurfing, umpiring, tables."},
+    "de": {"defs": "Wörter mit genauer Bedeutung: Bug, Raum, Hindernis…",
+           "1": "Sicherheit, Fairness, Anerkennung der Regeln: die Grundlage.",
+           "2": "Backbord-Steuerbord, Überholen, Tonnen: wer ausweichen muss.",
+           "3": "Start, Kurs, Ziel und Zeitlimit.",
+           "4": "Was jedes Crewmitglied vor und während der Wettfahrt tun muss.",
+           "5": "Proteste, Wiedergutmachung, Verhandlungen und Berufungen.",
+           "6": "Melden, teilnehmen, Entscheidungen des Komitees umsetzen.",
+           "7": "Ausschreibung, Segelanweisungen, Aufgabe der Wettfahrtleitung.",
+           "app": "Ergänzungen: Matchrace, Windsurfen, Schiedsrichter, Tabellen."},
+    "it": {"defs": "Le parole dal significato preciso: mure, spazio, ostacolo…",
+           "1": "Sicurezza, sportività, accettazione delle regole: le basi.",
+           "2": "Sinistra-dritta, sorpasso, boe: chi deve dare la rotta.",
+           "3": "La partenza, il percorso, l'arrivo, il tempo limite.",
+           "4": "Cosa deve fare ogni membro dell'equipaggio prima e durante la prova.",
+           "5": "Proteste, riparazioni, udienze e appelli.",
+           "6": "Iscriversi, partecipare, gestire le decisioni del comitato.",
+           "7": "Bando, istruzioni di regata, ruolo del comitato di regata.",
+           "app": "Le appendici: match race, windsurf, giuria, tabelle."},
+    "es": {"defs": "Palabras con un sentido preciso: amura, espacio, obstáculo…",
+           "1": "Seguridad, deportividad, aceptación de las reglas: la base.",
+           "2": "Babor-estribor, alcance, balizas: quién debe maniobrar.",
+           "3": "La salida, el recorrido, la llegada, el tiempo límite.",
+           "4": "Lo que debe hacer cada tripulante antes y durante la prueba.",
+           "5": "Protestas, reparaciones, audiencias y apelaciones.",
+           "6": "Inscribirse, participar, gestionar las decisiones del comité.",
+           "7": "Anuncio, instrucciones de regata, papel del comité de regatas.",
+           "app": "Los complementos: match race, windsurf, arbitraje, tablas."},
+    "pt": {"defs": "Palavras com sentido preciso: amura, espaço, obstáculo…",
+           "1": "Segurança, desportivismo, aceitação das regras: a base.",
+           "2": "Bombordo-estibordo, ultrapassagem, bóias: quem deve dar passagem.",
+           "3": "A partida, o percurso, a chegada, o tempo limite.",
+           "4": "O que cada tripulante deve fazer antes e durante a prova.",
+           "5": "Protestos, reparações, audiências e recursos.",
+           "6": "Inscrever-se, participar, gerir as decisões do comité.",
+           "7": "Aviso de regata, instruções, papel do comité de regatas.",
+           "app": "Os complementos: match race, windsurf, arbitragem, tabelas."},
+}
+SOM_ICONES = {
+    "defs": '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/>',
+    "1": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+    "2": '<path d="M4 18l8-13 8 13z"/><path d="M12 5v13"/>',
+    "3": '<path d="M5 21V4"/><path d="M5 4h13l-3 4 3 4H5"/>',
+    "4": '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>',
+    "5": '<path d="M12 4v16M6 8h12"/><path d="M6 8l-3 6h6zM18 8l-3 6h6z"/>',
+    "6": '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v3h6V4M9 13l2 2 4-4"/>',
+    "7": '<path d="M4 6h16M4 12h16M4 18h10"/>',
+    "app": '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/>'
+           '<rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+}
+for _l, _d in SOM_DESC.items():
+    UI[_l]["som_d"] = _d
+    UI[_l]["som_art"] = {"fr": "articles", "en": "rules", "de": "Regeln", "it": "regole",
+                         "es": "reglas", "pt": "regras"}[_l]
 
 
 def etiquette(r: dict, lang: str = "fr") -> str:
@@ -907,7 +988,7 @@ def page_regles(d: dict | None = None, apercu: bool = False) -> str:
     e = _html.escape
     ui = UI["fr"]
     total = len(d["regles"])
-    donnees = {"langues": LANGUES, "ui": UI, "parties": d["parties"], "themes": d["themes"],
+    donnees = {"langues": LANGUES, "ui": UI, "som_icones": SOM_ICONES, "parties": d["parties"], "themes": d["themes"],
                "regles": d["regles"]}
     brut = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     boutons_langue = '<button data-lang="auto" aria-pressed="true">Auto</button>' + "".join(
@@ -938,7 +1019,7 @@ def page_regles(d: dict | None = None, apercu: bool = False) -> str:
         + _ld_regles(d) +
         f'<meta name="description" content="{seo_desc}">'
         + __import__("jsonld").social("regles-de-course.html", seo_titre, seo_desc) +
-        "<style>" + site_blocks.ENTETE_CSS + CSS + "</style>"
+        "<style>" + site_blocks.ENTETE_CSS + site_blocks.CASES_CSS + CSS + "</style>"
         "<noscript><style>.recherche{display:none}</style></noscript></head><body>"
         + site_blocks.entete_site("regles-de-course.html", LANGUES) + SPRITE +
         '<main class="page">'
