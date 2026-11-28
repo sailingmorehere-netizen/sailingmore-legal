@@ -196,9 +196,9 @@ body:has(> .entete){flex-direction:column;align-items:stretch;justify-content:fl
   .entete .menu-d>nav a.legal:first-of-type{margin-top:.35rem;
     border-top:1px solid rgba(238,243,247,.14);padding-top:.7rem}
 }
-</style><header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html">Cours théoriques</a><a href="references.html" class="sous-page">Références</a><a href="regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html" aria-current="page">Qui sommes-nous ?</a></nav></details></header><style>
+</style><header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html">Cours théoriques</a><a href="references.html" class="sous-page">Références</a><a href="regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html" aria-current="page">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
 :root{--h-avis:1.6rem}
-.avis-construction{position:sticky;top:var(--h-barre-px,var(--h-barre,3.2rem));z-index:29;display:flex;
+.avis-construction{position:sticky;top:var(--avis-top,var(--h-barre,3.2rem));z-index:29;display:flex;
   align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
   box-sizing:border-box;background:#e23a3e;color:#fff;overflow:hidden;
   font:700 .68rem/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -208,7 +208,7 @@ body:has(> .entete){flex-direction:column;align-items:stretch;justify-content:fl
 @media (max-width:600px){:root{--h-avis:1.5rem}
   .avis-construction{font-size:.59rem;letter-spacing:.06em;padding:0 .35rem}}
 @media (prefers-contrast:more){.avis-construction{background:#fff;color:#8f1114}}
-</style><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu non public</span><span data-l="en" hidden>Site under construction — not public</span><span data-l="de" hidden>Website im Aufbau — nicht öffentlich</span><span data-l="it" hidden>Sito in costruzione — non pubblico</span><span data-l="es" hidden>Sitio en construcción — no público</span><span data-l="pt" hidden>Site em construção — não público</span></p><script>
+</style><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu non public</span><span data-l="en" hidden>Site under construction — not public</span><span data-l="de" hidden>Website im Aufbau — nicht öffentlich</span><span data-l="it" hidden>Sito in costruzione — non pubblico</span><span data-l="es" hidden>Sitio en construcción — no público</span><span data-l="pt" hidden>Site em construção — não público</span><span data-l="bzh" hidden>Lec'hienn war sevel — n'eo ket publik</span></p><script>
 (function(){
   var p = document.querySelector(".avis-construction"), b = document.querySelector(".entete");
   if(!p || !b) return;
@@ -219,31 +219,67 @@ body:has(> .entete){flex-direction:column;align-items:stretch;justify-content:fl
      deux lignes) : une hauteur mesurée une fois pour toutes laissait le bandeau à cheval sur la
      barre des fiches de pavillon (28/11/2026). */
   function caler(){
-    var h = b.offsetHeight, t = h + p.offsetHeight, r = document.documentElement.style;
-    r.setProperty("--h-barre-px", h + "px");
-    r.setProperty("--h-entete", t + "px");
-    if(document.querySelector(".cl.m-carte")) r.setProperty("--barre", t + "px");
+    var h = b.offsetHeight, r = document.documentElement.style;
+    /* Une seule variable, et qui n'appartient qu'au bandeau. Écrire `--h-entete` ici bouclait : sur
+       les fiches de pavillon la feuille de la page fait `header.entete{height:var(--h-entete)}`, donc
+       chaque mesure ajoutait la hauteur du bandeau à la barre — 133, 160, 187, 214 px de suite
+       (28/11/2026). La barre garde ses variables, le bandeau a la sienne. */
+    r.setProperty("--avis-top", h + "px", "important");
+  }
+  /* La barre change de hauteur en défilant : on remesure à chaque défilement, une image sur deux au
+     plus, parce qu'un observateur de taille ne voit pas un changement venu d'une règle `:hover` ou
+     d'une classe posée par un autre script. */
+  var occupe = false, retard = 0;
+  function auDefilement(){
+    if(occupe) return;
+    occupe = true;
+    (window.requestAnimationFrame || function(f){ return setTimeout(f, 16); })(function(){
+      occupe = false; caler();
+    });
+    /* La barre ne prend pas sa nouvelle hauteur d'un coup : elle y va par une transition, donc la
+       mesure prise pendant le défilement lit encore l'ancienne (27 px de retard sur les fiches de
+       pavillon) et plus rien ne la relance une fois le doigt levé (28/11/2026). */
+    clearTimeout(retard);
+    retard = setTimeout(caler, 260);
   }
   /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
      change de langue), la langue détectée ensuite, le français en dernier recours. */
   function langue(){
     var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
             || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    if(l === "br") l = "bzh";  /* le breton se déclare `br` (code IANA), le site le nomme `bzh` */
     var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
     if(!el) return;
     for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
   }
   function tout(){ langue(); caler(); }
   tout(); addEventListener("load", tout); addEventListener("resize", caler);
-  setTimeout(tout, 200); setTimeout(tout, 700);
-  if(window.ResizeObserver){ new ResizeObserver(caler).observe(b); new ResizeObserver(caler).observe(p); }
+  addEventListener("scroll", auDefilement, {passive: true});
+  b.addEventListener("transitionend", caler);
+  b.addEventListener("webkitTransitionEnd", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700); setTimeout(caler, 1500); setTimeout(caler, 3000);
+  /* Les observateurs sont gardés dans une variable : non référencés, le ramasse-miettes peut les
+     emporter et la barre grandit alors sans que personne ne remesure (28/11/2026). */
+  if(window.ResizeObserver){
+    var ro1 = new ResizeObserver(caler), ro2 = new ResizeObserver(caler);
+    ro1.observe(b); ro2.observe(p);
+  }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  /* Le changement de langue est un vrai `change` sur le sélecteur : on l'écoute directement, en
+     capture, plutôt que de compter sur un observateur — non référencé, il peut être ramassé et le
+     bandeau reste alors en français quoi qu'on choisisse (28/11/2026). */
+  document.addEventListener("change", function(e){
+    var c = e.target;
+    if(c && (c.id === "langue-sel" || c.matches && c.matches("[data-sm-langue], .sel-langue"))){
+      setTimeout(langue, 30); setTimeout(langue, 200);
+    }
+  }, true);
   if(window.MutationObserver){
     new MutationObserver(langue)
       .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
   }
 })();
-</script><style>
+</script><!--avis-fin--><style>
 /* La langue : une pastille du site, pas un contrôle du système (Nicolas, 23/11/2026 : « pour la barre
    des langues il faut un truc plus joli »). Plus de cadre blanc : un globe, le code de la langue en
    capitales comme les libellés de la barre, le filet rouge de MENU dessous, et le <select> natif posé
