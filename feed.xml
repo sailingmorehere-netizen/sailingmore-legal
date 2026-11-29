@@ -5,37 +5,37 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Sun, 29 Nov 2026 09:01:25 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 10:28:52 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
   <generator>sailingmore.fr/feed_rss.py</generator>
   <item>
-    <title>Stages de voile en Europe, prix publiés | Sailing More</title>
-    <link>https://sailingmore.fr/stages.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/stages.html</guid>
-    <pubDate>Sun, 29 Nov 2026 09:01:24 +0000</pubDate>
-    <description>Comparez 821 stages de voile de 107 écoles dans 29 pays : croisière, dériveur, RYA ou FFVoile. Prix, dates et niveau affichés, lien direct vers l&#x27;école.</description>
-  </item>
-  <item>
     <title>Cours théorique de voile gratuit | Sailing More</title>
     <link>https://sailingmore.fr/cours.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Sun, 29 Nov 2026 09:01:23 +0000</pubDate>
+    <pubDate>Sun, 29 Nov 2026 10:28:50 +0000</pubDate>
     <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
+  </item>
+  <item>
+    <title>Stages de voile en Europe, prix publiés | Sailing More</title>
+    <link>https://sailingmore.fr/stages.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/stages.html</guid>
+    <pubDate>Sun, 29 Nov 2026 09:46:14 +0000</pubDate>
+    <description>Comparez 821 stages de voile de 107 écoles dans 29 pays : croisière, dériveur, RYA ou FFVoile. Prix, dates et niveau affichés, lien direct vers l&#x27;école.</description>
   </item>
   <item>
     <title>Calendrier des régates : Léman, France, monde | Sailing More</title>
     <link>https://sailingmore.fr/regates.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/regates.html</guid>
-    <pubDate>Sun, 29 Nov 2026 08:57:16 +0000</pubDate>
+    <pubDate>Sun, 29 Nov 2026 09:46:14 +0000</pubDate>
     <description>897 régates à venir dans 45 pays : dates, lieux, clubs et classes. Filtrez le Léman, la France ou le monde et trouvez votre prochaine course.</description>
   </item>
   <item>
     <title>Le Léman — préparer une sortie</title>
     <link>https://sailingmore.fr/carte.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/carte.html</guid>
-    <pubDate>Sun, 29 Nov 2026 05:31:20 +0000</pubDate>
+    <pubDate>Sun, 29 Nov 2026 09:46:13 +0000</pubDate>
   </item>
   <item>
     <title>Stages, régates et cours de voile en Europe | Sailing More</title>

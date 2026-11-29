@@ -68,6 +68,9 @@
   @keyframes menu-descend{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .entete .menu-d nav a{padding:.6rem .7rem;border-radius:.55rem;font-size:.82rem;line-height:1.2;
     color:#e9f1f7;transition:background .14s ease,color .14s ease}
+  /* Une sous-page : plus petite et en retrait de couleur, sous sa page mère (le menu se range en
+     colonnes, un retrait en pixels ne se verrait pas). */
+  .entete .menu-d nav a.sous-page{font-size:.75rem;opacity:.82;padding:.34rem .7rem .28rem}
   .entete .menu-d nav a:hover,.entete .menu-d nav a:focus-visible{background:rgba(126,214,214,.14);
     color:#fff;outline:none}
   .entete .menu-d nav a[aria-current="page"]{color:#fff;box-shadow:inset 2px 0 0 var(--rouge);
@@ -89,13 +92,13 @@
       border-top:1px solid rgba(238,243,247,.14);padding-top:.7rem}
   }
 
-:root{--h-entete:3.2rem}
+:root{--h-barre:3.2rem;--h-entete:calc(var(--h-barre) + var(--h-avis,1.6rem))}
 html{scroll-padding-top:calc(var(--h-entete) + .6rem)}
 [id]{scroll-margin-top:calc(var(--h-entete) + .6rem)}
-header.entete{position:sticky;top:0;z-index:30;height:var(--h-entete);flex-wrap:nowrap;
+header.entete{position:sticky;top:0;z-index:30;height:var(--h-barre);flex-wrap:nowrap;
   padding-top:0;padding-bottom:0}
 @media(max-width:600px){
-  :root{--h-entete:48px}
+  :root{--h-barre:48px}
   header.entete{padding-left:.7rem;padding-right:.7rem;gap:.4rem}
   header.entete .nom{white-space:nowrap}
 }
@@ -294,6 +297,9 @@ header.entete{position:sticky;top:0;z-index:30;height:var(--h-entete);flex-wrap:
   @keyframes menu-descend{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
   .entete .menu-d nav a{padding:.6rem .7rem;border-radius:.55rem;font-size:.82rem;line-height:1.2;
     color:#e9f1f7;transition:background .14s ease,color .14s ease}
+  /* Une sous-page : plus petite et en retrait de couleur, sous sa page mère (le menu se range en
+     colonnes, un retrait en pixels ne se verrait pas). */
+  .entete .menu-d nav a.sous-page{font-size:.75rem;opacity:.82;padding:.34rem .7rem .28rem}
   .entete .menu-d nav a:hover,.entete .menu-d nav a:focus-visible{background:rgba(126,214,214,.14);
     color:#fff;outline:none}
   .entete .menu-d nav a[aria-current="page"]{color:#fff;box-shadow:inset 2px 0 0 var(--rouge);
@@ -315,13 +321,13 @@ header.entete{position:sticky;top:0;z-index:30;height:var(--h-entete);flex-wrap:
       border-top:1px solid rgba(238,243,247,.14);padding-top:.7rem}
   }
 
-:root{--h-entete:3.2rem}
+:root{--h-barre:3.2rem;--h-entete:calc(var(--h-barre) + var(--h-avis,1.6rem))}
 html{scroll-padding-top:calc(var(--h-entete) + .6rem)}
 [id]{scroll-margin-top:calc(var(--h-entete) + .6rem)}
-header.entete{position:sticky;top:0;z-index:30;height:var(--h-entete);flex-wrap:nowrap;
+header.entete{position:sticky;top:0;z-index:30;height:var(--h-barre);flex-wrap:nowrap;
   padding-top:0;padding-bottom:0}
 @media(max-width:600px){
-  :root{--h-entete:48px}
+  :root{--h-barre:48px}
   header.entete{padding-left:.7rem;padding-right:.7rem;gap:.4rem}
   header.entete .nom{white-space:nowrap}
 }
@@ -522,7 +528,7 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 </head><body><div class="mer-fond mer-fond-commandes">
   <div class="choix" id="choix" role="radiogroup" aria-label="Bateau"></div>
 </div>
-<header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html" aria-current="page">Cours théoriques</a><a href="regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
+<header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html" aria-current="page">Cours théoriques</a><a href="references.html" class="sous-page">Références</a><a href="regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
 :root{--h-avis:1.6rem}
 .avis-construction{position:sticky;top:var(--avis-top,var(--h-barre,3.2rem));z-index:29;display:flex;
   align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
@@ -635,10 +641,12 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 </script><script>
 (function(){
   /* La carte plein écran se cale sous la barre du site : elle en mesure la hauteur réelle.
-     Avant tout le reste — une page sans menu de langues a quand même une carte à caler. */
+     Avant tout le reste — une page sans menu de langues a quand même une carte à caler.
+     Ce qui compte ici, c'est la barre seule ; la hauteur du bandeau « en construction » et la
+     somme des deux sont posées par `avis_construction()`, qui voyage avec le bandeau. */
   function caler(){
-    var b = document.querySelector(".entete"), c = document.querySelector(".cl.m-carte");
-    if(b && c) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
+    var b = document.querySelector(".entete");
+    if(b) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
   }
   caler(); addEventListener("load", caler); addEventListener("resize", caler); setTimeout(caler, 300);
   var sel = document.getElementById("langue-sel"), zone = document.getElementById("langues");
@@ -679,7 +687,9 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
     a.href = "mailto:" + ad; a.textContent = ad;
     e.appendChild(a);
     e.appendChild(document.createTextNode(" pour proposer la traduction."));
-    h.parentNode.insertBefore(e, h.nextSibling);
+    /* sous le bandeau « site en construction », qui reste collé à la barre */
+    var av = document.querySelector(".avis-construction");
+    h.parentNode.insertBefore(e, av ? av.nextSibling : h.nextSibling);
   }
   function balise(){
     if(bzh() && document.documentElement.lang !== "br") document.documentElement.lang = "br";
@@ -698,7 +708,7 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
     return st("sm-langue") || "auto";
   }
   function poser(){
-    balise(); encart();
+    balise(); encart(); avis();
     var v = lire(), o = sel.options;
     for(var i = 0; i < o.length; i++){ if(o[i].value === v){ sel.value = v; etiq(v); return; } }
     sel.value = "auto"; etiq("auto");
@@ -712,6 +722,8 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
     }
     ec("sm-bzh", v === "bzh" ? "1" : null);
     balise(); encart(); etiq(v);
+    /* la langue de la page peut changer sans que `lang` bouge tout de suite */
+    avis(); setTimeout(avis, 150);
   });
   /* la page change de langue sans passer par le menu (auto, bouton, retour arrière) */
   if(window.MutationObserver){
@@ -725,43 +737,6 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 })();
 </script><div class="page">
 <h1>Pavillon Premier substitut (1er subst.)</h1><div class="pav-fiche"><img class="pav-grande" src="pavillons/substitut-1.svg" width="240" height="160" alt="Pavillon Premier substitut"><dl><dt>Code</dt><dd>1er subst. — Premier substitut</dd><dt>Forme</dt><dd>pennon</dd><dt>Sens dans le code</dt><dd>Répète le premier pavillon du même groupe hissé dans le même signal. En course, hissé seul au départ, il signifie rappel général.</dd><dt>En course</dt><dd>Rappel général : le comité n'a pas pu identifier les bateaux partis trop tôt, ou la procédure est fautive ; la course est relancée. <a class="regle" href="regles-de-course.html#r29">RRS 29</a></dd></dl></div><p class="pav-en"><b>In English</b> — Repeats the first flag of the same class hoisted in the same signal. In racing, hoisted alone at the start, it means general recall.</p><p class="pav-nav"><a href="pavillon-9.html">← Niner</a> · <a href="cours.html#ch13-fr">Tous les pavillons</a> · <a href="pavillon-substitut-2.html">Deuxième substitut →</a></p></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
