@@ -54,6 +54,11 @@ def fusionner(site: Path) -> int:
     # Une page par chant de marin (26/11/2026) : découvertes sur le disque, comme les pages d'école.
     if site.is_dir():
         noms += sorted(x.name for x in site.glob("chant-*.html"))
+    # Une page par chapitre de cours (29/11/2026) : `cours.html` a été découpé en 113 chapitres
+    # (`cours-<slug>.html`, un par langue), publiés et indexables, mais le sitemap n'en déclarait
+    # aucun — 113 pages invisibles pour Google. Découverts sur le disque, jamais dans une liste.
+    if site.is_dir():
+        noms += sorted(x.name for x in site.glob("cours-*.html"))
     # Une page par mot du lexique (25/11/2026) : 505 fichiers dans `lexique/`, avec leur dossier.
     mot = sorted(x.relative_to(site).as_posix() for x in (site / "lexique").glob("*.html"))
     # Les stories publiées (26/11/2026) : `stories/AAAA-MM-JJ.html`, indexables et avec canonical,
