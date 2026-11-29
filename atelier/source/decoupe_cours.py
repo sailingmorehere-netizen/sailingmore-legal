@@ -290,13 +290,16 @@ for l in LANGS:
 
 # pages d'un ancien découpage (slugs d'avant) : plus générées, donc retirées, sinon elles restent publiées sans sitemap
 import glob
+#  Les cours des autres glisses (tâche 37, cours_glisse.py) sont écrits APRÈS cette découpe, mais leurs pages
+#  existent déjà d'une construction à l'autre : on ne les retire pas.
+GLISSES = re.compile(r'^cours-(kite|wingfoil|paddle|planche|pumpfoil)(-(en|de|it|es|pt))?\.html$')
 for vieux in glob.glob(S + 'cours-*.html'):
-    if os.path.basename(vieux) not in ecrites:
+    if os.path.basename(vieux) not in ecrites and not GLISSES.match(os.path.basename(vieux)):
         os.remove(vieux)
 
 # ---------- 5. sitemap ----------
 sm = open(S + 'sitemap.xml', encoding='utf-8').read()
-sm = re.sub(r'<url><loc>%scours-[^<]*</loc>[^\n]*\n' % re.escape(BASE), '', sm)
+sm = re.sub(r'<url><loc>%scours-(?!(?:kite|wingfoil|paddle|planche|pumpfoil)(?:-[a-z]{2})?\.html)[^<]*</loc>[^\n]*\n' % re.escape(BASE), '', sm)
 mm = re.search(r'<url><loc>%scours\.html</loc><lastmod>([^<]*)</lastmod></url>\n' % re.escape(BASE), sm)
 assert mm
 marque = mm.group(0)
@@ -305,4 +308,13 @@ sm = sm.replace(marque, marque + lignes, 1)
 open(S + 'sitemap.xml', 'w', encoding='utf-8').write(sm)
 # Le critère de réussite lit cours.html à la racine de la copie : miroir du sommaire (précédent : stages-proches.json, tâche 54).
 shutil.copyfile(S + 'cours.html', 'cours.html')
+# Tâche 37 : les cours des autres glisses (kite, wing foil, paddle, planche, pump foil) : pages, famille posée
+# dans les sommaires qu'on vient de réécrire, lignes du sitemap. Une erreur ici ne doit pas arrêter le cours.
+try:
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import cours_glisse
+    print('cours des glisses :', len(cours_glisse.ecrire_pages()), 'pages')
+except Exception as _e:  # noqa: BLE001
+    print('cours des glisses non écrits :', _e)
 print('pages écrites :', len(ecrites), '| ancres distinctes sans page :', manque)

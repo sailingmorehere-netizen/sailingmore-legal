@@ -5,7 +5,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_REEL = Path("/opt/data/scripts/simulateur_exercice.py")
+_REEL = Path("/opt/data/cache/sauvegardes/claude/scripts/simulateur_exercice.py")
 _spec = importlib.util.spec_from_file_location("simulateur_exercice", _REEL)
 _mod = importlib.util.module_from_spec(_spec)
 sys.modules["simulateur_exercice"] = _mod

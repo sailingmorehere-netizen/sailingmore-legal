@@ -6,7 +6,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-_REEL = Path("/opt/data/scripts/pavillons_cours.py")
+_REEL = Path("/opt/data/cache/sauvegardes/claude/scripts/pavillons_cours.py")
 _spec = importlib.util.spec_from_file_location("pavillons_cours", _REEL)
 _mod = importlib.util.module_from_spec(_spec)
 sys.modules["pavillons_cours"] = _mod
