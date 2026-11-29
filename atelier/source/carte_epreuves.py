@@ -247,6 +247,29 @@ var CarteEpreuves = (function(){
 """
 
 
+# Chargeur Google Maps : la clé n'est jamais écrite dans les pages HTML (elle y serait copiée
+# dans des milliers de fichiers et se verrait à chaque régénération). Elle vit dans
+# /cle-google.json ({"cle": "..."}), posé à la racine du site à la main ou par un script.
+# Fichier absent = pas de Google, la carte SVG ci-dessus reste le repli. Les générateurs
+# n'effacent donc plus le chargeur : il fait partie du JS partagé stages/régates.
+CHARGEUR_GOOGLE = """
+(function(){
+  if (window.__googleMapsDemande) return; window.__googleMapsDemande = true;
+  fetch('/cle-google.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (!j || !j.cle) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(j.cle)
+            + '&v=weekly&language=' + (document.documentElement.lang || 'fr') + '&callback=__googleMapsPret';
+      window.__googleMapsPret = function(){ document.documentElement.setAttribute('data-google-maps', '1'); };
+      document.head.appendChild(s);
+    }).catch(function(){});
+})();
+"""
+
+
 def js() -> str:
     return (JS.replace("__FOND__", json.dumps(fond_svg()))
-              .replace("__TEXTES__", json.dumps(TEXTES, ensure_ascii=False, separators=(",", ":"))))
+              .replace("__TEXTES__", json.dumps(TEXTES, ensure_ascii=False, separators=(",", ":")))
+            + CHARGEUR_GOOGLE)
