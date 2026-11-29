@@ -675,6 +675,20 @@ var CarteEpreuves = (function(){
   return {creer: creer};
 })();
 
+(function(){
+  if (window.__googleMapsDemande) return; window.__googleMapsDemande = true;
+  fetch('/cle-google.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (!j || !j.cle) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(j.cle)
+            + '&v=weekly&language=' + (document.documentElement.lang || 'fr') + '&callback=__googleMapsPret';
+      window.__googleMapsPret = function(){ document.documentElement.setAttribute('data-google-maps', '1'); };
+      document.head.appendChild(s);
+    }).catch(function(){});
+})();
+
 var D=JSON.parse(document.getElementById('donnees').textContent),U=D.ui;
 /* Chaque offre garde son rang dans D.offres : c'est la clé du comparateur dans l'adresse. */
 D.offres.forEach(function(o,i){o.__i=i});
