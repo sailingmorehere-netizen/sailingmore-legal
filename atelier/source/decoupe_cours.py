@@ -162,7 +162,10 @@ def sub1(pat, rep, s, flags=0):
 def entete(l, titre, desc, ld, canon, garde_tel_quel):
     h = head
     h = sub1(r'<html lang="fr">', '<html lang="%s">' % l, h)
-    h = sub1(r'<!--langue-debut-->.*?<!--langue-fin-->', detecteur(l, garde_tel_quel), h, DOT)
+    if '<!--langue-debut-->' in h:
+        h = sub1(r'<!--langue-debut-->.*?<!--langue-fin-->', detecteur(l, garde_tel_quel), h, DOT)
+    else:   # cours_page.py n'écrit plus le marqueur : le détecteur s'insère en fin de <head>
+        h = sub1(r'</head>', detecteur(l, garde_tel_quel) + '</head>', h)
     e = lambda x: H.escape(x, quote=True)
     if not garde_tel_quel:
         h = sub1(r'<title>.*?</title>', '<title>%s</title>' % e(titre), h, DOT)
@@ -284,6 +287,12 @@ for l in LANGS:
         doc = h + '<div class="page">\n<div data-l="%s">\n%s\n</div>\n</div>\n' % (l, corps) + tail
         open(S + page, 'w', encoding='utf-8').write(doc)
         ecrites.append(page)
+
+# pages d'un ancien découpage (slugs d'avant) : plus générées, donc retirées, sinon elles restent publiées sans sitemap
+import glob
+for vieux in glob.glob(S + 'cours-*.html'):
+    if os.path.basename(vieux) not in ecrites:
+        os.remove(vieux)
 
 # ---------- 5. sitemap ----------
 sm = open(S + 'sitemap.xml', encoding='utf-8').read()

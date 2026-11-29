@@ -1283,6 +1283,8 @@ def fichiers_a_publier() -> list[str]:
     # Une page par pavillon (24/11/2026, chapitre des pavillons du cours) : 42 pages `pavillon-<id>.html`.
     # Elles se publient avec les autres, sinon elles restent locales et les liens du cours mènent à un 404.
     pages += sorted(p.name for p in SITE.glob("pavillon-*.html"))
+    # Le cours : sommaire + une page par chapitre et par langue (`cours-<slug>[-<l>].html`, `cours-<l>.html`).
+    pages += sorted(p.name for p in SITE.glob("cours-*.html") if p.name not in pages)
     # Une page par école de voile (25/11/2026) : 63 pages `ecole-<slug>.html`, découvertes elles aussi.
     pages += sorted(p.name for p in SITE.glob("ecole-*.html"))
     # Une page par mot du lexique : 505 fichiers dans `lexique/`, avec leur dossier.
@@ -1416,9 +1418,12 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"calendrier des régates : {regates_page.ecrire_page(SITE)} épreuves")
         # L'abonnement par adresse (26/11/2026) : la page fabrique un .ics dans le navigateur, ce qui ne
         # marche ni sur Android ni en abonnement. On publie donc un vrai fichier, à la même date.
-        import regates_ics
-        chemin, n_ics = regates_ics.ecrire()
-        print(f"abonnement agenda : {chemin.name} · {n_ics} épreuves à venir")
+        try:
+            import regates_ics
+            chemin, n_ics = regates_ics.ecrire()
+            print(f"abonnement agenda : {chemin.name} · {n_ics} épreuves à venir")
+        except ImportError as e:   # module absent d'une copie de travail : ne bloque pas la reconstruction
+            print(f"abonnement agenda non écrit : {e}")
     except SystemExit as e:
         print(f"calendrier des régates non écrit : {e}")
     # Règles de course (22/11/2026) : même chemin ; ecrire_page() rend 0 sans rien écrire tant que
