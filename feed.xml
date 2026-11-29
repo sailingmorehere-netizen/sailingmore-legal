@@ -5,7 +5,7 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Sun, 29 Nov 2026 19:31:29 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 29 Nov 2026 20:00:03 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
@@ -14,8 +14,15 @@
     <title>Lexique de la voile : 505 mots définis | Sailing More</title>
     <link>https://sailingmore.fr/lexique.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
-    <pubDate>Sun, 29 Nov 2026 19:31:28 +0000</pubDate>
+    <pubDate>Sun, 29 Nov 2026 20:00:01 +0000</pubDate>
     <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui vont avec.</description>
+  </item>
+  <item>
+    <title>Cours théorique de voile gratuit | Sailing More</title>
+    <link>https://sailingmore.fr/cours.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
+    <pubDate>Sun, 29 Nov 2026 20:00:00 +0000</pubDate>
+    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
   </item>
   <item>
     <title>Stages, régates et cours de voile en Europe | Sailing More</title>
@@ -23,13 +30,6 @@
     <guid isPermaLink="true">https://sailingmore.fr/</guid>
     <pubDate>Sun, 29 Nov 2026 19:31:28 +0000</pubDate>
     <description>901 stages de voile à prix publiés dans 29 pays, 974 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
-  </item>
-  <item>
-    <title>Cours théorique de voile gratuit | Sailing More</title>
-    <link>https://sailingmore.fr/cours.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Sun, 29 Nov 2026 19:31:28 +0000</pubDate>
-    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
   </item>
   <item>
     <title>Stages de voile en Europe, prix publiés | Sailing More</title>
