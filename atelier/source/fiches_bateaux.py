@@ -197,7 +197,14 @@ def tete(titre: str, desc: str, chemin: str, fil: list[tuple[str, str]]) -> str:
             f'<title>{e(titre)}</title><link rel="canonical" href="{URL}/{chemin}">\n<meta name="description" content="{e(desc)}">\n'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Sailing More">'
             f'<meta property="og:title" content="{e(titre)}"><meta property="og:description" content="{e(desc)}">'
-            f'<meta property="og:url" content="{URL}/{chemin}">\n<link rel="icon" href="../favicon-32.png" sizes="32x32">\n'
+            f'<meta property="og:url" content="{URL}/{chemin}">\n'
+            '<meta property="og:locale" content="fr_FR">'
+            f'<meta property="og:image" content="{URL}/og-image.jpg">'
+            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta property="og:image:alt" content="Sailing More — la voile et la course au large, en images">'
+            '<meta name="twitter:card" content="summary_large_image">'
+            f'<meta name="twitter:image" content="{URL}/og-image.jpg">\n'
+            f'<link rel="icon" href="../favicon-32.png" sizes="32x32">\n'
             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<style>{CSS}</style></head><body><div class="page">\n')
 
 
