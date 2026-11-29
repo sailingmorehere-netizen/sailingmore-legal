@@ -34,7 +34,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -61,7 +63,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -88,7 +92,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -115,7 +121,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -142,7 +150,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Rubicon 3",
@@ -277,7 +287,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -304,7 +316,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -331,7 +345,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -358,7 +374,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -385,7 +403,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Rubicon 3",
@@ -466,7 +486,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -493,7 +515,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -520,7 +544,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -547,7 +573,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Rubicon 3",
@@ -618,14 +646,14 @@
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/certificated-courses/",
    "verifie": "2026-11-22",
@@ -633,7 +661,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -654,7 +683,7 @@
    "devise": "EUR",
    "prix_eur": 1150,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/certificated-courses/rya-competent-crew/",
    "verifie": "2026-11-22",
@@ -662,7 +691,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -770,7 +800,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/rya-powerboat-courses/",
    "verifie": "2026-11-22",
@@ -778,7 +808,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -828,7 +859,7 @@
    "devise": "EUR",
    "prix_eur": 875,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/rya-powerboat-courses/rya-advanced-powerboat/",
    "verifie": "2026-11-22",
@@ -836,7 +867,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -850,14 +882,14 @@
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": null,
    "fin": null,
    "prix": 830.0,
    "devise": "EUR",
    "prix_eur": 830,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/rya-powerboat-courses/rya-tender-operator/",
    "verifie": "2026-11-22",
@@ -865,7 +897,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -886,7 +919,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 4,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/rya-motor-cruising/",
    "verifie": "2026-11-22",
@@ -894,7 +927,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -944,7 +978,7 @@
    "devise": "EUR",
    "prix_eur": 1705,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/rya-motor-cruising/rya-day-skipper-motor/",
    "verifie": "2026-11-22",
@@ -952,7 +986,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -973,7 +1008,7 @@
    "devise": "EUR",
    "prix_eur": 2130,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 15,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/rya-motor-cruising/rya-coastal-skipper-motor/",
    "verifie": "2026-11-22",
@@ -981,7 +1016,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1031,7 +1067,7 @@
    "devise": "EUR",
    "prix_eur": 200,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 1,
    "type": "theorie",
    "lien": "https://7seassailing.com/all-courses/rya-shorebased-courses/rya-src-marine-radio/",
    "verifie": "2026-11-22",
@@ -1039,7 +1075,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1147,7 +1184,7 @@
    "devise": "EUR",
    "prix_eur": 2950,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 30,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/all-courses/rya-yachtmaster-coastal-and-offshore/",
    "verifie": "2026-11-22",
@@ -1155,7 +1192,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1256,7 +1294,7 @@
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": null,
    "fin": null,
    "prix": 525.0,
@@ -1350,7 +1388,7 @@
    "devise": "EUR",
    "prix_eur": 420,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/skillcraft-training/manoeuvre-under-power-course/",
    "verifie": "2026-11-22",
@@ -1358,7 +1396,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1379,7 +1418,7 @@
    "devise": "EUR",
    "prix_eur": 620,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 14,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/skillcraft-training/classic-mile-building/",
    "verifie": "2026-11-22",
@@ -1387,7 +1426,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1408,7 +1448,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://7seassailing.com/skillcraft-training/catamaran-training/",
    "verifie": "2026-11-22",
@@ -1416,7 +1456,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1489,7 +1530,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -1903,7 +1944,7 @@
    "devise": "GBP",
    "prix_eur": 895,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 15,
    "type": "apprentissage",
    "lien": "https://www.bhmarine.co.uk/training/courses/sail-cruising/rya-coastal-skipper-sailing-practical-course",
    "verifie": "2026-11-22",
@@ -1911,7 +1952,8 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "BH Marine",
@@ -2153,7 +2195,7 @@
    "langue": "es",
    "langue_src": "ecole",
    "titre": "PER Ampliación Vela + Baleares",
-   "lieu": "",
+   "lieu": "Baléares",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
@@ -2170,8 +2212,8 @@
    "verifie": "2026-11-22",
    "image": "stages-img/0d1591fc1800b494.jpg",
    "image_src": "stage",
-   "lat": 40.0,
-   "lon": -3.7,
+   "lat": 39.57,
+   "lon": 2.65,
    "precision": "pays"
   },
   {
@@ -2304,7 +2346,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 300.0,
@@ -2333,7 +2375,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 250.0,
@@ -2376,7 +2418,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2404,7 +2448,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2431,7 +2477,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2458,7 +2506,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2485,7 +2535,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2512,7 +2564,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2526,7 +2580,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -2539,7 +2593,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2566,7 +2622,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2594,7 +2652,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2621,7 +2681,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2648,7 +2710,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2676,7 +2740,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2703,7 +2769,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2731,7 +2799,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2759,7 +2829,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2787,7 +2859,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2815,7 +2889,9 @@
    "lat": 51.2,
    "lon": 10.4,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2829,7 +2905,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -2842,7 +2918,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2870,7 +2948,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2898,7 +2978,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2925,7 +3007,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2953,7 +3037,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -2980,7 +3066,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -3008,7 +3096,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -3036,7 +3126,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -3064,7 +3156,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "De Bird",
@@ -3092,7 +3186,9 @@
    "lat": 52.2,
    "lon": 5.3,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "EZS Zeilschool",
@@ -3106,7 +3202,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 375.0,
@@ -3165,13 +3261,13 @@
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
    "niveau": null,
-   "debut": null,
-   "fin": null,
+   "debut": "2027-02-23",
+   "fin": "2027-02-25",
    "prix": 600.0,
    "devise": "EUR",
    "prix_eur": 600,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 3,
    "type": "apprentissage",
    "lien": "https://www.ezs.nl/stcw-cursussen.html",
    "verifie": "2026-11-22",
@@ -3206,7 +3302,9 @@
    "verifie": "2026-11-22",
    "lat": 52.52,
    "lon": 13.405,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/7b299004ad1a9904.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Segelschule Grosse Freiheit",
@@ -3233,7 +3331,9 @@
    "verifie": "2026-11-22",
    "lat": 52.52,
    "lon": 13.405,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/7b299004ad1a9904.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Segelschule Grosse Freiheit",
@@ -3260,7 +3360,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "stages-img/7b299004ad1a9904.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Segelschule Grosse Freiheit",
@@ -3287,7 +3389,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "stages-img/7b299004ad1a9904.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Segelschule Grosse Freiheit",
@@ -3314,7 +3418,9 @@
    "verifie": "2026-11-22",
    "lat": 52.52,
    "lon": 13.405,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/7b299004ad1a9904.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Lagoo Segelschule Zürich",
@@ -3393,7 +3499,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "apprentissage",
    "lien": "https://ecoledecroisiereslowlife.com/stage-de-voile-sur-mesure-voilier-habitable-apprendre-la-voile",
    "verifie": "2026-11-22",
@@ -3401,7 +3507,8 @@
    "image_src": "stage",
    "lat": 46.6,
    "lon": 2.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "École de croisière Slowlife",
@@ -3546,7 +3653,9 @@
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "stages-img/a4d2792ed2c22c90.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Neilson",
@@ -3574,7 +3683,9 @@
    "lat": 54.0,
    "lon": -2.5,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "stages-img/a4d2792ed2c22c90.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Neilson",
@@ -3584,7 +3695,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "South Ionian flotilla holidays",
-   "lieu": "",
+   "lieu": "Ionien sud",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -3613,7 +3724,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Skippered flotilla",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -3659,7 +3770,9 @@
    "verifie": "2026-11-22",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "stages-img/a4d2792ed2c22c90.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Neilson",
@@ -3669,7 +3782,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Yacht Charters Greece",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -3686,7 +3799,9 @@
    "verifie": "2026-11-22",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "stages-img/a4d2792ed2c22c90.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Neilson",
@@ -3707,13 +3822,16 @@
    "devise": "GBP",
    "prix_eur": 238,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 1,
    "type": "apprentissage",
    "lien": "https://www.neilson.co.uk/sailing/courses/icc-assessment",
    "verifie": "2026-11-22",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page",
+   "image": "stages-img/a4d2792ed2c22c90.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Neilson",
@@ -3734,13 +3852,16 @@
    "devise": "GBP",
    "prix_eur": 596,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "apprentissage",
    "lien": "https://www.neilson.co.uk/sailing/courses/competent-crew",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page",
+   "image": "stages-img/a4d2792ed2c22c90.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Neilson",
@@ -3761,13 +3882,16 @@
    "devise": "GBP",
    "prix_eur": 596,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "apprentissage",
    "lien": "https://www.neilson.co.uk/sailing/courses/day-skipper-course",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page",
+   "image": "stages-img/a4d2792ed2c22c90.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Oltremare Vela",
@@ -3781,7 +3905,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 220.0,
@@ -3839,7 +3963,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": null,
    "fin": null,
    "prix": 220.0,
@@ -3875,7 +3999,7 @@
    "devise": "EUR",
    "prix_eur": 350,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://www.oltremare.it/corso-equipaggio-ridotto/",
    "verifie": "2026-11-22",
@@ -3883,7 +4007,8 @@
    "image_src": "stage",
    "lat": 42.8,
    "lon": 12.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Oltremare Vela",
@@ -4216,7 +4341,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -4368,7 +4493,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "apprentissage",
    "lien": "https://plymsail.co.uk/sail-cruises/",
    "verifie": "2026-11-22",
@@ -4376,7 +4501,8 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "PlymSail",
@@ -4448,7 +4574,7 @@
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 70.0,
@@ -4999,7 +5125,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5026,7 +5154,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5053,7 +5183,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5080,7 +5212,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5107,7 +5241,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5134,7 +5270,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5161,7 +5299,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5188,7 +5328,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5215,7 +5357,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5242,7 +5386,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5269,7 +5415,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5296,7 +5444,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5323,7 +5473,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5350,7 +5502,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5377,7 +5531,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5404,7 +5560,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5431,7 +5589,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5458,7 +5618,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5472,7 +5634,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": null,
    "fin": null,
    "prix": 65.0,
@@ -5485,7 +5647,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5512,7 +5676,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5539,7 +5705,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5566,7 +5734,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -5593,7 +5763,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Sailway",
@@ -5665,7 +5837,7 @@
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 55.0,
@@ -5847,7 +6019,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://sailway.es/sailing-through-galicia-a-7-day-nautical-itinerary-from-vigo-to-discover-unique-landscapes-and-traditions/",
    "verifie": "2026-11-22",
@@ -5855,7 +6027,8 @@
    "image_src": "stage",
    "lat": 42.24,
    "lon": -8.72,
-   "precision": "ville"
+   "precision": "ville",
+   "duree_src": "page"
   },
   {
    "ecole": "Sailway",
@@ -5913,7 +6086,9 @@
    "lat": 40.0,
    "lon": -3.7,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "stages-img/36247ba9d23ccfb2.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Sailway",
@@ -5987,7 +6162,7 @@
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -6187,11 +6362,11 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Croatia Training Centre",
-   "lieu": "",
+   "lieu": "Vodice",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 795.0,
@@ -6204,9 +6379,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/c8b2310619b953d2.jpg",
    "image_src": "stage",
-   "lat": 45.1,
-   "lon": 15.2,
-   "precision": "pays"
+   "lat": 43.76,
+   "lon": 15.78,
+   "precision": "ville"
   },
   {
    "ecole": "Seafarer Sailing",
@@ -6220,7 +6395,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 370.0,
@@ -6314,7 +6489,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "apprentissage",
    "lien": "https://seafarersailing.co.uk/rya-training-centres/instructor-courses/",
    "verifie": "2026-11-22",
@@ -6322,7 +6497,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seafarer Sailing",
@@ -6769,7 +6945,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Own Boat Tuition",
-   "lieu": "",
+   "lieu": "Southampton",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
@@ -6786,9 +6962,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/beb13d9dc866762b.jpg",
    "image_src": "stage",
-   "lat": 40.0,
-   "lon": -3.7,
-   "precision": "pays"
+   "lat": 50.905,
+   "lon": -1.404,
+   "precision": "ville"
   },
   {
    "ecole": "Solent Boat Training",
@@ -7413,7 +7589,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "RYA Day Skipper Theory Split Weekend",
-   "lieu": "",
+   "lieu": "Southampton",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -7430,8 +7606,8 @@
    "verifie": "2026-11-22",
    "image": "stages-img/874b544d32a6a2a7.jpg",
    "image_src": "stage",
-   "lat": 43.508,
-   "lon": 16.44,
+   "lat": 50.905,
+   "lon": -1.404,
    "precision": "ville"
   },
   {
@@ -7772,7 +7948,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -7860,7 +8036,7 @@
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -7885,7 +8061,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Flottielje zeilen in Griekenland",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -7918,7 +8094,7 @@
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": "2027-04-24",
    "fin": "2027-05-01",
    "prix": null,
@@ -7972,7 +8148,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Turkije",
-   "lieu": "",
+   "lieu": "Turquie",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -7990,7 +8166,7 @@
    "image": "stages-img/8bb4d3a406a424ac.jpg",
    "image_src": "stage",
    "lat": 39.0,
-   "lon": 22.0,
+   "lon": 35.0,
    "precision": "pays"
   },
   {
@@ -8001,11 +8177,11 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Zeilen in Kroatië",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 895.0,
@@ -8018,8 +8194,8 @@
    "verifie": "2026-11-22",
    "image": "stages-img/4cbce13bf92c81b3.jpg",
    "image_src": "stage",
-   "lat": 39.0,
-   "lon": 22.0,
+   "lat": 45.1,
+   "lon": 15.2,
    "precision": "pays"
   },
   {
@@ -8030,7 +8206,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Unieke twee weekse flottielje zeilvakanties met Tip Top Sailing",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -8041,7 +8217,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 14,
    "type": "apprentissage",
    "lien": "https://tiptopsailing.nl/zeilvakanties/bareboat-zeilen-griekenland/tweeweekse-flottieljezeilvakanties/",
    "verifie": "2026-11-22",
@@ -8049,7 +8225,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Tip Top Sailing",
@@ -8063,7 +8240,7 @@
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -8088,7 +8265,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Meezeilen in Griekenland ǀ Tip Top Sailing",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -8121,7 +8298,7 @@
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": "2027-04-24",
    "fin": "2027-05-01",
    "prix": null,
@@ -8175,7 +8352,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Zeilvakantie Nederland",
-   "lieu": "",
+   "lieu": "Pays-Bas",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
@@ -8215,7 +8392,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://tiptopsailing.nl/zeilschool/",
    "verifie": "2026-11-22",
@@ -8223,7 +8400,8 @@
    "image_src": "stage",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Tip Top Sailing",
@@ -8303,7 +8481,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "theorie",
    "lien": "https://tiptopsailing.nl/zeilschool/cwo-jachtzeilen-non-tidal/",
    "verifie": "2026-11-22",
@@ -8311,7 +8489,8 @@
    "image_src": "stage",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Tip Top Sailing",
@@ -8524,7 +8703,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Zeezeilen | Leren Zeezeilen betekent nieuwe kusten ontdekken",
-   "lieu": "",
+   "lieu": "Mer du Nord",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
@@ -8553,11 +8732,11 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Zeezeilprogramma",
-   "lieu": "",
+   "lieu": "Mer du Nord",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": "2027-04-19",
    "fin": "2027-04-27",
    "prix": 795.0,
@@ -8582,7 +8761,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Tarieven zeezeilen met Tip Top Sailing de Noordzee over",
-   "lieu": "",
+   "lieu": "Mer du Nord",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
@@ -8611,7 +8790,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "CWO Zeezeilen",
-   "lieu": "",
+   "lieu": "Mer du Nord",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
@@ -8640,7 +8819,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Ervaringstochten",
-   "lieu": "",
+   "lieu": "Mer du Nord",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
@@ -8669,11 +8848,11 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Zeezeiltochten",
-   "lieu": "",
+   "lieu": "Mer du Nord",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 425.0,
@@ -8698,11 +8877,11 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Meezeilen op de Noordzee, met en zonder ervaring",
-   "lieu": "",
+   "lieu": "Mer du Nord",
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 1295.0,
@@ -8872,7 +9051,7 @@
    "langue": "nl",
    "langue_src": "ecole",
    "titre": "Zeilen in Griekenland?",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -9245,7 +9424,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "confirme",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -9506,7 +9685,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -9593,7 +9772,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -9606,7 +9785,9 @@
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "stages-img/5508fdc1c0519792.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "UKSA",
@@ -9733,11 +9914,11 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Sailing holiday in Croatia",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -9796,14 +9977,14 @@
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 3,
    "type": "apprentissage",
    "lien": "https://ultra-sailing.hr/ispa-sailing-courses-croatia/",
    "verifie": "2026-11-22",
@@ -9811,7 +9992,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -9832,7 +10014,7 @@
    "devise": "EUR",
    "prix_eur": 890,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 6,
    "type": "apprentissage",
    "lien": "https://ultra-sailing.hr/course/basic-sailing-course/",
    "verifie": "2026-11-22",
@@ -9840,7 +10022,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -9861,7 +10044,7 @@
    "devise": "EUR",
    "prix_eur": 850,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "theorie",
    "lien": "https://ultra-sailing.hr/course/ispa-competent-crew-shore-based/",
    "verifie": "2026-11-22",
@@ -9869,7 +10052,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -9890,7 +10074,7 @@
    "devise": "EUR",
    "prix_eur": 890,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 6,
    "type": "apprentissage",
    "lien": "https://ultra-sailing.hr/course/navigation-sailing-course/",
    "verifie": "2026-11-22",
@@ -9898,7 +10082,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10006,7 +10191,7 @@
    "devise": "EUR",
    "prix_eur": 690,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 3,
    "type": "apprentissage",
    "lien": "https://ultra-sailing.hr/course/catamaran-training-croatia/",
    "verifie": "2026-11-22",
@@ -10014,7 +10199,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10035,7 +10221,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 3,
    "type": "apprentissage",
    "lien": "https://ultra-sailing.hr/course/gennaker-training/",
    "verifie": "2026-11-22",
@@ -10043,7 +10229,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10057,7 +10244,7 @@
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 1090.0,
@@ -10180,7 +10367,7 @@
    "devise": "EUR",
    "prix_eur": 590,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 3,
    "type": "apprentissage",
    "lien": "https://ultra-sailing.hr/course/manoeuvre-training/",
    "verifie": "2026-11-22",
@@ -10188,7 +10375,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10209,7 +10397,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 3,
    "type": "apprentissage",
    "lien": "https://ultra-sailing.hr/family-sailing-program-ultra-sailing-school-croatia/",
    "verifie": "2026-11-22",
@@ -10217,7 +10405,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10285,7 +10474,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Bareboat sailing in Croatia - sailboat & catamaran charter",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -10314,7 +10503,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Attractive sailing destinations in Croatia",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -10404,7 +10593,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Central Adriatic Croatia",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -10464,7 +10653,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Sailing itinerary Croatia",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -10494,7 +10683,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Marinas in Croatia - popular ports while sailing in Croatia",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -10524,7 +10713,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Sailing tips Croatia - fishing, moorings, provisioning, diving",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -10554,7 +10743,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Winds in Croatia - Bura, Jugo, Maestral and others",
-   "lieu": "",
+   "lieu": "Croatie",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -10886,7 +11075,7 @@
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://sailingvirgins.com/sailing/advanced",
    "verifie": "2026-11-22",
@@ -10894,7 +11083,8 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Sailing Virgins",
@@ -10938,7 +11128,7 @@
    "region": "France",
    "pays": "FRA",
    "pays_nom": "France",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -10967,7 +11157,7 @@
    "region": "États-Unis",
    "pays": "USA",
    "pays_nom": "États-Unis",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -10996,7 +11186,7 @@
    "region": "États-Unis",
    "pays": "USA",
    "pays_nom": "États-Unis",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -11054,14 +11244,14 @@
    "region": "États-Unis",
    "pays": "USA",
    "pays_nom": "États-Unis",
-   "niveau": null,
+   "niveau": "confirme",
    "debut": null,
    "fin": null,
    "prix": null,
    "devise": "EUR",
    "prix_eur": null,
    "prix_publie": false,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://sailingvirgins.com/sailing/exvirgins-week",
    "verifie": "2026-11-22",
@@ -11069,7 +11259,8 @@
    "image_src": "stage",
    "lat": 39.8,
    "lon": -98.6,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11097,7 +11288,9 @@
    "lat": 39.8,
    "lon": -98.6,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "stages-img/214788ba2b0e96ad.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11125,7 +11318,9 @@
    "lat": 39.8,
    "lon": -98.6,
    "precision": "pays",
-   "hors_offre": true
+   "hors_offre": true,
+   "image": "stages-img/214788ba2b0e96ad.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11210,7 +11405,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11237,7 +11434,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11264,7 +11463,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11291,7 +11492,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11318,7 +11521,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11345,7 +11550,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11372,7 +11579,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11399,7 +11608,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11426,7 +11637,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11453,7 +11666,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -11467,7 +11682,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": null,
@@ -11480,7 +11695,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Windzone",
@@ -11523,14 +11740,14 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
-   "debut": null,
-   "fin": null,
+   "niveau": "tous_niveaux",
+   "debut": "2027-04-25",
+   "fin": "2027-04-30",
    "prix": 400.0,
    "devise": "EUR",
    "prix_eur": 400,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 6,
    "type": "apprentissage",
    "lien": "https://www.zeilschoolup.nl/zeilkampen",
    "verifie": "2026-11-22",
@@ -12074,7 +12291,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": "2027-04-25",
    "fin": "2027-04-30",
    "prix": 690.0,
@@ -12116,7 +12333,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Solent Boat Training",
@@ -12188,7 +12407,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": null,
    "fin": null,
    "prix": 35.0,
@@ -12246,7 +12465,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": null,
    "fin": null,
    "prix": 42.0,
@@ -12360,7 +12579,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": null,
    "fin": null,
    "prix": 75.0,
@@ -12389,7 +12608,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 80.0,
@@ -12402,7 +12621,9 @@
    "verifie": "2026-11-22",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Schluchsee",
@@ -12445,7 +12666,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-05-01",
    "fin": null,
    "prix": 79.5,
@@ -12619,7 +12840,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": null,
    "fin": null,
    "prix": 70.0,
@@ -12677,7 +12898,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": null,
    "fin": null,
    "prix": 76.0,
@@ -12706,7 +12927,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 95.0,
@@ -12735,7 +12956,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 95.0,
@@ -12851,7 +13072,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 95.0,
@@ -12994,7 +13215,7 @@
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 110.0,
@@ -13262,7 +13483,7 @@
    "devise": "GBP",
    "prix_eur": 143,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 5,
    "type": "theorie",
    "lien": "https://urbantruant.co.uk/courses/theory/rya-essential-navigation/",
    "verifie": "2026-11-22",
@@ -13270,7 +13491,8 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Sailway",
@@ -13284,7 +13506,7 @@
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": null,
    "fin": null,
    "prix": 145.0,
@@ -13369,7 +13591,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2026-12-12",
    "fin": null,
    "prix": 149.5,
@@ -13398,7 +13620,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-05-22",
    "fin": "2027-05-23",
    "prix": 149.5,
@@ -13461,13 +13683,14 @@
    "devise": "GBP",
    "prix_eur": 161,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://plasmenai.wales/instructor-training/paddlesport-safety-and-rescue/",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "UKSA",
@@ -13481,7 +13704,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": "2027-01-16",
    "fin": "2027-01-16",
    "prix": 150.0,
@@ -13510,7 +13733,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": "2026-12-12",
    "fin": "2026-12-12",
    "prix": 150.0,
@@ -13597,7 +13820,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": "2026-12-01",
    "fin": "2026-12-01",
    "prix": 160.0,
@@ -13626,7 +13849,7 @@
    "region": "Pays-Bas",
    "pays": "NLD",
    "pays_nom": "Pays-Bas",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 195.0,
@@ -13655,7 +13878,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": "2027-02-21",
    "fin": "2027-02-21",
    "prix": 165.0,
@@ -13684,7 +13907,7 @@
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": null,
    "fin": null,
    "prix": 200.0,
@@ -13742,7 +13965,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-06-03",
    "fin": "2027-06-04",
    "prix": 219.5,
@@ -14001,7 +14224,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 250.0,
@@ -14043,7 +14266,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Lagoo Segelschule Zürich",
@@ -14093,13 +14318,14 @@
    "devise": "GBP",
    "prix_eur": 278,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://plasmenai.wales/cy/cyrsiau-ieuenctid-odan-16/under-16-powerboat-cy/rya-youth-windsurfing-stage-2-2-days-cy/",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Segelschule Schluchsee",
@@ -14200,7 +14426,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 290.0,
@@ -14242,7 +14468,9 @@
    "verifie": "2026-11-22",
    "lat": 52.52,
    "lon": 13.405,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -14269,7 +14497,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -14296,7 +14526,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -14323,7 +14555,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Schluchsee",
@@ -14518,13 +14752,14 @@
    "devise": "GBP",
    "prix_eur": 326,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/alldaith-afon-menai/",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Seafarer Sailing",
@@ -14567,7 +14802,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 330.0,
@@ -14603,13 +14838,14 @@
    "devise": "GBP",
    "prix_eur": 342,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/rasys-llanwol-a-rhaeadrau-2-ddiwrnod/",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Plas Menai",
@@ -14630,13 +14866,14 @@
    "devise": "GBP",
    "prix_eur": 342,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/cyflwyniad-i-symud-dwr-2-ddiwrnod/",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Plas Menai",
@@ -14684,13 +14921,14 @@
    "devise": "GBP",
    "prix_eur": 342,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/darganfod-caiacio-mor-cyflwyniad-sylfaenol-2-ddiwrnod/",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Segelschule Grosse Freiheit",
@@ -14791,7 +15029,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-01-21",
    "fin": "2027-01-22",
    "prix": 290.0,
@@ -14820,7 +15058,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2026-12-08",
    "fin": "2026-12-09",
    "prix": 290.0,
@@ -14920,7 +15158,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Schluchsee",
@@ -15075,11 +15315,11 @@
    "langue": "de",
    "langue_src": "ecole",
    "titre": "SKS Theorie",
-   "lieu": "",
+   "lieu": "Schluchsee",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-01-13",
    "fin": "2027-04-28",
    "prix": 399.9,
@@ -15409,7 +15649,9 @@
    "verifie": "2026-11-22",
    "lat": 40.0,
    "lon": -3.7,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "stages-img/36247ba9d23ccfb2.jpg",
+   "image_src": "ecole"
   },
   {
    "ecole": "Vent du Large",
@@ -15423,7 +15665,7 @@
    "region": "France",
    "pays": "FRA",
    "pays_nom": "France",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": "2027-06-26",
    "fin": "2027-06-27",
    "prix": 450.0,
@@ -15459,7 +15701,7 @@
    "devise": "GBP",
    "prix_eur": 454,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://urbantruant.co.uk/courses/powerboat/powerboat-rya-powerboat-advanced/",
    "verifie": "2026-11-22",
@@ -15467,7 +15709,8 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "UKSA",
@@ -15655,7 +15898,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": "2027-03-06",
    "fin": "2027-03-07",
    "prix": 490.0,
@@ -15668,7 +15911,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Segelschule Weber",
@@ -15682,7 +15927,7 @@
    "region": "Allemagne",
    "pays": "DEU",
    "pays_nom": "Allemagne",
-   "niveau": null,
+   "niveau": "confirme",
    "debut": null,
    "fin": null,
    "prix": 500.0,
@@ -15695,7 +15940,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Les Glénans",
@@ -15852,7 +16099,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 550.0,
@@ -15944,13 +16191,14 @@
    "devise": "EUR",
    "prix_eur": 580,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://alturavela.it/crociere/weekend/weekend-in-barca-a-vela-argentario/",
    "verifie": "2026-11-22",
    "lat": 42.8,
    "lon": 12.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Altura Vela",
@@ -15960,7 +16208,7 @@
    "langue": "it",
    "langue_src": "ecole",
    "titre": "Ibiza e Formentera a partire da 580€",
-   "lieu": "",
+   "lieu": "Ibiza",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
@@ -15971,13 +16219,14 @@
    "devise": "EUR",
    "prix_eur": 580,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://alturavela.it/crociere/settimane/ibiza-e-formentera-in-barca-a-vela/",
    "verifie": "2026-11-22",
-   "lat": 40.0,
-   "lon": -3.7,
-   "precision": "pays"
+   "lat": 38.907,
+   "lon": 1.432,
+   "precision": "ville",
+   "duree_src": "page"
   },
   {
    "ecole": "Altura Vela",
@@ -15987,7 +16236,7 @@
    "langue": "it",
    "langue_src": "ecole",
    "titre": "Crociera alle Isole Pontine a partire da 530€",
-   "lieu": "",
+   "lieu": "Îles Pontines",
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
@@ -15998,13 +16247,14 @@
    "devise": "EUR",
    "prix_eur": 580,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://alturavela.it/crociere/settimane/isole-pontine-in-barca-a-vela/",
    "verifie": "2026-11-22",
-   "lat": 42.8,
-   "lon": 12.5,
-   "precision": "pays"
+   "lat": 40.894,
+   "lon": 12.957,
+   "precision": "ville",
+   "duree_src": "page"
   },
   {
    "ecole": "Altura Vela",
@@ -16025,13 +16275,14 @@
    "devise": "EUR",
    "prix_eur": 580,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://alturavela.it/crociere/settimane/isole-eolie-in-barca-a-vela/",
    "verifie": "2026-11-22",
    "lat": 42.8,
    "lon": 12.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Altura Vela",
@@ -16052,13 +16303,14 @@
    "devise": "EUR",
    "prix_eur": 580,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://alturavela.it/crociere/settimane/sardegna-del-sud-in-barca-a-vela/",
    "verifie": "2026-11-22",
    "lat": 42.8,
    "lon": 12.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Altura Vela",
@@ -16213,7 +16465,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 600.0,
@@ -16329,7 +16581,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2026-12-09",
    "fin": "2026-12-11",
    "prix": 550.0,
@@ -16365,7 +16617,7 @@
    "devise": "GBP",
    "prix_eur": 667,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 2,
    "type": "apprentissage",
    "lien": "https://urbantruant.co.uk/courses/sailing/sailing-rya-start-yachting/",
    "verifie": "2026-11-22",
@@ -16373,7 +16625,8 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Zeezeilschool Scheveningen",
@@ -16400,7 +16653,9 @@
    "verifie": "2026-11-22",
    "lat": 52.104,
    "lon": 4.267,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "og-image.jpg",
+   "image_src": "site"
   },
   {
    "ecole": "Soleil Scuola Nautica",
@@ -16414,7 +16669,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 700.0,
@@ -16443,7 +16698,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": "2027-01-15",
    "fin": "2027-01-17",
    "prix": 600.0,
@@ -16556,13 +16811,13 @@
    "pays": "CHE",
    "pays_nom": "Suisse",
    "niveau": "debutant",
-   "debut": null,
-   "fin": null,
+   "debut": "2026-11-29",
+   "fin": "2026-12-06",
    "prix": 680.0,
    "devise": "CHF",
    "prix_eur": 737,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 8,
    "type": "apprentissage",
    "lien": "https://lagoo.ch/products/grundkurs-segelkurs-anfanger-segeln-zurichsee",
    "verifie": "2026-11-22",
@@ -16613,7 +16868,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 750.0,
@@ -16881,7 +17136,7 @@
    "devise": "GBP",
    "prix_eur": 950,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 6,
    "type": "apprentissage",
    "lien": "https://seafarersailing.co.uk/rya-training-centres/specialist-courses/big-boat-sailing/",
    "verifie": "2026-11-22",
@@ -16889,7 +17144,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "UKSA",
@@ -16903,7 +17159,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "confirme",
    "debut": "2026-12-07",
    "fin": "2026-12-11",
    "prix": 800.0,
@@ -17019,7 +17275,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-01-23",
    "fin": "2027-01-27",
    "prix": 830.0,
@@ -17073,7 +17329,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Yachtmaster Training UKNewBefore Yachtmaster21-27 March 2027£980",
-   "lieu": "",
+   "lieu": "Royaume-Uni",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
@@ -17088,8 +17344,8 @@
    "type": "apprentissage",
    "lien": "https://sailingxperience.com/yachtmaster-training-uk",
    "verifie": "2026-11-22",
-   "lat": 40.0,
-   "lon": -3.7,
+   "lat": 54.0,
+   "lon": -2.5,
    "precision": "pays"
   },
   {
@@ -17100,7 +17356,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Monohull TrainingSpring: 10-17 April 2027€950",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
@@ -17115,8 +17371,8 @@
    "type": "apprentissage",
    "lien": "https://sailingxperience.com/monohull-training",
    "verifie": "2026-11-22",
-   "lat": 40.0,
-   "lon": -3.7,
+   "lat": 39.0,
+   "lon": 22.0,
    "precision": "pays"
   },
   {
@@ -17127,7 +17383,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Catamaran TrainingSpring: 10-17 April 2027€990",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
@@ -17142,8 +17398,8 @@
    "type": "apprentissage",
    "lien": "https://sailingxperience.com/catamaran-training",
    "verifie": "2026-11-22",
-   "lat": 40.0,
-   "lon": -3.7,
+   "lat": 39.0,
+   "lon": 22.0,
    "precision": "pays"
   },
   {
@@ -17158,7 +17414,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 1000.0,
@@ -17194,13 +17450,14 @@
    "devise": "GBP",
    "prix_eur": 1015,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 4,
    "type": "apprentissage",
    "lien": "https://plasmenai.wales/rya-cruising-courses/rya-day-skipper-2-weekends/",
    "verifie": "2026-11-22",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "UKSA",
@@ -17359,7 +17616,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-01-06",
    "fin": "2027-01-10",
    "prix": 990.0,
@@ -17388,7 +17645,7 @@
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
-   "niveau": null,
+   "niveau": "confirme",
    "debut": "2027-01-11",
    "fin": "2027-01-15",
    "prix": 990.0,
@@ -17475,7 +17732,7 @@
    "region": "Italie",
    "pays": "ITA",
    "pays_nom": "Italie",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 1300.0,
@@ -17637,11 +17894,11 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Sailing Flotilla SaronicsNew17-24 July 2027€850",
-   "lieu": "",
+   "lieu": "Saronique",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": "2027-07-17",
    "fin": "2027-07-24",
    "prix": 1350.0,
@@ -17652,8 +17909,8 @@
    "type": "apprentissage",
    "lien": "https://sailingxperience.com/sailing-flotilla-saronics",
    "verifie": "2026-11-22",
-   "lat": 40.0,
-   "lon": -3.7,
+   "lat": 37.7,
+   "lon": 23.5,
    "precision": "pays"
   },
   {
@@ -17697,7 +17954,7 @@
    "region": "Suisse",
    "pays": "CHE",
    "pays_nom": "Suisse",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": null,
    "fin": null,
    "prix": 1300.0,
@@ -18010,11 +18267,11 @@
    "langue": "de",
    "langue_src": "ecole",
    "titre": "SKS/ SSS Praxistörn",
-   "lieu": "",
+   "lieu": "Schluchsee",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-03-20",
    "fin": "2027-04-03",
    "prix": 1590.0,
@@ -18068,7 +18325,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Catamaran Training Course in Greece",
-   "lieu": "",
+   "lieu": "Lefkas",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -18079,15 +18336,16 @@
    "devise": "GBP",
    "prix_eur": 1785,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 6,
    "type": "apprentissage",
    "lien": "https://seafarersailing.co.uk/rya-training-centres/specialist-courses/catamaran-training/",
    "verifie": "2026-11-22",
    "image": "stages-img/616761252f43a1ca.jpg",
    "image_src": "stage",
-   "lat": 39.0,
-   "lon": 22.0,
-   "precision": "pays"
+   "lat": 38.833,
+   "lon": 20.711,
+   "precision": "ville",
+   "duree_src": "page"
   },
   {
    "ecole": "Urban Truant",
@@ -18155,7 +18413,7 @@
    "langue": "fr",
    "langue_src": "ecole",
    "titre": "Écosse, Hébrides, Féroé & Shetland",
-   "lieu": "",
+   "lieu": "Écosse",
    "region": "Royaume-Uni",
    "pays": "GBR",
    "pays_nom": "Royaume-Uni",
@@ -18172,8 +18430,8 @@
    "verifie": "2026-11-22",
    "image": "stages-img/f9ebed3fc193d753.jpg",
    "image_src": "stage",
-   "lat": 54.0,
-   "lon": -2.5,
+   "lat": 56.5,
+   "lon": -4.2,
    "precision": "pays"
   },
   {
@@ -18217,14 +18475,14 @@
    "region": "Suisse",
    "pays": "CHE",
    "pays_nom": "Suisse",
-   "niveau": null,
-   "debut": null,
-   "fin": null,
+   "niveau": "intermediaire",
+   "debut": "2027-03-26",
+   "fin": "2027-03-29",
    "prix": 2278.0,
    "devise": "CHF",
    "prix_eur": 2469,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 4,
    "type": "theorie",
    "lien": "https://lagoo.ch/products/segelkurs-zurichsee-intensiv-segelschein",
    "verifie": "2026-11-22",
@@ -18358,7 +18616,7 @@
    "langue": "de",
    "langue_src": "ecole",
    "titre": "Premium Meilentörn Kroatien: Segelyacht, 250+ SM, 7 Nächte",
-   "lieu": "",
+   "lieu": "Split",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -18375,8 +18633,8 @@
    "verifie": "2026-11-22",
    "image": "stages-img/7aa4967e4ee217fc.jpg",
    "image_src": "stage",
-   "lat": 47.37,
-   "lon": 8.541,
+   "lat": 43.508,
+   "lon": 16.44,
    "precision": "ville"
   },
   {
@@ -18387,7 +18645,7 @@
    "langue": "de",
    "langue_src": "ecole",
    "titre": "Hochsee Intensiv 500+ SM",
-   "lieu": "",
+   "lieu": "Split",
    "region": "Croatie",
    "pays": "HRV",
    "pays_nom": "Croatie",
@@ -18404,8 +18662,8 @@
    "verifie": "2026-11-22",
    "image": "stages-img/35d187b30b939a8a.jpg",
    "image_src": "stage",
-   "lat": 47.37,
-   "lon": 8.541,
+   "lat": 43.508,
+   "lon": 16.44,
    "precision": "ville"
   },
   {
@@ -18478,7 +18736,7 @@
    "region": "Suisse",
    "pays": "CHE",
    "pays_nom": "Suisse",
-   "niveau": null,
+   "niveau": "intermediaire",
    "debut": "2027-05-08",
    "fin": "2027-05-15",
    "prix": 3400.0,
@@ -18536,7 +18794,7 @@
    "region": "États-Unis",
    "pays": "USA",
    "pays_nom": "États-Unis",
-   "niveau": null,
+   "niveau": "tous_niveaux",
    "debut": null,
    "fin": null,
    "prix": 3790.0,
@@ -18706,18 +18964,18 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Greece Flotilla Week",
-   "lieu": "",
+   "lieu": "Grèce",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
-   "niveau": null,
+   "niveau": "debutant",
    "debut": null,
    "fin": null,
    "prix": 4715.0,
    "devise": "USD",
    "prix_eur": 4715,
    "prix_publie": true,
-   "duree_jours": null,
+   "duree_jours": 7,
    "type": "apprentissage",
    "lien": "https://sailingvirgins.com/courses/greece-flotilla-2027",
    "verifie": "2026-11-22",
@@ -18725,7 +18983,8 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "duree_src": "page"
   },
   {
    "ecole": "Sailing Virgins",
@@ -22962,10 +23221,10 @@
    "niveau": "confirme",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 290,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 290,
+   "prix_publie": true,
    "prix_releve": 290.0,
    "prix_releve_eur": 290,
    "duree_jours": 5,
@@ -22976,7 +23235,7 @@
    "lat": 60.17,
    "lon": 24.94,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -23282,10 +23541,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 200,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 200,
+   "prix_publie": true,
    "prix_releve": 200.0,
    "prix_releve_eur": 200,
    "duree_jours": 4,
@@ -23296,7 +23555,7 @@
    "lat": 60.45,
    "lon": 22.27,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -23410,10 +23669,10 @@
    "niveau": "intermediaire",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 328,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 328,
+   "prix_publie": true,
    "prix_releve": 328.0,
    "prix_releve_eur": 328,
    "duree_jours": 2,
@@ -23424,7 +23683,7 @@
    "lat": 60.17,
    "lon": 24.94,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -23442,10 +23701,10 @@
    "niveau": "confirme",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 448,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 448,
+   "prix_publie": true,
    "prix_releve": 448.0,
    "prix_releve_eur": 448,
    "duree_jours": 3,
@@ -23456,7 +23715,7 @@
    "lat": 60.17,
    "lon": 24.94,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -23986,10 +24245,10 @@
    "niveau": "confirme",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 1390,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 1390,
+   "prix_publie": true,
    "prix_releve": 1390.0,
    "prix_releve_eur": 1390,
    "duree_jours": null,
@@ -24000,7 +24259,7 @@
    "lat": 45.54,
    "lon": 13.66,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -24306,10 +24565,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 330,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 330,
+   "prix_publie": true,
    "prix_releve": 330.0,
    "prix_releve_eur": 330,
    "duree_jours": null,
@@ -24320,7 +24579,7 @@
    "lat": 45.51,
    "lon": 13.59,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -24338,10 +24597,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 220,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 220,
+   "prix_publie": true,
    "prix_releve": 220.0,
    "prix_releve_eur": 220,
    "duree_jours": 1,
@@ -24352,7 +24611,7 @@
    "lat": 45.51,
    "lon": 13.59,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -24370,10 +24629,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 420,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 420,
+   "prix_publie": true,
    "prix_releve": 420.0,
    "prix_releve_eur": 420,
    "duree_jours": 2,
@@ -24384,7 +24643,7 @@
    "lat": 45.51,
    "lon": 13.59,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -24690,10 +24949,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 390,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 390,
+   "prix_publie": true,
    "prix_releve": 390.0,
    "prix_releve_eur": 390,
    "duree_jours": null,
@@ -24704,7 +24963,7 @@
    "lat": 48.15,
    "lon": 17.11,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -24722,10 +24981,10 @@
    "niveau": "intermediaire",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 150,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 150,
+   "prix_publie": true,
    "prix_releve": 150.0,
    "prix_releve_eur": 150,
    "duree_jours": null,
@@ -24736,7 +24995,7 @@
    "lat": 48.15,
    "lon": 17.11,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -24850,10 +25109,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 520,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 520,
+   "prix_publie": true,
    "prix_releve": 520.0,
    "prix_releve_eur": 520,
    "duree_jours": null,
@@ -24864,7 +25123,7 @@
    "lat": 48.15,
    "lon": 17.11,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -24920,7 +25179,7 @@
    "prix_publie": true,
    "prix_releve": 245000.0,
    "prix_releve_eur": 656,
-   "duree_jours": null,
+   "duree_jours": 7,
    "duree_texte": "1 hét",
    "type": "apprentissage",
    "lien": "https://furedyacht.hu/szolgaltatasok/vitorlasoktatas/kezdo-vitorlastanfolyam/",
@@ -24929,7 +25188,8 @@
    "lon": 17.89,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "duree_src": "page"
   },
   {
    "ecole": "FüredYacht Oktatóközpont",
@@ -25208,7 +25468,7 @@
    "prix_publie": true,
    "prix_releve": 219900.0,
    "prix_releve_eur": 589,
-   "duree_jours": null,
+   "duree_jours": 5,
    "duree_texte": null,
    "type": "apprentissage",
    "lien": "https://vitorlastanfolyam.holovits.hu/balaton/",
@@ -25217,7 +25477,8 @@
    "lon": 18.06,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "duree_src": "page"
   },
   {
    "ecole": "Holovits Vitorlásiskola",
@@ -25272,7 +25533,7 @@
    "prix_publie": true,
    "prix_releve": 259900.0,
    "prix_releve_eur": 696,
-   "duree_jours": null,
+   "duree_jours": 5,
    "duree_texte": null,
    "type": "apprentissage",
    "lien": "https://vitorlastanfolyam.holovits.hu/balaton/",
@@ -25281,7 +25542,8 @@
    "lon": 18.06,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "duree_src": "page"
   },
   {
    "ecole": "Dél-Balatoni Vitorlás",
@@ -25304,7 +25566,7 @@
    "prix_publie": false,
    "prix_releve": 225000.0,
    "prix_releve_eur": 603,
-   "duree_jours": null,
+   "duree_jours": 2,
    "duree_texte": null,
    "type": "apprentissage",
    "lien": "https://delbalatonivitorlas.hu/vitorlas-tanfolyam-arak/",
@@ -25313,7 +25575,8 @@
    "lon": 17.77,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "duree_src": "page"
   },
   {
    "ecole": "Dél-Balatoni Vitorlás",
@@ -25336,7 +25599,7 @@
    "prix_publie": false,
    "prix_releve": 285000.0,
    "prix_releve_eur": 763,
-   "duree_jours": null,
+   "duree_jours": 2,
    "duree_texte": null,
    "type": "apprentissage",
    "lien": "https://delbalatonivitorlas.hu/vitorlas-tanfolyam-arak/",
@@ -25345,7 +25608,8 @@
    "lon": 17.77,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "duree_src": "page"
   },
   {
    "ecole": "Dél-Balatoni Vitorlás",
@@ -25912,7 +26176,7 @@
    "prix_publie": true,
    "prix_releve": 1190.0,
    "prix_releve_eur": 1190,
-   "duree_jours": null,
+   "duree_jours": 3,
    "duree_texte": null,
    "type": "apprentissage",
    "lien": "https://goodcaptain.bg/product/inshore-skipper-course/",
@@ -25921,7 +26185,8 @@
    "lon": 27.91,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "duree_src": "page"
   },
   {
    "ecole": "Good Captain Sailing School",
@@ -25970,10 +26235,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 295,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 295,
+   "prix_publie": true,
    "prix_releve": 295.0,
    "prix_releve_eur": 295,
    "duree_jours": 3,
@@ -25984,7 +26249,7 @@
    "lat": 43.21,
    "lon": 27.91,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -26002,10 +26267,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 500,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 500,
+   "prix_publie": true,
    "prix_releve": 500.0,
    "prix_releve_eur": 500,
    "duree_jours": null,
@@ -26016,7 +26281,7 @@
    "lat": 42.7,
    "lon": 23.32,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -26034,10 +26299,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 225,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 225,
+   "prix_publie": true,
    "prix_releve": 225.0,
    "prix_releve_eur": 225,
    "duree_jours": null,
@@ -26048,7 +26313,7 @@
    "lat": 42.7,
    "lon": 23.32,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -26066,10 +26331,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 375,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 375,
+   "prix_publie": true,
    "prix_releve": 375.0,
    "prix_releve_eur": 375,
    "duree_jours": null,
@@ -26080,7 +26345,7 @@
    "lat": 42.7,
    "lon": 23.32,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   },
   {
@@ -26130,10 +26395,10 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 650,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 650,
+   "prix_publie": true,
    "prix_releve": 650.0,
    "prix_releve_eur": 650,
    "duree_jours": 3,
@@ -26144,7 +26409,7 @@
    "lat": 42.7,
    "lon": 23.32,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026"
   }
  ]
