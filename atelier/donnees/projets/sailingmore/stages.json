@@ -18752,7 +18752,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/4e2fa21fed190a43.jpg",
    "image_src": "stage",
-   "precision": "inconnue"
+   "precision": "ville",
+   "lat": 18.4286,
+   "lon": -64.6185
   },
   {
    "ecole": "UKSA",
