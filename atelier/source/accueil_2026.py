@@ -124,15 +124,31 @@ def textes(x: dict) -> dict:
         "titre": ["Stages, régates et cours de voile en Europe | Sailing More", "Sailing More — sailing courses, regattas and lessons",
                   "Sailing More — Segelkurse, Regatten und Theorie", "Sailing More — corsi di vela, regate e lezioni",
                   "Sailing More — cursos de vela, regatas y clases", "Sailing More — cursos de vela, regatas e aulas"],
-        "h1": ["Stages, régates et cours de voile, en Europe et au-delà.",
-               "Sailing courses, regattas and lessons, across Europe and beyond.",
-               "Segelkurse, Regatten und Theorie, in Europa und darüber hinaus.",
-               "Corsi di vela, regate e lezioni, in Europa e oltre.",
-               "Cursos de vela, regatas y clases, en Europa y más allá.",
-               "Cursos de vela, regatas e aulas, na Europa e além."],
-        "sous": ["Média indépendant de la voile, fait par des passionnés.", "An independent sailing outlet, made by enthusiasts.",
-                 "Unabhängiges Segelmedium, von Enthusiasten gemacht.", "Media indipendente di vela, fatto da appassionati.",
-                 "Medio independiente de vela, hecho por apasionados.", "Meio independente de vela, feito por apaixonados."],
+        "h1": ["La plateforme de la voile.", "The sailing platform.", "Die Plattform fürs Segeln.",
+               "La piattaforma della vela.", "La plataforma de la vela.", "A plataforma da vela."],
+        "sous": ["Stages, régates, cours et règles, au même endroit.", "Courses, regattas, lessons and rules, in one place.",
+                 "Kurse, Regatten, Theorie und Regeln an einem Ort.", "Corsi, regate, lezioni e regole, in un posto.",
+                 "Cursos, regatas, clases y reglas, en un sitio.", "Cursos, regatas, aulas e regras, num só lugar."],
+        # Parti V3 « par où commencer » : trois portes (public, action, fait chiffré)
+        "p_titre": ["Par où commencer", "Where to start", "Wo anfangen", "Da dove iniziare", "Por dónde empezar", "Por onde começar"],
+        "p1_pub": ["Je n'ai jamais navigué", "I have never sailed", "Ich bin noch nie gesegelt", "Non ho mai navigato",
+                   "Nunca he navegado", "Nunca naveguei"],
+        "p1_act": ["Trouver un stage près de chez moi", "Find a course near me", "Einen Kurs in meiner Nähe finden",
+                   "Trovare un corso vicino a me", "Encontrar un curso cerca de mí", "Encontrar um curso perto de mim"],
+        "p1_fait": ["{o} offres de stage, triées par distance puis par prix.", "{o} course offers, sorted by distance then by price.",
+                    "{o} Kursangebote, nach Entfernung, dann nach Preis sortiert.", "{o} offerte di corsi, ordinate per distanza e poi per prezzo.",
+                    "{o} ofertas de cursos, ordenadas por distancia y luego por precio.", "{o} ofertas de cursos, ordenadas por distância e depois por preço."],
+        "p2_pub": ["Je veux un brevet", "I want a licence", "Ich will einen Schein", "Voglio una patente",
+                   "Quiero un título", "Quero uma carta"],
+        "p2_act": ["Réviser", "Revise", "Lernen", "Ripassare", "Repasar", "Rever a matéria"],
+        "p2_fait": ["Les leçons de cours, les règles de course et {t} termes de lexique.", "Lessons, racing rules and {t} glossary terms.",
+                    "Lektionen, Wettsegelregeln und {t} Glossarbegriffe.", "Lezioni, regole di regata e {t} termini di glossario.",
+                    "Clases, reglas de regata y {t} términos de glosario.", "Aulas, regras de regata e {t} termos de glossário."],
+        "p3_pub": ["Je régate déjà", "I already race", "Ich segle schon Regatten", "Regato già", "Ya regateo", "Já regato"],
+        "p3_act": ["Le calendrier et la règle de course", "The calendar and the racing rules", "Kalender und Wettsegelregeln",
+                   "Il calendario e le regole di regata", "El calendario y las reglas de regata", "O calendário e as regras de regata"],
+        "p3_fait": ["{n} régates à venir, dans {p} pays.", "{n} upcoming regattas in {p} countries.", "{n} kommende Regatten in {p} Ländern.",
+                    "{n} regate in programma in {p} paesi.", "{n} regatas próximas en {p} países.", "{n} regatas a seguir em {p} países."],
         "c_stages": ["Stages", "Courses", "Segelkurse", "Corsi", "Cursos", "Cursos"],
         "c_regates": ["Régates", "Regattas", "Regatten", "Regate", "Regatas", "Regatas"],
         "c_cours": ["Cours", "Lessons", "Theorie", "Lezioni", "Clases", "Aulas"],
@@ -190,11 +206,11 @@ def textes(x: dict) -> dict:
     for k, v in P.items():
         for i, l in enumerate(LANGUES):
             s = v[i]
-            cle_n = {"l_regates": "regates", "l_bateaux": "bateaux", "l_ports": "ports", "l_chants": "chants"}.get(k)
+            cle_n = {"l_regates": "regates", "p3_fait": "regates", "l_bateaux": "bateaux", "l_ports": "ports", "l_chants": "chants"}.get(k)
             s = (s.replace("{o}", _n(x["offres"], l))
                    .replace("{n}", _n(x[cle_n], l) if cle_n else "{n}")
-                   .replace("{p}", _n(x["pays_regates"] if k == "l_regates" else x["pays_offres"], l))
-                   .replace("{t}", _n(x["termes"], l) if k == "l_lexique" else T[l]["_tot"])
+                   .replace("{p}", _n(x["pays_regates"] if k in ("l_regates", "p3_fait") else x["pays_offres"], l))
+                   .replace("{t}", _n(x["termes"], l) if k in ("l_lexique", "p2_fait") else T[l]["_tot"])
                    .replace("{g}", str(x["langues"])))
             T[l][k] = s
     for l in LANGUES:
@@ -312,10 +328,23 @@ def corps(x: dict, T: dict) -> str:
                     ("YouTube", "https://www.youtube.com/@SailingMore"), ("Telegram", "https://t.me/sailingmorehere"),
                     ("X", "https://x.com/SailingMore")])
     liens += reso
+    # Parti V3 : trois portes, en HTML réel (lisible sans JavaScript), chiffres lus dans les données
+    def porte(i, href):
+        return (f'<a class="porte" href="{href}"><small data-t="p{i}_pub">{f[f"p{i}_pub"]}</small>'
+                f'<b data-t="p{i}_act">{f[f"p{i}_act"]}</b><span data-t="p{i}_fait">{f[f"p{i}_fait"]}</span></a>')
+    portes = (
+        '<style>.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.5rem 0}'
+        '.portes h2{grid-column:1/-1;margin:0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}'
+        '.porte{display:block;padding:1rem 1.1rem;border:1px solid currentColor;border-radius:2px;text-decoration:none;color:inherit;background:rgba(255,255,255,.04)}'
+        '.porte small{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}'
+        '.porte b{display:block;font-size:1.15rem;margin:.3rem 0}.porte span{font-size:.9rem;opacity:.85}</style>'
+        f'<section class="portes" aria-label="Par où commencer"><h2 data-t="p_titre">{f["p_titre"]}</h2>'
+        + porte(1, "stages.html") + porte(2, "cours.html") + porte(3, "regates.html") + '</section>')
     return f"""<!--accueil-2026-->
 <style id="accueil-2026">{CSS}</style>
 <section class="tete"><p class="marque">Sailing More</p><h1 data-t="h1">{f['h1']}</h1><p class="sous" data-t="sous">{f['sous']}</p></section>
 
+{portes}
 <section class="cases cases-1" aria-label="Stages, régates, cours">{grandes}</section>
 <section class="cases cases-2" aria-label="Carte du Léman, règles, lexique, ports, bateaux, chants">{petites}</section>
 
