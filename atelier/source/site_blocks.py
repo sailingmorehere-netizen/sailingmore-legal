@@ -846,6 +846,7 @@ AVIS_CONSTRUCTION = {
     # Le breton garde sa phrase telle quelle : « à ne pas partager » n'a pas de traduction
     # vérifiée, et on n'invente pas de breton (règle du site). Le sens « non public » y est déjà.
     "bzh": "Lec'hienn war sevel — n'eo ket publik",
+    "pl": "Strona w budowie — podgląd, nie udostępniać",
 }
 
 _AVIS_CSS = """<style>

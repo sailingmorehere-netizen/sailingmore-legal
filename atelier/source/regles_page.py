@@ -147,6 +147,40 @@ UI = {
            "edition": "Ausgabe", "corr": "Berichtigungen vom",
            "schema": "Schema der Regel", "video_lire": "Video abspielen",
            "video_tiers": "Video eines Dritten, von YouTube abgespielt: Vor Ihrem Klick wird nichts geladen."},
+    "pl": {"titre": "Przepisy regatowe żeglarstwa",
+           "chapo": "Przepisy regatowe żeglarstwa (RRS 2025-2028) wyjaśnione naszymi słowami, każdy z konkretnym przykładem. Szukaj po numerze, tytule lub przeżytej sytuacji.",
+           "retour": "← Sailing More",
+           "placeholder": "Numer (10), słowo (lewy hals), sytuacja (kolizja)…",
+           "aria": "Szukaj w przepisach",
+           "tous": "Wszystkie",
+           "tous_m": "Wszystkie",
+           "partie": "Część",
+           "themes_lib": "Czego szukam",
+           "regles_lib": "Numer przepisu",
+           "toutes_regles": "Wszystkie przepisy",
+           "sommaire": "Spis treści",
+           "un": "przepis",
+           "n": "przep.",
+           "aucun": "Żaden przepis nie pasuje do tego wyszukiwania.",
+           "defs": "Definicje",
+           "app": "Dodatki",
+           "regle": "Przepis",
+           "def": "Definicja",
+           "appendice": "Dodatek",
+           "exemple": "Przykład",
+           "issue": "Rozstrzygnięcie",
+           "voir": "Zobacz też",
+           "sanction": "Kara",
+           "actifs": "Aktywne filtry",
+           "retirer": "Usuń filtr",
+           "effacer": "Wyczyść wszystko",
+           "pdf": "Tekst oficjalny (bezpłatny PDF)",
+           "source": "Źródło oficjalne: Racing Rules of Sailing 2025-2028, © World Sailing Limited. Streszczenia i przykłady napisane przez Sailing More; w razie wątpliwości wiążący jest tekst oficjalny.",
+           "edition": "Wydanie",
+           "corr": "poprawki z dnia",
+           "schema": "Schemat do przepisu",
+           "video_lire": "Odtwórz film",
+           "video_tiers": "Film osoby trzeciej, odtwarzany przez YouTube: nic nie jest ładowane przed Twoim kliknięciem."},
 }
 
 # Même charte que `lexique_page.py` : palette Signal B, rouge qui souligne et n'écrit pas ; ici aucune
@@ -825,6 +859,15 @@ SOM_DESC = {
            "6": "Inscrever-se, participar, gerir as decisões do comité.",
            "7": "Aviso de regata, instruções, papel do comité de regatas.",
            "app": "Os complementos: match race, windsurf, arbitragem, tabelas."},
+    "pl": {"defs": "Słowa o ściśle określonym znaczeniu: hals, miejsce, przeszkoda…",
+           "1": "Bezpieczeństwo, sportowe zachowanie, akceptacja przepisów: podstawy.",
+           "2": "Lewy i prawy hals, wyprzedzanie, znaki: kto musi ustąpić.",
+           "3": "Start, trasa, meta, limit czasu.",
+           "4": "Co każdy członek załogi musi robić przed wyścigiem i w jego trakcie.",
+           "5": "Protesty, zadośćuczynienie, rozpatrywanie i apelacje.",
+           "6": "Zgłoszenie, udział, stosowanie decyzji komisji.",
+           "7": "Zawiadomienie o regatach, instrukcja żeglugi, rola komisji regatowej.",
+           "app": "Uzupełnienia: match racing, windsurfing, sędziowanie, tabele."},
 }
 SOM_ICONES = {
     "defs": '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h7M8 12h7"/>',
@@ -841,7 +884,7 @@ SOM_ICONES = {
 for _l, _d in SOM_DESC.items():
     UI[_l]["som_d"] = _d
     UI[_l]["som_art"] = {"fr": "articles", "en": "rules", "de": "Regeln", "it": "regole",
-                         "es": "reglas", "pt": "regras"}[_l]
+                         "es": "reglas", "pt": "regras", "pl": "przep."}[_l]
 
 
 def etiquette(r: dict, lang: str = "fr") -> str:
