@@ -1593,6 +1593,16 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
     # écrites plus loin dans la chaîne, et une page réécrite après lui perdait son bloc (24/11/2026).
     print(f"détecteur de langue posé sur {poser_langue_partout()} page(s)")
     print(f"balise Search Console posée sur {poser_verification_partout()} page(s)")
+    # Socle SEO, en dernier (30/11/2026) : vingt-cinq générateurs écrivent leur propre <head>, et
+    # mesurer page par page montrait 1 498 titres hors longueur, 1 512 pages sans date de
+    # modification, 926 images de partage sans description. Cette passe tient l'invariant pour
+    # toutes les pages, présentes et futures ; elle est idempotente et ne réécrit que ce qui bouge.
+    try:
+        import socle_seo
+        _socle = socle_seo.passer(SITE)
+        print(f"socle SEO : {_socle['touchees']} page(s) corrigée(s) sur {_socle['vues']}")
+    except Exception as e:  # noqa: BLE001
+        print(f"socle SEO non passé : {e}")
     print(f"site écrit dans {SITE} — {len(list(SITE.rglob('*')))} entrées")
     liste = fichiers_a_publier()
     # `--page` ne recopie que la page demandée : recopier tout `cache/rhum/site` depuis un cron
