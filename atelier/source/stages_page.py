@@ -581,6 +581,8 @@ _FAMILLES = (
 
 
 def _famille(o: dict) -> str:
+    if o.get("regate"):
+        return "fam_regate"
     base = f"{o.get('titre') or ''} {o.get('type') or ''}"
     for cle, motif in _FAMILLES:
         if motif.search(base):
@@ -661,6 +663,8 @@ def _html(d: dict) -> str:
              "aria-controls=\"filtres\"><span data-t=\"filtrer\">Filtrer</span> <b id=\"filtre-n\"></b></button>"
              "</section>"
              "<section class=\"filtres\" id=\"filtres\">"
+             "<label><span data-c=\"regate\">Régate</span><select id=\"f-regate\">"
+             "<option value=\"\">Toutes</option><option value=\"1\">Stages de régate</option></select></label>"
              "<label><span data-t=\"langue\">Langue</span><select id=\"f-langue\"></select></label>"
              "<label><span data-t=\"destination\">Destination</span><select id=\"f-pays\"></select></label>"
              "<label><span data-t=\"pays_ecole\">Pays de l'école</span><select id=\"f-pays-ecole\"></select></label>"
@@ -748,6 +752,9 @@ function remplir(){
   fl.value='';
   var fp=document.getElementById('f-pays');
   fp.value='';
+  var fr=document.getElementById('f-regate');
+  if(fr){var vr=fr.value,nr=D.offres.filter(function(o){return o.regate}).length;
+    fr.innerHTML='<option value="">'+esc(t('tous'))+'</option><option value="1">'+esc(c('regate_seul'))+' ('+nr+')</option>';fr.value=vr}
   var fs=document.getElementById('f-support');
   if(fs&&!fs.options.length){fs.innerHTML='<option value="">'+t('tous')+'</option>'+FAM_ORDRE.map(function(f){
     return '<option value="'+f+'">'+esc(c(f))+'</option>'}).join('')}
@@ -822,6 +829,7 @@ var FAM_RX=[['fam_theorie',/th[ée]ori|theory|\bvhf\b|radio|m[ée]t[ée]o|first 
   ['fam_deriveur',/d[ée]riveur|dinghy|jolle|laser|optimist|catamaran|planche|windsurf|\bkite\b|hobie|\b420\b|\b470\b/i],
   ['fam_croisiere',/croisi[èe]re|cruising|habitable|yacht|keelboat|skipper|coastal|offshore|hauturier|c[o]mp[ée]tent|crew/i]];
 function famille(o){
+  if(o.regate)return 'fam_regate';
   var base=(o.titre||'')+' '+(o.type||'');
   for(var i=0;i<FAM_RX.length;i++){if(FAM_RX[i][1].test(base))return FAM_RX[i][0]}
   return 'fam_autre';
@@ -923,6 +931,7 @@ function dessiner(){
   var d1=document.getElementById('f-debut').value,d2=document.getElementById('f-fin').value;
   var tol=parseInt(document.getElementById('f-tol').value||'0',10)||0;
   var du=document.getElementById('f-duree').value;
+  var rg=document.getElementById('f-regate').value;
 function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return t.toISOString().slice(0,10)}
   var w1=d1?plus(d1,-tol):'', w2=d2?plus(d2,tol):'';
   garde('langue',lg);garde('pays',py);
@@ -939,6 +948,7 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
     if(qd==='mois'&&(!o.debut||o.debut.slice(0,7)!==mois))return false;
     if(q){var s=(o.titre+' '+o.ecole+' '+o.lieu+' '+o.pays_nom+' '+o.region).toLowerCase();if(s.indexOf(q)<0)return false}
     if(sp&&famille(o)!==sp)return false;
+    if(rg&&!o.regate)return false;
     if(w1||w2){
       if(!o.debut)return false;
       var od=o.debut, of=o.fin||o.debut;
@@ -993,7 +1003,7 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
   document.getElementById('compte').textContent=txt;
 }
 ['f-q','f-langue','f-pays','f-pays-ecole','f-ecole','f-niveau','f-quand','f-prix','f-tri',
- 'f-support','f-debut','f-fin','f-tol','f-duree'].forEach(function(i){
+ 'f-support','f-debut','f-fin','f-tol','f-duree','f-regate'].forEach(function(i){
   var e=document.getElementById(i);if(e){e.addEventListener('input',dessiner);e.addEventListener('change',dessiner)}});
 /* « Tout effacer » (zéro résultat) : vide tous les filtres, garde le tri. */
 document.getElementById('liste').addEventListener('click',function(ev){
@@ -1006,7 +1016,7 @@ document.getElementById('liste').addEventListener('click',function(ev){
    une valeur inconnue est ignorée. */
 var CLES_URL=[['q','f-q'],['langue','f-langue'],['pays','f-pays'],['pays_ecole','f-pays-ecole'],['ecole','f-ecole'],
   ['niveau','f-niveau'],['quand','f-quand'],['prix','f-prix'],['tri','f-tri'],
-  ['support','f-support'],['debut','f-debut'],['fin','f-fin'],['pres','f-tol'],['duree','f-duree']];
+  ['support','f-support'],['debut','f-debut'],['fin','f-fin'],['pres','f-tol'],['duree','f-duree'],['regate','f-regate']];
 var BASE_URL={};
 function lireUrl(){
   var p;try{p=new URLSearchParams(location.search)}catch(x){return}
@@ -1180,7 +1190,7 @@ if(fb && zoneF){
     fb.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
   });
   ['f-q','f-langue','f-pays','f-pays-ecole','f-ecole','f-niveau','f-quand','f-prix',
-   'f-support','f-debut','f-fin','f-tol','f-duree'].forEach(function(id){
+   'f-support','f-debut','f-fin','f-tol','f-duree','f-regate'].forEach(function(id){
     var e = document.getElementById(id);
     DEFAUT[id] = e ? e.value : '';
     if(e) e.addEventListener('change', majBadge);
@@ -1312,6 +1322,11 @@ CMP_TEXTES = {
            "tol14": "± 14 dias", "d1": "1 dia", "d23": "2–3 dias", "d47": "4–7 dias"},
 }
 
+for _lg, _t, _s in (("fr", "Régate", "Stages de régate"), ("en", "Racing", "Racing courses"),
+                    ("de", "Regatta", "Regattatrainings"), ("it", "Regata", "Corsi di regata"),
+                    ("es", "Regata", "Cursos de regata"), ("pt", "Regata", "Cursos de regata")):
+    CMP_TEXTES[_lg].update(regate=_t, regate_seul=_s)
+
 JS = JS.replace("__CMP__", json.dumps(CMP_TEXTES, ensure_ascii=False))
 
 JS_BLOC = r"""(function(){
@@ -1426,6 +1441,7 @@ def ecrire_bloc(dossier: Path, offres: list[dict]) -> int:
     [lat, lon, approx(0/1), titre, école, lieu, pays, début, prix, devise, lien, image, pays ISO3,
     niveau, certif]. `niveau` et `certif` sont ajoutés en fin de ligne (23/11/2026) : le script du bloc
     lit par position, les treize premières ne bougent pas. Vides quand le titre ne permet pas de trancher.
+    Position 17 (30/11/2026) : 1 si l'offre est une formation à la régate.
     Positions 15 et 16 (24/11/2026) : motif et drapeau « n'est pas un stage » (voir `non_stage`) ; le bloc
     n'affiche pas les lignes marquées."""
     lignes = []
@@ -1440,7 +1456,7 @@ def ecrire_bloc(dossier: Path, offres: list[dict]) -> int:
                        # Position 11 : la photo. Vidée le 25/11/2026 (Nicolas : « enlève les images et ne
                        # les cherche pas »). La position ne bouge pas : le script du bloc lit par position.
                        "", o.get("pays") or "", o.get("niveau") or "", o.get("certif") or "",
-                       *_marque(o)])
+                       *_marque(o), 1 if o.get("regate") else 0])
     (dossier / "stages-proches.json").write_text(
         json.dumps({"maj": date.today().isoformat(), "o": lignes}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8")
