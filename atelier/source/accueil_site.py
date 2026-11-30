@@ -1411,6 +1411,13 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
     (SITE / "jeux.html").write_text(concours)
     (SITE / "merci.html").write_text(merci)
     (SITE / "annonceurs.html").write_text(annonceurs)
+    # Position, consentement et carte Google (30/11/2026) : geo_accueil.py est la source unique de
+    # geo-accueil.js ; il part ensuite avec les `*.js` de `fichiers_a_publier()`.
+    try:
+        import geo_accueil
+        print(geo_accueil.ecrire(SITE))
+    except Exception as e:  # noqa: BLE001
+        print(f"geo-accueil.js non écrit : {e}")
     # Le calendrier des régates suit le même chemin que les autres pages (21/11/2026) : il est
     # construit ici, avant la mer et l'équilibre, sinon une reconstruction du site l'effacerait.
     try:
@@ -1603,6 +1610,13 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"socle SEO : {_socle['touchees']} page(s) corrigée(s) sur {_socle['vues']}")
     except Exception as e:  # noqa: BLE001
         print(f"socle SEO non passé : {e}")
+    # Pages polonaises en préparation : réécrites après les passes ci-dessus, qui posent un habillage
+    # sans polonais sur tous les *.html (jamais de français sous une étiquette polonaise).
+    try:
+        import cours_pl
+        print(f"cours en polonais (préparation) : {len(cours_pl.ecrire_pages())} page(s)")
+    except Exception as e:  # noqa: BLE001
+        print(f"cours en polonais non écrit : {e}")
     print(f"site écrit dans {SITE} — {len(list(SITE.rglob('*')))} entrées")
     liste = fichiers_a_publier()
     # `--page` ne recopie que la page demandée : recopier tout `cache/rhum/site` depuis un cron

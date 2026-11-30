@@ -199,6 +199,8 @@ ul.liste li{padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.1);display
 #fiche-x{position:absolute;top:.25rem;right:.3rem;background:none;border:0;color:#9db2c6;font-size:1.25rem;line-height:1;cursor:pointer;padding:0 .25rem}
 #fiche-x:hover{color:#fff}
 ul.liste li.joue{cursor:pointer}
+#carte-google{width:100%%;height:min(70vh,28rem);border:1px solid rgba(255,255,255,.15);color:#111}
+#fiche{z-index:3}
 </style>
 <script>
 var TERRES=%(terres)s, LACS=%(lacs)s, D=%(js)s, PAGE=50, RELIEF='%(relief)s', TOPO=%(topo)s, mode='ports';
@@ -249,6 +251,18 @@ function filtre(){
   shown=0;$('liste').innerHTML='';suite();
   $('cpt').textContent=res.length+' port'+(res.length>1?'s':'');
   dessin();
+  if(CG)CG.montre(ptsG(),!ZG);
+}
+/* CG : la carte Google (après accord seulement). ZG : la vue « chez le visiteur » à ne pas recadrer
+   tant qu'il n'a pas touché un filtre. */
+var CG=null,ZG=null;
+function ptsG(){return res.map(function(d){return {lat:d[3],lon:d[4],label:nomPort(d),port:d}})}
+function vueG(){
+  var g=CG&&mode==='ports';
+  var el=$('carte-google');if(el)el.style.display=g?'block':'none';
+  $('carte').style.display=g?'none':'block';$('carte-nav').style.display=g?'none':'';
+  $('carte-inf').style.display=g?'none':'';
+  if(g)$('carte-aide').hidden=true;
 }
 function suite(){
   var ul=$('liste'),fin=Math.min(res.length,shown+PAGE);
@@ -262,7 +276,7 @@ function suite(){
     (function(port){li.addEventListener('click',function(ev){
       if(ev.target.tagName==='A')return;
       mode='ports';$('m-ports').classList.add('on');$('m-fonds').classList.remove('on');
-      centre(port);ouvre(port)})})(d);
+      centre(port);if(CG){vueG();CG.zoomSur(port[3],port[4],20)}ouvre(port);vueG()})})(d);
     ul.appendChild(li)}
   shown=fin;$('plus').hidden=shown>=res.length;
 }
@@ -611,6 +625,7 @@ function setMode(m){
     if(cadre.mode==='manuel'&&cadre.minlon<=-179.9&&cadre.maxlon>=179.9)cadre={mode:'auto'};
   }
   dessin();
+  vueG();
 }
 $('m-ports').addEventListener('click',function(){setMode('ports')});
 $('m-fonds').addEventListener('click',function(){setMode('fonds')});
@@ -624,6 +639,7 @@ function trouve(v){var m=/#(\\d+)$/.exec(v);if(m){var id=+m[1];for(var i=0;i<D.l
 function calc(){var A=trouve($('a').value),B=trouve($('b').value);
   if(!A||!B){$('res').textContent='';return}
   var km=hav(A,B);$('res').textContent=A[1]+' → '+B[1]+' : '+Math.round(km)+' km, soit '+(km/1.852).toFixed(0)+' milles nautiques (vol d\\'oiseau)'}
+['q','p','t'].forEach(function(i){$(i).addEventListener(i==='q'?'input':'change',function(){ZG=null})});
 $('q').addEventListener('input',filtre);$('p').addEventListener('change',filtre);$('t').addEventListener('change',filtre);
 $('plus').addEventListener('click',suite);
 /* « Me localiser » : le clic EST l'accord. La position ne sort pas du navigateur ; elle remplit le
@@ -663,20 +679,26 @@ if(window.smPays)window.smPays.pays(paysLu);else paysLu('');
   function cadreLocal(lat,lon){
     var cv=$('carte'),W=cv.width||1000,H=cv.height||560;
     var k=Math.cos(Math.max(-85,Math.min(85,lat))*Math.PI/180);
-    var larg=100/(111.32*k), haut=larg*H/W;
+    var larg=200/(111.32*k), haut=larg*H/W;   /* 100 km de part et d'autre */
     cadre={mode:'manuel',minlon:lon-larg/2,maxlon:lon+larg/2,
            minlat:lat-haut/2,maxlat:lat+haut/2,k:k,bw:larg,bh:haut};
     dessin();
   }
   window.smCadreLocal=cadreLocal;
+  if(window.smCartes)window.smCartes.sur(function(){
+    var el=document.createElement('div');el.id='carte-google';$('carte-wrap').insertBefore(el,$('carte'));
+    CG=window.smCartes.nuage(el,{point:function(p){ouvre(p.port);vueG()},groupe:function(l){ouvre(l[0].port);vueG()}});
+    vueG();CG.montre(ptsG(),!ZG);if(ZG)CG.zoomSur(ZG.lat,ZG.lon,100);
+  },function(){CG=null;var el=$('carte-google');if(el)el.remove();vueG();$('carte-aide').hidden=false;dessin()});
   /* La demande de position est unique (geo-accueil.js, 26/11/2026) : ici on ne la fait plus, on
      l'écoute. Accord : pays pré-rempli, tri par distance, carte à 100 km. Refus : rien ne bouge. */
   if(window.smGeo)window.smGeo.sur(function(g){
-    POS=[g.lat,g.lon];
+    POS=[g.lat,g.lon];ZG=g;
     var s=$('p');
     if(g.iso3&&!s.value){for(var i=0;i<s.options.length;i++){if(s.options[i].value===g.iso3){s.value=g.iso3;break}}}
     filtre();
     cadreLocal(g.lat,g.lon);
+    if(CG)CG.zoomSur(g.lat,g.lon,100);
   });
 })();
 </script>

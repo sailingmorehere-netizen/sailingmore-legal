@@ -12,7 +12,8 @@ n'est écrit à la main. Écrit :
 
 SEUIL (ordre de Nicolas, 26/11/2026 au soir) : nom + constructeur + 5 cotes chiffrées, chacune avec son URL
 et sa date. Une valeur sans source ne compte pas. Une divergence ne bloque pas : elle s'écrit.
-Les fiches `origine = wikipedia-en` viennent de scripts/fiches_bateaux_import.py.
+Les fiches `origine = wikipedia-en` viennent de scripts/fiches_bateaux_import.py, les fiches
+`origine = chantier` de scripts/fiches_bateaux_chantiers.py.
 IMAGES : 0 à 2 par fiche, jamais bloquant (champ images[] = {fichier, auteur, licence, url_source, date}).
 
     python3 scripts/fiches_bateaux.py           # écrit dans la copie
@@ -197,7 +198,7 @@ def texte_releve(b: dict) -> str:
 
 
 def texte(b: dict) -> str:
-    if b.get("origine") == "wikipedia-en":
+    if b.get("origine"):
         return texte_releve(b)
     course = b["slug"] in COURSE
     genre = (lien(LEX["course"], "voilier de course-croisière") if course else lien(LEX["croisiere"], "voilier de croisière"))
@@ -264,7 +265,7 @@ def fiche(b: dict, tous: list[dict]) -> str:
         resume.append(f"déplacement {kg(b['deplacement_kg'])}")
     desc = f"{nom} ({b['constructeur']}) : {', '.join(resume)}. Chaque cote est sourcée et datée."
     lg = lambda x: f"{m(x)} · {ft(x)}"
-    releve = b.get("origine") == "wikipedia-en"
+    releve = bool(b.get("origine"))     # fiche importée : on n'écrit que les cotes présentes
     unique = "Tirant d’eau" + (f" ({b['tirant_position']})" if b.get("tirant_position") else "")
     deux = b.get("draft_min_m") and b.get("draft_max_m")
     constructeur = e(b["constructeur"])
@@ -309,7 +310,9 @@ def fiche(b: dict, tous: list[dict]) -> str:
     if voisins:
         suite += "<h2>Tailles voisines</h2><ul>" + "".join(li(x) for x in voisins) + "</ul>"
     fiab = f'Fiabilité de la relève : {e(b.get("confiance") or "moyenne")}.'
-    if releve:
+    if b.get("origine") == "chantier":
+        fiab += " Cotes reprises de la fiche technique publiée par le chantier ; la version et les options peuvent les faire varier."
+    elif releve:
         fiab += (" Cotes reprises de l’encadré technique de Wikipédia en anglais (CC-BY-SA), converties en unités métriques ;"
                  " elles ne sont pas vérifiées auprès du chantier.")
     return (tete(titre, desc, f"bateaux/{b['slug']}.html",
@@ -449,7 +452,7 @@ def ecrire_page(site: Path = SITE) -> str:
     (site / "bateaux-file-attente.json").write_text(json.dumps(
         [{"slug": b["slug"], "nom": b["nom"], "raison": b["raison_file_attente"]} for b in att], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     # les liens retour du lexique et du cours restent sur la sélection relevée à la main
-    r = poser_retours([b for b in pub if b.get("origine") != "wikipedia-en"], site)
+    r = poser_retours([b for b in pub if not b.get("origine")], site)
     if not poser_entree(len(pub), site):
         print("ATTENTION : lien vers les fiches non posé dans bateaux.html", file=sys.stderr)
     return f"{len(pub)} fiches publiées,{len(att)} en file d’attente, {r} pages lexique/cours avec lien retour"

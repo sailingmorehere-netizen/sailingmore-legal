@@ -294,7 +294,8 @@ import glob
 #  existent déjà d'une construction à l'autre : on ne les retire pas.
 GLISSES = re.compile(r'^cours-(kite|wingfoil|paddle|planche|pumpfoil)(-(en|de|it|es|pt))?\.html$')
 for vieux in glob.glob(S + 'cours-*.html'):
-    if os.path.basename(vieux) not in ecrites and not GLISSES.match(os.path.basename(vieux)):
+    # les pages -pl (en préparation) sont écrites par cours_pl.py, pas par cette découpe
+    if os.path.basename(vieux) not in ecrites and not GLISSES.match(os.path.basename(vieux)) and not vieux.endswith('-pl.html'):
         os.remove(vieux)
 
 # ---------- 5. sitemap ----------
@@ -317,4 +318,9 @@ try:
     print('cours des glisses :', len(cours_glisse.ecrire_pages()), 'pages')
 except Exception as _e:  # noqa: BLE001
     print('cours des glisses non écrits :', _e)
+try:
+    import cours_pl
+    print('cours en polonais (préparation) :', len(cours_pl.ecrire_pages()), 'pages')
+except Exception as _e:  # noqa: BLE001
+    print('cours en polonais non écrit :', _e)
 print('pages écrites :', len(ecrites), '| ancres distinctes sans page :', manque)

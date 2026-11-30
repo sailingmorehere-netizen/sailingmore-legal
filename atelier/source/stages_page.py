@@ -798,7 +798,9 @@ function poserPosition(){
     POS=[g.lat,g.lon,'gps'];
     function pre(id,val){var e=document.getElementById(id);if(!e||!val||e.value)return;
       for(var i=0;i<e.options.length;i++){if(e.options[i].value===val){e.value=val;e.dispatchEvent(new Event('change'));return}}}
-    if(!vuGeo){vuGeo=true;pre('f-pays-ecole',g.iso3);pre('f-langue',g.langue)}
+    if(!vuGeo){vuGeo=true;pre('f-pays-ecole',g.iso3);
+      var pe=(document.getElementById('f-pays-ecole')||{}).value;
+      if(D.offres.some(function(o){return o.langue===g.langue&&(!pe||o.ecole_pays===pe)}))pre('f-langue',g.langue)}
     dessiner();
     if(window.carteStages&&window.carteStages.zoomSur)window.carteStages.zoomSur(g.lat,g.lon,100);
   })}
