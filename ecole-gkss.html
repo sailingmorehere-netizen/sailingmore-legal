@@ -239,10 +239,12 @@ table.cmp-t tr:last-child th,table.cmp-t tr:last-child td{border-bottom:0}
 @media (max-width:560px){.grp-t .des{margin-left:0}}
 
 .carte-regates{margin:.8rem 0 .4rem;position:relative}
+.carte-cadre{position:relative}
 .carte-regates svg{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#071c31;
-  border:1px solid rgba(255,255,255,.09);touch-action:manipulation}
-.carte-regates .terre{fill:#16405f;stroke:#2f6a93;stroke-width:.25;stroke-linejoin:round}
-.carte-regates .grille{fill:none;stroke:#fff;stroke-opacity:.07;stroke-width:.2}
+  border:1px solid rgba(255,255,255,.09);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.carte-regates svg.deplace{touch-action:none;cursor:grab}
+.carte-regates .terre{fill:#16405f;stroke:#2f6a93;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.carte-regates .grille{fill:none;stroke:#fff;stroke-opacity:.07;stroke-width:.5;vector-effect:non-scaling-stroke}
 .carte-regates .pt{cursor:pointer;outline:none}
 .carte-regates .pt .hit{fill:transparent}
 .carte-regates .pt .dot{fill:#e23a3e;fill-opacity:.85;stroke:#fff;stroke-opacity:.9}
@@ -251,14 +253,17 @@ table.cmp-t tr:last-child th,table.cmp-t tr:last-child td{border-bottom:0}
 .carte-regates .pt.groupe .dot{fill:#0f2438;stroke:#e23a3e;stroke-opacity:1}
 .carte-regates .pt text{fill:#fff;text-anchor:middle;pointer-events:none;font-family:inherit}
 .carte-regates .pt:hover .dot,.carte-regates .pt.sel .dot{fill:#fff}
-.carte-regates .pt:focus-visible .hit{stroke:#fff;stroke-width:.4;stroke-dasharray:1.2 1}
+.carte-regates .pt:focus-visible .hit{stroke:#fff;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
 .carte-regates .pt.sel text{fill:#0a1a2b}
 .carte-regates .carte-g{width:100%;height:min(70vh,26rem);border:1px solid rgba(255,255,255,.09);color:#111}
 .carte-regates svg[hidden]{display:none}
-.carte-reset{position:absolute;z-index:2;top:.5rem;right:.5rem;min-width:44px;min-height:44px;background:#0f2438;
-  color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:3px;font:inherit;font-size:.72rem;
-  cursor:pointer;padding:0 .7rem}
-.carte-reset[hidden]{display:none}
+.carte-zoom{position:absolute;z-index:2;top:.5rem;right:.5rem;display:flex;gap:.3rem}
+.carte-g~.carte-zoom{right:auto;left:.5rem}
+.carte-zoom button{min-width:44px;min-height:44px;background:#0f2438;color:#fff;border:1px solid rgba(255,255,255,.25);
+  border-radius:3px;font:inherit;font-size:.72rem;cursor:pointer;padding:0 .7rem}
+.carte-zoom .carte-z{font-size:1.25rem;padding:0}
+.carte-zoom button:disabled{opacity:.35;cursor:default}
+.carte-zoom button[hidden]{display:none}
 .carte-info{min-height:2.6rem;margin:.5rem 0 0;font-size:.78rem;color:#9db2c6}
 .carte-info b{color:#fff;font-weight:500}
 .carte-info a{text-decoration:underline;text-decoration-color:rgba(226,58,62,.6);display:inline-block;padding:.35rem 0}
