@@ -75,6 +75,9 @@ def fusionner(site: Path) -> int:
     # aucun — 113 pages invisibles pour Google. Découverts sur le disque, jamais dans une liste.
     if site.is_dir():
         noms += sorted(x.name for x in site.glob("cours-*.html"))
+    # Permis en Europe (tâche 28, 01/12/2026) : une page par langue.
+    if site.is_dir():
+        noms += sorted(x.name for x in site.glob("permis-bateau-europe*.html"))
     # Une page par mot du lexique (25/11/2026) : 505 fichiers dans `lexique/`, avec leur dossier.
     mot = sorted(x.relative_to(site).as_posix() for x in (site / "lexique").glob("*.html"))
     # Les stories publiées (26/11/2026) : `stories/AAAA-MM-JJ.html`, indexables et avec canonical,

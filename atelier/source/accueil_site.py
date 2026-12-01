@@ -1343,6 +1343,8 @@ def fichiers_a_publier() -> list[str]:
     pages += sorted(p.name for p in SITE.glob("pavillon-*.html"))
     # Le cours : sommaire + une page par chapitre et par langue (`cours-<slug>[-<l>].html`, `cours-<l>.html`).
     pages += sorted(p.name for p in SITE.glob("cours-*.html") if p.name not in pages)
+    # Permis en Europe (tâche 28) : une page par langue.
+    pages += sorted(p.name for p in SITE.glob("permis-bateau-europe*.html"))
     # Une page par école de voile (25/11/2026) : 63 pages `ecole-<slug>.html`, découvertes elles aussi.
     pages += sorted(p.name for p in SITE.glob("ecole-*.html"))
     # Une page par mot du lexique : 505 fichiers dans `lexique/`, avec leur dossier.
@@ -1547,6 +1549,12 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print("références : page écrite")
     except Exception as e:  # noqa: BLE001
         print(f"références non écrites : {e}")
+    # Permis de plaisance en Europe (tâche 28, 01/12/2026) : permis_page.py est l'unique écrivain des six pages.
+    try:
+        import permis_page
+        print(f"permis en Europe : {permis_page.ecrire_page(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"permis en Europe non écrits : {e}")
     # Une page par mot du lexique (25/11/2026, « on ferait pas une page par mots ? ») : même chemin, après le
     # cours, puisque les pages lisent ses phrases. Rien à la main : le mot, sa phrase et ses questions viennent
     # du lexique et du cours, une reconstruction les remet à jour.
@@ -1837,6 +1845,8 @@ def poser_langue_partout() -> int:
     fait = 0
     for page in sorted(SITE.glob("*.html")):
         html = page.read_text(encoding="utf-8")
+        if 'name="sm-langue-fixe"' in html:   # une seule langue par adresse (permis en Europe)
+            continue
         avant = html
         if "<!--langue-debut-->" in html:
             html = re.sub(r"<!--langue-debut-->.*?<!--langue-fin-->", lambda m: bloc, html, count=1, flags=re.S)

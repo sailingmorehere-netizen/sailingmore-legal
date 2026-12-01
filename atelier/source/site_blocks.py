@@ -503,6 +503,7 @@ MENU_PAGES = [
     # « Références » devient une sous-page des cours théoriques le 27/11/2026, à la demande de
     # Nicolas : tout ce que le site sait, chapitre par chapitre, pavillons et règles compris.
     ("references.html", "Références", "sous-page"),
+    ("permis-bateau-europe.html", "Permis en Europe", "sous-page"),   # tâche 28, 01/12/2026
     # « Règles de course » entre dans le menu le 26/11/2026, à la demande de Nicolas, juste après
     # les cours théoriques : c'est la même matière, la règle du jeu.
     ("regles-de-course.html", "Règles de course", ""),
