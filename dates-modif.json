@@ -3645,8 +3645,8 @@
 "v": 2
 },
 "bateaux/index.html": {
-"date": "2026-11-30",
-"empreinte": "063685278dc3322f",
+"date": "2026-12-01",
+"empreinte": "2c0a7578e2301756",
 "v": 2
 },
 "bateaux/interclub-dinghy.html": {
@@ -12562,6 +12562,36 @@
 "mentions-legales.html": {
 "date": "2026-12-01",
 "empreinte": "9cb616af126a9d3d",
+"v": 2
+},
+"permis-bateau-europe-de.html": {
+"date": "2026-12-01",
+"empreinte": "494cf12bf2946b01",
+"v": 2
+},
+"permis-bateau-europe-en.html": {
+"date": "2026-12-01",
+"empreinte": "0a9b3036cf0ba393",
+"v": 2
+},
+"permis-bateau-europe-es.html": {
+"date": "2026-12-01",
+"empreinte": "f63cd299a073d0ed",
+"v": 2
+},
+"permis-bateau-europe-it.html": {
+"date": "2026-12-01",
+"empreinte": "6180567bd072ec08",
+"v": 2
+},
+"permis-bateau-europe-pt.html": {
+"date": "2026-12-01",
+"empreinte": "e45b39e2e409d9a5",
+"v": 2
+},
+"permis-bateau-europe.html": {
+"date": "2026-12-01",
+"empreinte": "4bc08a345c63f9ca",
 "v": 2
 },
 "ports.html": {
