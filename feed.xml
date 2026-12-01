@@ -5,11 +5,39 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Tue, 01 Dec 2026 19:45:39 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 20:00:39 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
   <generator>sailingmore.fr/feed_rss.py</generator>
+  <item>
+    <title>Lexique de la voile : 505 mots définis | Sailing More</title>
+    <link>https://sailingmore.fr/lexique.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
+    <pubDate>Tue, 01 Dec 2026 20:00:38 +0000</pubDate>
+    <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
+  </item>
+  <item>
+    <title>Cours théorique de voile gratuit | Sailing More</title>
+    <link>https://sailingmore.fr/cours.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
+    <pubDate>Tue, 01 Dec 2026 20:00:37 +0000</pubDate>
+    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
+  </item>
+  <item>
+    <title>Publicité voile : formules annonceurs | Sailing More</title>
+    <link>https://sailingmore.fr/annonceurs.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/annonceurs.html</guid>
+    <pubDate>Tue, 01 Dec 2026 20:00:36 +0000</pubDate>
+    <description>Touchez les abonnés voile de Sailing More sur Facebook et Instagram : formules de 390 à 1 290 € HT, rapport de portée sous 72 h.</description>
+  </item>
+  <item>
+    <title>Le Léman — préparer une sortie</title>
+    <link>https://sailingmore.fr/carte.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/carte.html</guid>
+    <pubDate>Tue, 01 Dec 2026 20:00:36 +0000</pubDate>
+    <description>Le Léman — préparer une sortie Site en construction — aperçu, à ne pas partager Site under construction — preview, do not share Website im Aufbau — Vorschau, nicht…</description>
+  </item>
   <item>
     <title>Stages de voile en Europe, prix publiés | Sailing More</title>
     <link>https://sailingmore.fr/stages.html</link>
@@ -23,34 +51,6 @@
     <guid isPermaLink="true">https://sailingmore.fr/regates.html</guid>
     <pubDate>Tue, 01 Dec 2026 19:45:39 +0000</pubDate>
     <description>2402 régates à venir dans 45 pays : dates, lieux, clubs et classes. Filtrez le Léman, la France ou le monde et trouvez votre prochaine course.</description>
-  </item>
-  <item>
-    <title>Lexique de la voile : 505 mots définis | Sailing More</title>
-    <link>https://sailingmore.fr/lexique.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
-    <pubDate>Tue, 01 Dec 2026 19:45:38 +0000</pubDate>
-    <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
-  </item>
-  <item>
-    <title>Cours théorique de voile gratuit | Sailing More</title>
-    <link>https://sailingmore.fr/cours.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Tue, 01 Dec 2026 19:45:37 +0000</pubDate>
-    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
-  </item>
-  <item>
-    <title>Publicité voile : formules annonceurs | Sailing More</title>
-    <link>https://sailingmore.fr/annonceurs.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/annonceurs.html</guid>
-    <pubDate>Tue, 01 Dec 2026 19:45:36 +0000</pubDate>
-    <description>Touchez les abonnés voile de Sailing More sur Facebook et Instagram : formules de 150 à 1 800 € HT, rapport de portée sous 72 h.</description>
-  </item>
-  <item>
-    <title>Le Léman — préparer une sortie</title>
-    <link>https://sailingmore.fr/carte.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/carte.html</guid>
-    <pubDate>Tue, 01 Dec 2026 19:45:36 +0000</pubDate>
-    <description>Le Léman — préparer une sortie Site en construction — aperçu, à ne pas partager Site under construction — preview, do not share Website im Aufbau — Vorschau, nicht…</description>
   </item>
   <item>
     <title>Simulateur de priorités — règles de course et RIPAM — Sailing More</title>
