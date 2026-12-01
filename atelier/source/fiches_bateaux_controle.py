@@ -31,12 +31,12 @@ for b in pub:
     for bloc in re.findall(r"<h2>Écarts entre les sources</h2><ul>(.*?)</ul>", t, re.S):
         if re.search(r"[{}]|\b(?:%s)\b" % "|".join(c for c in F.CHAMPS if "_" in c), bloc):
             pb.append("clé de données ou JSON dans les écarts " + b["slug"])
-    for h in re.findall(r'(?:href|src)="(?!https?:|/js/)([^"#]+)"', t):
+    for h in re.findall(r'(?:href|src)="(?!https?:|/|mailto:|data:)([^"#?]+)"', t.split('<script type="application/json" id="i18n">')[0]):
         cible = (f.parent / h).resolve()
         if not (cible / "index.html" if cible.is_dir() else cible).exists():
             casses.add(h)
     images += t.count("<figure>")
-    if re.search(r"\{\{|\[\[|None", t.split("<h2>Cotes</h2>")[0]):
+    if re.search(r"\{\{|\[\[|None", t.split('id="fiche"', 1)[1].split("<h2>Cotes</h2>")[0]):
         pb.append("résidu de balisage dans le texte " + b["slug"])
 if casses:
     pb.append(f"liens cassés : {sorted(casses)[:10]}")

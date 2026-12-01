@@ -87,7 +87,9 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           "bourses_page.py",
           # `accueil_site` la lance à chaque reconstruction pour refaire `go-liens.json` ; sans elle
           # dans l'atelier, la liste blanche reste périmée et les liens sortants tombent en 404.
-          "clics_sortants.py"}
+          "clics_sortants.py",
+          # Fiches bateaux en six langues (01/12/2026) : `accueil_site` importe `fiches_bateaux`, qui lit ces textes.
+          "fiches_bateaux.py", "bateaux_i18n.py", "bateaux_i18n_notes.py"}
 
 # Les fichiers de données voyagent sous `donnees/projets/sailingmore/`, là où le générateur les lit
 # quand il tourne dans l'atelier. Sans cette carte, `equivalences.json` arriverait à côté du code et

@@ -9121,7 +9121,8 @@
       "es": "El Optimist es un pequeño velero de forma de caja donde los niños aprenden a navegar solos.",
       "pt": "O Optimist é um pequeno barco em forma de caixa onde as crianças aprendem a navegar sozinhas.",
       "de": "Der Optimist ist eine kleine kastenförmige Jolle, in der Kinder allein segeln lernen."
-     }
+     },
+     "fiche": "bateaux/optimist.html"
     },
     {
      "cle": "ilca",
@@ -9140,7 +9141,8 @@
       "es": "El ILCA es un velero olímpico en solitario, antes llamado Laser, con un casco simple y robusto.",
       "pt": "O ILCA é um veleiro olímpico em solitário, antes chamado Laser, com um casco simples e robusto.",
       "de": "Die ILCA ist eine olympische Einhandjolle, früher Laser genannt, mit einfachem robustem Rumpf."
-     }
+     },
+     "fiche": "bateaux/ilca.html"
     },
     {
      "cle": "420",
@@ -9159,7 +9161,8 @@
       "es": "El 420 es un velero de formación para dos tripulantes, con espi y foque, muy usado en escuelas.",
       "pt": "O 420 é um veleiro de formação para dois tripulantes, com balão e foque, muito usado em escolas.",
       "de": "Die 420 ist eine Ausbildungsjolle für zwei Personen mit Spinnaker und Fock, oft in Segelschulen."
-     }
+     },
+     "fiche": "bateaux/420.html"
     },
     {
      "cle": "470",
@@ -9178,7 +9181,8 @@
       "es": "El 470 es un velero olímpico para dos tripulantes, aparejado con espi y trapecio.",
       "pt": "O 470 é um veleiro olímpico para dois tripulantes, aparelhado com balão e trapézio.",
       "de": "Die 470 ist eine olympische Zweimannjolle, die mit Spinnaker und Trapez gesegelt wird."
-     }
+     },
+     "fiche": "bateaux/470.html"
     },
     {
      "cle": "49er",
@@ -9197,7 +9201,8 @@
       "es": "El 49er es un skiff olímpico muy rápido, con dos trapecios y dos alas laterales.",
       "pt": "O 49er é um skiff olímpico muito rápido, com dois trapézios e duas asas laterais.",
       "de": "Der 49er ist ein sehr schneller olympischer Skiff mit zwei Trapezen und zwei seitlichen Flügeln."
-     }
+     },
+     "fiche": "bateaux/49er.html"
     },
     {
      "cle": "29er",
@@ -9216,7 +9221,8 @@
       "es": "El 29er es un pequeño skiff de formación, parecido al 49er, usado por tripulaciones jóvenes.",
       "pt": "O 29er é um pequeno skiff de formação, parecido com o 49er, usado por tripulações jovens.",
       "de": "Der 29er ist ein kleiner Ausbildungsskiff, ähnlich dem 49er, für junge Mannschaften."
-     }
+     },
+     "fiche": "bateaux/29er.html"
     },
     {
      "cle": "finn",
@@ -9235,7 +9241,8 @@
       "es": "El Finn es un velero en solitario pesado y potente, presente durante mucho tiempo en los Juegos.",
       "pt": "O Finn é um veleiro em solitário pesado e potente, presente durante muito tempo nos Jogos.",
       "de": "Der Finn ist eine schwere, starke Einhandjolle, die lange bei Olympia dabei war."
-     }
+     },
+     "fiche": "bateaux/finn.html"
     },
     {
      "cle": "nacra-17",
@@ -9254,7 +9261,8 @@
       "es": "El Nacra 17 es un catamarán olímpico mixto, equipado con foils y muy rápido.",
       "pt": "O Nacra 17 é um catamarã olímpico misto, equipado com foils e muito rápido.",
       "de": "Der Nacra 17 ist ein gemischter olympischer Katamaran mit Foils, sehr schnell."
-     }
+     },
+     "fiche": "bateaux/nacra-17.html"
     },
     {
      "cle": "star",
@@ -9273,7 +9281,8 @@
       "es": "El Star es un velero de quilla clásico para dos tripulantes, presente muchos años en los Juegos.",
       "pt": "O Star é um veleiro de quilha clássico para dois tripulantes, presente muitos anos nos Jogos.",
       "de": "Der Star ist ein klassisches Kielboot für zwei Personen, lange bei Olympia vertreten."
-     }
+     },
+     "fiche": "bateaux/star.html"
     },
     {
      "cle": "waszp",
@@ -9311,7 +9320,8 @@
       "es": "El Moth es una pequeña clase de veleros con foils, donde cada barco puede modificarse.",
       "pt": "O Moth é uma pequena classe de veleiros com foils, onde cada barco pode ser modificado.",
       "de": "Die Moth ist eine kleine Klasse von Foiljollen, bei der jedes Boot verändert werden darf."
-     }
+     },
+     "fiche": "bateaux/moth.html"
     },
     {
      "cle": "j-70",
@@ -9387,7 +9397,8 @@
       "es": "El Dragón es un velero de quilla clásico de ocho metros, para tres tripulantes, aún muy regateado.",
       "pt": "O Dragão é um veleiro de quilha clássico de oito metros, para três tripulantes, ainda muito disputado.",
       "de": "Der Drache ist ein klassisches Acht-Meter-Kielboot für drei Personen, heute noch viel gesegelt."
-     }
+     },
+     "fiche": "bateaux/dragon.html"
     },
     {
      "cle": "soling",
@@ -9406,7 +9417,8 @@
       "es": "El Soling es un velero de quilla olímpico para tres tripulantes, largo y estrecho, regateado hasta el año 2000.",
       "pt": "O Soling é um veleiro de quilha olímpico para três tripulantes, longo e estreito, disputado até 2000.",
       "de": "Der Soling ist ein olympisches Kielboot für drei Personen, lang und schmal, bis 2000 gesegelt."
-     }
+     },
+     "fiche": "bateaux/soling.html"
     },
     {
      "cle": "tp52",
@@ -9425,7 +9437,8 @@
       "es": "El TP52 es un velero de regata de quince metros, construido según una regla común muy estricta.",
       "pt": "O TP52 é um veleiro de regata de quinze metros, construído segundo uma regra comum muito estrita.",
       "de": "Die TP52 ist eine fünfzehn Meter lange Regatyacht, gebaut nach einer strengen Einheitsformel."
-     }
+     },
+     "fiche": "bateaux/tp52.html"
     },
     {
      "cle": "figaro",
@@ -9444,7 +9457,8 @@
       "es": "El Figaro es un monotipo de diez metros, usado en regatas de altura en solitario.",
       "pt": "O Figaro é um monotipo de dez metros, usado em regatas ao largo em solitário.",
       "de": "Die Figaro ist ein zehn Meter langes Einheitsboot für Hochseeregatten im Einhandsegeln."
-     }
+     },
+     "fiche": "bateaux/figaro.html"
     },
     {
      "cle": "class40",
@@ -9463,7 +9477,8 @@
       "es": "El Class40 es un monocasco de regata de doce metros, muy presente en las regatas de altura.",
       "pt": "O Class40 é um monocasco de regata de doze metros, muito presente nas regatas ao largo.",
       "de": "Die Class40 ist ein zwölf Meter langer Regattamonohull, oft bei Hochseeregatten dabei."
-     }
+     },
+     "fiche": "bateaux/class40.html"
     },
     {
      "cle": "imoca",
@@ -9482,7 +9497,8 @@
       "es": "El IMOCA es un monocasco de dieciocho metros con foils, diseñado para la Vendée Globe.",
       "pt": "O IMOCA é um monocasco de dezoito metros com foils, desenhado para a Vendée Globe.",
       "de": "Die IMOCA ist ein achtzehn Meter langer Foil-Monohull für die Vendée Globe."
-     }
+     },
+     "fiche": "bateaux/imoca.html"
     },
     {
      "cle": "mini-650",
@@ -9501,7 +9517,8 @@
       "es": "El Mini 6.50 es un monocasco de regata de seis metros y medio, usado en la Mini Transat.",
       "pt": "O Mini 6.50 é um monocasco de regata de seis metros e meio, usado na Mini Transat.",
       "de": "Die Mini 6.50 ist ein sechseinhalb Meter langer Regattamonohull für die Mini Transat."
-     }
+     },
+     "fiche": "bateaux/mini-650.html"
     },
     {
      "cle": "ultim",
@@ -9520,7 +9537,8 @@
       "es": "El Ultim es un trimarán de regata gigante, de hasta treinta y dos metros, para el océano.",
       "pt": "O Ultim é um trimarã de regata gigante, com até trinta e dois metros, para o oceano.",
       "de": "Der Ultim ist ein riesiger Regattatrimaran, bis zweiunddreißig Meter lang, für den Ozean."
-     }
+     },
+     "fiche": "bateaux/ultim.html"
     },
     {
      "cle": "maxi-trimaran",
@@ -9539,7 +9557,8 @@
       "es": "Un maxi trimarán es un trimarán de regata muy grande, capaz de cruzar océanos a gran velocidad.",
       "pt": "Um maxi trimarã é um trimarã de regata muito grande, capaz de cruzar oceanos a grande velocidade.",
       "de": "Ein Maxi-Trimaran ist ein sehr großer Regattatrimaran, der Ozeane mit hoher Geschwindigkeit überquert."
-     }
+     },
+     "fiche": "bateaux/maxi-trimaran.html"
     },
     {
      "cle": "hydroptere",
@@ -9558,7 +9577,8 @@
       "es": "El Hidróptero es un trimarán experimental con foils, famoso por sus récords de velocidad.",
       "pt": "O Hidróptero é um trimarã experimental com foils, famoso pelos seus recordes de velocidade.",
       "de": "Der Hydroptère ist ein experimenteller Trimaran mit Foils, berühmt für seine Geschwindigkeitsrekorde."
-     }
+     },
+     "fiche": "bateaux/hydroptere.html"
     },
     {
      "cle": "sardinier",

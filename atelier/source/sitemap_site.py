@@ -97,7 +97,15 @@ def fusionner(site: Path) -> int:
         lignes.append(f"<url><loc>{loc}</loc><lastmod>{lm}</lastmod>{images.get(loc, '')}</url>")
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + NS + "\n" + "\n".join(lignes) + "\n</urlset>\n",
                  encoding="utf-8")
+    _alternates(f)
     return len(lignes)
+
+
+def _alternates(f: Path) -> None:
+    """hreflang des ports et des stories (tâche 42) : une seule source, ports_i18n."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from ports_i18n import alternates_sitemap
+    alternates_sitemap(f)
 
 
 def fusionner_ports(site: Path) -> int:
@@ -127,6 +135,7 @@ def fusionner_ports(site: Path) -> int:
         nom = "sitemap-ports.xml" if i == 0 else f"sitemap-ports-{i // tranche + 1}.xml"
         (site / nom).write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + NS + "\n"
                                 + "\n".join(urls[i:i + tranche]) + "\n</urlset>\n", encoding="utf-8")
+        _alternates(site / nom)
         ecrits += 1
     return ecrits
 
