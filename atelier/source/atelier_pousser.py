@@ -29,6 +29,8 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # Socle SEO (30/11/2026) : `accueil_site` l'importe en dernière passe ; sans lui dans
           # l'atelier, la reconstruction repart sans lui et rend les 1 498 titres hors longueur.
           "socle_seo.py",
+          # Peau D5 des cours (01/12/2026) : `accueil_site` l'importe ; sans elle, les cours repartent sans peau.
+          "peau_cours.py",
           # Favoris (24/11/2026) : écrit js/favoris*.js, js/config.js et mes-favoris.html ; sans lui
           # dans l'atelier, la reconstruction perd la page.
           "favoris_page.py",
@@ -45,7 +47,7 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # Schémas « avant / pendant / après » et vidéo, sur la page des règles (22/11/2026).
           "regles_schemas.py",
           # Page des stages : le générateur et sa source de données, relevée sur les sites des écoles.
-          "stages_page.py", "stages.json",
+          "stages_page.py", "stages.json", "comparatif_stages_page.py",
           # Contrôle de non-régression de la base (01/12/2026) : `stages_page` refuse d'écrire sans lui.
           "verifie_stages_non_regression.py",
           # Deux oublis du même genre (24/11/2026) : `accueil_2026.py` est importé par `accueil_site`

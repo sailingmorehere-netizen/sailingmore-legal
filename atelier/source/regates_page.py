@@ -309,6 +309,77 @@ __CARTE_CSS__
 
 CSS = CSS.replace("__CARTE_CSS__", carte_epreuves.CSS)
 
+CSS_D5 = """
+/* ── Peau D5, parti V3 « le calendrier » (tâche 16, 01/12/2026) : la date et le lieu décident.
+   Préfixe `body` : passe devant la feuille d'équilibre. Revenir en arrière : retirer CSS_D5. ── */
+body{--bleu:#1c46ff;--panneau:#fff;--ivoire:#0b1220;--gris:#475067;background:#f5f7fc;color:#0b1220}
+body .mer-fond{display:none}
+body .page{padding-top:1.4rem}
+body a.retour{color:var(--gris)}
+body a.retour:hover,body .page .pied a:hover{color:var(--bleu)}
+body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em;margin:.8rem 0 0}
+body .page h1::after{background:var(--bleu);height:4px;margin:.6rem 0 .7rem}
+body .page .chapo{margin:0 0 1rem}
+body .panneau{background:#fff;border:1px solid #dde2ee;border-radius:8px;box-shadow:none}
+body .recherche{background:#fff;border-bottom:1px solid #dde2ee;border-radius:8px 8px 0 0}
+body .champ{border:1px solid #8a93ab;background:#fff}
+body .champ:focus-within{border:2px solid var(--bleu)}
+body .champ input::placeholder{color:#5f6880}
+body .champ svg *{stroke:#0b1220}
+body .filtres .etiq,body .mois h2 span,body .carte-note,body .sans-classe{color:#5f6880}
+body .menu{color:#0b1220;background-color:#fff;border-color:#8a93ab;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c46ff' stroke-width='1.6'/%3E%3C/svg%3E")}
+body .menu:hover{color:#0b1220;border-color:var(--bleu)}
+body .menu:focus{border-color:var(--bleu);box-shadow:0 0 0 3px rgba(28,70,255,.25)}
+body .menu option,body .menu optgroup{background:#fff;color:#0b1220}
+body .menu.actif,body .btn-proche.actif{border-color:var(--bleu);background-color:#e8edff}
+body .btn-proche{color:#0b1220;border-color:#8a93ab}
+body .btn-alerte{color:var(--bleu);background:#fff;border-color:var(--bleu)}
+body .btn-alerte:hover{background:#e8edff}
+body .compte b,body .proche-msg b,body .alerte .resume,body .alerte .msg,body .carte-info b{color:#0b1220}
+body .lien-effacer{text-decoration-color:var(--bleu)}
+body .lien-effacer:hover{color:var(--bleu)}
+body .alerte input[type=email],body .alerte select{background:#fff;border-color:#8a93ab}
+body .alerte button[type=submit]{background:var(--bleu)}
+body .alerte .note,body .carte-info{color:var(--gris)}
+body .carte-info a{color:var(--bleu)}
+body .pli-carte{margin:.2rem 0 .4rem}
+body .pli-carte summary{cursor:pointer;color:var(--bleu);font-weight:700;font-size:.85rem;padding:.7rem 0;min-height:44px}
+body .pli-carte .carte-regates{margin-top:0}
+body .pli-carte .carte-regates h2{display:none}
+body .page .mois h2{font-size:1.05rem!important;letter-spacing:0;text-transform:none;font-weight:800;color:#0b1220;
+  border-top:0;border-bottom:3px solid var(--bleu);padding:.8rem 0 .3rem}
+body .mois h2 span{font-size:.75rem;font-weight:400}
+body .epreuve{grid-template-columns:9.5rem 1fr auto;align-items:start;border-bottom:1px solid #dde2ee}
+body .epreuve:hover{background:#f0f3ff}
+body .quand{white-space:normal;text-transform:none;letter-spacing:0;color:var(--gris);font-size:.95rem;line-height:1.3}
+body .quand .j{color:var(--bleu);font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
+body .dist{color:#0b1220;font-size:.78rem;font-weight:700}
+body .epreuve>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
+body .ou{order:-1;margin:0;font-size:.85rem}
+body .ou .vil{color:#0b1220;font-size:1rem;font-weight:700}
+body .titre{color:#26304a;font-size:.92rem;margin-top:.1rem}
+body .dr{box-shadow:0 0 0 1px rgba(11,18,32,.3)}
+body .tag,body .tag.type{color:#475067;border-color:#c3cada}
+body .tag.leman{color:#fff;background:var(--bleu);border-color:var(--bleu)}
+body .tag.type.champ{color:#6e4f00;border-color:#a67c00}
+body .tag.rouge{color:#a3151a;border-color:#a3151a}
+body .t-club{border-left-color:#dde2ee}
+body .t-regate{border-left-color:#8a93ab}
+body .t-champ{border-left-color:#a67c00;background:#fdf8e8;box-shadow:none}
+body .t-large{border-left-color:#0b1220;background:#eef0f5}
+body .cles a,body .btn-ics{color:var(--bleu);border-bottom-color:var(--bleu)}
+body .cles a:hover,body .btn-ics:hover{color:#0b1220}
+body .vide{color:var(--gris)}
+body .pied{color:var(--gris);border-top-color:#dde2ee}
+body .pied a{color:var(--gris);text-decoration-color:var(--bleu)}
+body #stages-proches:not([hidden]){background:#0b1220;color:#eef3f7;border-radius:8px;padding-top:1rem!important;padding-bottom:1rem!important}
+@media (max-width:640px){
+  body .epreuve{grid-template-columns:1fr}
+}
+"""
+CSS += CSS_D5
+
 JS = r"""
 (function(){
   var data = JSON.parse(document.getElementById('donnees').textContent);
@@ -496,6 +567,9 @@ JS = r"""
   // ── Carte : brique commune carte_epreuves.py (côtes, pastilles de 44 px, regroupement, clavier).
   var carte = CarteEpreuves.creer({});
   document.getElementById('carte-titre').textContent = carte.titre;
+  // Carte repliée : elle se mesure à largeur nulle, on la redessine à l'ouverture (écoute « resize »).
+  document.getElementById('pli-titre').textContent = carte.titre;
+  document.getElementById('pli-carte').addEventListener('toggle', function(){ window.dispatchEvent(new Event('resize')); });
   var dateLongue = function(d){
     try { return new Intl.DateTimeFormat(lang, {day:'numeric', month:'long', year:'numeric'}).format(new Date(d + 'T12:00:00')); }
     catch(x){ return d; }
@@ -1150,7 +1224,9 @@ def construire(d: dict) -> str:
         '<span><a class="lien-effacer" id="abo-ics" href="regates.ics"></a> '
         '<button class="lien-effacer" id="btn-ics-tout" type="button" hidden></button> '
         '<button class="lien-effacer" id="effacer" type="button">Tout effacer</button></span></div>'
-        + carte_epreuves.html() +
+        # Calendrier en tête : la carte est repliée, la liste suit les filtres (parti V3).
+        '<details class="pli-carte" id="pli-carte"><summary id="pli-titre">Les épreuves sur la carte</summary>'
+        + carte_epreuves.html() + "</details>" +
         '<div id="liste">' + html_epreuves(epreuves) + '</div>'
         "</div>"
         '<p class="pied">Calendrier relevé le ' + (maj_lisible or "—") + " depuis "

@@ -319,6 +319,13 @@ try:
 except Exception as _e:  # noqa: BLE001
     print('cours des glisses non écrits :', _e)
 try:
+    import peau_cours  # avant le polonais, qui reprend les styles des pages -pt
+    from pathlib import Path as _Path
+    print('peau des cours :', peau_cours.habiller(_Path(S)), 'pages')
+    shutil.copyfile(S + 'cours.html', 'cours.html')
+except Exception as _e:  # noqa: BLE001
+    print('peau des cours non posée :', _e)
+try:
     import cours_pl
     print('cours en polonais (préparation) :', len(cours_pl.ecrire_pages()), 'pages')
 except Exception as _e:  # noqa: BLE001

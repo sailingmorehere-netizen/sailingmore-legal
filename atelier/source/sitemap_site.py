@@ -20,7 +20,7 @@ from pathlib import Path
 
 URL = "https://sailingmore.fr"
 # Ordre du sitemap. `index.html` -> « / ». equivalences.html : absente tant qu'elle est noindex (page vide).
-PAGES = ["index.html", "cours.html", "references.html", "lexique.html", "regles-de-course.html", "regates.html", "stages.html", "comparatif-stages.html",
+PAGES = ["index.html", "cours.html", "references.html", "lexique.html", "regles-de-course.html", "regates.html", "stages.html", "ecoles.html", "comparatif-stages.html",
          "carte.html", "ports.html", "ports/index.html", "simulateur.html", "bateaux.html", "bateaux/index.html", "chants-de-marin.html",
          "equivalences.html", "securite-obligatoire.html", "jeux.html", "annonceurs.html",
          "bourse-equipiers.html", "qui-sommes-nous.html"]

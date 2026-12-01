@@ -711,6 +711,7 @@ def _html(d: dict) -> str:
              f"<a class=\"retour\" href=\"/\" data-t=\"retour\">{H.escape(UI['fr']['retour'])}</a>"
              f"<h1 data-t=\"titre\">{H.escape(UI['fr']['titre'])}</h1>"
              f"<p class=\"chapo\" data-t=\"chapo\">{H.escape(UI['fr']['chapo'])}</p>"
+             + _une_html(offres) +
              "<section class=\"rech\">"
              "<label class=\"q\"><span data-t=\"chercher\">Chercher</span><input id=\"f-q\" type=\"search\"></label>"
              "<button type=\"button\" class=\"filtre-b\" id=\"filtre-b\" aria-expanded=\"false\" "
@@ -750,6 +751,109 @@ def _html(d: dict) -> str:
 
 
 CSS = CSS.replace("__CARTE_CSS__", carte_epreuves.CSS)
+
+CSS_D5 = """
+/* ── Peau D5, parti V2 « la une et le plus proche » (tâche 18, 01/12/2026). Mêmes couleurs que les régates
+   et les cours. Sert stages.html, les fiches d'école et le comparatif. Revenir en arrière : retirer CSS_D5. ── */
+body{--fond:#f5f7fc;--carte:#fff;--trait:#dde2ee;--encre:#0b1220;--doux:#475067;--accent:#1c46ff;
+  --bleu:#1c46ff;--rouge:#1c46ff;--panneau:#fff;--ivoire:#0b1220;--gris:#475067;background:#f5f7fc;color:#0b1220}
+body .mer-fond{display:none}
+body .page{padding-top:1.4rem}
+body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em}
+body .page h2,body .page h3{color:#0b1220}
+body select,body input{background-color:#fff;color:#0b1220;border-color:#8a93ab}
+body .filtre-b{color:#0b1220;border-color:#8a93ab}
+body .filtres,body .grp,body .offre,body .ref{border-radius:8px}
+body .grp-l .offre{border-color:#dde2ee}
+body .offre .prix{font-weight:800}
+body .offre .ph{background:#e8edff}
+body .offre .ecole a,body .tab-ecole a{border-bottom-color:#9fb0ff}
+body .cmp-o{background:#1c46ff;color:#fff}
+body .cmp-o .cmp-n{background:#fff;color:#1c46ff}
+body .cmp-b[aria-pressed="true"]{background:#1c46ff;color:#fff}
+body .carte-info{color:#475067}
+body .carte-info b{color:#0b1220}
+body .page .carte-info a,body .page .pied a:hover,body .page td a{color:#1c46ff}
+body .copyright-site{color:#475067!important}
+
+/* La une : une offre en grand, puis les suivantes dans l'ordre (distance, ou date sans position). */
+body .une{margin:0 0 1.4rem}
+body .une[hidden]{display:none}
+body .page .une>h2{font-size:1.15rem;font-weight:800;text-transform:none;letter-spacing:0;margin:0;
+  padding-bottom:.35rem;border-bottom:3px solid #1c46ff}
+body .une-note{margin:.35rem 0 0;font-size:.8rem;color:#475067}
+body .une-g{display:grid;grid-template-columns:1.15fr 1fr;gap:.8rem;margin-top:.7rem;align-items:stretch}
+body .page a.une-a{display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;background:#1c46ff;color:#fff;
+  border-radius:8px;padding:1.2rem;text-decoration:none}
+body .une-a .une-d{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+body .une-a .une-t{font-size:1.2rem;font-weight:700;line-height:1.25}
+body .une-a .une-i{font-size:.9rem}
+body .une-l{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #dde2ee;border-radius:8px}
+body .une-l li+li{border-top:1px solid #dde2ee}
+body .page .une-l a{display:grid;grid-template-columns:5.5rem 1fr;gap:.7rem;padding:.65rem .8rem;color:#0b1220;text-decoration:none;min-height:44px}
+body .page .une-l a:hover{background:#f0f3ff}
+body .page a.une-a:focus-visible,body .page .une-l a:focus-visible{outline:3px solid #0b1220;outline-offset:2px}
+body .une-l .une-d{color:#1c46ff;font-weight:800;font-variant-numeric:tabular-nums}
+body .une-l .une-t{display:block;font-weight:700;font-size:.92rem;line-height:1.3}
+body .une-l .une-i{display:block;color:#475067;font-size:.82rem}
+@media (max-width:700px){
+  body .une-g{grid-template-columns:1fr}
+}
+"""
+CSS += CSS_D5
+
+# Les mots de la une, rangés avec le reste de l'interface (`t(k)` les lit dans la page).
+UNE_TEXTES = {
+    "fr": ("Le plus proche de vous", "Les prochains départs", "Position approximative, d'après votre connexion."),
+    "en": ("Closest to you", "Next departures", "Approximate position, based on your connection."),
+    "de": ("In Ihrer Nähe", "Die nächsten Termine", "Ungefährer Standort anhand Ihrer Verbindung."),
+    "it": ("I più vicini a te", "Prossime partenze", "Posizione approssimativa, in base alla tua connessione."),
+    "es": ("Lo más cerca de ti", "Próximas salidas", "Posición aproximada según tu conexión."),
+    "pt": ("O mais perto de si", "Próximas partidas", "Posição aproximada, com base na sua ligação."),
+    "pl": ("Najbliżej Ciebie", "Najbliższe terminy", "Przybliżone położenie na podstawie połączenia."),
+}
+for _lg, (_a, _b, _n) in UNE_TEXTES.items():
+    if _lg in UI:
+        UI[_lg].update(une_proche=_a, une_departs=_b, une_ip=_n)
+
+
+# La une montre de la voile : moteur, secourisme et théorie seule restent dans la liste, pas à la une.
+_HORS_UNE = re.compile(r"\bstcw\b|fire ?fighting|sea survival|powerboat|motor ?boat|motorboot|watercraft|jet ?ski|bateau [àa] moteur|first aid|eerste hulp|secour|\bvhf\b|\bsrc\b|radio|diesel|radar|th[ée]ori|theory|teor[ií]a", re.I)
+
+
+def _prochains(offres: list[dict], n: int = 5, aujourdhui: str | None = None) -> list[dict]:
+    """Les `n` prochains départs datés, une offre par école. `offres` arrive triée par date puis prix."""
+    jour = aujourdhui or date.today().isoformat()
+    vus, out = set(), []
+    for o in offres:
+        k = o.get("ecole_slug") or o.get("ecole")
+        if (len(out) < n and k not in vus and (o.get("debut") or "") >= jour
+                and not _HORS_UNE.search(o.get("titre") or "")):
+            vus.add(k)
+            out.append(o)
+    return out
+
+
+def _une_html(offres: list[dict]) -> str:
+    """La une écrite en HTML (sans position : prochains départs). Le script la redessine par distance."""
+    lot = _prochains(offres)
+
+    def lien(o, classe):
+        infos = " · ".join(x for x in (o.get("ecole"), o.get("lieu") or o.get("pays_nom")) if x)
+        prix = _prix(o) if o.get("prix") is not None else H.escape(UI["fr"]["prix_vide"])
+        return (f'<a{classe} href="{H.escape(o.get("lien") or "")}" rel="noopener nofollow" target="_blank">'
+                f'<span class="une-d">{_dt(o["debut"])}</span><span>'
+                f'<span class="une-t">{H.escape(o.get("titre") or "")}</span>'
+                f'<span class="une-i">{H.escape(infos)} · {prix}</span></span></a>')
+
+    corps = ""
+    if lot:
+        corps = lien(lot[0], ' class="une-a"') + '<ol class="une-l">' + "".join(
+            f"<li>{lien(o, '')}</li>" for o in lot[1:]) + "</ol>"
+    return (f'<section class="une" id="une" aria-labelledby="une-titre"{"" if lot else " hidden"}>'
+            f'<h2 id="une-titre">{H.escape(UI["fr"]["une_departs"])}</h2>'
+            '<p class="une-note" id="une-note" hidden></p>'
+            f'<div class="une-g" id="une-g">{corps}</div></section>')
 
 JS = r"""
 var D=JSON.parse(document.getElementById('donnees').textContent),U=D.ui;
@@ -980,6 +1084,43 @@ function carteHtml(o){
       +'</article>';
 }
 
+/* La une et le plus proche (tâche 18). Suit les filtres, pas le menu de tri : avec une position, toujours
+   la distance (les offres placées au seul centre d'un pays en sont écartées, leur distance ne veut rien
+   dire) ; sans position, les prochains départs datés. Une offre par école, cinq au plus. */
+var HORS_UNE=/\bstcw\b|fire ?fighting|sea survival|powerboat|motor ?boat|motorboot|watercraft|jet ?ski|bateau [àa] moteur|first aid|eerste hulp|secour|\bvhf\b|\bsrc\b|radio|diesel|radar|th[ée]ori|theory|teor[ií]a/i;
+function dessinerUne(liste){
+  liste=liste.filter(function(o){return !HORS_UNE.test(o.titre||'')});
+  var jour=new Date().toISOString().slice(0,10);
+  var l=[];
+  if(POS){
+    l=liste.filter(function(o){return futur(o)&&o.precision!=='pays'&&distance(o)!=null});
+    l.sort(function(a,b){return (Math.round(distance(a))-Math.round(distance(b)))
+      ||(a.debut||'9999').localeCompare(b.debut||'9999')});
+  }
+  var proche=l.length>0;
+  if(!proche){
+    l=liste.filter(function(o){return o.debut&&o.debut>=jour});
+    l.sort(function(a,b){return a.debut.localeCompare(b.debut)||(a.prix_eur||0)-(b.prix_eur||0)});
+  }
+  var vus=[],ecoles={};
+  l.forEach(function(o){var k=o.ecole_slug||o.ecole;if(vus.length<5&&!ecoles[k]){ecoles[k]=1;vus.push(o)}});
+  function lien(o,classe){
+    var quand=o.debut?dt(o.debut):t('dates_ecole');
+    var gros=proche?Math.round(distance(o)).toLocaleString(L)+' km':quand;
+    var infos=[o.ecole,o.lieu||o.pays_nom,proche?quand:'',
+      o.prix!=null?o.prix.toLocaleString(L)+' '+sym(o.devise):t('prix_vide')].filter(Boolean).join(' · ');
+    return '<a'+classe+' href="'+esc(o.lien)+'" rel="noopener nofollow" target="_blank"><span class="une-d">'+esc(gros)
+      +'</span><span><span class="une-t">'+esc(o.titre)+'</span><span class="une-i">'+esc(infos)+'</span></span></a>';
+  }
+  document.getElementById('une').hidden=!vus.length;
+  document.getElementById('une-titre').textContent=t(proche?'une_proche':'une_departs');
+  var note=document.getElementById('une-note');
+  note.hidden=!(proche&&POS[2]==='ip');
+  note.textContent=t('une_ip');
+  document.getElementById('une-g').innerHTML=vus.length?lien(vus[0],' class="une-a"')
+    +'<ol class="une-l">'+vus.slice(1).map(function(o){return '<li>'+lien(o,'')+'</li>'}).join('')+'</ol>':'';
+}
+
 function dessiner(){
   var q=(document.getElementById('f-q').value||'').toLowerCase().trim();
   var lg=document.getElementById('f-langue').value,py=document.getElementById('f-pays').value;
@@ -1036,6 +1177,7 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
     var da=distance(a),db=distance(b);return (da==null?1e9:da)-(db==null?1e9:db);
   });
   VUS=vus;
+  dessinerUne(vus);
   grouper(vus);
   ecrireListe();
   ecrireUrl();
@@ -1609,8 +1751,184 @@ def _page_ecole(slug: str, offres: list[dict]) -> str:
     )
 
 
+# ---- La liste des écoles : ecoles.html (tâche 19, 01/12/2026) ---------------------------------
+# Peau D5, parti V2 (`CSS_D5`, déjà dans `CSS`), le prix publié d'abord : du plus bas au plus haut
+# (comparé en euros, affiché dans la devise de l'école), puis les écoles sans prix par nom.
+# Ordre des textes : titre, chapô, titre de la une, titre de la liste, titre des sans-prix, « dès »,
+# « prix non publié », « offre », « offres », note de pied, lien vers les stages.
+ECOLES_CLES = ("titre", "chapo", "une", "liste", "sans", "des", "vide", "offre", "offres", "note", "stages")
+ECOLES_TEXTES = {
+    "fr": ("Écoles de voile : les prix publiés", "{n} écoles, dont {p} avec un prix publié. Du prix le plus bas au plus haut.",
+           "Les premiers prix publiés", "Toutes les écoles avec un prix", "Écoles sans prix publié", "dès", "prix non publié", "offre", "offres",
+           "Le prix est le plus bas publié par l’école parmi ses offres relevées : il vaut pour l’offre nommée à côté, pas forcément pour un stage de voile complet. ≈ : conversion indicative en euros.",
+           "Comparer tous les stages"),
+    "en": ("Sailing schools: published prices", "{n} schools, {p} with a published price. Lowest price first.",
+           "Lowest published prices", "All schools with a price", "Schools with no published price", "from", "price not published", "offer", "offers",
+           "The price is the lowest one the school publishes among the offers we recorded: it applies to the offer named next to it, not necessarily to a full sailing course. ≈: indicative conversion into euros.",
+           "Compare all courses"),
+    "de": ("Segelschulen: veröffentlichte Preise", "{n} Schulen, davon {p} mit veröffentlichtem Preis. Der niedrigste Preis zuerst.",
+           "Die niedrigsten Preise", "Alle Schulen mit Preis", "Schulen ohne veröffentlichten Preis", "ab", "Preis nicht veröffentlicht", "Angebot", "Angebote",
+           "Angegeben ist der niedrigste Preis, den die Schule unter den erfassten Angeboten veröffentlicht: Er gilt für das daneben genannte Angebot, nicht unbedingt für einen vollständigen Segelkurs. ≈: unverbindliche Umrechnung in Euro.",
+           "Alle Kurse vergleichen"),
+    "it": ("Scuole di vela: i prezzi pubblicati", "{n} scuole, di cui {p} con un prezzo pubblicato. Dal prezzo più basso al più alto.",
+           "I prezzi più bassi", "Tutte le scuole con un prezzo", "Scuole senza prezzo pubblicato", "da", "prezzo non pubblicato", "offerta", "offerte",
+           "Il prezzo è il più basso pubblicato dalla scuola tra le offerte rilevate: vale per l’offerta indicata accanto, non necessariamente per un corso di vela completo. ≈: conversione indicativa in euro.",
+           "Confronta tutti i corsi"),
+    "es": ("Escuelas de vela: precios publicados", "{n} escuelas, {p} con precio publicado. Del precio más bajo al más alto.",
+           "Los precios más bajos", "Todas las escuelas con precio", "Escuelas sin precio publicado", "desde", "precio no publicado", "oferta", "ofertas",
+           "El precio es el más bajo que publica la escuela entre las ofertas recogidas: corresponde a la oferta indicada al lado, no necesariamente a un curso de vela completo. ≈: conversión orientativa a euros.",
+           "Comparar todos los cursos"),
+    "pt": ("Escolas de vela: preços publicados", "{n} escolas, {p} com preço publicado. Do preço mais baixo ao mais alto.",
+           "Os preços mais baixos", "Todas as escolas com preço", "Escolas sem preço publicado", "desde", "preço não publicado", "oferta", "ofertas",
+           "O preço é o mais baixo publicado pela escola entre as ofertas recolhidas: aplica-se à oferta indicada ao lado, não necessariamente a um curso de vela completo. ≈: conversão indicativa em euros.",
+           "Comparar todos os cursos"),
+}
+# Nom de pays traduit par le navigateur (Intl.DisplayNames) ; le HTML écrit reste le français de la base.
+ECOLES_ISO2 = dict(p.split(":") for p in (
+    "FRA:FR DEU:DE NLD:NL GBR:GB IRL:IE ESP:ES ITA:IT PRT:PT GRC:GR HRV:HR TUR:TR CHE:CH AUT:AT BEL:BE LUX:LU "
+    "DNK:DK SWE:SE NOR:NO FIN:FI ISL:IS EST:EE LVA:LV LTU:LT POL:PL CZE:CZ SVK:SK HUN:HU SVN:SI ROU:RO BGR:BG "
+    "MNE:ME ALB:AL MLT:MT CYP:CY USA:US CAN:CA THA:TH VGB:VG ATG:AG").split())
+
+CSS_ECOLES = """
+body .ec-l{list-style:none;margin:.7rem 0 1.6rem;padding:0;background:#fff;border:1px solid #dde2ee;border-radius:8px}
+body .ec-l li{display:grid;grid-template-columns:10rem 1fr;gap:.8rem;padding:.65rem .8rem;align-items:baseline}
+body .ec-l li+li{border-top:1px solid #dde2ee}
+body .ec-p{color:#1c46ff;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+body .ec-p small{display:block;color:#475067;font-weight:400;font-size:.8rem}
+body .page .ec-n{color:#0b1220;font-weight:700;text-decoration:underline;text-decoration-color:#9fb0ff}
+body .page .ec-n:hover{color:#1c46ff}
+body .une-d small{display:block;font-size:.8rem;font-weight:400;letter-spacing:0}
+body .ec-i{display:block;color:#475067;font-size:.84rem;overflow-wrap:anywhere}
+body .page .ec-t{font-size:1.15rem;font-weight:800;text-transform:none;letter-spacing:0;margin:0;
+  padding-bottom:.35rem;border-bottom:3px solid #1c46ff}
+@media (max-width:520px){body .ec-l li{grid-template-columns:7rem 1fr}}
+"""
+
+JS_ECOLES = r"""<script>
+(function(){
+  var T=__TEXTES__;
+  function poser(l){
+    var x=T[l]||T.fr, lg=T[l]?l:'fr', pays=null;
+    try{ pays=new Intl.DisplayNames([lg],{type:'region'}); }catch(e){}
+    document.documentElement.lang=lg;
+    document.querySelectorAll('[data-e]').forEach(function(el){
+      var k=el.getAttribute('data-e');
+      if(k==='nb'){ var n=+el.getAttribute('data-n'); el.textContent=n+' '+x[n>1?'offres':'offre']; }
+      else el.textContent=x[k].replace('{n}',el.getAttribute('data-n')).replace('{p}',el.getAttribute('data-p'));
+    });
+    if(pays) document.querySelectorAll('[data-pays]').forEach(function(el){ el.textContent=pays.of(el.getAttribute('data-pays')); });
+    document.querySelectorAll('#langues button[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===lg)); });
+  }
+  document.querySelectorAll('#langues button[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-lang');
+      if(window.smChoisirLangue) window.smChoisirLangue(v);
+      poser(v==='auto'?'fr':v);
+    });
+  });
+  poser(window.smLangue?window.smLangue():'fr');
+})();
+</script>"""
+
+
+def _montant(o: dict) -> str:
+    """Le prix tel que publié, centimes compris : 39,90 ne s'arrondit pas à 40."""
+    v = float(o["prix"])
+    n = f"{v:,.0f}" if v == int(v) else f"{v:,.2f}"
+    devise = o.get("devise") or "EUR"
+    return n.replace(",", " ").replace(".", ",") + " " + {"EUR": "€", "GBP": "£", "USD": "$"}.get(devise, devise)
+
+
+def _page_liste_ecoles(par: dict[str, list[dict]]) -> str:
+    import site_blocks
+    jsonld = __import__("jsonld")
+    fr = dict(zip(ECOLES_CLES, ECOLES_TEXTES["fr"]))
+    avec, sans = [], []
+    for slug, lot in par.items():
+        nom = lot[0].get("ecole") or slug
+        payes = [o for o in lot if o.get("prix") is not None]
+        if payes:
+            o = min(payes, key=lambda x: (x.get("prix_eur") is None, x.get("prix_eur") or x["prix"], x.get("titre") or ""))
+            avec.append(((o.get("prix_eur") is None, o.get("prix_eur") or o["prix"], nom.lower()), slug, nom, lot, o))
+        else:
+            sans.append((nom.lower(), slug, nom, lot, None))
+    avec.sort(key=lambda x: x[:2])
+    sans.sort(key=lambda x: x[:2])
+
+    def txt(cle: str, balise: str = "span", attrs: str = "") -> str:
+        return f'<{balise} data-e="{cle}"{attrs}>{H.escape(fr[cle])}</{balise}>'
+
+    def pays(lot: list[dict]) -> str:
+        nom = H.escape(lot[0].get("ecole_pays_nom") or "")
+        iso = ECOLES_ISO2.get(lot[0].get("ecole_pays") or "")
+        return f'<span data-pays="{iso}">{nom}</span>' if iso else nom
+
+    def nombre(lot: list[dict]) -> str:
+        n = len(lot)
+        return f'<span data-e="nb" data-n="{n}">{n} {fr["offres" if n > 1 else "offre"]}</span>'
+
+    def ligne(x) -> str:
+        _, slug, nom, lot, o = x
+        if o:
+            euros = (f'<small>≈ {o["prix_eur"]:,.0f} €</small>'.replace(",", " ")
+                     if (o.get("devise") or "EUR") != "EUR" and o.get("prix_eur") is not None else "")
+            prix = f'<span class="ec-p"><small>{txt("des")}</small>{H.escape(_montant(o))}{euros}</span>'
+            offre = f'<span class="ec-i">{H.escape(o.get("titre") or "")}</span>'
+        else:
+            prix, offre = f'<span class="ec-p">{txt("vide", "small")}</span>', ""
+        return (f'<li>{prix}<div><a class="ec-n" href="ecole-{slug}.html">{H.escape(nom)}</a>{offre}'
+                f'<span class="ec-i">{pays(lot)} · {nombre(lot)}</span></div></li>')
+
+    def a_la_une(o: dict) -> str:  # hors euro : la conversion à côté, sinon le classement paraît faux
+        if (o.get("devise") or "EUR") == "EUR" or o.get("prix_eur") is None:
+            return H.escape(_montant(o))
+        return H.escape(_montant(o)) + f' <small>≈ {o["prix_eur"]:,.0f} €</small>'.replace(",", " ")
+
+    # La une (parti V2) : cinq premiers prix, avec le même écart « moteur, secourisme, théorie » que les stages.
+    tete = [x for x in avec if not _HORS_UNE.search(x[4].get("titre") or "")][:5]
+    une = ""
+    if tete:
+        _, slug, nom, lot, o = tete[0]
+        grand = (f'<a class="une-a" href="ecole-{slug}.html"><span class="une-d">{a_la_une(o)}</span>'
+                 f'<span class="une-t">{H.escape(nom)}</span><span class="une-i">{H.escape(o.get("titre") or "")}</span></a>')
+        suite = "".join(
+            f'<li><a href="ecole-{s}.html"><span class="une-d">{a_la_une(o2)}</span><span>'
+            f'<span class="une-t">{H.escape(n2)}</span><span class="une-i">{H.escape(o2.get("titre") or "")}</span></span></a></li>'
+            for _, s, n2, _lot, o2 in tete[1:])
+        une = f'<section class="une">{txt("une", "h2")}<div class="une-g">{grand}<ul class="une-l">{suite}</ul></div></section>'
+    tous = avec + sans
+    itemlist = {"@type": "ItemList", "numberOfItems": len(tous), "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": x[2], "url": f"https://sailingmore.fr/ecole-{x[1]}.html"}
+        for i, x in enumerate(tous)]}
+    comptes = f' data-n="{len(tous)}" data-p="{len(avec)}"'
+    chapo = fr["chapo"].replace("{n}", str(len(tous))).replace("{p}", str(len(avec)))
+    textes = {l: dict(zip(ECOLES_CLES, v)) for l, v in ECOLES_TEXTES.items()}
+    return (
+        '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        "<title>Écoles de voile : la liste et les prix publiés | Sailing More</title>"
+        '<link rel="canonical" href="https://sailingmore.fr/ecoles.html">'
+        f'<meta name="description" content="{H.escape(chapo, quote=True)}">'
+        + jsonld.bloc(jsonld.fil("ecoles.html", "Écoles de voile"), itemlist)
+        + f"<style>{site_blocks.ENTETE_CSS}{CSS}{CSS_ECOLES}</style></head><body>"
+        + site_blocks.entete_site("ecoles.html", site_blocks.LANGUES)
+        + '<main class="page">'
+        + txt("titre", "h1")
+        + f'<p class="chapo" data-e="chapo"{comptes}>{H.escape(chapo)}</p>'
+        + une
+        + txt("liste", "h2", ' class="ec-t"') + f'<ol class="ec-l">{"".join(map(ligne, avec))}</ol>'
+        + (txt("sans", "h2", ' class="ec-t"') + f'<ul class="ec-l">{"".join(map(ligne, sans))}</ul>' if sans else "")
+        + txt("note", "p", ' class="pied"')
+        + f'<p class="pied"><a href="/stages.html" data-e="stages">{H.escape(fr["stages"])}</a></p>'
+        + "</main>"
+        + JS_ECOLES.replace("__TEXTES__", json.dumps(textes, ensure_ascii=False))
+        + "</body></html>"
+    )
+
+
 def ecrire_ecoles(dossier: Path = SITE) -> int:
-    """Écrit une page par école : `ecole-<slug>.html`. Rend le nombre de pages écrites."""
+    """Écrit une page par école (`ecole-<slug>.html`) et leur liste `ecoles.html`. Rend le nombre d'écoles."""
     d = charger()
     offres = [avec_niveau(_avec_position(o)) for o in d.get("offres", [])
               if affichable(o) and not non_stage(o.get("titre"), o.get("prix_eur"))]
@@ -1620,6 +1938,7 @@ def ecrire_ecoles(dossier: Path = SITE) -> int:
     dossier.mkdir(parents=True, exist_ok=True)
     for slug, lot in par.items():
         (dossier / f"ecole-{slug}.html").write_text(_page_ecole(slug, lot), encoding="utf-8")
+    (dossier / "ecoles.html").write_text(_page_liste_ecoles(par), encoding="utf-8")
     return len(par)
 
 

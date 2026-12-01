@@ -286,6 +286,9 @@ td a{color:var(--accent);text-decoration:none}
 .aucune{color:var(--doux);padding:1.5rem 0}
 """
 
+# Même gabarit que stages.html (tâche 18) : une seule source, `stages_page.CSS_D5`.
+CSS += SP.CSS_D5
+
 JS = r"""
 var D=JSON.parse(document.getElementById('donnees').textContent),U=D.ui,L='fr';
 try{L=(window.smLangue?window.smLangue():'fr')}catch(e){}
