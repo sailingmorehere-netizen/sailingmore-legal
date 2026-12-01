@@ -5,7 +5,7 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Tue, 01 Dec 2026 20:00:39 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 22:56:57 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
@@ -14,15 +14,22 @@
     <title>Lexique de la voile : 505 mots définis | Sailing More</title>
     <link>https://sailingmore.fr/lexique.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
-    <pubDate>Tue, 01 Dec 2026 20:00:38 +0000</pubDate>
+    <pubDate>Tue, 01 Dec 2026 22:56:56 +0000</pubDate>
     <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
   </item>
   <item>
     <title>Cours théorique de voile gratuit | Sailing More</title>
     <link>https://sailingmore.fr/cours.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Tue, 01 Dec 2026 20:00:37 +0000</pubDate>
+    <pubDate>Tue, 01 Dec 2026 22:56:55 +0000</pubDate>
     <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
+  </item>
+  <item>
+    <title>Nomenclature des voiliers, pièce par pièce | Sailing More</title>
+    <link>https://sailingmore.fr/bateaux.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/bateaux.html</guid>
+    <pubDate>Tue, 01 Dec 2026 22:52:34 +0000</pubDate>
+    <description>Les pièces de 9 bateaux sur un schéma : X35, Hobie 16, Laser, 49er, iQFOiL, kite, wingfoil, IMOCA et Ultim. Chaque mot renvoie au lexique.</description>
   </item>
   <item>
     <title>Publicité voile : formules annonceurs | Sailing More</title>
@@ -92,13 +99,6 @@
     <guid isPermaLink="true">https://sailingmore.fr/chants-de-marin.html</guid>
     <pubDate>Tue, 01 Dec 2026 14:57:31 +0000</pubDate>
     <description>130 chants de marins expliqués : à quoi ils servaient à bord, et les paroles du domaine public dans leur langue d&#x27;origine.</description>
-  </item>
-  <item>
-    <title>Nomenclature des voiliers, pièce par pièce | Sailing More</title>
-    <link>https://sailingmore.fr/bateaux.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/bateaux.html</guid>
-    <pubDate>Tue, 01 Dec 2026 14:57:31 +0000</pubDate>
-    <description>Les pièces de 9 bateaux sur un schéma : X35, Hobie 16, Laser, 49er, iQFOiL, kite, wingfoil, IMOCA et Ultim. Chaque mot renvoie au lexique.</description>
   </item>
 </channel>
 </rss>
