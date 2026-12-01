@@ -46,6 +46,8 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           "regles_schemas.py",
           # Page des stages : le générateur et sa source de données, relevée sur les sites des écoles.
           "stages_page.py", "stages.json",
+          # Contrôle de non-régression de la base (01/12/2026) : `stages_page` refuse d'écrire sans lui.
+          "verifie_stages_non_regression.py",
           # Deux oublis du même genre (24/11/2026) : `accueil_2026.py` est importé par `accueil_site`
           # et porte le corps de l'accueil ; `securite_page.py` pose la page de sécurité. Sans eux
           # dans l'atelier, une correction faite ici n'atteint jamais le site.
@@ -148,6 +150,21 @@ def main() -> int:
         print("aucun fichier source reconnu ; attendus :", sorted(SOURCE))
         return 2
     message = f"source : {', '.join(souhaite)}"
+
+    # Une base des stages revenue en arrière ne part pas dans l'atelier (01/12/2026).
+    if "stages.json" in souhaite:
+        import stages_page  # noqa: PLC0415
+        reference = RACINE / "projets/sailingmore/stages.json"
+        try:
+            stages_page.exiger_base_saine(reference)
+        except stages_page.BaseRevenueEnArriere as e:
+            print(e)
+            return 1
+        # Le fichier envoyé vit dans `scripts/` : il doit être la base qu'on vient de contrôler.
+        envoi = RACINE / "scripts/stages.json"
+        if not envoi.exists() or envoi.read_bytes() != reference.read_bytes():
+            print(f"{envoi} diffère de la base contrôlée ({reference}) : rien n'est poussé")
+            return 1
 
     s, ref = appel(f"/repos/{DEPOT}/git/ref/heads/{BRANCHE}")
     if s != 200:

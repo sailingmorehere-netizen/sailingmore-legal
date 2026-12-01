@@ -363,10 +363,35 @@ __CARTE_CSS__
 """
 
 
+class BaseRevenueEnArriere(RuntimeError):
+    """La base lue ne tient pas les planchers : rien ne doit être écrit ni publié à partir d'elle."""
+
+
+def exiger_base_saine(base: Path | None = None) -> None:
+    """Lance `verifie_stages_non_regression.py` (seul détenteur des planchers) sur la base `base`.
+
+    Né le 01/12/2026 (base revenue à 645 offres). Le contrôle déduit sa racine de son propre chemin :
+    on lui donne celui qu'il aurait à côté de la base lue, sinon un script de la copie ou de l'atelier
+    contrôlerait une autre base que celle qu'il va écrire. Contrôle absent ou illisible = refus.
+    """
+    base = Path(base or JSON).resolve()
+    controle = Path(__file__).resolve().parent / "verifie_stages_non_regression.py"
+    try:
+        code = compile(controle.read_text(encoding="utf-8"), str(controle), "exec")
+        exec(code, {"__name__": "controle_stages",
+                    "__file__": str(base.parents[2] / "scripts" / controle.name)})
+    except SystemExit as e:  # le contrôle finit toujours par sys.exit
+        if e.code == 0:
+            return
+        raise BaseRevenueEnArriere(f"base des stages en régression, rien n'est écrit : {base}") from None
+    except Exception as e:  # noqa: BLE001
+        raise BaseRevenueEnArriere(f"contrôle de la base impossible, rien n'est écrit : {base} ({e})") from e
+    raise BaseRevenueEnArriere(f"le contrôle n'a rendu aucun verdict, rien n'est écrit : {base}")
+
+
 def charger() -> dict:
-    if not JSON.exists():
-        return {"offres": []}
-    d = json.loads(JSON.read_text(encoding="utf-8"))
+    exiger_base_saine()  # tout ce qui écrit une page de stages passe par ici
+    d =json.loads(JSON.read_text(encoding="utf-8"))
     # Les offres trouvées à la main le 25/11/2026 vivent dans leur propre fichier : le relevé
     # automatique réécrit `stages.json` et les effacerait. Elles s'ajoutent ici, à chaque lecture,
     # et seulement si le couple lien + titre n'est pas déjà là.
