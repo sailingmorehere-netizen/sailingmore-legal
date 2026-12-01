@@ -181,7 +181,9 @@ a{color:#fff;text-decoration:none}
 .carte-regates .pt:hover .dot,.carte-regates .pt.sel .dot{fill:#fff}
 .carte-regates .pt:focus-visible .hit{stroke:#fff;stroke-width:.4;stroke-dasharray:1.2 1}
 .carte-regates .pt.sel text{fill:#0a1a2b}
-.carte-reset{position:absolute;top:.5rem;right:.5rem;min-width:44px;min-height:44px;background:#0f2438;
+.carte-regates .carte-g{width:100%;height:min(70vh,26rem);border:1px solid rgba(255,255,255,.09);color:#111}
+.carte-regates svg[hidden]{display:none}
+.carte-reset{position:absolute;z-index:2;top:.5rem;right:.5rem;min-width:44px;min-height:44px;background:#0f2438;
   color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:3px;font:inherit;font-size:.72rem;
   cursor:pointer;padding:0 .7rem}
 .carte-reset[hidden]{display:none}
@@ -587,7 +589,10 @@ var CarteEpreuves = (function(){
       }
       return out;
     }
+    // Google Maps (geo-accueil.js : seulement après accord) ; le tracé ci-dessous reste le repli.
+    var gm = null, boiteG = null, dernierZoom = null;
     function dessine(){
+      if(gm){ reset.hidden = !zoome; return; }
       svg.setAttribute('viewBox', vue.x + ' ' + vue.y + ' ' + vue.w + ' ' + vue.h);
       svg.innerHTML = FOND;
       var fond = svg.querySelector('image'); if(fond) fond.setAttribute('aria-hidden', 'true');
@@ -629,17 +634,35 @@ var CarteEpreuves = (function(){
         var b = svg.querySelector('.pt'); if(b) b.focus();
         return;
       }
+      info.innerHTML = liste_groupe(m);
+    }
+    function liste_groupe(m){
       var s = '<b>' + C.groupe.replace('{n}', m.length) + '</b><ul>';
       m.slice(0, 8).forEach(function(e){ s += '<li>' + ligne(e) + '</li>'; });
       if(m.length > 8) s += '<li>' + C.plus.replace('{n}', m.length - 8) + '</li>';
-      info.innerHTML = s + '</ul>';
+      return s + '</ul>';
     }
     function sur(ev){ var n = ev.target; while(n && n !== svg){ if(n.classList && n.classList.contains('pt')) return n; n = n.parentNode; } return null; }
     svg.addEventListener('click', function(ev){ var n = sur(ev); if(n) choisit(n); });
     svg.addEventListener('keydown', function(ev){
       if(ev.key === 'Enter' || ev.key === ' '){ var n = sur(ev); if(n){ ev.preventDefault(); choisit(n); } }
     });
-    reset.addEventListener('click', function(){ vue = cadre(pts); zoome = false; dessine(); info.textContent = C.aide; });
+    reset.addEventListener('click', function(){ vue = cadre(pts); zoome = false; dernierZoom = null; if(gm) gm.montre(pts, true); dessine(); info.textContent = C.aide; });
+    if(window.smCartes) window.smCartes.sur(function(){
+      boiteG = document.createElement('div'); boiteG.className = 'carte-g'; boiteG.id = 'carte-google';
+      svg.parentNode.insertBefore(boiteG, svg); svg.setAttribute('hidden', '');
+      gm = window.smCartes.nuage(boiteG, {
+        point: function(e){ info.innerHTML = ligne(e) + (e.ap ? ' <i>(' + C.ap + ')</i>' : ''); },
+        groupe: function(m){ info.innerHTML = liste_groupe(m); }
+      });
+      if(dernierZoom){ gm.montre(pts, false); gm.zoomSur(dernierZoom[0], dernierZoom[1], dernierZoom[2]); }
+      else gm.montre(pts, true);
+      dessine();
+    }, function(){
+      gm = null; if(boiteG){ boiteG.remove(); boiteG = null; }
+      svg.removeAttribute('hidden');
+      if(dernierZoom) api.zoomSur(dernierZoom[0], dernierZoom[1], dernierZoom[2]); else dessine();
+    });
     var minuteur = null;
     window.addEventListener('resize', function(){ clearTimeout(minuteur); minuteur = setTimeout(dessine, 150); });
     var aZoome = false;
@@ -649,14 +672,17 @@ var CarteEpreuves = (function(){
         km = km || 100;
         var dl = km / 111.32, w = Math.max(4 * dl, 2 * dl / Math.max(Math.cos(lat * Math.PI / 180), 0.2)), h = w / 2;
         vue = {x: Math.min(Math.max(lon + 180 - w / 2, 0), 360 - w), y: Math.min(Math.max(90 - lat - h / 2, 0), 180 - h), w: w, h: h};
-        zoome = true; aZoome = true; dessine();
+        zoome = true; aZoome = true; dernierZoom = [lat, lon, km];
+        if(gm) gm.zoomSur(lat, lon, km);
+        dessine();
       },
       // liste = points affichables ; nTotal = nombre d'éléments de la liste sous la carte.
       montre: function(liste, nTotal){
         maj(); svg.setAttribute('aria-label', C.carte); reset.textContent = C.reset;
         var h = document.getElementById('carte-titre'); if(h) h.textContent = C.titre;
         pts = liste; total = nTotal;
-        vue = cadre(pts); zoome = false;
+        vue = cadre(pts); zoome = false; dernierZoom = null;
+        if(gm) gm.montre(pts, true);
         dessine();
         if(!aZoome && window.smGeo && window.smGeo.get()){ var g0 = window.smGeo.get(); api.zoomSur(g0.lat, g0.lon, 100); }
         info.textContent = pts.length ? C.aide : C.sans;
@@ -667,20 +693,6 @@ var CarteEpreuves = (function(){
     return api;
   }
   return {creer: creer};
-})();
-
-(function(){
-  if (window.__googleMapsDemande) return; window.__googleMapsDemande = true;
-  fetch('/cle-google.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(j){
-      if (!j || !j.cle) return;
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(j.cle)
-            + '&v=weekly&language=' + (document.documentElement.lang || 'fr') + '&callback=__googleMapsPret';
-      window.__googleMapsPret = function(){ document.documentElement.setAttribute('data-google-maps', '1'); };
-      document.head.appendChild(s);
-    }).catch(function(){});
 })();
 
 (function(){
