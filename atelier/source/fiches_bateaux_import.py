@@ -117,9 +117,12 @@ def fiche(page):
     nom = re.sub(r"\s*\((?:sailboat|keelboat|dinghy|yacht|boat|catamaran|trimaran|sailing)[^)]*\)\s*$", "", titre, flags=re.I)
     nom = re.sub(r"^Beneteau\b", "Bénéteau", nom)
     constructeurs = ["Bénéteau" if c == "Beneteau" else c for c in noms(ib.get("builder", "")) if ")" not in c]
-    if not constructeurs:
-        return None, "constructeur absent"
-    if len(constructeurs[0]) > 60:
+    # Décision prise (01/12/2026) : un monotype ou une classe sans chantier unique (infobox sans `builder`) part
+    # comme classe (`monotype`), avec le seuil de 5 cotes sourcées intact ; le constructeur reste vide, jamais inventé.
+    monotype = not constructeurs and not ib.get("builder", "").strip()
+    if not constructeurs and not monotype:
+        return None, "constructeur illisible"
+    if constructeurs and len(constructeurs[0]) > 60:
         return None, "constructeur illisible"
     url = "https://en.wikipedia.org/w/index.php?title=" + urllib.parse.quote(titre.replace(" ", "_")) + f"&oldid={page['revid']}"
     val, cit, div = {}, {}, []
@@ -162,7 +165,10 @@ def fiche(page):
         ecarter("gv_m2", "grand-voile plus grande que la voilure totale")
     if len(val) < 5:
         return None, "moins de 5 cotes"
-    b = {"slug": slugifier(nom), "nom": nom, "constructeur": constructeurs[0], "origine": "wikipedia-en", "genre": genre}
+    b = {"slug": slugifier(nom), "nom": nom, "constructeur": constructeurs[0] if constructeurs else "",
+         "origine": "wikipedia-en", "genre": genre}
+    if monotype:
+        b["monotype"] = True
     if len(constructeurs) > 1:
         b["autres_constructeurs"] = [c for c in constructeurs[1:6] if len(c) <= 60]
     arch = noms(ib.get("designer", "") or ib.get("architect", ""))[:3]

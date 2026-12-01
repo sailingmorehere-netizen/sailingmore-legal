@@ -94,10 +94,16 @@ def cotes_sourcees(b: dict) -> set[str]:
     return out
 
 
+def est_classe(b: dict) -> bool:
+    """Classe de régate sans chantier unique : les 20 du lexique (origine classe) et les monotypes relevés sur Wikipédia."""
+    return b.get("origine") == "classe" or bool(b.get("monotype"))
+
+
 def evaluer(b: dict) -> tuple[bool, str]:
-    if b.get("origine") == "classe":      # une classe n'a pas toujours de chantier unique
+    if est_classe(b):      # une classe n'a pas toujours de chantier unique
         n = len(cotes_sourcees(b))
-        return (True, "") if b.get("nom") and n >= CLASSE_MIN else (False, f"{n} cotes sourcées (seuil classe {CLASSE_MIN})")
+        seuil = COTES_MIN if b.get("monotype") else CLASSE_MIN     # un monotype importé garde les 5 cotes de Nicolas
+        return (True, "") if b.get("nom") and n >= seuil else (False, f"{n} cotes sourcées (seuil classe {seuil})")
     if not (b.get("nom") and b.get("constructeur")):
         return False, "nom ou constructeur absent"
     if not b.get("taille_m"):
@@ -253,7 +259,10 @@ def texte_releve(b: dict, lg: str) -> str:
     else:
         genre = T(lg, "g_autre")
     longueur = T(lg, "hors_tout" if b.get("loa_m") else "de_coque")
-    s = "<p>" + T(lg, "p_intro", nom=e(b["nom"]), genre=genre, taille=m(b["taille_m"], lg), longueur=longueur, c=e(b["constructeur"]))
+    intro = T(lg, "p_intro", nom=e(b["nom"]), genre=genre, taille=m(b["taille_m"], lg), longueur=longueur, c=e(b["constructeur"]))
+    if not b.get("constructeur"):      # monotype sans chantier unique : on retire « , construit par … »
+        intro = intro.rsplit(", ", 1)[0]
+    s = "<p>" + intro
     if b.get("architecte"):
         s += T(lg, "p_dessin", a=architecte(b, lg))
     s += "."
@@ -604,8 +613,8 @@ def ecart(x, lg: str = "fr") -> str:
 
 
 def sommaire(pub: list[dict]) -> str:
-    classes = sorted((x for x in pub if x.get("origine") == "classe"), key=lambda x: (x["taille_m"], x["nom"]))
-    autres = [x for x in pub if x.get("origine") != "classe"]
+    classes = sorted((x for x in pub if est_classe(x)), key=lambda x: (x["taille_m"], x["nom"]))
+    autres = [x for x in pub if not est_classe(x)]
     chantiers = sorted({x["constructeur"] for x in autres}, key=lambda c: (c.casefold(), c))
     ancre = {c: f"c{i}" for i, c in enumerate(chantiers)}
     gros = [c for c in chantiers if sum(x["constructeur"] == c for x in autres) >= 10]
