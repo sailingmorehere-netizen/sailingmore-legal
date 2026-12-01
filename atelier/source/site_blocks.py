@@ -1761,8 +1761,10 @@ def detail_packs(fr: dict | None = None) -> str:
 
 
 # Nicolas, 21/11/2026 : l'engagement six mois disparaît, et l'année passe de 8 900 à 6 000 €.
+# Nicolas, 01/12/2026 : l'année passe à 5 100 € — sous les quatre trimestres (4 × 1 290 = 5 160 €),
+# parce qu'une année ne peut pas coûter plus que le même volume acheté quatre fois.
 HORS_GRILLE = (
-    ("h2_nom", "h2_ce", "5 400 €", "Douze mois",
+    ("h2_nom", "h2_ce", "5 100 €", "Douze mois",
      "l'année entière, les publications réparties"),
     ("h3_nom", "h3_ce", "sur devis", "Sur mesure",
      "un budget plus gros, ou un événement : on écrit la formule ensemble"),
