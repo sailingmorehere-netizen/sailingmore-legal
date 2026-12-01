@@ -250,7 +250,66 @@ svg.sc{display:block;width:100%;height:auto;background:#071c31;border:1px solid 
   }catch(e){}
 })();
 </script><!--langue-fin--><style>.chap h1{font-size:1.3rem;margin:0 0 .6rem;text-transform:none;letter-spacing:0;font-weight:700}.cours-nav{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1rem 0}.cours-nav a{color:var(--ivoire,#eef3f7);text-decoration:underline;text-decoration-color:#27425b;text-underline-offset:3px}</style>  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
-<meta property="og:image:alt" content="La barca e il suo vocabolario — Corso teorico di vela"><style id="equilibre">
+<meta property="og:image:alt" content="La barca e il suo vocabolario — Corso teorico di vela"><style id="peau-cours">
+body{--bleu:#1c46ff;--rouge:#1c46ff;--panneau:#fff;--ivoire:#0b1220;--gris:#475067;background:#f5f7fc;color:#0b1220}
+body .mer-fond{display:none}
+body .page{padding-top:1.4rem}
+body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em}
+body .page h2,body .page h3{color:#0b1220}
+body .page .intro,body .page .note,body .page .rev-intro,body .page summary,body .page a.haut-lien{color:#475067}
+body .page a{color:#1c46ff}
+body .page .note a,body .page .chap a:not(.regle):not(.haut-lien),body .page .sommaire a{color:#1c46ff;text-decoration-color:#9fb0ff}
+body .page .chap,body .page .sommaire,body .page .schemas-bateaux{background:#fff;border:1px solid #dde2ee;border-radius:8px}
+body .page .sommaire summary{color:#0b1220}
+body .page a.regle,body .page span.regle{color:#0b1220;border-color:#8a93ab}
+body .page a.regle:hover{border-color:#1c46ff}
+body .page .exo{border-top-color:#c3cada}
+body .page .encart-stage{background:#e8edff;border-left-color:#1c46ff;border-radius:0 8px 8px 0}
+body .page a.cta-stage{background:#1c46ff;border-color:#1c46ff;color:#fff;text-decoration:none;min-height:44px;line-height:32px}
+body .page .cours-nav a{color:#1c46ff;text-decoration-color:#9fb0ff;padding:.5rem 0}
+
+/* Progression, sommaire : une étape par famille, dans l'ordre de lecture. */
+body .page .entree{counter-reset:etape}
+body .page .entree .famille{counter-increment:etape;position:relative;margin:0;padding:0 0 1.8rem 3rem}
+body .page .entree .famille::before{content:counter(etape);position:absolute;left:0;top:0;width:2rem;height:2rem;
+  border-radius:50%;background:#1c46ff;color:#fff;font-weight:800;font-size:.95rem;line-height:2rem;text-align:center}
+body .page .entree .famille:not(:last-child)::after{content:"";position:absolute;left:calc(1rem - 1px);top:2.3rem;bottom:.3rem;width:2px;background:#9fb0ff}
+body .page .entree .famille h3{font-size:1.1rem;font-weight:800;letter-spacing:0;text-transform:none;line-height:2rem}
+body .page .entree .sous-fam{color:#475067}
+body .page a.case{background:#fff;border:1px solid #dde2ee;border-radius:8px;color:#0b1220}
+body .page a.case:hover,body .page a.case:focus-visible{background:#f0f3ff;border-color:#1c46ff}
+body .page a.case:focus-visible{outline:2px solid #1c46ff}
+body .page a.case svg{color:#1c46ff}
+body .page a.case b{color:#0b1220}
+body .page a.case span.l{color:#475067}
+body .page a.case .v{color:#1c46ff}
+
+/* Progression, leçon : le numéro du chapitre en grand (le total et la jauge sont posés par page). */
+body .page .chap .no{color:#1c46ff;font-weight:800;font-variant-numeric:tabular-nums}
+body .page .chap h1 .no{display:block;font-size:1rem;margin-bottom:.2rem}
+
+/* Les schémas, le simulateur et le bloc des stages proches sont dessinés pour un fond marine : ils le gardent. */
+body .page svg.sc{--gris:#9db2c6;--ivoire:#eef3f7;--rouge:#e23a3e}
+body .page .schema figcaption{color:#26304a}
+body .page .schema .n{background:#1c46ff;color:#fff}
+body .page .exo-sim{--gris:#9db2c6;--ivoire:#eef3f7;--rouge:#e23a3e;background:#0a1a2b;color:#eef3f7;border-color:#0a1a2b;border-radius:8px}
+body .page .exo-sim h2,body .page .exo-sim h3{color:#eef3f7}
+body .page .exo-sim summary{color:#9db2c6}
+body .page .exo-sim a{color:#eef3f7}
+body .page .schemas-bateaux summary{border-top-color:#dde2ee;color:#0b1220}
+body .page .schemas-bateaux figcaption a{color:#1c46ff}
+body #stages-proches:not([hidden]){background:#0b1220;color:#eef3f7}
+body .copyright-site{color:#475067!important}
+@media (max-width:600px){
+  body .page .entree .famille{padding-left:2.5rem}
+  body .page .entree .famille::before{width:1.8rem;height:1.8rem;line-height:1.8rem}
+  body .page .entree .famille:not(:last-child)::after{left:calc(.9rem - 1px);top:2.1rem}
+}
+body .page .chap{position:relative;overflow:hidden;padding-top:1.5rem}
+body .page .chap::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1c46ff 4%,#dde2ee 4%)}
+body .page .chap h1 .no::after{content:" / 24";color:#475067;font-weight:400}
+</style>
+<style id="equilibre">
 /* Rééquilibrage design — 20/11/2026. Posé en dernier dans chaque page : il l'emporte sur les styles d'origine. */
 
 /* 1. Une police de marque, la même sur tous les appareils (Inter, licence SIL OFL, hébergée sur le site) */
@@ -531,6 +590,7 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 
 </div>
 </div>
+
 
 
 

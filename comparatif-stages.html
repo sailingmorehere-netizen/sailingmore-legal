@@ -130,6 +130,53 @@ td.stage strong{font-weight:600}
 td a{color:var(--accent);text-decoration:none}
 .pied{margin-top:2rem;color:var(--doux);font-size:.82rem;border-top:1px solid var(--trait);padding-top:1rem}
 .aucune{color:var(--doux);padding:1.5rem 0}
+
+/* ── Peau D5, parti V2 « la une et le plus proche » (tâche 18, 01/12/2026). Mêmes couleurs que les régates
+   et les cours. Sert stages.html, les fiches d'école et le comparatif. Revenir en arrière : retirer CSS_D5. ── */
+body{--fond:#f5f7fc;--carte:#fff;--trait:#dde2ee;--encre:#0b1220;--doux:#475067;--accent:#1c46ff;
+  --bleu:#1c46ff;--rouge:#1c46ff;--panneau:#fff;--ivoire:#0b1220;--gris:#475067;background:#f5f7fc;color:#0b1220}
+body .mer-fond{display:none}
+body .page{padding-top:1.4rem}
+body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em}
+body .page h2,body .page h3{color:#0b1220}
+body select,body input{background-color:#fff;color:#0b1220;border-color:#8a93ab}
+body .filtre-b{color:#0b1220;border-color:#8a93ab}
+body .filtres,body .grp,body .offre,body .ref{border-radius:8px}
+body .grp-l .offre{border-color:#dde2ee}
+body .offre .prix{font-weight:800}
+body .offre .ph{background:#e8edff}
+body .offre .ecole a,body .tab-ecole a{border-bottom-color:#9fb0ff}
+body .cmp-o{background:#1c46ff;color:#fff}
+body .cmp-o .cmp-n{background:#fff;color:#1c46ff}
+body .cmp-b[aria-pressed="true"]{background:#1c46ff;color:#fff}
+body .carte-info{color:#475067}
+body .carte-info b{color:#0b1220}
+body .page .carte-info a,body .page .pied a:hover,body .page td a{color:#1c46ff}
+body .copyright-site{color:#475067!important}
+
+/* La une : une offre en grand, puis les suivantes dans l'ordre (distance, ou date sans position). */
+body .une{margin:0 0 1.4rem}
+body .une[hidden]{display:none}
+body .page .une>h2{font-size:1.15rem;font-weight:800;text-transform:none;letter-spacing:0;margin:0;
+  padding-bottom:.35rem;border-bottom:3px solid #1c46ff}
+body .une-note{margin:.35rem 0 0;font-size:.8rem;color:#475067}
+body .une-g{display:grid;grid-template-columns:1.15fr 1fr;gap:.8rem;margin-top:.7rem;align-items:stretch}
+body .page a.une-a{display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;background:#1c46ff;color:#fff;
+  border-radius:8px;padding:1.2rem;text-decoration:none}
+body .une-a .une-d{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+body .une-a .une-t{font-size:1.2rem;font-weight:700;line-height:1.25}
+body .une-a .une-i{font-size:.9rem}
+body .une-l{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #dde2ee;border-radius:8px}
+body .une-l li+li{border-top:1px solid #dde2ee}
+body .page .une-l a{display:grid;grid-template-columns:5.5rem 1fr;gap:.7rem;padding:.65rem .8rem;color:#0b1220;text-decoration:none;min-height:44px}
+body .page .une-l a:hover{background:#f0f3ff}
+body .page a.une-a:focus-visible,body .page .une-l a:focus-visible{outline:3px solid #0b1220;outline-offset:2px}
+body .une-l .une-d{color:#1c46ff;font-weight:800;font-variant-numeric:tabular-nums}
+body .une-l .une-t{display:block;font-weight:700;font-size:.92rem;line-height:1.3}
+body .une-l .une-i{display:block;color:#475067;font-size:.82rem}
+@media (max-width:700px){
+  body .une-g{grid-template-columns:1fr}
+}
 </style>  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
 <style id="equilibre">
 /* Rééquilibrage design — 20/11/2026. Posé en dernier dans chaque page : il l'emporte sur les styles d'origine. */
