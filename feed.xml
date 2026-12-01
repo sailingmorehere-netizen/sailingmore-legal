@@ -5,38 +5,38 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Tue, 01 Dec 2026 09:17:02 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 09:30:40 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
   <generator>sailingmore.fr/feed_rss.py</generator>
   <item>
+    <title>Stages de voile en Europe, prix publiés | Sailing More</title>
+    <link>https://sailingmore.fr/stages.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/stages.html</guid>
+    <pubDate>Tue, 01 Dec 2026 09:30:40 +0000</pubDate>
+    <description>Comparez 903 stages de voile de 170 écoles dans 31 pays : croisière, dériveur, RYA ou FFVoile. Prix, dates et niveau affichés, lien direct vers l&#x27;école.</description>
+  </item>
+  <item>
     <title>Lexique de la voile : 505 mots définis | Sailing More</title>
     <link>https://sailingmore.fr/lexique.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
-    <pubDate>Tue, 01 Dec 2026 09:17:01 +0000</pubDate>
+    <pubDate>Tue, 01 Dec 2026 09:30:39 +0000</pubDate>
     <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
   </item>
   <item>
     <title>Stages, régates et cours de voile en Europe | Sailing More</title>
     <link>https://sailingmore.fr/</link>
     <guid isPermaLink="true">https://sailingmore.fr/</guid>
-    <pubDate>Tue, 01 Dec 2026 09:17:01 +0000</pubDate>
-    <description>940 stages de voile à prix publiés dans 32 pays, 2 560 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
+    <pubDate>Tue, 01 Dec 2026 09:30:39 +0000</pubDate>
+    <description>978 stages de voile à prix publiés dans 32 pays, 2 560 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
   </item>
   <item>
     <title>Cours théorique de voile gratuit | Sailing More</title>
     <link>https://sailingmore.fr/cours.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Tue, 01 Dec 2026 09:17:01 +0000</pubDate>
+    <pubDate>Tue, 01 Dec 2026 09:30:39 +0000</pubDate>
     <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
-  </item>
-  <item>
-    <title>Stages de voile en Europe, prix publiés | Sailing More</title>
-    <link>https://sailingmore.fr/stages.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/stages.html</guid>
-    <pubDate>Tue, 01 Dec 2026 06:57:48 +0000</pubDate>
-    <description>Comparez 920 stages de voile de 170 écoles dans 31 pays : croisière, dériveur, RYA ou FFVoile. Prix, dates et niveau affichés, lien direct vers l&#x27;école.</description>
   </item>
   <item>
     <title>Le Léman — préparer une sortie</title>
