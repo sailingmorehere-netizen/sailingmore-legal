@@ -3891,7 +3891,7 @@
 },
 "bateaux/index.html": {
 "date": "2026-12-01",
-"empreinte": "441c713a82ee9c33",
+"empreinte": "ec5b923096fd87ce",
 "v": 2
 },
 "bateaux/interclub-dinghy.html": {
@@ -8931,7 +8931,7 @@
 },
 "comparatif-stages.html": {
 "date": "2026-12-01",
-"empreinte": "948fbe1178e92463",
+"empreinte": "39e6c3331b5b6d0b",
 "v": 2
 },
 "confidentialite.html": {
@@ -9524,6 +9524,11 @@
 "empreinte": "268aa3675b062c0f",
 "v": 2
 },
+"ecole-alex-pastor-kite-club.html": {
+"date": "2026-12-01",
+"empreinte": "f730ba214324505b",
+"v": 2
+},
 "ecole-alturavela.html": {
 "date": "2026-11-30",
 "empreinte": "9a0dd914bf24eaf6",
@@ -9594,6 +9599,21 @@
 "empreinte": "a9eb3149607fbc7a",
 "v": 2
 },
+"ecole-campione-univela.html": {
+"date": "2026-12-01",
+"empreinte": "c3e18b1dc47a5721",
+"v": 2
+},
+"ecole-carsington-sc.html": {
+"date": "2026-12-01",
+"empreinte": "8946b22154d0d9b4",
+"v": 2
+},
+"ecole-chatel-kite-school.html": {
+"date": "2026-12-01",
+"empreinte": "4fccad83619b612a",
+"v": 2
+},
 "ecole-clauberg.html": {
 "date": "2026-11-30",
 "empreinte": "8762f79da0a2a02a",
@@ -9605,8 +9625,13 @@
 "v": 2
 },
 "ecole-cn-ile-tudy.html": {
-"date": "2026-11-30",
-"empreinte": "a117a7c35673b395",
+"date": "2026-12-01",
+"empreinte": "f28f98208ebf507f",
+"v": 2
+},
+"ecole-cn-pornic.html": {
+"date": "2026-12-01",
+"empreinte": "7760fed4c6d5098f",
 "v": 2
 },
 "ecole-cn-santa-giulia.html": {
@@ -9652,6 +9677,11 @@
 "ecole-dhh.html": {
 "date": "2026-11-30",
 "empreinte": "f04e72e69f42c722",
+"v": 2
+},
+"ecole-dswc-docklands.html": {
+"date": "2026-12-01",
+"empreinte": "1b565ecfacfdd3f2",
 "v": 2
 },
 "ecole-ecole.html": {
@@ -9799,6 +9829,26 @@
 "empreinte": "2091bc317e32a255",
 "v": 2
 },
+"ecole-kitefun-tarifa.html": {
+"date": "2026-12-01",
+"empreinte": "f22e637733297a69",
+"v": 2
+},
+"ecole-kitepulsion-la-franqui.html": {
+"date": "2026-12-01",
+"empreinte": "35d74e6f4280d34b",
+"v": 2
+},
+"ecole-kitesailing-silvaplana.html": {
+"date": "2026-12-01",
+"empreinte": "1b4bfe1501daac60",
+"v": 2
+},
+"ecole-kitespirit.html": {
+"date": "2026-12-01",
+"empreinte": "68a715120f6c7fb3",
+"v": 2
+},
 "ecole-kns.html": {
 "date": "2026-11-30",
 "empreinte": "0fd8da0be67614ed",
@@ -9849,6 +9899,11 @@
 "empreinte": "305c1f2f599970c6",
 "v": 2
 },
+"ecole-mf-kite-hyeres.html": {
+"date": "2026-12-01",
+"empreinte": "c8683387e9d097c7",
+"v": 2
+},
 "ecole-naantalin-pursiseura-nps.html": {
 "date": "2026-11-30",
 "empreinte": "b19be5fe7aac31a5",
@@ -9874,9 +9929,19 @@
 "empreinte": "080f551e196f7b35",
 "v": 2
 },
+"ecole-northern-kites.html": {
+"date": "2026-12-01",
+"empreinte": "e93ed6ba373575de",
+"v": 2
+},
 "ecole-nys-skola-jachtingu.html": {
 "date": "2026-11-30",
 "empreinte": "54bdcd63642071c9",
+"v": 2
+},
+"ecole-ocean-players.html": {
+"date": "2026-12-01",
+"empreinte": "3b78ca4b80cde952",
 "v": 2
 },
 "ecole-okz-olsztyn.html": {
@@ -9927,6 +9992,11 @@
 "ecole-pro-yacht.html": {
 "date": "2026-11-30",
 "empreinte": "c16866d630feb65e",
+"v": 2
+},
+"ecole-proboarder-reschen.html": {
+"date": "2026-12-01",
+"empreinte": "dc141e461986cc2d",
 "v": 2
 },
 "ecole-puntovelablu.html": {
@@ -10109,6 +10179,11 @@
 "empreinte": "78d86390f5d59a70",
 "v": 2
 },
+"ecole-sup-staffelsee.html": {
+"date": "2026-12-01",
+"empreinte": "213a1057f6ca1647",
+"v": 2
+},
 "ecole-tampereen-pursiseura-taps.html": {
 "date": "2026-11-30",
 "empreinte": "7d090152800ca78c",
@@ -10132,6 +10207,11 @@
 "ecole-ueberlingen.html": {
 "date": "2026-12-01",
 "empreinte": "131ef9986cec116b",
+"v": 2
+},
+"ecole-uerdinger-sv-08.html": {
+"date": "2026-12-01",
+"empreinte": "3000e382cc2e6ba4",
 "v": 2
 },
 "ecole-uksa.html": {
@@ -10194,6 +10274,11 @@
 "empreinte": "850b7b17b7ed4410",
 "v": 2
 },
+"ecole-voile-fromentine.html": {
+"date": "2026-12-01",
+"empreinte": "388447d94488243d",
+"v": 2
+},
 "ecole-voile-impulsion.html": {
 "date": "2026-11-30",
 "empreinte": "fb156bae612aeca1",
@@ -10202,6 +10287,11 @@
 "ecole-weber.html": {
 "date": "2026-12-01",
 "empreinte": "587dc4385236656f",
+"v": 2
+},
+"ecole-wind-oleron-club.html": {
+"date": "2026-12-01",
+"empreinte": "f538087df1417466",
 "v": 2
 },
 "ecole-wind-pirates-alcudia.html": {
@@ -10217,6 +10307,11 @@
 "ecole-windzone.html": {
 "date": "2026-11-30",
 "empreinte": "31c95535f65de278",
+"v": 2
+},
+"ecole-wsc-steinhuder-meer.html": {
+"date": "2026-12-01",
+"empreinte": "de09703721aa3e77",
 "v": 2
 },
 "ecole-xss.html": {
@@ -10266,7 +10361,7 @@
 },
 "index.html": {
 "date": "2026-12-01",
-"empreinte": "1d5660e2dfccd92b",
+"empreinte": "176fc782d957bf56",
 "v": 2
 },
 "jeux.html": {
@@ -15801,7 +15896,7 @@
 },
 "stages.html": {
 "date": "2026-12-01",
-"empreinte": "009ac2e57ce126b4",
+"empreinte": "c6166198f756d5ca",
 "v": 2
 },
 "stories/2026-11-19.html": {
