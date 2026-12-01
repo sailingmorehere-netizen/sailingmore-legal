@@ -65,15 +65,29 @@ def lien(url: str, page: str = "") -> str:
     return f"go.php?id={identifiant(url)}{suffixe}"
 
 
+# La page des stages lit la base ET ces ajouts (`stages_page.charger`) : la liste blanche doit lire
+# les mêmes fichiers, sinon leurs liens `go.php` répondent 404 (constaté en ligne le 01/12/2026).
+FICHIERS_STAGES = ("stages.json", "stages-ajout-2026-11-25.json",
+                   "stages-ajout-disciplines-2026-11-29.json")
+
+
+def offres_de_stages() -> list[dict]:
+    """Toutes les offres de la base et de ses ajouts."""
+    offres: list[dict] = []
+    for nom in FICHIERS_STAGES:
+        f = DONNEES / nom
+        if f.exists():
+            offres += json.loads(f.read_text(encoding="utf8")).get("offres", [])
+    return offres
+
+
 def carte() -> dict:
     """Toutes les adresses sortantes connues : offres de stages, puis fiches d'écoles."""
     sortie: dict[str, str] = {}
-    stages = DONNEES / "stages.json"
-    if stages.exists():
-        for o in json.loads(stages.read_text(encoding="utf8")).get("offres", []):
-            u = (o.get("lien") or "").strip()
-            if u.startswith("http"):
-                sortie[identifiant(u)] = u
+    for o in offres_de_stages():
+        u = (o.get("lien") or "").strip()
+        if u.startswith("http"):
+            sortie[identifiant(u)] = u
     ecoles = DONNEES / "ecoles.json"
     if ecoles.exists():
         for e in json.loads(ecoles.read_text(encoding="utf8")):
@@ -135,9 +149,7 @@ def lire(par_ecole: bool = True) -> dict:
             pass
 
     ecole_par_id: dict[str, str] = {}
-    stages = DONNEES / "stages.json"
-    if stages.exists():
-        for o in json.loads(stages.read_text(encoding="utf8")).get("offres", []):
+    for o in offres_de_stages():
             u = (o.get("lien") or "").strip()
             if u.startswith("http"):
                 ecole_par_id[identifiant(u)] = o.get("ecole") or o.get("ecole_slug") or "?"
