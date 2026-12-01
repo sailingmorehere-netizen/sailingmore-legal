@@ -46,36 +46,42 @@ UI = {
            "retour": "← Sailing More", "placeholder": "A word, a part of the boat, a definition…",
            "aria": "Search the glossary", "tous": "All", "theme": "Theme",
            "un": "term", "n": "terms", "aucun": "No term matches this search.",
+           "desole": "Sorry for the French: the Breton for this word is still missing.",
            "cours": "The lesson", "stage": "Book a course", "trad": "Translation", "mot2": "Second word", "detail": "The word in detail"},
     "it": {"titre": "Lessico della vela",
            "chapo": "Le parole della vela, ciascuna spiegata in una frase e tradotta in sei lingue.",
            "retour": "← Sailing More", "placeholder": "Una parola, un pezzo della barca, una definizione…",
            "aria": "Cerca nel lessico", "tous": "Tutti", "theme": "Tema",
            "un": "termine", "n": "termini", "aucun": "Nessun termine corrisponde a questa ricerca.",
+           "desole": "Scusate il francese: il bretone di questa parola manca ancora.",
            "cours": "La lezione", "stage": "Prenota un corso", "trad": "Traduzione", "mot2": "Seconda parola", "detail": "La parola in dettaglio"},
     "es": {"titre": "Léxico de vela",
            "chapo": "Las palabras de la vela, cada una explicada en una frase y traducida a seis idiomas.",
            "retour": "← Sailing More", "placeholder": "Una palabra, una pieza del barco, una definición…",
            "aria": "Buscar en el léxico", "tous": "Todos", "theme": "Tema",
            "un": "término", "n": "términos", "aucun": "Ningún término coincide con esta búsqueda.",
+           "desole": "Perdón por el francés: todavía falta el bretón de esta palabra.",
            "cours": "La lección", "stage": "Reservar un curso", "trad": "Traducción", "mot2": "Segunda palabra", "detail": "La palabra en detalle"},
     "pt": {"titre": "Léxico de vela",
            "chapo": "As palavras da vela, cada uma explicada numa frase e traduzida para seis línguas.",
            "retour": "← Sailing More", "placeholder": "Uma palavra, uma peça do barco, uma definição…",
            "aria": "Pesquisar no léxico", "tous": "Todos", "theme": "Tema",
            "un": "termo", "n": "termos", "aucun": "Nenhum termo corresponde a esta pesquisa.",
+           "desole": "Desculpe o francês: o bretão desta palavra ainda está em falta.",
            "cours": "A lição", "stage": "Reservar um curso", "trad": "Tradução", "mot2": "Segunda palavra", "detail": "A palavra em detalhe"},
     "pl": {"titre": "Słownik żeglarski",
            "chapo": "Słowa żeglarstwa, każde wyjaśnione jednym zdaniem i przetłumaczone na sześć języków.",
            "retour": "← Sailing More", "placeholder": "Słowo, część łodzi, definicja…",
            "aria": "Szukaj w słowniku", "tous": "Wszystkie", "theme": "Temat",
            "un": "hasło", "n": "haseł", "aucun": "Żadne hasło nie pasuje do tego wyszukiwania.",
+           "desole": "Przepraszamy za francuski: bretońskiej wersji tego słowa jeszcze brakuje.",
            "cours": "Lekcja", "stage": "Zarezerwuj kurs", "trad": "Tłumaczenie", "mot2": "Drugie słowo", "detail": "Słowo w szczegółach"},
     "de": {"titre": "Segel-Lexikon",
            "chapo": "Die Wörter des Segelns, jedes in einem Satz erklärt und in sechs Sprachen übersetzt.",
            "retour": "← Sailing More", "placeholder": "Ein Wort, ein Bootsteil, eine Definition…",
            "aria": "Im Lexikon suchen", "tous": "Alle", "theme": "Thema",
            "un": "Begriff", "n": "Begriffe", "aucun": "Kein Begriff passt zu dieser Suche.",
+           "desole": "Entschuldigung für das Französische: Das bretonische Wort für diesen Begriff fehlt noch.",
            "cours": "Die Lektion", "stage": "Kurs buchen", "trad": "Übersetzung", "mot2": "Zweites Wort", "detail": "Das Wort im Detail"},
 }
 
@@ -271,7 +277,7 @@ JS = r"""
     if (lang !== 'bzh') {
       autres += x.mot.bzh
         ? '<span lang="br">br <b>' + esc(x.mot.bzh) + '</b></span>'
-        : '<span lang="br" class="manque" title="' + esc(UI.fr.desole) + '">br <i>' + esc(x.mot.fr)
+        : '<span lang="br" class="manque" title="' + esc(u.desole) + '">br <i>' + esc(x.mot.fr)
           + '</i> <sup aria-hidden="true">☺</sup></span>';
     }
     var liens = '<p class="vers"><a href="lexique/' + encodeURIComponent(x.cle) + '.html">'
