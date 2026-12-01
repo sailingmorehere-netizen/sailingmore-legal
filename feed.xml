@@ -5,11 +5,25 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Tue, 01 Dec 2026 14:57:38 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 17:20:46 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
   <generator>sailingmore.fr/feed_rss.py</generator>
+  <item>
+    <title>Lexique de la voile : 505 mots définis | Sailing More</title>
+    <link>https://sailingmore.fr/lexique.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
+    <pubDate>Tue, 01 Dec 2026 17:20:45 +0000</pubDate>
+    <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
+  </item>
+  <item>
+    <title>Cours théorique de voile gratuit | Sailing More</title>
+    <link>https://sailingmore.fr/cours.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
+    <pubDate>Tue, 01 Dec 2026 17:20:44 +0000</pubDate>
+    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
+  </item>
   <item>
     <title>Stages de voile en Europe, prix publiés | Sailing More</title>
     <link>https://sailingmore.fr/stages.html</link>
@@ -46,13 +60,6 @@
     <description>22139 ports, marinas et mouillages (OpenStreetMap et EMODnet) : cherchez par nom ou par pays, voyez la carte et calculez la distance entre deux ports.</description>
   </item>
   <item>
-    <title>Lexique de la voile : 505 mots définis | Sailing More</title>
-    <link>https://sailingmore.fr/lexique.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
-    <pubDate>Tue, 01 Dec 2026 14:57:32 +0000</pubDate>
-    <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
-  </item>
-  <item>
     <title>Sailing More</title>
     <link>https://sailingmore.fr/jeux.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/jeux.html</guid>
@@ -64,13 +71,6 @@
     <guid isPermaLink="true">https://sailingmore.fr/</guid>
     <pubDate>Tue, 01 Dec 2026 14:57:32 +0000</pubDate>
     <description>940 stages de voile à prix publiés dans 32 pays, 2 560 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
-  </item>
-  <item>
-    <title>Cours théorique de voile gratuit | Sailing More</title>
-    <link>https://sailingmore.fr/cours.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Tue, 01 Dec 2026 14:57:32 +0000</pubDate>
-    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
   </item>
   <item>
     <title>Chants de marins : paroles et histoire | Sailing More</title>
