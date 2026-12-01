@@ -31,7 +31,11 @@ import os
 from datetime import date, timedelta
 from pathlib import Path
 
-ICI = Path(os.environ.get("SAILINGMORE_RACINE", "/opt/data"))
+# Sans SAILINGMORE_RACINE : la racine qui contient ce script, si la base y est (copie de travail comme
+# /opt/data) ; sinon /opt/data. Évite qu'un lancement depuis la copie écrive hors d'elle (01/12/2026).
+_VOISINE = Path(__file__).resolve().parent.parent
+_DEFAUT = _VOISINE if (_VOISINE / "projets/sailingmore/stages.json").exists() else Path("/opt/data")
+ICI = Path(os.environ.get("SAILINGMORE_RACINE", str(_DEFAUT)))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import clics_sortants  # noqa: E402  (comptage des clics sortants, sans cookie)
 import carte_epreuves  # noqa: E402
