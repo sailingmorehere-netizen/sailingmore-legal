@@ -6,7 +6,8 @@
   "GBP": 1.194,
   "CHF": 1.084,
   "HUF": 373.44,
-  "RON": 5.343
+  "RON": 5.343,
+  "USD": 0.918
  },
  "offres": [
   {
@@ -1046,7 +1047,9 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1251,7 +1254,9 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Seven Seas School of Yachting",
@@ -1545,7 +1550,9 @@
    "image_src": "stage",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Aquavitesse",
@@ -1604,7 +1611,9 @@
    "image_src": "stage",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Aquavitesse",
@@ -1749,7 +1758,9 @@
    "image_src": "stage",
    "lat": 50.608,
    "lon": -2.454,
-   "precision": "ville"
+   "precision": "ville",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "BH Marine",
@@ -1942,7 +1953,7 @@
    "fin": null,
    "prix": 895.0,
    "devise": "GBP",
-   "prix_eur": 895,
+   "prix_eur": 1069,
    "prix_publie": true,
    "duree_jours": 15,
    "type": "apprentissage",
@@ -1972,7 +1983,7 @@
    "fin": "2027-04-09",
    "prix": 13500.0,
    "devise": "GBP",
-   "prix_eur": 13500,
+   "prix_eur": 16119,
    "prix_publie": true,
    "duree_jours": 96,
    "type": "apprentissage",
@@ -2001,7 +2012,7 @@
    "fin": "2026-12-04",
    "prix": 799.0,
    "devise": "GBP",
-   "prix_eur": 799,
+   "prix_eur": 954,
    "prix_publie": true,
    "duree_jours": 5,
    "type": "apprentissage",
@@ -2030,7 +2041,7 @@
    "fin": "2027-01-08",
    "prix": 799.0,
    "devise": "GBP",
-   "prix_eur": 799,
+   "prix_eur": 954,
    "prix_publie": true,
    "duree_jours": 5,
    "type": "apprentissage",
@@ -2059,7 +2070,7 @@
    "fin": null,
    "prix": 450.0,
    "devise": "GBP",
-   "prix_eur": 450,
+   "prix_eur": 537,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
@@ -2088,7 +2099,7 @@
    "fin": "2026-12-18",
    "prix": 799.0,
    "devise": "GBP",
-   "prix_eur": 799,
+   "prix_eur": 954,
    "prix_publie": true,
    "duree_jours": 5,
    "type": "apprentissage",
@@ -2117,7 +2128,7 @@
    "fin": "2026-12-11",
    "prix": 799.0,
    "devise": "GBP",
-   "prix_eur": 799,
+   "prix_eur": 954,
    "prix_publie": true,
    "duree_jours": 5,
    "type": "apprentissage",
@@ -2146,7 +2157,7 @@
    "fin": "2026-12-06",
    "prix": 430.0,
    "devise": "GBP",
-   "prix_eur": 430,
+   "prix_eur": 513,
    "prix_publie": true,
    "duree_jours": 2,
    "type": "apprentissage",
@@ -2166,7 +2177,7 @@
    "langue": "es",
    "langue_src": "ecole",
    "titre": "Habilitación Vela",
-   "lieu": "",
+   "lieu": "Valence",
    "region": "Espagne",
    "pays": "ESP",
    "pays_nom": "Espagne",
@@ -2183,9 +2194,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/0d1591fc1800b494.jpg",
    "image_src": "stage",
-   "lat": 40.0,
-   "lon": -3.7,
-   "precision": "pays"
+   "lat": 39.47,
+   "lon": -0.376,
+   "precision": "ville"
   },
   {
    "ecole": "Blue Spirit",
@@ -2922,7 +2933,9 @@
    "lon": 5.3,
    "precision": "pays",
    "image": "og-image.jpg",
-   "image_src": "site"
+   "image_src": "site",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "De Bird",
@@ -3516,7 +3529,9 @@
    "lat": 46.6,
    "lon": 2.2,
    "precision": "pays",
-   "duree_src": "page"
+   "duree_src": "page",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : tous les stages de l’école (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "École de croisière Slowlife",
@@ -3663,7 +3678,9 @@
    "lon": -2.5,
    "precision": "pays",
    "image": "stages-img/a4d2792ed2c22c90.jpg",
-   "image_src": "ecole"
+   "image_src": "ecole",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Neilson",
@@ -3761,7 +3778,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Stay and sail holidays",
-   "lieu": "",
+   "lieu": "Paleros",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -3776,9 +3793,9 @@
    "type": "apprentissage",
    "lien": "https://www.neilson.co.uk/beach/stay-and-sail",
    "verifie": "2026-11-22",
-   "lat": 39.0,
-   "lon": 22.0,
-   "precision": "pays",
+   "lat": 38.783,
+   "lon": 20.883,
+   "precision": "ville",
    "image": "stages-img/a4d2792ed2c22c90.jpg",
    "image_src": "ecole"
   },
@@ -3821,7 +3838,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "ICC assessment",
-   "lieu": "",
+   "lieu": "Paleros",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -3836,9 +3853,9 @@
    "type": "apprentissage",
    "lien": "https://www.neilson.co.uk/sailing/courses/icc-assessment",
    "verifie": "2026-11-22",
-   "lat": 39.0,
-   "lon": 22.0,
-   "precision": "pays",
+   "lat": 38.783,
+   "lon": 20.883,
+   "precision": "ville",
    "duree_src": "page",
    "image": "stages-img/a4d2792ed2c22c90.jpg",
    "image_src": "ecole"
@@ -3851,10 +3868,10 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "RYA Competent Crew",
-   "lieu": "",
-   "region": "Royaume-Uni",
-   "pays": "GBR",
-   "pays_nom": "Royaume-Uni",
+   "lieu": "Paleros",
+   "region": "Grèce",
+   "pays": "GRC",
+   "pays_nom": "Grèce",
    "niveau": "debutant",
    "debut": null,
    "fin": null,
@@ -3866,9 +3883,9 @@
    "type": "apprentissage",
    "lien": "https://www.neilson.co.uk/sailing/courses/competent-crew",
    "verifie": "2026-11-22",
-   "lat": 54.0,
-   "lon": -2.5,
-   "precision": "pays",
+   "lat": 38.783,
+   "lon": 20.883,
+   "precision": "ville",
    "duree_src": "page",
    "image": "stages-img/a4d2792ed2c22c90.jpg",
    "image_src": "ecole"
@@ -3881,10 +3898,10 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "RYA Day Skipper",
-   "lieu": "",
-   "region": "Royaume-Uni",
-   "pays": "GBR",
-   "pays_nom": "Royaume-Uni",
+   "lieu": "Paleros",
+   "region": "Grèce",
+   "pays": "GRC",
+   "pays_nom": "Grèce",
    "niveau": "intermediaire",
    "debut": null,
    "fin": null,
@@ -3896,9 +3913,9 @@
    "type": "apprentissage",
    "lien": "https://www.neilson.co.uk/sailing/courses/day-skipper-course",
    "verifie": "2026-11-22",
-   "lat": 54.0,
-   "lon": -2.5,
-   "precision": "pays",
+   "lat": 38.783,
+   "lon": 20.883,
+   "precision": "ville",
    "duree_src": "page",
    "image": "stages-img/a4d2792ed2c22c90.jpg",
    "image_src": "ecole"
@@ -4294,10 +4311,10 @@
    "langue": "it",
    "langue_src": "ecole",
    "titre": "APNEA A VELA, LUGLIO",
-   "lieu": "",
-   "region": "Croatie",
-   "pays": "HRV",
-   "pays_nom": "Croatie",
+   "lieu": "Lido degli Estensi",
+   "region": "Italie",
+   "pays": "ITA",
+   "pays_nom": "Italie",
    "niveau": null,
    "debut": "2027-07-03",
    "fin": "2027-07-10",
@@ -4311,9 +4328,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/9ced9dd4c19c6ff5.jpg",
    "image_src": "stage",
-   "lat": 45.1,
-   "lon": 15.2,
-   "precision": "pays"
+   "lat": 44.669,
+   "lon": 12.243,
+   "precision": "ville"
   },
   {
    "ecole": "PlymSail",
@@ -4404,7 +4421,9 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "PlymSail",
@@ -4848,7 +4867,9 @@
    "image_src": "stage",
    "lat": 40.0,
    "lon": -3.7,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page d’information ou calendrier (inspection du 01/12/2026)"
   },
   {
    "ecole": "Real Club de Mar",
@@ -4936,7 +4957,9 @@
    "verifie": "2026-11-22",
    "lat": 51.2,
    "lon": 10.4,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Segelschule Insel Reichenau",
@@ -4963,7 +4986,9 @@
    "verifie": "2026-11-22",
    "lat": 47.65,
    "lon": 9.38,
-   "precision": "ville"
+   "precision": "ville",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Segelschule Insel Reichenau",
@@ -5887,7 +5912,9 @@
    "image_src": "ecole",
    "lat": 40.0,
    "lon": -3.7,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Sailway",
@@ -6033,7 +6060,9 @@
    "image_src": "stage",
    "lat": 40.0,
    "lon": -3.7,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page d’information ou calendrier (inspection du 01/12/2026)"
   },
   {
    "ecole": "Sailway",
@@ -6212,7 +6241,9 @@
    "image_src": "stage",
    "lat": 47.817,
    "lon": 8.18,
-   "precision": "ville"
+   "precision": "ville",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "La Scuola della Vela",
@@ -6484,7 +6515,9 @@
    "image_src": "stage",
    "lat": 39.0,
    "lon": 22.0,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Seafarer Sailing",
@@ -6605,7 +6638,9 @@
    "image_src": "stage",
    "lat": 42.8,
    "lon": 12.5,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "article de conseil : flottilles de plusieurs destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Seafarer Sailing",
@@ -6726,7 +6761,9 @@
    "image_src": "stage",
    "lat": 42.8,
    "lon": 12.5,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Soleil Scuola Nautica",
@@ -8499,7 +8536,9 @@
    "image_src": "stage",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page d’information ou calendrier (inspection du 01/12/2026)"
   },
   {
    "ecole": "Tip Top Sailing",
@@ -8793,7 +8832,9 @@
    "image_src": "stage",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Tip Top Sailing",
@@ -10016,7 +10057,9 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "location de bateau, pas un stage (inspection du 01/12/2026)"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10548,7 +10591,9 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page d’information ou calendrier (inspection du 01/12/2026)"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10577,7 +10622,9 @@
    "image_src": "stage",
    "lat": 45.1,
    "lon": 15.2,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "location de bateau, pas un stage (inspection du 01/12/2026)"
   },
   {
    "ecole": "Ultra Sailing",
@@ -10876,7 +10923,9 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Urban Truant",
@@ -10905,7 +10954,9 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Urban Truant",
@@ -10963,7 +11014,9 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Urban Truant",
@@ -10992,7 +11045,9 @@
    "image_src": "stage",
    "lat": 54.0,
    "lon": -2.5,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "rubrique ou catalogue de cours (inspection du 01/12/2026)"
   },
   {
    "ecole": "Urban Truant",
@@ -11051,7 +11106,9 @@
    "image_src": "stage",
    "lat": 46.6,
    "lon": 2.2,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "présentation du programme éducatif, sans date, prix ni inscription (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Vent du Large",
@@ -11111,7 +11168,9 @@
    "image_src": "stage",
    "lat": 39.8,
    "lon": -98.6,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11140,7 +11199,9 @@
    "image_src": "stage",
    "lat": 39.8,
    "lon": -98.6,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11200,7 +11261,9 @@
    "lat": 39.8,
    "lon": -98.6,
    "precision": "pays",
-   "niveau_src": "page ecole"
+   "niveau_src": "page ecole",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11229,7 +11292,9 @@
    "image_src": "stage",
    "lat": 46.6,
    "lon": 2.2,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11258,7 +11323,9 @@
    "image_src": "stage",
    "lat": 39.8,
    "lon": -98.6,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11287,7 +11354,9 @@
    "image_src": "stage",
    "lat": 39.8,
    "lon": -98.6,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11316,7 +11385,9 @@
    "image_src": "stage",
    "lat": 39.8,
    "lon": -98.6,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11346,7 +11417,9 @@
    "lat": 39.8,
    "lon": -98.6,
    "precision": "pays",
-   "duree_src": "page"
+   "duree_src": "page",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -11872,7 +11945,9 @@
    "image_src": "stage",
    "lat": 52.2,
    "lon": 5.3,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page d’information ou calendrier (inspection du 01/12/2026)"
   },
   {
    "ecole": "Zeilschool Ûp",
@@ -13484,7 +13559,7 @@
    "fin": null,
    "prix": 135.0,
    "devise": "USD",
-   "prix_eur": 135,
+   "prix_eur": 124,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
@@ -15753,7 +15828,7 @@
    "langue": "fr",
    "langue_src": "ecole",
    "titre": "Manœuvres de port & amarrages",
-   "lieu": "",
+   "lieu": "La Rochelle",
    "region": "France",
    "pays": "FRA",
    "pays_nom": "France",
@@ -15770,9 +15845,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/8e3bc5fe853e4b35.jpg",
    "image_src": "stage",
-   "lat": 46.6,
-   "lon": 2.2,
-   "precision": "pays"
+   "lat": 46.16,
+   "lon": -1.152,
+   "precision": "ville"
   },
   {
    "ecole": "Urban Truant",
@@ -17219,7 +17294,7 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Big Boat Sailing Course",
-   "lieu": "",
+   "lieu": "Kiato",
    "region": "Grèce",
    "pays": "GRC",
    "pays_nom": "Grèce",
@@ -17236,9 +17311,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/adce1aa97c1e6af7.jpg",
    "image_src": "stage",
-   "lat": 39.0,
-   "lon": 22.0,
-   "precision": "pays",
+   "lat": 38.009,
+   "lon": 22.751,
+   "precision": "ville",
    "duree_src": "page"
   },
   {
@@ -18073,10 +18148,10 @@
    "langue": "en",
    "langue_src": "ecole",
    "titre": "Arctic Sailing Xperience7-14 August 2027€1,500",
-   "lieu": "",
-   "region": "Espagne",
-   "pays": "ESP",
-   "pays_nom": "Espagne",
+   "lieu": "Tromsø",
+   "region": "Norvège",
+   "pays": "NOR",
+   "pays_nom": "Norvège",
    "niveau": null,
    "debut": "2027-08-07",
    "fin": "2027-08-14",
@@ -18088,9 +18163,9 @@
    "type": "apprentissage",
    "lien": "https://sailingxperience.com/arctic-sailing-xperience",
    "verifie": "2026-11-22",
-   "lat": 40.0,
-   "lon": -3.7,
-   "precision": "pays"
+   "lat": 69.652,
+   "lon": 18.956,
+   "precision": "ville"
   },
   {
    "ecole": "UKSA",
@@ -18893,7 +18968,7 @@
    "fin": null,
    "prix": 3790.0,
    "devise": "USD",
-   "prix_eur": 3790,
+   "prix_eur": 3479,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
@@ -18903,7 +18978,9 @@
    "image_src": "stage",
    "lat": 39.8,
    "lon": -98.6,
-   "precision": "pays"
+   "precision": "pays",
+   "hors_offre": true,
+   "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
   },
   {
    "ecole": "Sailing Virgins",
@@ -18922,7 +18999,7 @@
    "fin": null,
    "prix": 3790.0,
    "devise": "USD",
-   "prix_eur": 3790,
+   "prix_eur": 3479,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
@@ -18951,7 +19028,7 @@
    "fin": null,
    "prix": 3790.0,
    "devise": "USD",
-   "prix_eur": 3790,
+   "prix_eur": 3479,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
@@ -18980,7 +19057,7 @@
    "fin": null,
    "prix": 3790.0,
    "devise": "USD",
-   "prix_eur": 3790,
+   "prix_eur": 3479,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
@@ -19009,7 +19086,7 @@
    "fin": null,
    "prix": 3790.0,
    "devise": "USD",
-   "prix_eur": 3790,
+   "prix_eur": 3479,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
@@ -19029,10 +19106,10 @@
    "langue": "fr",
    "langue_src": "ecole",
    "titre": "Transat retour",
-   "lieu": "",
-   "region": "Portugal",
-   "pays": "PRT",
-   "pays_nom": "Portugal",
+   "lieu": "Le Marin",
+   "region": "Antilles",
+   "pays": "MTQ",
+   "pays_nom": "Martinique",
    "niveau": null,
    "debut": null,
    "fin": null,
@@ -19046,9 +19123,9 @@
    "verifie": "2026-11-22",
    "image": "stages-img/43a1001adbf58fd1.jpg",
    "image_src": "stage",
-   "lat": 39.5,
-   "lon": -8.0,
-   "precision": "pays"
+   "lat": 14.525,
+   "lon": -60.962,
+   "precision": "ville"
   },
   {
    "ecole": "Sailing Virgins",
@@ -19067,7 +19144,7 @@
    "fin": null,
    "prix": 4715.0,
    "devise": "USD",
-   "prix_eur": 4715,
+   "prix_eur": 4328,
    "prix_publie": true,
    "duree_jours": 7,
    "type": "apprentissage",
@@ -19097,7 +19174,7 @@
    "fin": null,
    "prix": 5190.0,
    "devise": "USD",
-   "prix_eur": 5190,
+   "prix_eur": 4764,
    "prix_publie": true,
    "duree_jours": null,
    "type": "apprentissage",
