@@ -3,11 +3,13 @@
 
 Nicolas, 21/11/2026 : « tout ce qu'on fait sur le site doit être lié à nos publications story etc ».
 Le site (`accueil_site.py`) et les feuilles (`feuille_promo.py`) lisent ici les mêmes réseaux, les
-mêmes couleurs, les mêmes prix. Un prix change : il change ici, et nulle part ailleurs.
+mêmes couleurs, les mêmes prix. Un prix change dans `site_blocks.PACKS`, et nulle part ailleurs.
 
-Le module ne dessine rien, n'écrit rien et ne lit aucun fichier à l'import : ce ne sont que des données.
+Le module ne dessine rien et n'écrit rien : ce ne sont que des données.
 """
 from __future__ import annotations
+
+from site_blocks import PACKS
 
 MARQUE = "SAILING MORE"
 HEURE_PUBLICATION = "18:00"
@@ -96,16 +98,11 @@ RESEAUX = [
     },
 ]
 
-# Les quatre formules du site, reprises de site_blocks.PACKS (blocs-parite-2026-11-20.md).
+# Les quatre formules du site : dérivées de `site_blocks.PACKS`, seule source (Nicolas, 01/12/2026).
 FORMULES = [
-    {"cle": "p1", "nom": "Essai une semaine", "prix": 150, "prix_affiche": "150 €",
-     "comprend": "2 publications · 1 concours", "duree": "7 j", "publications": 2, "concours": 1},
-    {"cle": "p2", "nom": "Présence un mois", "prix": 605, "prix_affiche": "605 €",
-     "comprend": "4 publications · 2 concours", "duree": "30 j", "publications": 4, "concours": 2},
-    {"cle": "p3", "nom": "Parité un mois", "prix": 790, "prix_affiche": "790 €",
-     "comprend": "5 publications · 2 concours", "duree": "30 j", "publications": 5, "concours": 2},
-    {"cle": "p4", "nom": "Trimestre", "prix": 1800, "prix_affiche": "1 800 €",
-     "comprend": "12 publications · 6 concours", "duree": "90 j", "publications": 12, "concours": 6},
+    {"cle": cle.split("_")[0], "nom": nom, "prix": int("".join(c for c in prix if c.isdigit())),
+     "prix_affiche": prix, "comprend": comprend, "duree": duree, "publications": publications}
+    for cle, _, prix, nom, comprend, publications, duree in PACKS
 ]
 
 PRIX_MIN = min(f["prix"] for f in FORMULES)
