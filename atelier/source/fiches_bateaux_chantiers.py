@@ -170,8 +170,10 @@ def fiche(url, page):
 
 def main():
     d = json.loads(SOURCE.read_text(encoding="utf-8"))
-    base = [b for b in d["bateaux"] if b.get("origine") != "chantier"]
-    anciens = {b["slug"]: b for b in d["bateaux"] if b.get("origine") == "chantier"}
+    # `releve_par` marque les fiches d'un autre importeur (fiches_bateaux_hr.py) : on ne les reconstruit pas
+    ici = lambda b: b.get("origine") == "chantier" and not b.get("releve_par")
+    base = [b for b in d["bateaux"] if not ici(b)]
+    anciens = {b["slug"]: b for b in d["bateaux"] if ici(b)}
     slugs = {b["slug"]: b for b in base}
     cles = {}
     for b in base:

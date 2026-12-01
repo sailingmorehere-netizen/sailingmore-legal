@@ -30,10 +30,11 @@ from pathlib import Path
 RACINE = Path(os.environ.get("SITE_ROOT") or Path(__file__).resolve().parent.parent)
 SITE = RACINE / "projets" / "sailingmore" / "site"
 URL = "https://sailingmore.fr"
-DATE = "2026-11-30"
+DATE = "2026-12-01"
 COTES = ["loa_m", "hull_length_m", "lwl_m", "beam_m", "draft_min_m", "draft_max_m", "deplacement_kg", "lest_kg",
          "tirant_air_m", "voilure_m2", "gv_m2", "genoese_m2"]
 COTES_MIN = 5
+MAILLAGE, MEME_CHANTIER = 5, 2      # bateaux liés en fin de fiche, dont au plus 2 du même chantier
 LICENCES = {"CC0", "CC-BY", "CC-BY-SA", "presse-autorisee", "photo-maison"}
 COURSE = {"jeanneau-sun-fast-3200", "jeanneau-sun-fast-3600", "beneteau-first-31-7", "beneteau-first-34-7",
           "beneteau-first-36-7", "x-332", "x-35"}   # classes et séries qui courent (ORC/IRC, monotypes)
@@ -57,6 +58,8 @@ def normaliser(b: dict) -> dict:
         b["production_debut"] = b.get("production_start_year")
     if b.get("production_fin") is None:
         b["production_fin"] = b.get("production_end_year")
+    # taille : sert au tri et aux voisinages ; une longueur de coque n'est jamais affichée comme hors-tout
+    b["taille_m"] = b.get("loa_m") or b.get("hull_length_m")
     return b
 
 
@@ -80,6 +83,8 @@ def cotes_sourcees(b: dict) -> set[str]:
 def evaluer(b: dict) -> tuple[bool, str]:
     if not (b.get("nom") and b.get("constructeur")):
         return False, "nom ou constructeur absent"
+    if not b.get("taille_m"):
+        return False, "aucune longueur"
     n = len(cotes_sourcees(b))
     # fiches relevées à la main avant le 30/11 (8 champs, 5 sources) : déjà publiées, on ne les retire pas
     acquise = not b.get("origine") and b.get("releve_le", "2026-11-23") <= "2026-11-26" and n >= 4 \
@@ -162,7 +167,7 @@ def phrase_tirant(b: dict) -> str:
 
 
 def kg_par_m(b: dict) -> int:
-    return int(round(b["deplacement_kg"] / b["loa_m"]))
+    return int(round(b["deplacement_kg"] / b["taille_m"]))
 
 
 def texte_releve(b: dict) -> str:
@@ -171,7 +176,8 @@ def texte_releve(b: dict) -> str:
     genre = {"monocoque": "voilier " + lien(LEX["monocoque"], "monocoque"),
              "catamaran": lien("lexique/catamaran.html", "catamaran"),
              "trimaran": lien("lexique/trimaran.html", "trimaran")}.get(g, "voilier")
-    s = f'<p>Le {e(b["nom"])} est un {genre} de {m(b["loa_m"])} hors-tout, construit par {e(b["constructeur"])}'
+    longueur = "hors-tout" if b.get("loa_m") else "de longueur de coque"
+    s = f'<p>Le {e(b["nom"])} est un {genre} de {m(b["taille_m"])} {longueur}, construit par {e(b["constructeur"])}'
     if b.get("architecte"):
         s += f' sur un dessin de {e(b["architecte"])}'
     s += "."
@@ -188,7 +194,7 @@ def texte_releve(b: dict) -> str:
         q.append(f'Le {lien(LEX["tirant"], "tirant d’eau")} relevé est {v}{pos}.')
     if b.get("deplacement_kg"):
         q.append(f'Le {lien(LEX["deplacement"], "déplacement")} annoncé est de {kg(b["deplacement_kg"])}, soit {kg_par_m(b)} kg '
-                 f'par mètre de longueur hors-tout (calcul simple sur les cotes).')
+                 f'par mètre de {"longueur hors-tout" if b.get("loa_m") else "coque"} (calcul simple sur les cotes).')
     if b.get("lest_kg"):
         part = f', soit {round(100 * b["lest_kg"] / b["deplacement_kg"])} % du déplacement' if b.get("deplacement_kg") else ""
         q.append(f'Le {lien(LEX["lest"], "lest")} pèse {kg(b["lest_kg"])}{part}.')
@@ -204,6 +210,8 @@ def texte(b: dict) -> str:
     genre = (lien(LEX["course"], "voilier de course-croisière") if course else lien(LEX["croisiere"], "voilier de croisière"))
     dessin = f' dessiné par {e(b["architecte"])},' if b.get("architecte") else ""
     prod = f' et {phrase_prod(b)}' if b.get("production_debut") else ""
+    # fiches de course : pas de lien météo, à cause de leurs 2 liens régate (8 liens de texte au plus)
+    meteo = "le cours sur la météo" if course else f'le cours {lien(C_METEO, "La météo")}'
     p = [f'<p>Le {e(b["nom"])} est un {genre} de {m(b["loa_m"])} hors-tout{dessin} '
          f'construit par {e(b["constructeur"])}{prod}. Sa largeur maximale est de {m(b["beam_m"])}.</p>',
          f'<p>Côté {lien(LEX["tirant"], "tirant d’eau")}, {phrase_tirant(b)} : c’est ce chiffre qui décide des fonds où l’on peut '
@@ -211,8 +219,8 @@ def texte(b: dict) -> str:
          f'soit {kg_par_m(b)} kg par mètre de longueur hors-tout (calcul simple sur les cotes ci-dessous, sans longueur de flottaison).</p>',
          f'<p>La {lien(LEX["quille"], "quille")} et son lest fournissent la stabilité : plus le lest est bas, moins le bateau '
          f'gîte sous la risée. Pour la conduite, le cours '
-         f'{lien(C_REGLER, "Régler les voiles et manœuvrer")} dit quand choquer ou prendre un ris, et '
-         f'le cours sur la météo comment lire le vent avant de sortir.</p>']
+         f'{lien(C_REGLER, "Régler les voiles et manœuvrer")} dit quand choquer ou prendre un ris ; '
+         f'{meteo} explique comment lire le vent avant de sortir.</p>']
     if course:
         p.append(f'<p>Ce modèle se retrouve en régate : voir le calendrier des {lien("regates.html", "régates")} et les '
                  f'{lien("regles-de-course.html", "règles de course")} qui s’y appliquent.</p>')
@@ -258,7 +266,7 @@ def m2(x: float) -> str:
 def fiche(b: dict, tous: list[dict]) -> str:
     nom = b["nom"]
     titre = f"{nom} : fiche technique, cotes et dimensions — SailingMore"
-    resume = [f"longueur {m(b['loa_m'])}"] if b.get("loa_m") else []
+    resume = [f"longueur {m(b['loa_m'])}" if b.get("loa_m") else f"longueur de coque {m(b['taille_m'])}"]
     if b.get("beam_m"):
         resume.append(f"largeur {m(b['beam_m'])}")
     if b.get("deplacement_kg"):
@@ -297,13 +305,13 @@ def fiche(b: dict, tous: list[dict]) -> str:
         ims += (f'<figure><img src="../{e(i["fichier"])}" alt="{e(nom)}" loading="lazy">'
                 f'<figcaption>{e(i["auteur"])}, {lic} — <a href="{e(i["url_source"])}" rel="nofollow noopener">source</a>, {e(i["date"])}</figcaption></figure>')
     corps = texte(b)
-    # maillage : 3 à 8 liens contextuels en tout (texte + autres bateaux)
-    place = max(1, min(4, 8 - corps.count("<a href")))
-    ecart_m = lambda x: (abs(x["loa_m"] - b["loa_m"]), x["slug"])
-    meme = sorted((x for x in tous if x["constructeur"] == b["constructeur"] and x["slug"] != b["slug"]), key=ecart_m)[:place // 2]
+    # maillage de fin de page : MAILLAGE bateaux, quel que soit le nombre de liens du texte
+    ecart_m = lambda x: (abs(x["taille_m"] - b["taille_m"]), x["slug"])
+    meme = sorted((x for x in tous if x["constructeur"] == b["constructeur"] and x["slug"] != b["slug"]), key=ecart_m)[:MEME_CHANTIER]
     pris = {x["slug"] for x in meme} | {b["slug"]}
-    voisins = sorted((x for x in tous if x["slug"] not in pris), key=ecart_m)[:place - len(meme)]
-    def li(x): return f'<li><a href="{x["slug"]}.html">{e(x["nom"])}</a> <span class="d">{m(x["loa_m"])}</span></li>'
+    # un chantier sans assez de modèles est complété par les tailles voisines
+    voisins = sorted((x for x in tous if x["slug"] not in pris), key=ecart_m)[:MAILLAGE - len(meme)]
+    def li(x): return f'<li><a href="{x["slug"]}.html">{e(x["nom"])}</a> <span class="d">{m(x["taille_m"])}</span></li>'
     suite = ""
     if meme:
         suite += "<h2>Même chantier</h2><ul>" + "".join(li(x) for x in meme) + "</ul>"
@@ -324,10 +332,28 @@ def fiche(b: dict, tous: list[dict]) -> str:
               f'<a href="../mentions-legales.html">Mentions légales</a></p>\n</div>' + FIN)
 
 
+# clés de données -> mots du lecteur (« draft » : clé de l'encadré Wikipédia, dans les valeurs écartées)
+CHAMPS = {"loa_m": "Longueur hors-tout", "hull_length_m": "Longueur de coque", "lwl_m": "Longueur à la flottaison",
+          "beam_m": "Largeur", "draft": "Tirant d’eau", "draft_min_m": "Tirant d’eau mini", "draft_max_m": "Tirant d’eau maxi",
+          "deplacement_kg": "Déplacement", "lest_kg": "Lest", "tirant_air_m": "Tirant d’air", "voilure_m2": "Voilure totale",
+          "gv_m2": "Grand-voile", "genoese_m2": "Voile d’avant", "architecte": "Architecte", "constructeur": "Constructeur",
+          "production_debut": "Début de production", "production_fin": "Fin de production"}
+ECARTEE = re.compile(r"^Valeur écartée \((\w+) = ([^)]*)\) : (.*?)(?:\s*Ligne de la source : .*)?$", re.S)
+
+
 def ecart(x) -> str:
+    """Une divergence en français : ni clé de données, ni JSON, ni code wiki brut."""
     if isinstance(x, str):
-        return x
-    return f'{x.get("champ", "")} : {" ; ".join(map(str, x.get("valeurs", [])))}. {x.get("commentaire", "")}'.strip()
+        r = ECARTEE.match(x)
+        if not r:
+            return x
+        champ, valeur, raison = r.groups()
+        unite = {"m2": " m²", "kg": " kg"}.get(champ.rsplit("_", 1)[-1], " m")
+        raison = re.sub(r"(\d)\.(\d)", r"\1,\2", raison.strip().rstrip("."))
+        return f'{CHAMPS.get(champ, champ)}, valeur écartée ({valeur.replace(".", ",")}{unite}) : {raison}.'
+    champ = x.get("champ", "")
+    valeurs = " ; ".join(map(str, x.get("valeurs", [])))
+    return f'{CHAMPS.get(champ, champ)} : {valeurs}. {x.get("commentaire", "")}'.strip()
 
 
 def sommaire(pub: list[dict]) -> str:
@@ -336,9 +362,9 @@ def sommaire(pub: list[dict]) -> str:
     gros = [c for c in chantiers if sum(x["constructeur"] == c for x in pub) >= 10]
     out = ['<p class="d">Principaux chantiers : ' + " · ".join(f'<a href="#{ancre[c]}">{e(c)}</a>' for c in gros) + "</p>"]
     for ch in chantiers:
-        g = sorted((x for x in pub if x["constructeur"] == ch), key=lambda x: (x["loa_m"], x["nom"]))
+        g = sorted((x for x in pub if x["constructeur"] == ch), key=lambda x: (x["taille_m"], x["nom"]))
         out.append(f'<h2 id="{ancre[ch]}">{e(ch)}</h2><ul>' + "".join(
-            f'<li><a href="{x["slug"]}.html">{e(x["nom"])}</a> <span class="d">{m(x["loa_m"])}</span></li>' for x in g) + "</ul>")
+            f'<li><a href="{x["slug"]}.html">{e(x["nom"])}</a> <span class="d">{m(x["taille_m"])}</span></li>' for x in g) + "</ul>")
     return (tete("Fiches bateaux : cotes et dimensions des voiliers — SailingMore",
                  f"{len(pub)} fiches techniques de voiliers : longueur, largeur, tirant d’eau, déplacement, chaque cote sourcée.",
                  "bateaux/", [("SailingMore", f"{URL}/"), ("Fiches bateaux", f"{URL}/bateaux/")])

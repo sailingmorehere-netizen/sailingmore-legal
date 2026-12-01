@@ -26,6 +26,9 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # Flux RSS et sitemap (24/11/2026) : `accueil_site` les importe ; sans eux dans l'atelier,
           # la reconstruction du site s'arrête ou publie un flux périmé.
           "feed_rss.py", "sitemap_site.py",
+          # Socle SEO (30/11/2026) : `accueil_site` l'importe en dernière passe ; sans lui dans
+          # l'atelier, la reconstruction repart sans lui et rend les 1 498 titres hors longueur.
+          "socle_seo.py",
           # Favoris (24/11/2026) : écrit js/favoris*.js, js/config.js et mes-favoris.html ; sans lui
           # dans l'atelier, la reconstruction perd la page.
           "favoris_page.py",
@@ -108,7 +111,8 @@ SRC = {"equivalences.json": RACINE / "projets/sailingmore/equivalences.json",
 # l'atelier reconstruisait des pages plus pauvres que celles en ligne — lexique 195 entrées au lieu
 # de 507, stages sans les offres du 25/11 — le garde-fou refusait quatre pages et plus rien ne se
 # publiait depuis la veille au soir.
-DONNEES = ["ecoles.json", "stages-ajout-2026-11-25.json", "terres-monde.json", "lacs-monde.json",
+DONNEES = ["ecoles.json", "stages-ajout-2026-11-25.json", "stages-ajout-disciplines-2026-11-29.json",
+           "terres-monde.json", "lacs-monde.json",
            "toponymes-monde.json", "bassins.json", "chants-catalogue.json", "chants-menu.json",
            # Les treize groupes de la bourse aux équipiers (26/11/2026) : sans lui, corriger une
            # zone ici ne changeait rien en ligne — la reconstruction relisait la copie de l'atelier.
