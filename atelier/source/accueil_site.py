@@ -1262,6 +1262,63 @@ def publier_en_un_seul_envoi(fichiers: list[str], message: str = "accueil : mise
 
 
 
+def retirer_glisses_sans_pages(dossier: Path) -> int:
+    """Retire de `cours.html` et `cours-<l>.html` le bloc des glisses si une de ses pages manque.
+
+    Le bloc est posé par `cours_glisse.py`, entre ses deux marqueurs : quand les pages sont de nouveau
+    produites, il le repose et cette passe ne touche plus à rien. N'importe pas `cours_glisse`, qui
+    dépend de `cours_page` : le filet doit tenir justement quand cet import échoue.
+    """
+    touches = 0
+    for suffixe in ("", "-en", "-de", "-it", "-es", "-pt"):
+        sommaire = dossier / f"cours{suffixe}.html"
+        if not sommaire.exists():
+            continue
+        s = sommaire.read_text(encoding="utf-8")
+        blocs = re.findall(r"<!--glisse-debut-->.*?<!--glisse-fin-->", s, flags=re.S)
+        cibles = [c for b in blocs for c in re.findall(r'href="([^"#]+\.html)', b)]
+        if all((dossier / c).exists() for c in cibles):
+            continue
+        for b in blocs:
+            s = s.replace(b, "")
+        sommaire.write_text(s, encoding="utf-8")
+        touches += 1
+    return touches
+
+
+def retirer_meteo_sans_pages(dossier: Path) -> int:
+    """Dans tous les `cours*.html`, retire les liens vers une page météo par plan d'eau absente (tâche 27).
+
+    Même règle que pour les glisses : jamais de lien vers une page non produite. Ces quatre cours sont
+    liés depuis les sommaires (carré, liste) et depuis les chapitres voisins (précédent / suivant).
+    Quand les pages sont produites, cette passe ne touche à rien. N'importe pas `cours_page`.
+    """
+    cible = r'href="(cours-la-meteo-(?:du-lac|cotiere|du-large|de-regate)(?:-[a-z]{2})?\.html)(?:#[^"]*)?"'
+    pages = sorted(dossier.glob("cours*.html"))
+    touches = 0
+    for f in pages:
+        s = f.read_text(encoding="utf-8")
+        absentes = {c for c in re.findall(cible, s) if not (dossier / c).exists()}
+        if not absentes:
+            continue
+        for c in absentes:
+            href = r'href="%s(?:#[^"]*)?"' % re.escape(c)
+            lien = r'<a\b[^>]*%s[^>]*>(?:(?!</a>).)*</a>' % href
+            s = re.sub(r"<li>%s</li>" % lien, "", s, flags=re.S)
+            s = re.sub(r'<a class="case" %s[^>]*>(?:(?!</a>).)*</a>' % href, "", s, flags=re.S)
+            # précédent / suivant : un <span> vide garde la mise en page à trois colonnes
+            s = re.sub(r'<nav class="cours-nav".*?</nav>',
+                       lambda m: re.sub(lien, "<span></span>", m.group(0), flags=re.S), s, flags=re.S)
+            # lien dans une phrase : le texte reste, le lien part
+            s = re.sub(lien, lambda m: re.sub(r"^<a\b[^>]*>|</a>$", "", m.group(0)), s, flags=re.S)
+        # une famille dont tous les carrés sont partis part avec eux
+        s = re.sub(r'<div class="famille"[^>]*><h3>[^<]*</h3><p class="sous-fam">[^<]*</p>'
+                   r'<div class="cases"></div></div>', "", s)
+        f.write_text(s, encoding="utf-8")
+        touches += 1
+    return touches
+
+
 def fichiers_a_publier() -> list[str]:
     """Ce que le site envoie, à un seul endroit.
 
@@ -1276,6 +1333,7 @@ def fichiers_a_publier() -> list[str]:
                          "bourse-equipiers.html", "ports.html", "simulateur.html", "chants-de-marin.html",
                          "qui-sommes-nous.html",
                          "confidentialite.html", "delete.html", "sitemap.xml", "feed.xml",
+                         "dates-modif.json",  # mémoire du socle SEO : publiée pour survivre à une reconstruction ailleurs
                          # La clé IndexNow est servie à la racine, sinon Bing ne peut pas vérifier le
                          # site et `indexnow.py` n'a jamais rien envoyé (27/11/2026).
                          "indexnow-cle.txt")
@@ -1578,16 +1636,6 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"liens sortants : {len(clics_sortants.ecrire(SITE))} adresse(s) dans go-liens.json")
     except Exception as e:  # noqa: BLE001
         print(f"liste des liens sortants non écrite : {e}")
-    # Le sitemap est reconstruit ici, après toutes les pages : c'est le seul écrivain de la liste
-    # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
-    # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur
-    # entrée (chants, bateaux) restent idempotents et ne créent pas de doublon.
-    try:
-        import sitemap_site
-        print(f"sitemap.xml reconstruit : {sitemap_site.fusionner(SITE)} adresse(s)")
-        print(f"sitemap des ports : {sitemap_site.fusionner_ports(SITE)} fichier(s)")
-    except Exception as e:  # noqa: BLE001
-        print(f"sitemap non reconstruit : {e}")
     # Le flux RSS lit les pages qui viennent d'être écrites (feed_rss.py, 24/11/2026) : il passe donc
     # après elles, et son entrée est dans `fichiers_a_publier()` comme tout le reste.
     try:
@@ -1600,16 +1648,9 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
     # écrites plus loin dans la chaîne, et une page réécrite après lui perdait son bloc (24/11/2026).
     print(f"détecteur de langue posé sur {poser_langue_partout()} page(s)")
     print(f"balise Search Console posée sur {poser_verification_partout()} page(s)")
-    # Socle SEO, en dernier (30/11/2026) : vingt-cinq générateurs écrivent leur propre <head>, et
-    # mesurer page par page montrait 1 498 titres hors longueur, 1 512 pages sans date de
-    # modification, 926 images de partage sans description. Cette passe tient l'invariant pour
-    # toutes les pages, présentes et futures ; elle est idempotente et ne réécrit que ce qui bouge.
-    try:
-        import socle_seo
-        _socle = socle_seo.passer(SITE)
-        print(f"socle SEO : {_socle['touchees']} page(s) corrigée(s) sur {_socle['vues']}")
-    except Exception as e:  # noqa: BLE001
-        print(f"socle SEO non passé : {e}")
+    # Famille « Les autres glisses » (tâche 24, 01/12/2026) : jamais de lien vers une page non produite.
+    print(f"glisses sans pages : liens retirés de {retirer_glisses_sans_pages(SITE)} sommaire(s) de cours")
+    print(f"météo sans pages : liens retirés de {retirer_meteo_sans_pages(SITE)} page(s) de cours")
     # Pages polonaises en préparation : réécrites après les passes ci-dessus, qui posent un habillage
     # sans polonais sur tous les *.html (jamais de français sous une étiquette polonaise).
     try:
@@ -1617,6 +1658,25 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"cours en polonais (préparation) : {len(cours_pl.ecrire_pages())} page(s)")
     except Exception as e:  # noqa: BLE001
         print(f"cours en polonais non écrit : {e}")
+    # Socle SEO, après la dernière écriture de page (30/11/2026) : vingt-cinq générateurs écrivent
+    # leur propre <head> ; cette passe tient l'invariant (titre, description, partage, date) pour
+    # toutes les pages, présentes et futures ; elle est idempotente.
+    try:
+        import socle_seo
+        _socle = socle_seo.passer(SITE, precedent=SORTIE)
+        print(f"socle SEO : {_socle['touchees']} page(s) corrigée(s) sur {_socle['vues']}")
+    except Exception as e:  # noqa: BLE001
+        print(f"socle SEO non passé : {e}")
+    # Le sitemap est reconstruit ici, après le socle SEO dont il lit les dates : c'est le seul écrivain de la liste
+    # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
+    # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur
+    # entrée (chants, bateaux) restent idempotents et ne créent pas de doublon.
+    try:
+        import sitemap_site
+        print(f"sitemap.xml reconstruit : {sitemap_site.fusionner(SITE)} adresse(s)")
+        print(f"sitemap des ports : {sitemap_site.fusionner_ports(SITE)} fichier(s)")
+    except Exception as e:  # noqa: BLE001
+        print(f"sitemap non reconstruit : {e}")
     print(f"site écrit dans {SITE} — {len(list(SITE.rglob('*')))} entrées")
     liste = fichiers_a_publier()
     # `--page` ne recopie que la page demandée : recopier tout `cache/rhum/site` depuis un cron

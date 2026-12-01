@@ -4,7 +4,7 @@
 
 Appelé par `accueil_site.sortir_le_site` ; aucun autre script n'écrit le sitemap.
 - une page est déclarée si le fichier existe et ne porte pas `noindex` ;
-- `lastmod` = date de modification du fichier, jamais la date du jour ;
+- `lastmod` = date du socle SEO (`dates-modif.json`), à défaut celle du fichier ;
 - ni `changefreq` ni `priority` ;
 - les blocs `image:image` déjà posés (accueil, bateaux) sont conservés.
 
@@ -12,6 +12,7 @@ Appelé par `accueil_site.sortir_le_site` ; aucun autre script n'écrit le sitem
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from datetime import datetime
@@ -35,6 +36,20 @@ def _indexable(f: Path) -> bool:
     return f.exists() and not re.search(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', f.read_text(encoding="utf-8"), re.I)
 
 
+def _dates(site: Path) -> dict:
+    """Les dates du socle SEO : `lastmod` et `dateModified` disent la même chose."""
+    try:
+        return json.loads((site / "dates-modif.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _lastmod(p: Path, rel: str, dates: dict) -> str:
+    if rel in dates:
+        return dates[rel]["date"][:10]
+    return datetime.fromtimestamp(p.stat().st_mtime).date().isoformat()
+
+
 def _images(x: str) -> dict[str, str]:
     out = {}
     for m in re.finditer(r"<url><loc>([^<]+)</loc>(.*?)</url>", x, flags=re.S):
@@ -48,6 +63,7 @@ def fusionner(site: Path) -> int:
     f = site / "sitemap.xml"
     images = _images(f.read_text(encoding="utf-8")) if f.exists() else {}
     lignes = []
+    dates = _dates(site)
     # Une page par école (25/11/2026) : découvertes sur le disque, jamais dans une liste fermée.
     noms = (list(PAGES) + LEGALES + sorted(x.name for x in site.glob("ecole-*.html"))
             if site.is_dir() else list(PAGES) + LEGALES)
@@ -74,7 +90,7 @@ def fusionner(site: Path) -> int:
             continue
         # une page de dossier se cite sans son index.html : /bateaux/ et /ports/, pas /bateaux/index.html
         loc = f"{URL}/" if nom == "index.html" else (f"{URL}/{nom[:-10]}" if nom.endswith("/index.html") else f"{URL}/{nom}")
-        lm = datetime.fromtimestamp(p.stat().st_mtime).date().isoformat()
+        lm = _lastmod(p, nom, dates)
         lignes.append(f"<url><loc>{loc}</loc><lastmod>{lm}</lastmod>{images.get(loc, '')}</url>")
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + NS + "\n" + "\n".join(lignes) + "\n</urlset>\n",
                  encoding="utf-8")
@@ -90,6 +106,7 @@ def fusionner_ports(site: Path) -> int:
     if not fiches:
         return 0
     urls = []
+    dates = _dates(site)
     for p in fiches:
         try:
             tete = p.read_text(encoding="utf-8")[:4000]
@@ -97,7 +114,7 @@ def fusionner_ports(site: Path) -> int:
             loc = m.group(1) if m else f"{URL}/ports/{p.name}"
             if not _indexable(p):
                 continue
-            lm = datetime.fromtimestamp(p.stat().st_mtime).date().isoformat()
+            lm = _lastmod(p, f"ports/{p.name}", dates)
         except (OSError, UnicodeDecodeError):
             continue
         urls.append(f"<url><loc>{loc}</loc><lastmod>{lm}</lastmod></url>")

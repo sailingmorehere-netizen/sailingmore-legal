@@ -1602,6 +1602,11 @@ import cours_neufs  # noqa: E402
 
 cours_neufs.poser(CHAPITRES, TEXTES)
 
+# Tâche 26 (01/12/2026), famille « Commencer » : nœuds, vie à bord, premières manœuvres (même règle d'ajout).
+import cours_commencer  # noqa: E402
+
+cours_commencer.poser(CHAPITRES, TEXTES, COURS)
+
 _LEX = re.compile(r"\{([a-z0-9-]+)\|([^}]+)\}")
 _donnees_regles = None
 
