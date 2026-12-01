@@ -29,7 +29,7 @@ import marque
 import mer_louvoyage
 import site_blocks
 
-# Fourchette de prix des formules, lue dans `marque.py` (jamais écrite à la main dans les textes).
+# Fourchette de prix des formules (`site_blocks.PACKS`, via `marque.py`) (jamais écrite à la main dans les textes).
 # Espace ordinaire, comme dans les textes validés ; l'anglais met la virgule.
 _PMIN = f"{marque.PRIX_MIN:,}".replace(",", " ")
 _PMAX = f"{marque.PRIX_MAX:,}".replace(",", " ")
@@ -59,9 +59,6 @@ TEXTES = {
         "chiffres": "Sailing More en chiffres",
         "reseaux": "Nos réseaux",
         "citations": "Ils l'ont dit avant nous",
-        "concours_titre": "Le jeu concours",
-        "concours_texte": "Un jeu pour un annonceur, cinq jours de stories, du mardi au samedi, un tirage le dimanche. Prochain départ : mardi {date}.",
-        "concours_bouton": "Voir le jeu",
         "abonnes": "abonnés",
         "contenus": "publications",
         "vues": "vues",
@@ -77,34 +74,31 @@ TEXTES = {
         "bulle_participants": "participants",
         "kit_titre": "Annonceurs",
         "p1_nom": "Essai une semaine",
-        "p1_ce": "2 publications · 1 concours",
+        "p1_ce": "2 publications",
         "p2_nom": "Présence un mois",
-        "p2_ce": "4 publications · 2 concours",
+        "p2_ce": "4 publications",
         "p3_nom": "Parité un mois",
-        "p3_ce": "5 publications · 2 concours",
+        "p3_ce": "5 publications",
         "p4_nom": "Trimestre",
-        "p4_ce": "12 publications · 6 concours",
+        "p4_ce": "12 publications",
         "d1": "Publications dédiées, Facebook et Instagram",
-        "d2": "Jeux concours de 7 jours, avec votre lot et votre logo sur l'affiche",
-        "d3": "Stories pour annoncer le concours",
-        "d4": "Tirage au sort, et le gagnant annoncé",
         "d5": "Rapport de portée sous 72 h, chiffres Meta",
         "d6": "La mention « partenariat rémunéré »",
         "d7": "Durée du pack",
         "d8": "Une parution en plus, à l'unité",
-        "d_legende": "Une publication dédiée, c'est un post Facebook et un post Instagram sur votre marque, avec votre visuel et le lien que vous voulez. Le concours met votre lot en jeu, sur une affiche qui porte votre logo. La coche veut dire que c'est compris. Les images sont les nôtres ou les vôtres ; celle d'un tiers, seulement avec son accord écrit. Et le lot du concours vient de vous.",
+        "d_legende": "Une publication dédiée, c'est un post Facebook et un post Instagram sur votre marque, avec votre visuel et le lien que vous voulez. La coche veut dire que c'est compris. Les images sont les nôtres ou les vôtres ; celle d'un tiers, seulement avec son accord écrit.",
         "det_titre": "Le détail, formule par formule",
         "h_titre": "Au-delà des quatre formules",
         "h_intro": "Plus gros budget, saison entière, ou votre nom sur une série : dites la période et l'objectif, réponse chiffrée sous 48 h.",
         "h2_nom": "Douze mois",
-        "h2_ce": "l'année entière, concours et publications répartis",
+        "h2_ce": "l'année entière, les publications réparties",
         "h3_nom": "Sur mesure",
         "h3_ce": "un budget plus gros, ou un événement : on écrit la formule ensemble",
         "h4_nom": "Sponsoring d'un format",
         "h4_ce": "votre nom sur une série qu'on produit, avec nos images ou les vôtres",
         "h_note": "Prix avant signature. Prix HT.",
         "bloc_detail_titre": "Chaque formule comprend",
-        "bloc_detail": "Dans chaque formule : le concours, son affiche, une story, et le rapport de portée sous 72 h.",
+        "bloc_detail": "Dans chaque formule : les publications dédiées et le rapport de portée sous 72 h.",
         "tarif_notes": "Prix HT. Aucune portée garantie : on la mesure, et on l'écrit avant de signer.",
         "kit_texte": "Quatre formules, du test d'une semaine au trimestre. Prix HT.",
         "kit_bouton": "Recevoir la grille",
@@ -120,7 +114,7 @@ TEXTES = {
         "cookies_texte": "Aucun cookie de mesure ni de publicité. Les vidéos YouTube ne se chargent qu'au clic.",
         "cookies_lien": "En savoir plus",
         "cookies_bouton": "J'ai compris",
-        "ann_intro": f"Sailing More publie tous les soirs à 18 h : les courses en cours, puis une vidéo un soir sur deux. Quatre formules pour y mettre votre marque : de {_PMIN} à {_PMAX} €, jeu concours compris.",
+        "ann_intro": f"Sailing More publie tous les soirs à 18 h : les courses en cours, puis une vidéo un soir sur deux. Quatre formules pour y mettre votre marque : de {_PMIN} à {_PMAX} €.",
     },
     "en": {
         "surtitre": "The open sea, every evening.",
@@ -128,9 +122,6 @@ TEXTES = {
         "chiffres": "Sailing More in numbers",
         "reseaux": "Our channels",
         "citations": "They said it before us",
-        "concours_titre": "The giveaway",
-        "concours_texte": "One giveaway for an advertiser, five days of stories, Tuesday to Saturday, a draw on Sunday. Next start: Tuesday {date}.",
-        "concours_bouton": "See the giveaway",
         "abonnes": "followers",
         "contenus": "posts",
         "vues": "views",
@@ -146,34 +137,31 @@ TEXTES = {
         "bulle_participants": "members",
         "kit_titre": "Advertisers",
         "p1_nom": "One-week trial",
-        "p1_ce": "2 posts · 1 giveaway",
+        "p1_ce": "2 posts",
         "p2_nom": "One-month presence",
-        "p2_ce": "4 posts · 2 giveaways",
+        "p2_ce": "4 posts",
         "p3_nom": "One-month parity",
-        "p3_ce": "5 posts · 2 giveaways",
+        "p3_ce": "5 posts",
         "p4_nom": "Quarter",
-        "p4_ce": "12 posts · 6 giveaways",
+        "p4_ce": "12 posts",
         "d1": "Dedicated posts, Facebook and Instagram",
-        "d2": "Seven-day giveaways, with your prize and your logo on the sheet",
-        "d3": "Stories to announce the giveaway",
-        "d4": "The draw, and the winner announced",
         "d5": "Reach report within 72 h, Meta figures",
         "d6": "The “paid partnership” line",
         "d7": "How long the package runs",
         "d8": "One extra post, priced alone",
-        "d_legende": "A dedicated post is one on Facebook and one on Instagram about your brand, with your visual and whatever link you want. The giveaway puts your prize up, on a sheet that carries your logo. The tick means it comes with the package. The footage is ours or yours; anyone else's only with their written permission. And the prize comes from you.",
+        "d_legende": "A dedicated post is one on Facebook and one on Instagram about your brand, with your visual and whatever link you want. The tick means it comes with the package. The footage is ours or yours; anyone else's only with their written permission.",
         "det_titre": "The detail, package by package",
         "h_titre": "Beyond the four packages",
         "h_intro": "Bigger spend, a whole season, or your name on a series: tell us the dates and what you are after, a priced answer comes back within 48 h.",
         "h2_nom": "Twelve months",
-        "h2_ce": "the whole year, giveaways and posts spread out",
+        "h2_ce": "the whole year, posts spread out",
         "h3_nom": "Custom",
-        "h3_ce": "bigger spend, a run of giveaways, an event: we write the package together",
+        "h3_ce": "bigger spend or an event: we write the package together",
         "h4_nom": "Sponsoring a format",
         "h4_ce": "your name on a series we make, with our footage or yours",
         "h_note": "Price before signature. Prices excl. VAT.",
         "bloc_detail_titre": "Every option includes",
-        "bloc_detail": "Every package has the giveaway, its announcement sheet, a story, and the reach report within 72 h.",
+        "bloc_detail": "Every package has the dedicated posts and the reach report within 72 h.",
         "tarif_notes": "Prices excl. VAT. No guaranteed reach: we measure it, and we write that down before you sign.",
         "kit_texte": "Four packages, from a one-week trial to a quarter. Prices excl. VAT.",
         "kit_bouton": "Get the rate card",
@@ -189,7 +177,7 @@ TEXTES = {
         "cookies_texte": "No analytics or advertising cookies. YouTube videos only load when you click play.",
         "cookies_lien": "Learn more",
         "cookies_bouton": "Got it",
-        "ann_intro": f"Sailing More posts every evening at 6 pm: the races under way, then a video every other evening. Four packages to put your brand in front of it: €{_PMIN_EN} to €{_PMAX_EN}, giveaway included.",
+        "ann_intro": f"Sailing More posts every evening at 6 pm: the races under way, then a video every other evening. Four packages to put your brand in front of it: €{_PMIN_EN} to €{_PMAX_EN}.",
     },
     "it": {
         "surtitre": "Il largo, ogni sera.",
@@ -197,9 +185,6 @@ TEXTES = {
         "chiffres": "Sailing More in numeri",
         "reseaux": "I nostri canali",
         "citations": "L'hanno detto prima di noi",
-        "concours_titre": "Il concorso",
-        "concours_texte": "Un concorso per un inserzionista, cinque giorni di storie, dal martedì al sabato, un sorteggio la domenica. Prossima partenza: martedì {date}.",
-        "concours_bouton": "Vedi il concorso",
         "abonnes": "follower",
         "contenus": "pubblicazioni",
         "vues": "visualizzazioni",
@@ -215,34 +200,31 @@ TEXTES = {
         "bulle_participants": "partecipanti",
         "kit_titre": "Inserzionisti",
         "p1_nom": "Prova una settimana",
-        "p1_ce": "2 pubblicazioni · 1 concorso",
+        "p1_ce": "2 pubblicazioni",
         "p2_nom": "Presenza un mese",
-        "p2_ce": "4 pubblicazioni · 2 concorsi",
+        "p2_ce": "4 pubblicazioni",
         "p3_nom": "Parità un mese",
-        "p3_ce": "5 pubblicazioni · 2 concorsi",
+        "p3_ce": "5 pubblicazioni",
         "p4_nom": "Trimestre",
-        "p4_ce": "12 pubblicazioni · 6 concorsi",
+        "p4_ce": "12 pubblicazioni",
         "d1": "Pubblicazioni dedicate, Facebook e Instagram",
-        "d2": "Concorsi di 7 giorni, con il vostro premio e il vostro logo sul foglio",
-        "d3": "Story per annunciare il concorso",
-        "d4": "L'estrazione, e il vincitore annunciato",
         "d5": "Rapporto di copertura entro 72 ore, numeri di Meta",
         "d6": "La menzione «partnership retribuita»",
         "d7": "Quanto dura la formula",
         "d8": "Una pubblicazione in più, da sola",
-        "d_legende": "Una pubblicazione dedicata è un post su Facebook e uno su Instagram sul vostro marchio, con il vostro visual e il link che preferite. Il concorso mette in palio il vostro premio, su un foglio che porta il vostro logo. La spunta vuol dire che è compreso. Le immagini sono le nostre o le vostre; quelle di altri solo con il loro consenso scritto. E il premio del concorso viene da voi.",
+        "d_legende": "Una pubblicazione dedicata è un post su Facebook e uno su Instagram sul vostro marchio, con il vostro visual e il link che preferite. La spunta vuol dire che è compreso. Le immagini sono le nostre o le vostre; quelle di altri solo con il loro consenso scritto.",
         "det_titre": "Il dettaglio, formula per formula",
         "h_titre": "Oltre le quattro formule",
         "h_intro": "Budget più grande, una stagione intera, o il vostro nome su una serie: dite il periodo e l'obiettivo, risposta con i prezzi entro 48 ore.",
         "h2_nom": "Dodici mesi",
-        "h2_ce": "l'anno intero, concorsi e pubblicazioni distribuiti",
+        "h2_ce": "l'anno intero, con le pubblicazioni distribuite",
         "h3_nom": "Su misura",
-        "h3_ce": "budget più grande, serie di concorsi, evento: scriviamo la formula insieme",
+        "h3_ce": "budget più grande o un evento: scriviamo la formula insieme",
         "h4_nom": "Sponsorizzazione di un formato",
         "h4_ce": "il vostro nome su una serie che produciamo, con le nostre immagini o le vostre",
         "h_note": "Prezzo prima della firma. Prezzi IVA esclusa.",
         "bloc_detail_titre": "Ogni formula comprende",
-        "bloc_detail": "In ogni formula: il concorso, il suo foglio di annuncio, una story e il rapporto di copertura entro 72 ore.",
+        "bloc_detail": "In ogni formula: le pubblicazioni dedicate e il rapporto di copertura entro 72 ore.",
         "tarif_notes": "Prezzi IVA esclusa. Nessuna copertura garantita: la misuriamo, e lo mettiamo per iscritto prima della firma.",
         "kit_texte": "Quattro formule, dalla prova di una settimana al trimestre. Prezzi IVA esclusa.",
         "kit_bouton": "Ricevere le tariffe",
@@ -258,7 +240,7 @@ TEXTES = {
         "cookies_texte": "Nessun cookie di analisi né pubblicitario. I video YouTube si caricano solo al clic.",
         "cookies_lien": "Scopri di più",
         "cookies_bouton": "Ho capito",
-        "ann_intro": f"Sailing More pubblica ogni sera alle 18: le regate in corso, poi un video una sera su due. Quattro formule per mettere il vostro marchio lì davanti: da {_PMIN} a {_PMAX} €, concorso incluso.",
+        "ann_intro": f"Sailing More pubblica ogni sera alle 18: le regate in corso, poi un video una sera su due. Quattro formule per mettere il vostro marchio lì davanti: da {_PMIN} a {_PMAX} €.",
     },
     "es": {
         "surtitre": "El mar abierto, cada noche.",
@@ -266,9 +248,6 @@ TEXTES = {
         "chiffres": "Sailing More en cifras",
         "reseaux": "Nuestras redes",
         "citations": "Lo dijeron antes que nosotros",
-        "concours_titre": "El sorteo",
-        "concours_texte": "Un sorteo para un anunciante, cinco días de historias, de martes a sábado, un sorteo el domingo. Próxima salida: martes {date}.",
-        "concours_bouton": "Ver el sorteo",
         "abonnes": "seguidores",
         "contenus": "publicaciones",
         "vues": "visualizaciones",
@@ -284,34 +263,31 @@ TEXTES = {
         "bulle_participants": "participantes",
         "kit_titre": "Anunciantes",
         "p1_nom": "Prueba una semana",
-        "p1_ce": "2 publicaciones · 1 sorteo",
+        "p1_ce": "2 publicaciones",
         "p2_nom": "Presencia un mes",
-        "p2_ce": "4 publicaciones · 2 sorteos",
+        "p2_ce": "4 publicaciones",
         "p3_nom": "Paridad un mes",
-        "p3_ce": "5 publicaciones · 2 sorteos",
+        "p3_ce": "5 publicaciones",
         "p4_nom": "Trimestre",
-        "p4_ce": "12 publicaciones · 6 sorteos",
+        "p4_ce": "12 publicaciones",
         "d1": "Publicaciones dedicadas, Facebook e Instagram",
-        "d2": "Sorteos de 7 días, con tu premio y tu logo en la hoja",
-        "d3": "Stories para anunciar el sorteo",
-        "d4": "El sorteo, y el ganador anunciado",
         "d5": "Informe de alcance en 72 h, cifras de Meta",
         "d6": "La mención «colaboración pagada»",
         "d7": "Cuánto dura la fórmula",
         "d8": "Una publicación más, suelta",
-        "d_legende": "Una publicación dedicada es un post en Facebook y otro en Instagram sobre tu marca, con tu visual y el enlace que quieras. El sorteo pone en juego tu premio, en una hoja que lleva tu logo. La marca de visto significa que va incluido. Las imágenes son nuestras o tuyas; las de un tercero solo con su permiso escrito. Y el premio del sorteo viene de ti.",
+        "d_legende": "Una publicación dedicada es un post en Facebook y otro en Instagram sobre tu marca, con tu visual y el enlace que quieras. La marca de visto significa que va incluido. Las imágenes son nuestras o tuyas; las de un tercero solo con su permiso escrito.",
         "det_titre": "El detalle, fórmula por fórmula",
         "h_titre": "Más allá de las cuatro fórmulas",
         "h_intro": "Más presupuesto, una temporada entera, o tu nombre en una serie: dime las fechas y el objetivo, respuesta con precios en 48 h.",
         "h2_nom": "Doce meses",
-        "h2_ce": "el año entero, sorteos y publicaciones repartidos",
+        "h2_ce": "el año entero, con las publicaciones repartidas",
         "h3_nom": "A medida",
-        "h3_ce": "más presupuesto, una serie de sorteos, un evento: escribimos la fórmula juntos",
+        "h3_ce": "más presupuesto o un evento: escribimos la fórmula juntos",
         "h4_nom": "Patrocinio de un formato",
         "h4_ce": "tu nombre en una serie que producimos, con nuestras imágenes o las tuyas",
         "h_note": "Precio antes de firmar. Precios sin IVA.",
         "bloc_detail_titre": "Cada fórmula incluye",
-        "bloc_detail": "En cada fórmula: el sorteo, su hoja de anuncio, una story y el informe de alcance en 72 h.",
+        "bloc_detail": "En cada fórmula: las publicaciones dedicadas y el informe de alcance en 72 h.",
         "tarif_notes": "Precios sin IVA. No garantizamos alcance: lo medimos, y lo dejamos por escrito antes de firmar.",
         "kit_texte": "Cuatro fórmulas, de la prueba de una semana al trimestre. Precios sin IVA.",
         "kit_bouton": "Recibir las tarifas",
@@ -327,7 +303,7 @@ TEXTES = {
         "cookies_texte": "Sin cookies de medición ni de publicidad. Los vídeos de YouTube solo se cargan al hacer clic.",
         "cookies_lien": "Saber más",
         "cookies_bouton": "Entendido",
-        "ann_intro": f"Sailing More publica cada noche a las 18 h: las regatas en curso, y un vídeo una noche de cada dos. Cuatro fórmulas para poner tu marca delante: de {_PMIN} a {_PMAX} €, sorteo incluido.",
+        "ann_intro": f"Sailing More publica cada noche a las 18 h: las regatas en curso, y un vídeo una noche de cada dos. Cuatro fórmulas para poner tu marca delante: de {_PMIN} a {_PMAX} €.",
     },
     "pt": {
         "surtitre": "O largo, todas as noites.",
@@ -335,9 +311,6 @@ TEXTES = {
         "chiffres": "Sailing More em números",
         "reseaux": "As nossas redes",
         "citations": "Disseram-no antes de nós",
-        "concours_titre": "O passatempo",
-        "concours_texte": "Um passatempo para um anunciante, cinco dias de stories, de terça a sábado, um sorteio ao domingo. Próxima partida: terça-feira {date}.",
-        "concours_bouton": "Ver o passatempo",
         "abonnes": "seguidores",
         "contenus": "publicações",
         "vues": "visualizações",
@@ -353,34 +326,31 @@ TEXTES = {
         "bulle_participants": "participantes",
         "kit_titre": "Anunciantes",
         "p1_nom": "Teste uma semana",
-        "p1_ce": "2 publicações · 1 passatempo",
+        "p1_ce": "2 publicações",
         "p2_nom": "Presença um mês",
-        "p2_ce": "4 publicações · 2 passatempos",
+        "p2_ce": "4 publicações",
         "p3_nom": "Paridade um mês",
-        "p3_ce": "5 publicações · 2 passatempos",
+        "p3_ce": "5 publicações",
         "p4_nom": "Trimestre",
-        "p4_ce": "12 publicações · 6 passatempos",
+        "p4_ce": "12 publicações",
         "d1": "Publicações dedicadas, Facebook e Instagram",
-        "d2": "Passatempos de 7 dias, com o seu prémio e o seu logótipo na folha",
-        "d3": "Stories para anunciar o passatempo",
-        "d4": "O sorteio, e o vencedor anunciado",
         "d5": "Relatório de alcance em 72 h, números da Meta",
         "d6": "A menção «parceria paga»",
         "d7": "Quanto dura a fórmula",
         "d8": "Uma publicação a mais, avulsa",
-        "d_legende": "Uma publicação dedicada é um post no Facebook e outro no Instagram sobre a sua marca, com o seu visual e o link que quiser. O passatempo põe o seu prémio em jogo, numa folha que leva o seu logótipo. O visto quer dizer que vem incluído. As imagens são nossas ou suas; as de terceiros só com autorização escrita. E o prémio do passatempo vem de si.",
+        "d_legende": "Uma publicação dedicada é um post no Facebook e outro no Instagram sobre a sua marca, com o seu visual e o link que quiser. O visto quer dizer que vem incluído. As imagens são nossas ou suas; as de terceiros só com autorização escrita.",
         "det_titre": "O detalhe, fórmula a fórmula",
         "h_titre": "Para lá das quatro fórmulas",
         "h_intro": "Orçamento maior, uma época inteira, ou o seu nome numa série: diga as datas e o objectivo, resposta com preços em 48 h.",
         "h2_nom": "Doze meses",
-        "h2_ce": "o ano inteiro, passatempos e publicações distribuídos",
+        "h2_ce": "o ano inteiro, com as publicações distribuídas",
         "h3_nom": "Por medida",
-        "h3_ce": "orçamento maior, série de passatempos, evento: escrevemos a fórmula juntos",
+        "h3_ce": "orçamento maior ou um evento: escrevemos a fórmula juntos",
         "h4_nom": "Patrocínio de um formato",
         "h4_ce": "o seu nome numa série que produzimos, com as nossas imagens ou as suas",
         "h_note": "Preço antes da assinatura. Preços sem IVA.",
         "bloc_detail_titre": "Cada fórmula inclui",
-        "bloc_detail": "Em cada fórmula: o passatempo, a sua folha de anúncio, uma story e o relatório de alcance em 72 h.",
+        "bloc_detail": "Em cada fórmula: as publicações dedicadas e o relatório de alcance em 72 h.",
         "tarif_notes": "Preços sem IVA. Não garantimos alcance: medimo-lo, e escrevemo-lo antes de assinar.",
         "kit_texte": "Quatro fórmulas, do teste de uma semana ao trimestre. Preços sem IVA.",
         "kit_bouton": "Receber a tabela de preços",
@@ -396,7 +366,7 @@ TEXTES = {
         "cookies_texte": "Sem cookies de medição nem de publicidade. Os vídeos do YouTube só carregam ao clicar.",
         "cookies_lien": "Saber mais",
         "cookies_bouton": "Entendi",
-        "ann_intro": f"A Sailing More publica todas as noites às 18 h: as regatas em curso e, uma noite sim, uma noite não, um vídeo. Quatro fórmulas para pôr a sua marca à frente: de {_PMIN} a {_PMAX} €, passatempo incluído.",
+        "ann_intro": f"A Sailing More publica todas as noites às 18 h: as regatas em curso e, uma noite sim, uma noite não, um vídeo. Quatro fórmulas para pôr a sua marca à frente: de {_PMIN} a {_PMAX} €.",
     },
     "de": {
         "surtitre": "Die Weite, jeden Abend.",
@@ -404,9 +374,6 @@ TEXTES = {
         "chiffres": "Sailing More in Zahlen",
         "reseaux": "Unsere Kanäle",
         "citations": "Sie sagten es vor uns",
-        "concours_titre": "Das Gewinnspiel",
-        "concours_texte": "Ein Gewinnspiel für einen Werbepartner, fünf Tage Stories von Dienstag bis Samstag, Ziehung am Sonntag. Nächster Start: Dienstag, {date}.",
-        "concours_bouton": "Zum Gewinnspiel",
         "abonnes": "Follower",
         "contenus": "Beiträge",
         "vues": "Aufrufe",
@@ -422,34 +389,31 @@ TEXTES = {
         "bulle_participants": "Teilnehmer",
         "kit_titre": "Werbekunden",
         "p1_nom": "Probewoche",
-        "p1_ce": "2 Beiträge · 1 Gewinnspiel",
+        "p1_ce": "2 Beiträge",
         "p2_nom": "Präsenz einen Monat",
-        "p2_ce": "4 Beiträge · 2 Gewinnspiele",
+        "p2_ce": "4 Beiträge",
         "p3_nom": "Parität einen Monat",
-        "p3_ce": "5 Beiträge · 2 Gewinnspiele",
+        "p3_ce": "5 Beiträge",
         "p4_nom": "Quartal",
-        "p4_ce": "12 Beiträge · 6 Gewinnspiele",
+        "p4_ce": "12 Beiträge",
         "d1": "Eigene Beiträge, Facebook und Instagram",
-        "d2": "Gewinnspiele über 7 Tage, Ihr Preis und Ihr Logo auf dem Blatt",
-        "d3": "Stories, die das Gewinnspiel ankündigen",
-        "d4": "Die Auslosung, und der Gewinner wird bekannt gegeben",
         "d5": "Reichweitenbericht binnen 72 Stunden, Meta-Zahlen",
         "d6": "Der Hinweis «bezahlte Partnerschaft»",
         "d7": "Wie lange das Paket läuft",
         "d8": "Ein Beitrag extra, einzeln",
-        "d_legende": "Ein eigener Beitrag ist ein Post auf Facebook und einer auf Instagram über Ihre Marke, mit Ihrem Motiv und dem Link, den Sie wollen. Das Gewinnspiel spielt Ihren Preis aus, auf einem Blatt mit Ihrem Logo. Das Häkchen heißt: ist dabei. Das Material ist unseres oder Ihres; fremdes nur mit schriftlicher Erlaubnis. Und der Gewinn kommt von Ihnen.",
+        "d_legende": "Ein eigener Beitrag ist ein Post auf Facebook und einer auf Instagram über Ihre Marke, mit Ihrem Motiv und dem Link, den Sie wollen. Das Häkchen heißt: ist dabei. Das Material ist unseres oder Ihres; fremdes nur mit schriftlicher Erlaubnis.",
         "det_titre": "Das Detail, Paket für Paket",
         "h_titre": "Über die vier Pakete hinaus",
         "h_intro": "Mehr Budget, eine ganze Saison, oder Ihr Name auf einer Serie: nennen Sie Zeitraum und Ziel, Antwort mit Preis binnen 48 Stunden.",
         "h2_nom": "Zwölf Monate",
-        "h2_ce": "das ganze Jahr, Gewinnspiele und Beiträge verteilt",
+        "h2_ce": "das ganze Jahr, die Beiträge verteilt",
         "h3_nom": "Nach Maß",
-        "h3_ce": "mehr Budget, eine Gewinnspielserie, ein Event: wir schreiben das Paket zusammen",
+        "h3_ce": "mehr Budget oder ein Event: wir schreiben das Paket zusammen",
         "h4_nom": "Sponsoring eines Formats",
         "h4_ce": "Ihr Name auf einer Serie, die wir machen, mit unserem Material oder Ihrem",
         "h_note": "Preis vor der Unterschrift. Preise ohne MwSt.",
         "bloc_detail_titre": "Jedes Paket enthält",
-        "bloc_detail": "In jedem Paket: das Gewinnspiel, sein Ankündigungsblatt, eine Story und der Reichweitenbericht binnen 72 Stunden.",
+        "bloc_detail": "In jedem Paket: die eigenen Beiträge und der Reichweitenbericht binnen 72 Stunden.",
         "tarif_notes": "Preise ohne MwSt. Keine garantierte Reichweite: wir messen sie und schreiben das vor der Unterschrift hin.",
         "kit_texte": "Vier Pakete, von der Probewoche bis zum Quartal. Preise ohne MwSt.",
         "kit_bouton": "Preisliste erhalten",
@@ -465,7 +429,7 @@ TEXTES = {
         "cookies_texte": "Keine Mess- oder Werbe-Cookies. YouTube-Videos laden erst beim Klick.",
         "cookies_lien": "Mehr erfahren",
         "cookies_bouton": "Verstanden",
-        "ann_intro": f"Sailing More veröffentlicht jeden Abend um 18 Uhr: die laufenden Regatten, dazu jeden zweiten Abend ein Video. Vier Pakete, um Ihre Marke davorzusetzen: {_PMIN} bis {_PMAX} €, Gewinnspiel inklusive.",
+        "ann_intro": f"Sailing More veröffentlicht jeden Abend um 18 Uhr: die laufenden Regatten, dazu jeden zweiten Abend ein Video. Vier Pakete, um Ihre Marke davorzusetzen: {_PMIN} bis {_PMAX} €.",
     }
 }
 MOIS = {
@@ -790,11 +754,6 @@ def page(jeu: str, blocs: str = "", carte: str = "", mer: str = "", kit: str = "
     font-size:1.16rem;font-weight:900;letter-spacing:.002em;text-transform:uppercase;
     line-height:1.28;color:#fff;padding:.1rem 0 .1rem 1rem;border-left:6px solid var(--acc)}}
   .ep21 figcaption strong{{letter-spacing:.14em;font-size:.68rem;color:#fff}}
-  .concours{{max-width:52rem;margin:6.5rem auto}}
-  .carte-jeu{{border:1px solid rgba(126,214,214,.24);border-radius:1.3rem;padding:3rem 2.4rem;
-    background:var(--nuit2)}}
-  .carte-jeu h3{{margin:0 0 .7rem;font-size:clamp(1.5rem,4.4vw,2.1rem);letter-spacing:-.02em;font-weight:800}}
-  .carte-jeu p{{margin:0 0 2rem;color:var(--gris);line-height:1.55;max-width:34rem}}
   /* Nicolas, 20/11/2026 : « les boutons, un peu moins droits, qu'il y ait un rectangle, peut-être mettre
      les lignes ». Le bouton perd son aplat plein et devient un rectangle qui respire : un filet rouge
      à la place du fond, un mot en capitales espacées, et une flèche qui avance au survol. Coins
@@ -868,17 +827,6 @@ def page(jeu: str, blocs: str = "", carte: str = "", mer: str = "", kit: str = "
 
 {blocs}
 
-<section class="concours">
-  <style>/* même dessin que le bouton du formulaire : carré, rouge, capitales espacées */
-</style>
-  <div class="carte-jeu">
-    <h3 data-t="concours_titre">Le jeu concours</h3>
-    <p data-t="concours_texte">Un jeu par mois pour un annonceur.</p>
-    <a class="bouton" href="jeux.html"><span data-t="concours_bouton">Voir le jeu</span> <span class="fleche" aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-
 <div class="cookies" id="cookies" hidden>
   <p><span data-t="cookies_texte">Aucun cookie de mesure ni de publicité. Les vidéos YouTube ne se chargent qu'au clic.</span>
   <a href="confidentialite.html" data-t="cookies_lien">En savoir plus</a></p>
@@ -932,7 +880,6 @@ document.querySelectorAll('a.courriel').forEach(a => a.addEventListener('click',
 const T = {textes};
 const CITES = {cites_js};
 const MOIS = {jours};
-const JEU = "{jeu}";
 
 function choisir() {{
   // Une seule détection, faite dans le <head> avant le premier pixel (24/11/2026).
@@ -958,10 +905,6 @@ function appliquer(l) {{
     const cle = el.dataset.t;
     if (!d[cle]) return;
     let v = d[cle];
-    if (cle === "concours_texte" && /^\\d{{4}}-\\d{{2}}-\\d{{2}}$/.test(JEU)) {{
-      const [a, m, j] = JEU.split("-");
-      v = v.replace("{{date}}", `${{parseInt(j, 10)}} ${{(MOIS[l] || MOIS.en)[parseInt(m, 10) - 1]}} ${{a}}`);
-    }}
     // L'accroche du héros porte deux mots en rouge : elle s'écrit en HTML, les autres en texte.
     if (cle === "accroche") el.innerHTML = v; else el.textContent = v;
   }});
@@ -1059,65 +1002,22 @@ def date_longue(iso: str) -> str:
     return f"{JOURS_FR[d.weekday()]} {d.day} {MOIS_FR[d.month - 1]} {d.year}"
 
 
-def page_jeu(jeu: str) -> str:
-    html = f"""<!doctype html>
+def page_jeu() -> str:
+    """jeux.html ne porte plus de contenu : redirection vers l'accueil (Nicolas, 01/12/2026)."""
+    return """<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le jeu concours — Sailing More</title>
-<link rel="canonical" href="https://sailingmore.fr/jeux.html">
-{__import__("jsonld").page_simple("jeux.html", "Le jeu concours")}
-<meta name="description" content="Le jeu concours Sailing More : cinq jours de stories, du mardi au samedi, un tirage le dimanche.">
-{__import__("jsonld").social("jeux.html", "Le jeu concours — Sailing More", "Le jeu concours Sailing More : cinq jours de stories, du mardi au samedi, un tirage le dimanche.")}
-<style>
-  body{{margin:0;background:#071c31;
-    color:{CREME};font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased}}
-  .page{{max-width:40rem;margin:0 auto;padding:3.6rem 1.4rem 4rem}}
-  a.retour{{color:{GRIS};text-decoration:none;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
-    font-weight:500}}
-  h1{{font-size:clamp(2rem,7vw,3rem);line-height:1.04;margin:1.6rem 0 .4rem;letter-spacing:-.01em;
-    font-weight:300}}
-  h1 span{{color:{TOILE}}}
-  .filet{{width:3.4rem;height:3px;background:{ROUGE};margin:1.2rem 0 1.8rem}}
-  .page .filet{{width:3.4rem;height:3px;background:{ROUGE};margin:1.2rem 0 1.8rem}}
-  p{{color:{CREME}}}
-  .date{{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:{ROUGE};margin-top:2.8rem;
-    font-weight:500}}
-  ul{{color:{CREME};padding-left:1.1rem}}
-  li{{margin:.5rem 0;color:{CREME}}}
-  a{{color:#fff;text-decoration:none}}
-  a.courriel{{text-decoration:underline;text-decoration-color:rgba(226,58,62,.7);
-    text-decoration-thickness:1px;text-underline-offset:3px}}
-  a.courriel:hover{{text-decoration-color:#e23a3e}}
-</style>
+<meta http-equiv="refresh" content="0; url=/">
+<title>Sailing More</title>
+<link rel="canonical" href="https://sailingmore.fr/">
 </head>
 <body>
-<div class="page">
-  <a class="retour" href="/">← Sailing More</a>
-  <h1>Le jeu <span>concours</span></h1>
-  <div class="filet"></div>
-  <p>Un jeu par mois, offert à un annonceur : une place dans nos stories du soir pendant cinq jours,
-  du mardi au samedi, puis un tirage le dimanche à 18&nbsp;h.</p>
-  <p class="date">Prochain départ : {date_longue(jeu)}</p>
-  <ul>
-    <li>Le tirage se fait au sort, parmi les participations reçues avant la clôture du samedi, 23&nbsp;h&nbsp;59.</li>
-    <li>Le gagnant est annoncé le dimanche à 18&nbsp;h, en story.</li>
-    <li>La participation est gratuite et sans obligation d'achat.</li>
-  </ul>
-  <p>Écrire à <a class="courriel" href="#" data-a="hello.sailingmore" data-b="gmail.com">l'adresse de contact</a>.</p>
-</div>
-<script>
-document.querySelectorAll('a.courriel').forEach(a => a.addEventListener('click', e => {{
-  e.preventDefault();
-  window.location.href = 'mailto:' + a.dataset.a + '@' + a.dataset.b;
-}}));
-</script>
+<p><a href="/">Aller à l'accueil de Sailing More</a></p>
 </body>
 </html>
 """
-    return _nouvel_onglet(html)
 
 
 def publier(fichiers: list[str]) -> None:
@@ -1329,6 +1229,7 @@ def fichiers_a_publier() -> list[str]:
     # publié reste celui d'hier (23/11/2026, la carte à deux modes).
     pages = [n for n in ("index.html", "carte.html", "jeux.html", "annonceurs.html", "merci.html",
                          "regates.html", "regles-de-course.html", "lexique.html", "stages.html", "comparatif-stages.html",
+                         "team-building.html", "comparatif-team-building.html",
                          "equivalences.html", "cours.html", "bateaux.html", "bateaux.json", "stages-proches.json", "404.html", "mentions-legales.html",
                          "bourse-equipiers.html", "ports.html", "simulateur.html", "chants-de-marin.html",
                          "qui-sommes-nous.html",
@@ -1441,7 +1342,6 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         # quand le chemin `page()` l'avait perdu. Un seul CTA par page : le bouton du héros renvoie
         # vers `annonceurs.html`, qui porte le formulaire.
         accueil = page_accueil(jeu, blocs)
-        concours = habillage(page_jeu(jeu), m)
         merci = habillage(page_merci(), m)
         annonceurs = habillage(page_annonceurs(), m)
     finally:
@@ -1468,7 +1368,7 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
             _sh2.copy2(_p, SITE / _p.name)
         print(f"pages écrites par Claude : {len(list(pages_src.glob('*.html')))} recopiée(s)")
     (SITE / "index.html").write_text(accueil)
-    (SITE / "jeux.html").write_text(concours)
+    (SITE / "jeux.html").write_text(page_jeu(), encoding="utf-8")
     (SITE / "merci.html").write_text(merci)
     (SITE / "annonceurs.html").write_text(annonceurs)
     # Position, consentement et carte Google (30/11/2026) : geo_accueil.py est la source unique de
@@ -1513,6 +1413,14 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"comparatif des stages : {comparatif_stages_page.ecrire_page(SITE)} offre(s) comparée(s)")
     except Exception as e:  # noqa: BLE001
         print(f"comparatif des stages non écrit : {e}")
+    # Team building à la voile (tâche 26) : la page et son comparatif, mêmes données (teambuilding.json).
+    try:
+        import teambuilding_page
+        print(f"team building : {teambuilding_page.ecrire_page(SITE)} offre(s)")
+        import comparatif_teambuilding_page
+        print(f"comparatif team building : {comparatif_teambuilding_page.ecrire_page(SITE)} offre(s) comparée(s)")
+    except Exception as e:  # noqa: BLE001
+        print(f"team building non écrit : {e}")
     # Bourse aux équipiers (26/11/2026, « on va faire une page bourse aux équipiers pour afficher la
     # carte qu'on avait créée pour l'accueil et on présente les différents groupes facebook »).
     # La carte vient de site_blocks, les groupes de bourses.json : rien n'est recopié ici.
@@ -1708,6 +1616,10 @@ EQUILIBRE = ICI / "equilibre.css"
 POLICES = ICI / "fonts"
 
 
+def _est_redirection(html: str) -> bool:
+    return 'http-equiv="refresh"' in html
+
+
 def poser_equilibre(dossier: Path) -> int:
     """Pose la feuille d'équilibre dans chaque page du dossier et y copie les polices."""
     if not EQUILIBRE.exists():
@@ -1718,7 +1630,7 @@ def poser_equilibre(dossier: Path) -> int:
     for page in sorted(dossier.glob("*.html")):
         html = page.read_text(encoding="utf-8")
         html = re.sub(r'<style id="equilibre">.*?</style>\n?', "", html, flags=re.S)
-        if "</head>" not in html:
+        if "</head>" not in html or _est_redirection(html):
             continue
         page.write_text(html.replace("</head>", bloc + "\n</head>", 1), encoding="utf-8")
         fait += 1
@@ -1824,6 +1736,7 @@ var liste=document.getElementById('liste-termes'); if(!liste) return;
 liste.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('article.terme'); if(!a) return;
   var m=M[a.id]; if(!m||!window.merManoeuvre) return;
+  var c=document.getElementById('cadre'); if(c&&getComputedStyle(c).display==='none') return;
   if(window.merManoeuvre(m)) dire(m.k);
 });
 })();</script>"""
@@ -1900,7 +1813,7 @@ def poser_flux_partout() -> int:
     fait = 0
     for page in sorted(SITE.glob("*.html")):
         html = page.read_text(encoding="utf-8")
-        if 'type="application/rss+xml"' in html or "</head>" not in html:
+        if 'type="application/rss+xml"' in html or "</head>" not in html or _est_redirection(html):
             continue
         html = html.replace("</head>", "  " + lien + "\n</head>", 1)
         page.write_text(html, encoding="utf-8")
@@ -1921,6 +1834,8 @@ def poser_entete_partout() -> int:
     fait = 0
     for page in sorted(SITE.glob("*.html")):
         html = page.read_text(encoding="utf-8")
+        if _est_redirection(html):
+            continue
         avant = html
         if "<!--entete-debut-->" in html:
             tete, _, reste = html.partition("<!--entete-debut-->")
@@ -1992,6 +1907,8 @@ def poser_mer_partout() -> int:
             if "<!--mer-debut-->" in html:
                 html = html.split("<!--mer-debut-->")[0] + html.split("<!--mer-fin-->")[-1]
                 page.write_text(_sans_commandes(html))
+            continue
+        if _est_redirection(html):
             continue
         if page.name == "index.html" and "<!--mer-debut-->" not in html:
             continue
@@ -2191,11 +2108,11 @@ def page_annonceurs() -> str:
             # Audit SEO du 24/11/2026, correction 4. Le « 141 000 abonnés » du texte de l'audit n'est PAS repris :
             # le total ne vient d'aucune donnée de ce script (relevé Meta fait ailleurs). Prix : _PMIN/_PMAX.
             f"<meta name=\"description\" content=\"Touchez les abonnés voile de Sailing More sur Facebook et "
-            f"Instagram : formules de {_PMIN} à {_PMAX} € HT, jeu concours compris, rapport de portée sous 72 h.\">"
+            f"Instagram : formules de {_PMIN} à {_PMAX} € HT, rapport de portée sous 72 h.\">"
             + __import__("jsonld").social(
                 "annonceurs.html", "Publicité voile : formules annonceurs | Sailing More",
                 f"Touchez les abonnés voile de Sailing More sur Facebook et Instagram : formules de {_PMIN} à "
-                f"{_PMAX} € HT, jeu concours compris, rapport de portée sous 72 h.")
+                f"{_PMAX} € HT, rapport de portée sous 72 h.")
             + CSS_LEGAL.replace("</style>", site_blocks.CSS + CSS_BOUTON + "</style>"
                               + "<style>.page.page-annonceurs{max-width:64rem}"
                               # Nicolas, 20/11/2026 : les espaces de cette page sautaient de 15 px à
@@ -2224,7 +2141,8 @@ def _script_langue_annonceurs() -> str:
     Mesure du 22/11/2026 (scripts/etude_six_langues.py). On reprend les chaînes déjà dans TEXTES (celles
     de l'accueil), même choix de langue que l'accueil (sm-langue, sinon français), et le
     titre et la description suivent la langue à partir de `kit_titre` et `ann_intro`."""
-    table = json.dumps(TEXTES, ensure_ascii=False)
+    table = json.dumps({l: {k: v for k, v in d.items() if not k.startswith("stories_")}
+                        for l, d in TEXTES.items()}, ensure_ascii=False)
     return ("<script>(function(){var T=" + table + ";"
             "function choisir(){var l=(typeof window.smLangue==='function')?window.smLangue():'en';"
             "if(l==='bzh')return 'fr';return T[l]?l:'en'}"
@@ -2275,7 +2193,7 @@ def main() -> int:
     if "--site" in sys.argv or "--publier" in sys.argv:
         return sortir_le_site(jeu, blocs)
     (SORTIE / "index.html").write_text(accueil_2026.refondre(page(jeu, blocs, carte, kit=site_blocks.html_kit(fr=TEXTES['fr'])), RACINE))
-    (SORTIE / "jeux.html").write_text(page_jeu(jeu))
+    (SORTIE / "jeux.html").write_text(page_jeu(), encoding="utf-8")
     print(f"écrit {SORTIE / 'index.html'} · {SORTIE / 'jeux.html'}")
     print(f"chiffres au {chiffres().get('maj')} · prochain jeu {jeu} · {len(citations())} citations")
     poser_equilibre(SORTIE)
@@ -2316,7 +2234,7 @@ CORRECTIFS = """
   .chiffres{max-width:64rem}
   /* les blocs du site gardent leur géométrie ; chaque direction dessine ses cartes elle-même,
      sinon le socle repeint par-dessus et les cartes ne ressemblent plus au cadre des chiffres */
-  .carte-kit p,.carte-jeu p{color:rgba(238,241,244,.72)}
+  .carte-kit p{color:rgba(238,241,244,.72)}
   .planisphere{border-color:rgba(255,255,255,.14);background:rgba(15,36,56,.6)}
 
   .reel{border-color:rgba(255,255,255,.14);background:#0b0c0e}
@@ -2373,7 +2291,6 @@ MAQUETTES = {
   .planisphere{border-radius:0;border-color:rgba(226,58,62,.35);background:#081521}
   .pt-v i{background:#e23a3e;box-shadow:0 0 10px 1px rgba(226,58,62,.5)}
   .carte-kit{border-radius:0;border-color:rgba(255,255,255,.18);background:rgba(15,36,56,.6)}
-  .carte-jeu{background:rgba(15,36,56,.6);border-color:rgba(255,255,255,.18);border-radius:0}
   .reel{border-radius:0;border-color:rgba(255,255,255,.16)}
   footer{color:#9db2c6}
   .cookies{background:rgba(8,21,33,.98);border:1px solid rgba(226,58,62,.35);border-radius:0}
@@ -2413,8 +2330,6 @@ MAQUETTES = {
   .pt-v i{background:#e23a3e;box-shadow:none}
   .carte-kit{border-radius:0;border:0;border-top:1px solid rgba(226,58,62,.22);
     border-bottom:1px solid rgba(255,255,255,.09);background:transparent;box-shadow:none}
-  .carte-jeu{background:transparent;border:0;border-top:1px solid rgba(226,58,62,.22);
-    border-bottom:1px solid rgba(255,255,255,.09);border-radius:0;box-shadow:none}
   /* ---- les boutons deviennent des filets : un mot, un trait rouge dessous (Nicolas, 19/11/2026) ----
      « les boutons en dessous, essaye qu'ils soient un peu comme tes barres » */
   .reel{border-radius:0;border-color:rgba(255,255,255,.14);background:#0a1a2b}
@@ -2528,21 +2443,20 @@ MAQUETTES = {
   .grand b{font-weight:300;color:#fff}
   .grand.rouge b{color:#e23a3e;font-weight:500}
 
-  /* ---- annonceurs et jeu concours prennent le cadre des chiffres ---- */
+  /* ---- les annonceurs prennent le cadre des chiffres ---- */
   /* le cadre des chiffres, repris tel quel : filet rouge en haut, filet blanc en bas, et l'échelle de la
      grille au lieu de la largeur que le bloc avait */
-  section.concours{width:min(100% - 2.4rem,64rem) !important;margin:5.5rem auto}
   /* le cadre des chiffres : filet rouge franc en haut, filet clair en bas, la même colonne que la grille */
-  section.concours,.kit-bloc{width:min(100% - 2.4rem,64rem) !important;margin:6.5rem auto !important;
-    /* le même rythme que l'accueil vaut aussi pour le jeu et les pages légales */
+  .kit-bloc{width:min(100% - 2.4rem,64rem) !important;margin:6.5rem auto !important;
+    /* le même rythme que l'accueil vaut aussi pour les pages légales */
     padding:0 !important;max-width:none !important}
-  .kit-bloc .carte-kit,.carte-jeu{width:100%}
-  .carte-kit,.carte-jeu{border-radius:0;border:0;border-top:1px solid rgba(226,58,62,.22);
+  .kit-bloc .carte-kit{width:100%}
+  .carte-kit{border-radius:0;border:0;border-top:1px solid rgba(226,58,62,.22);
     border-bottom:1px solid rgba(255,255,255,.09);background:transparent;box-shadow:none;
     padding:1.9rem 2rem;margin:0;width:auto}
   .kit-bloc{width:min(100% - 2.4rem,64rem) !important;margin:5.5rem auto !important;padding:0 !important;max-width:none !important}
   .kit-bloc .carte-kit{width:100%}
-  .carte-kit h3,.carte-jeu h3{font-weight:300;letter-spacing:-.015em;font-size:clamp(1.5rem,3.4vw,2rem)}
+  .carte-kit h3{font-weight:300;letter-spacing:-.015em;font-size:clamp(1.5rem,3.4vw,2rem)}
   .titre-idee{display:flex;align-items:center;gap:.9rem;margin:0 0 1.5rem;padding:0 .2rem;
     color:#9db2c6;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase}
   .titre-idee::after{content:"";flex:1 1 auto;height:1px;
@@ -2611,7 +2525,6 @@ MAQUETTES = {
   .planisphere{border-radius:0;border-color:rgba(255,255,255,.16);background:#081521}
   .pt-v i{background:#e23a3e;box-shadow:none}
   .carte-kit{border-radius:0;border:0;border-left:10px solid #e23a3e;background:#0f2438}
-  .carte-jeu{background:#0f2438;border:0;border-left:10px solid #e23a3e;border-radius:0}
   .reel{border-radius:0;border-color:rgba(255,255,255,.16)}
   footer{color:#9db2c6}
   .cookies{background:#0f2438;border-top:3px solid #e23a3e;border-radius:0}
@@ -2645,7 +2558,7 @@ MAQUETTES = {
   .grand b{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
   .grand span{font-size:clamp(.54rem,.5rem + .12vw,.62rem);letter-spacing:.16em}
   .citation blockquote{font-size:var(--t-4);line-height:1.55;text-wrap:pretty}
-  .carte-kit p,.carte-jeu p{font-size:var(--t-3);line-height:1.6}
+  .carte-kit p{font-size:var(--t-3);line-height:1.6}
   a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
     outline:2px solid #e23a3e;outline-offset:3px}
   .entete{background:rgba(10,26,43,.96);border-bottom:1px solid rgba(226,58,62,.55)}

@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Seule source qui écrit projets/sailingmore/teambuilding.json (relevé des offres de team building à la voile).
+
+Les faits viennent des pages lues et gardées dans tmp_tb/pages/ : un lien sans page lue arrête le script,
+et `verifie` est la date de cette lecture. 0 = « non publié sur la page lue » (durée, groupe).
+Un prix n'est posé que s'il est affiché pour la formule d'au moins un jour.
+
+    python3 scripts/teambuilding_base.py
+"""
+import datetime as dt
+import json
+from pathlib import Path
+
+R = Path(__file__).resolve().parent.parent
+SORTIE = R / "projets/sailingmore/teambuilding.json"
+
+lues = {}
+for f in (R / "tmp_tb/pages").glob("*.txt"):
+    with f.open(encoding="utf-8", errors="replace") as h:
+        lues[h.readline().strip()] = dt.date.fromtimestamp(f.stat().st_mtime).isoformat()
+
+M = "https://morbihan.com/"
+H = "https://hirschfeld.de/event/"
+HW = "https://www.hirschfeld.de/event/"
+
+offres, ecartees = [], []
+
+
+def o(cle, prestataire, titre, pays, ville, lien, duree, gmin, gmax, prix=None, devise=None, note=None):
+    d = dict(cle=cle, prestataire=prestataire, titre=titre, pays=pays, ville=ville, lien=lien, verifie=lues[lien],
+             duree_jours=duree, groupe_min=gmin, groupe_max=gmax, prix_publie=prix is not None)
+    if prix is not None:
+        d.update(prix=prix, devise=devise)
+    if note:
+        d["note"] = note
+    offres.append(d)
+
+
+def hors(prestataire, lien, motif):
+    ecartees.append(dict(prestataire=prestataire, lien=lien, motif=motif, verifie=lues[lien]))
+
+
+# France
+o("armor-evasion-regate", "Armor Evasion", "Régate d'entreprise en baie de Quiberon", "France", "Ploeren",
+  M + "espace-affaires/offres/regate-dentreprise-avec-armor-evasion-ploeren-fr-4634480/", 0, 0, 0,
+  note="Page : « à la demi-journée (ou plus) ».")
+o("yellow-impact-challenge", "Yellow Impact Sailing", "Challenge voile avec coach à bord", "France", "La Trinité-sur-Mer",
+  M + "espace-affaires/offres/challenge-regate-avec-yellow-impact-sailing-la-trinite-sur-mer-fr-4869365", 1, 0, 0,
+  note="7 équipiers par bateau plus le coach. Doublon possible avec yellow-impact-regates.")
+o("yellow-impact-regates", "Yellow Impact Sailing", "Régates d'entreprises en baie de Quiberon", "France", "La Trinité-sur-Mer",
+  M + "espace-affaires/offres/regates-dentreprises-en-baie-de-quiberon-avec-yellow-impact-sailing-la-trinite-sur-mer-fr-4634394/", 1, 12, 200)
+o("yellow-impact-seminaire", "Yellow Impact Sailing", "Séminaire responsable à la voile", "France", "La Trinité-sur-Mer",
+  M + "espace-affaires/offres/seminaire-responsable-a-la-voile-avec-yellow-impact-sailing-la-trinite-sur-mer-fr-4716415", 1, 0, 0)
+o("yellow-impact-lorient", "Yellow Impact Sailing", "Challenge voile à Lorient", "France", "Lorient",
+  "https://www.lorientbretagnesudtourisme.fr/fr/fiche/yellow-impact-sailing-lorient_TFOVYELLOW/", 1, 0, 0,
+  note="Le tarif affiché (475 €) est une location de voilier, pas ce challenge : non repris.")
+o("nautic-sport-mini-raid", "Nautic Sport", "Mini-raid à la voile en petits trimarans", "France", "La Trinité-sur-Mer",
+  M + "espace-affaires/offres/mini-raid-a-la-voile-nautic-sport-la-trinite-sur-mer-fr-4634577/", 1, 0, 60)
+o("nautic-sport-course-large", "Nautic Sport", "Team building sur un bateau de course au large", "France", "La Trinité-sur-Mer",
+  M + "offres/embarquez-a-bord-dun-bateau-de-course-au-large-avec-nautic-sport-la-trinite-sur-mer-fr-4634416", 1, 2, 40,
+  note="Demi-journée à 1 jour.")
+o("we-acteam-regata", "WE ACTEAM", "Regata de Bleu, régate d'entreprise", "France", "Côte d'Azur (Monaco à Marseille)",
+  "https://www.we-acteam.com/?p=7355", 1, 10, 800, note="Demi-journée ou journée.")
+o("saint-tropez-regate-catamaran", "Fiche Golfe de Saint-Tropez Tourisme", "Team building : régate en catamaran", "France", "Golfe de Saint-Tropez",
+  "https://www.golfe-saint-tropez-information.com/fr/groupes/offres/sorties-en-mer-saint-tropez/regate-en-catamaran-pour-des-sensations-exceptionnelles",
+  1, 0, 0, 1400, "EUR", "1 400 € par catamaran, hors repas ; 8 personnes maxi par bateau.")
+o("cavalaire-regate-catamaran", "Fiche Côte d'Azur France", "Team building régate en catamaran avec skipper", "France", "Cavalaire-sur-Mer",
+  "https://cotedazurfrance.fr/offres/team-building-regate-en-catamaran-cavalaire-sur-mer-fr-5325207/", 1, 8, 40,
+  note="Doublon possible avec saint-tropez-regate-catamaran.")
+o("funbooker-normandie-cohesion", "Annonce Funbooker (Normandie)", "Initiation voile et paddle, pack 8 h", "France", "Normandie",
+  "https://www.funbooker.com/fr/annonce/team-building-sportif-activites-voile-en-normandie-proximite-ile-de-france/voir",
+  1, 0, 80, 109, "EUR", "109 € HT par personne (pack 8 h). Voile et paddle mêlés.")
+o("team-winds-regates", "Team Winds Méditerranée", "Séminaires et régates d'entreprise", "France", "Marseille",
+  "https://www.marseille-tourisme.com/congres/team-winds-mediterranee-marseille-6eme-fr-4261411/", 1, 10, 200,
+  note="De la demi-journée à plusieurs jours.")
+o("marsail-team-building", "MarSail", "Team building et séminaire à la voile", "France", "Marseille",
+  "https://www.marseille-tourisme.com/offres/marsail-marseille-6eme-fr-3382564/", 0, 0, 0)
+o("esterel-regate-entreprise", "Fiche Expérience Côte d'Azur", "Régate d'entreprise sur voiliers", "France", "Saint-Raphaël",
+  "https://en.experiencecotedazur.com/saint-raphael/product-6a1ffc86d5dd9+esterel-cote-d-azur-service-groupe", 1, 10, 350,
+  note="« À partir de 185 € » sans unité ni formule précisées : prix non repris. 10 personnes maxi par voilier.")
+o("moorings-seminaires", "The Moorings", "Séminaires et incentives à la voile (page en français)", "Plusieurs pays", "Selon base",
+  "https://www.moorings.com/fr/seminaires-et-incentives", 1, 0, 190,
+  note="Réseau mondial : vérifier la base européenne et l'équipage avant publication.")
+
+# Royaume-Uni, Irlande
+o("sunsail-uk-one-day", "Sunsail", "Corporate sailing, programme d'une journée", "Royaume-Uni", "Portsmouth",
+  "https://sunsail.com/uk/corporate", 1, 5, 300, note="Groupes de 5 à 300 : réservable à 6.")
+o("tbc-solent-sailing-day", "The Team Building Company", "Corporate Sailing : régate sur le Solent", "Royaume-Uni", "Southampton",
+  "https://www.teambuilding.co.uk/Outdoor/corporate-sailing-outdoor-team-building.html", 1, 5, 300, note="3 à 6 heures.")
+o("team-tactics-regattas", "Team Tactics", "Corporate sailing regattas", "Royaume-Uni", "Solent",
+  "https://www.teamtactics.co.uk/?p=6662", 1, 10, 500)
+o("team-tactics-cowes-week", "Team Tactics", "Journée entreprise à la Cowes Week", "Royaume-Uni", "Cowes",
+  "https://www.teamtactics.co.uk/?p=1263", 0, 0, 0, note="Accueil d'entreprise : part d'équipage actif à confirmer.")
+o("andrew-simpson-corporate-day", "Andrew Simpson Centres", "Journée entreprise sur mesure", "Royaume-Uni", "Plusieurs centres",
+  "https://andrewsimpsoncentres.org/courses-activities/corporate-bookings/", 1, 6, 0, 1000, "GBP",
+  "1 000 £ la journée pour un groupe jusqu'à 12 ; plus grands groupes sur demande. Activités autres que la voile aussi proposées.")
+o("venturesail-corporate", "VentureSail", "Corporate sailing, de la sortie à la journée au week-end", "Royaume-Uni", "Devon et Cornouailles",
+  "https://venturesailholidays.com/?p=12873", 1, 0, 0, note="Intermédiaire : plusieurs voiliers, certains hors Europe à filtrer.")
+
+# Allemagne
+o("hirschfeld-team-and-sail", "Hirschfeld (portail)", "Team and Sail, journée sur la Baltique", "Allemagne", "Warnemünde",
+  H + "0514413-team-and-sail-segelevent-auf-der-ostsee/", 1, 0, 0, note="Tarif de base non affiché ; seuls les suppléments le sont.")
+o("hirschfeld-flotte-regatta", "Hirschfeld (portail)", "Segeln in der Flotte mit Regatta", "Allemagne", "Warnemünde",
+  HW + "0516593-teamevent-segeltoern/", 1, 0, 110, note="3 à 8 heures, sur demande.")
+o("hirschfeld-katamaran-poel", "Hirschfeld (portail)", "Katamaran-Segeln avec skipper", "Allemagne", "Timmendorf (île de Poel)",
+  H + "0052415-katamaran-segeln-auf-der-ostsee-mit-skipper/", 1, 0, 50, note="Jusqu'à 7 h ; comprend aussi du paddle.")
+o("hirschfeld-hambourg-alster", "Hirschfeld (portail)", "Segeln Alster, teamevent", "Allemagne", "Hambourg",
+  HW + "0510412-segeln-auf-elbealster-mitten-in-hamburg/", 1, 0, 130,
+  note="2,5 à 8 h. Tarif affiché pour la formule 4 h, pas pour la journée : non repris.")
+o("hirschfeld-hambourg-elbe", "Hirschfeld (portail)", "Segeltörn teambuilding et coaching sur l'Elbe", "Allemagne", "Hambourg",
+  HW + "0510697-segeltoern-in-hamburg-teamevent-elbe/", 1, 2, 12,
+  note="Durée maxi 8 h. Tarif affiché pour 4 h : non repris.")
+o("hirschfeld-speedsailing-rostock", "Hirschfeld (portail)", "Speedsailing sur Volvo Ocean Racer", "Allemagne", "Rostock",
+  H + "0023526-speedsailing-match-race/", 3, 0, 36, note="Durée affichée 3 jours ; le déroulé décrit une journée, à confirmer.")
+o("hirschfeld-dream-team-1j", "Hirschfeld (portail)", "Segeln = Teamtraining, Build your Dream-Team", "Allemagne", "Divers sites",
+  HW + "0038897-segeln-teamtraining-build-your-dream-team/", 1, 0, 0, 200, "EUR",
+  "200 € TTC par personne, option « Gesamt-Deutschland ».")
+o("hirschfeld-dream-team-2j", "Hirschfeld (portail)", "Build your Dream-Team : incentive et teamtraining", "Allemagne", "Schleswig-Holstein",
+  HW + "0015082-build-your-dream-team-incentiveteamtraining/", 2, 0, 0)
+o("hirschfeld-incentives-maritimes", "Hirschfeld (portail)", "Maritime Incentives & Events", "Allemagne", "Schleswig-Holstein",
+  H + "0012406-maritime-incentives-events/", 2, 2, 1000, 980, "EUR", "À partir de 980 € TTC par personne (Schleswig-Holstein).")
+o("hirschfeld-incentive-travemunde", "Hirschfeld (portail)", "Incentive sur la Baltique avec coupe d'entreprise", "Allemagne", "Travemünde",
+  HW + "0504074-incentive-auf-der-ostsee/", 2, 50, 149, 695, "EUR",
+  "À partir de 695 € TTC par personne (tranche 125-149), hôtel compris ; 865 € pour 50-74.")
+o("hirschfeld-teambuilding-maritim", "Hirschfeld (portail)", "Teambuilding maritim, flottes variables", "Allemagne", "Divers sites",
+  HW + "0510598-teambuilding-maritim-build-your-dream-team/", 0, 0, 250)
+o("boat-office-wannsee", "Boat Office", "Journée à bord d'une yacht avec skipper, formule Basic", "Allemagne", "Berlin",
+  "https://www.berlin.de/tickets/freizeit/boat-office-ff888973-11aa-4073-a97c-a05cd68b15ac/", 1, 0, 8, 980, "EUR",
+  "980 € HT par bateau, 6 h. Part de voile active à confirmer.")
+o("vsaw-sailnow", "VSaW, Verein Seglerhaus am Wannsee", "SailNow! teamevent à la voile", "Allemagne", "Berlin",
+  "https://www.vsaw.de/sailnow", 0, 4, 30, note="La page donne plusieurs formats (4-30, 12-25 personnes).")
+o("meet-live-teambuilding", "meet-live", "Teambuilding under sail", "Allemagne", "Divers plans d'eau",
+  "https://meet-live.de/blog/eng/teambuilding-under-sail", 1, 0, 0, note="Intermédiaire ; demi-journée ou journée.")
+
+# Pays-Bas, Belgique
+o("noordvaarder-company-tour", "Zeilklipper Noordvaarder", "Company tour : teambuilding et voile", "Pays-Bas", "Harlingen",
+  "https://zeilklippernoordvaarder.nl/en/zeilreizen/company-tour-teambuilding-sailing/", 1, 0, 0, note="Journée ou week-end.")
+o("friese-vloot-company", "De Friese Vloot", "Sortie d'entreprise à la voile", "Pays-Bas", "Harlingen et autres ports",
+  "https://www.friesevloot.nl/en/sailing-tours/group-tours/company-outing-sailing/", 1, 0, 0)
+o("naupar-teambuilding", "NAUPAR", "Teambuilding à la voile sur voiliers traditionnels", "Pays-Bas", "IJsselmeer",
+  "https://www.naupar.com/teambuilding/", 0, 0, 0)
+o("b-ceed-ijsselmeer", "b-ceed", "Company outing : voile sur l'IJsselmeer", "Pays-Bas", "IJsselmeer",
+  "https://b-ceed.de/en/company-outing/segeln-ijsselmeer/", 1, 10, 0, 280, "EUR",
+  "280 € HT par personne dès 10 ; 210 € dès 60. Durée « à partir de 4 h », d'un jour.")
+o("funkey-north-sea", "Funkey", "Sortie en mer du Nord, formule journée", "Belgique", "Nieuport",
+  "https://funkey.be/en-BE/activity/sailing-trip-on-the-north-sea-a-day-full-of-relaxation-and-adventure", 1, 0, 100, 160, "EUR",
+  "160 € HT par personne (8 h), base 20 participants ; régate sur devis.")
+
+# Italie, Espagne
+o("fraglia-vela-malcesine", "Fraglia Vela Malcesine", "Team building et incentive à la voile", "Italie", "Malcesine (lac de Garde)",
+  "https://fragliavela.org/en/activities-fraglia-vela-malcesine/team-building-incentive-barca-a-vela-lago-di-garda", 1, 0, 30)
+o("yci-team-building", "Yacht Club Italiano", "Team Building and Sailing Experience", "Italie", "Gênes",
+  "https://www.yachtclubitaliano.it/en/team-building-barca-a-vela", 0, 0, 0, note="Durée non lue sur la page.")
+o("bebluesailing-events", "BeBlue", "Team building et régates, un ou plusieurs jours", "Italie", "La Spezia",
+  "https://bebluesailing.com/en/sailing-tours/events", 1, 0, 0,
+  note="Les montants de la page sont des offres de location : non repris.")
+o("nautiq-barcelona", "Nautiq Barcelona", "Team building à la voile avec skipper", "Espagne", "Barcelone",
+  "https://femturisme.cat/es/establecimientos/nautiq-barcelona", 0, 10, 120)
+o("cn-arenal-team-building", "Club Nàutic S'Arenal", "Team building à la voile", "Espagne", "S'Arenal (Majorque)",
+  "https://cnarenal.com/en/default/school/course/text/team-building", 0, 0, 0)
+o("euskadi-regatas-grupos", "Turismo Vasco", "Regatas para grupos en Euskadi", "Espagne", "Côte basque",
+  "https://turismovasco.com/pais-vasco/regatas-para-grupos-en-euskadi/", 0, 0, 0,
+  note="La page dit « plus de 50 personnes » possibles ; agence intermédiaire.")
+
+# Croatie, Grèce
+o("ultra-sailing-regatta", "Ultra Sailing", "Team building et régate sur flotte monotype", "Croatie", "Split et autres bases",
+  "https://ultra-sailing.hr/school-team-building-programme/", 1, 0, 0, note="Régate d'un jour ou de 3 jours.")
+o("cyc-team-building-regattas", "Croatia Yachting Charter", "Team building regattas", "Croatie", "Split",
+  "https://www.croatia-yachting-charter.com/en/services/team-building-regattas", 2, 0, 0,
+  note="Week-end ou semaine ; seul le week-end entre dans le périmètre.")
+o("croatiayachts-regatta", "CroatiaYachts.com", "Regatta charter, team building d'entreprise", "Croatie", "Split",
+  "https://croatiayachts.com/en/services/regatta-charter", 3, 0, 0, note="Exemple d'itinéraire de 3 jours ; encadrement à confirmer.")
+o("saltymiles-corporate", "Salty Miles", "One-day training et régates d'entreprise", "Croatie", "Adriatique",
+  "https://saltymiles.com/en/corporate-events", 1, 0, 0)
+o("sail-la-vie-challenge", "Sail la Vie", "Team Building Challenge", "Grèce", "Plusieurs bases",
+  "https://sail-la-vie.com/sailing-events-greece/business-sailing-events/team-building-challenge", 1, 0, 0,
+  note="Demi-journée, journée, week-end ; 5 à 8 personnes par bateau.")
+
+# Nord et Est
+o("seilnorge-company-trips", "SeilNorge", "Company trips à la voile", "Norvège", "Oslofjord",
+  "https://seilnorge.no/b2b", 1, 10, 0, note="1 à 4 jours ; page : « 10-120+ participants », sans plafond.")
+o("sandhamn-sailing", "Sandhamn Seglarhotell", "Sailing team building dans l'archipel", "Suède", "Sandhamn",
+  "https://www.sandhamn.com/en/aktiviteter/segling", 1, 0, 0, note="12 participants maxi par bateau.")
+o("match-race-denmark", "Match Racing Denmark", "Événements de match racing", "Danemark", "Middelfart",
+  "https://www.visitdenmark.com/denmark/plan-your-trip/match-racing-denmark-gdk1110079", 0, 0, 0)
+o("premium-yachting-tricity", "Premium Yachting", "Sorties et intégration d'entreprise à la voile", "Pologne", "Gdańsk",
+  "https://pomorskie-prestige.eu/?p=14124", 0, 0, 120, note="Source : article de présentation, à confirmer chez le prestataire.")
+
+# Lues puis écartées : une ligne à déplacer si le périmètre change.
+COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
+for nom, lien in [
+    ("Yumping Barcelone 4 h", "https://www.yumping.com/fr/bons-plans/promenades-en-bateau/barcelone/regate-de-voile-pour-team-building-barcelone-4h--o7464"),
+    ("Yumping Sitges", "https://www.yumping.com/ofertas/vela/barcelona/regata-de-veleros-para-team-building-en-sitges--o65042"),
+    ("Yumping Barcelone 3-5 h", "https://www.yumping.com/ofertas/vela/barcelona/regata-de-veleros-para-team-building-en-barcelona--o65041"),
+    ("Yumping Barcelone 2-4 h", "https://www.yumping.com/ofertas/vela/barcelona/regata-en-veleros-para-team-building-barcelona--o43936"),
+    ("Royal St George Yacht Club", "https://rsgyc.ie/sailing/corporatesailing/"),
+    ("Howth Yacht Club", "https://hyc.ie/corporate"),
+    ("Takamaka Annecy", "https://annecy.takamaka.fr/en/seminaire/p/Regatta-sailing-Annecy"),
+    ("Zürich, Segeln mit Regattafeeling", "https://www.zuerich.com/de/touren-ausfluege/segeln-mit-regatta-feeling"),
+    ("Hirschfeld Bodensee 3,5 h", HW + "0530558-teambuilding-auf-einer-segelyacht-am-bodensee/"),
+    ("Hirschfeld Windjammer 4 h", HW + "0508544-teamerlebnis-auf-dem-windjammer-segelyacht/"),
+    ("Hirschfeld Stadt-Land-Fluss 4 h", HW + "0513248-segel-event-stadt-land-fluss-in-hamburg/"),
+    ("teamgeist Alster 1 h 30", "https://www.teamgeist.com/en/team-sailing-on-the-alster/"),
+    ("SeaBookings Lisbonne 3 h", "https://seabookings.com/experience/team-building-regatta-lisbon"),
+    ("Portofino Coast 3-4 h", "https://www.portofinocoast.it/?p=6990"),
+    ("Club Náutico Altea 3 h", "https://www.comunitatvalenciana.com/experiencias/team-building-en-club-nautico-altea"),
+]:
+    hors(nom, lien, COURT)
+hors("CharterCroatia", "https://chartercroatia.net/?p=39", "seul programme chiffré : 4 jours (850 € HT par personne)")
+hors("Trekking Team", "https://www.trekking.ch/events/catamaran-teambuilding?lang=en", "radeau à construire, pas de la voile encadrée")
+hors("Team Dynamics", "https://www.visitlisboa.com/pt-pt/locais/team-dynamics", "aucune voile sur la page lue")
+hors("Freedome lac de Garde", "https://freedome.it/team-building/lago-garda/", "catalogue multi-activités, pas d'offre voile identifiée")
+
+# Ce que le montant couvre, lu sur la même page : (unité, taxe, « à partir de »). None = taxe non précisée.
+# Le comparatif ne mélange jamais un prix par personne et un prix par bateau ou par groupe.
+UNITES = {
+    "saint-tropez-regate-catamaran": ("bateau", None, False),
+    "funbooker-normandie-cohesion": ("personne", "HT", False),
+    "andrew-simpson-corporate-day": ("groupe", None, False),
+    "hirschfeld-dream-team-1j": ("personne", "TTC", False),
+    "hirschfeld-incentives-maritimes": ("personne", "TTC", True),
+    "hirschfeld-incentive-travemunde": ("personne", "TTC", True),
+    "boat-office-wannsee": ("bateau", "HT", False),
+    "b-ceed-ijsselmeer": ("personne", "HT", False),
+    "funkey-north-sea": ("personne", "HT", False),
+}
+for x in offres:
+    if x["prix_publie"]:  # une offre à prix sans unité arrête le script
+        x["prix_unite"], x["prix_taxe"], x["prix_a_partir"] = UNITES[x["cle"]]
+
+base = {
+    "releve": max(x["verifie"] for x in offres),
+    "perimetre": "team building à la voile, groupe d'entreprise (6 personnes mini), 1 à 3 jours, encadré, en Europe",
+    "conventions": "duree_jours = format le plus court d'au moins un jour (une page « 3 à 6 h » ou plus longue "
+                   "comptant 6 h vaut 1) ; 0 dans duree_jours, groupe_min ou groupe_max = non publié sur la page lue ; "
+                   "prix_publie seulement si le montant est affiché pour une formule d'au moins un jour.",
+    "offres": offres,
+    "hors_perimetre": ecartees,
+}
+cles = [x["cle"] for x in offres]
+assert len(cles) == len(set(cles)), "clé en double"
+SORTIE.write_text(json.dumps(base, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+print(len(offres), "offres,", len({x["pays"] for x in offres} - {"Plusieurs pays"}), "pays,",
+      sum(x["prix_publie"] for x in offres), "avec prix ;", len(ecartees), "écartées ;",
+      "durée non publiée :", sum(x["duree_jours"] == 0 for x in offres))

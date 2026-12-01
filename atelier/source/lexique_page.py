@@ -228,6 +228,64 @@ a{color:#fff;text-decoration:none}
 }
 """
 
+CSS_D5 = """
+/* ── Peau D5, parti V2 « la recherche en tête » (tâche 21, 01/12/2026). Couleurs de la peau D5 des
+   régates et des cours. Préfixe `body` : passe devant la feuille d'équilibre.
+   Revenir en arrière : retirer CSS_D5 et remettre chapô et « Deuxième mot » avant le panneau. ── */
+body{--panneau:#fff;--ivoire:#0b1220;--gris:#475067;--rouge:#1c46ff;background:#f5f7fc;color:#0b1220}
+body .mer-fond{display:none}
+body .page{padding-top:1.4rem}
+body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em;margin:.2rem 0 .8rem}
+body .page h1::after{height:4px;margin:.6rem 0 0}
+body .panneau{background:#fff;border:1px solid #dde2ee;border-radius:8px;box-shadow:none}
+body .recherche{top:calc(var(--h-barre,3.2rem) + var(--h-avis,0px));background:#fff;
+  border-bottom:1px solid #dde2ee;border-radius:8px 8px 0 0}
+body .champ{border:2px solid #1c46ff;border-radius:8px;background:#fff;min-height:56px;padding:.5rem .9rem}
+body .champ:focus-within{border-color:#1c46ff;box-shadow:0 0 0 3px rgba(28,70,255,.25)}
+body .champ input{font-size:1.15rem;color:#0b1220}
+body .champ input::placeholder{color:#5f6880}
+body .champ svg{opacity:1;width:20px;height:20px}
+body .champ svg *{stroke:#0b1220}
+body .filtres .etiq,body .trad .dit,body .theme h2 span,body .terme .autres,
+body .terme .autres .manque i{color:#5f6880}
+body .puce,body .trad button{color:#0b1220;border-color:#8a93ab}
+body .puce:hover,body .trad button:hover{color:#0b1220;border-color:#1c46ff}
+body .puce[aria-pressed="true"],body .trad button[aria-pressed="true"]{color:#0b1220;border-color:#1c46ff;
+  background:#e8edff}
+body .compte{font-size:1rem;color:#475067}
+body .compte b{color:#1c46ff;font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+body .chapo{font-size:.9rem;margin:0 0 .7rem}
+body .trad{margin:0 0 1rem}
+body .page .theme h2{font-size:1.05rem!important;letter-spacing:0;text-transform:none;font-weight:800;
+  color:#0b1220;border-top:0;border-bottom:3px solid #1c46ff;padding:.8rem 0 .3rem}
+body .theme h2 span{font-size:.75rem;font-weight:400}
+body .terme{border-bottom-color:#dde2ee;scroll-margin-top:17rem}
+body .terme:hover{background:#f0f3ff}
+body .terme:target{border-left-color:#1c46ff;background:#e8edff}
+body .terme h3{color:#0b1220;font-weight:800}
+body .terme h3 a{color:#0b1220}
+body .terme h3 a:hover{text-decoration-color:#1c46ff}
+body .terme .def{color:#26304a}
+body .terme .autres b{color:#0b1220}
+body .terme.double .col+.col{border-top-color:#dde2ee}
+body .terme .vers a{color:#1c46ff;border-bottom-color:#9fb0ff;padding:.35rem 0 1px}
+body .terme .vers a:hover{color:#0b1220;border-bottom-color:#1c46ff}
+body :focus-visible{outline-color:#1c46ff}
+body .entete :focus-visible{outline-color:#fff}
+body .vide{color:#475067}
+body #stages-proches:not([hidden]){background:#0b1220;color:#eef3f7;border-radius:8px}
+body .copyright-site{color:#475067!important}
+@media (max-width:640px){
+  body .filtres{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.2rem}
+  body .filtres .etiq{display:none}
+  body .puce{flex:0 0 auto;min-height:44px}
+  body .champ{min-height:52px}
+  body .champ input{font-size:1rem}
+  body .terme{scroll-margin-top:15rem}
+}
+"""
+CSS += CSS_D5
+
 JS = r"""
 (function(){
   var data = JSON.parse(document.getElementById('donnees-lexique').textContent);
@@ -470,11 +528,6 @@ def page_lexique(d: dict | None = None) -> str:
         + _sb.barre_autonome("lexique.html", LANGUES) +
         '<main class="page">'
         '<h1 data-t="titre">' + ui["titre"] + "</h1>"
-        '<p class="chapo" data-t="chapo">' + ui["chapo"] + "</p>"
-        '<nav class="trad" id="trad" aria-label="' + ui["mot2"] + '">'
-        '<span class="dit" data-t="mot2">' + ui["mot2"] + "</span>"
-        + "".join(f'<button type="button" data-lang="{l}">{NOMS_LANGUES[l]}</button>' for l in LANGUES)
-        + "</nav>"
         '<div class="panneau">'
         '<div class="recherche"><div class="champ">'
         '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
@@ -485,6 +538,11 @@ def page_lexique(d: dict | None = None) -> str:
         '<div class="filtres" id="themes">' + themes_html + "</div></div>"
         f'<div class="compte" id="compte-termes" role="status" aria-live="polite">'
         f'<b>{total}</b> {ui["n"] if total > 1 else ui["un"]}</div>'
+        '<p class="chapo" data-t="chapo">' + ui["chapo"] + "</p>"
+        '<nav class="trad" id="trad" aria-label="' + ui["mot2"] + '">'
+        '<span class="dit" data-t="mot2">' + ui["mot2"] + "</span>"
+        + "".join(f'<button type="button" data-lang="{l}">{NOMS_LANGUES[l]}</button>' for l in LANGUES)
+        + "</nav>"
         '<div id="liste-termes">' + liste_statique(d) + "</div>"
         "</div></main>"
         '<script type="application/json" id="donnees-lexique">' + brut + "</script>"

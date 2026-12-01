@@ -194,7 +194,6 @@ def textes(x: dict) -> dict:
         "s_off": ["offres de stage", "course offers", "Kursangebote", "offerte di corsi", "ofertas de cursos", "ofertas de cursos"],
         "s_eco": ["écoles, dans {p} pays", "schools, in {p} countries", "Schulen, in {p} Ländern", "scuole, in {p} paesi", "escuelas, en {p} países", "escolas, em {p} países"],
         "s_reg": ["régates à venir", "upcoming regattas", "kommende Regatten", "regate in programma", "regatas próximas", "regatas a seguir"],
-        "k_jeux": ["Jeux", "Games", "Spiele", "Giochi", "Juegos", "Jogos"],
         "k_fav": ["Favoris", "Favorites", "Favoriten", "Preferiti", "Favoritos", "Favoritos"],
         "k_compte": ["Mon compte", "My account", "Mein Konto", "Il mio account", "Mi cuenta", "Minha conta"],
         "k_ann": ["Annonceurs", "Advertise", "Werben", "Pubblicità", "Anunciar", "Anunciar"],
@@ -321,7 +320,7 @@ def corps(x: dict, T: dict) -> str:
     ) % (f["s_titre"], f["s_date"], f["sdate"],
          nb("n_off", "s_off"), nb("n_eco", "s_eco"), nb("n_reg", "s_reg"))
     liens = "".join(f'<a href="{h}" data-t="{k}">{f[k]}</a>' for k, h in
-                    [("k_jeux", "jeux.html"), ("k_fav", "mes-favoris.html"), ("k_compte", "mon-compte.html"), ("k_ann", "annonceurs.html")])
+                    [("k_fav", "mes-favoris.html"), ("k_compte", "mon-compte.html"), ("k_ann", "annonceurs.html")])
     # les mêmes adresses de réseaux que l'ancien accueil, en liens sobres (noms propres, pas de traduction)
     reso = "".join(f'<a href="{h}" target="_blank" rel="noopener">{n}</a>' for n, h in
                    [("Facebook", "https://www.facebook.com/SailingMore"), ("Instagram", "https://www.instagram.com/sailingmorehere/"),
@@ -349,7 +348,7 @@ def corps(x: dict, T: dict) -> str:
 <section class="cases cases-2" aria-label="Carte du Léman, règles, lexique, ports, bateaux, chants">{petites}</section>
 
 <section class="chiffres-2026" aria-label="Chiffres">{reseaux}{site}</section>
-<nav class="liens-sobres" aria-label="Jeux, favoris, compte, annonceurs">{liens}</nav>
+<nav class="liens-sobres" aria-label="Favoris, compte, annonceurs">{liens}</nav>
 
 <div class="cookies" id="cookies" hidden>
   <p><span data-t="cook_t">{f['cook_t']}</span> <a href="confidentialite.html" data-t="cook_l">{f['cook_l']}</a></p>

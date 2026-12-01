@@ -48,6 +48,8 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           "regles_schemas.py",
           # Page des stages : le générateur et sa source de données, relevée sur les sites des écoles.
           "stages_page.py", "stages.json", "comparatif_stages_page.py",
+          # Team building (tâche 26) : les deux générateurs et leurs textes ; la base voyage avec DONNEES.
+          "teambuilding_page.py", "comparatif_teambuilding_page.py", "teambuilding_textes.py",
           # Contrôle de non-régression de la base (01/12/2026) : `stages_page` refuse d'écrire sans lui.
           "verifie_stages_non_regression.py",
           # Deux oublis du même genre (24/11/2026) : `accueil_2026.py` est importé par `accueil_site`
@@ -122,7 +124,7 @@ DONNEES = ["ecoles.json", "stages-ajout-2026-11-25.json", "stages-ajout-discipli
            "toponymes-monde.json", "bassins.json", "chants-catalogue.json", "chants-menu.json",
            # Les treize groupes de la bourse aux équipiers (26/11/2026) : sans lui, corriger une
            # zone ici ne changeait rien en ligne — la reconstruction relisait la copie de l'atelier.
-           "bourses.json"]
+           "bourses.json", "teambuilding.json"]
 SOURCE |= set(DONNEES)
 SRC.update({n: RACINE / "projets/sailingmore" / n for n in DONNEES})
 DEST.update({n: f"atelier/donnees/projets/sailingmore/{n}" for n in DONNEES})

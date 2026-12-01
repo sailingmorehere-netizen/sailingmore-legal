@@ -498,6 +498,8 @@ CARTE_CSS = """
 # données restent atteignables par le pied de page, comme les licences.
 MENU_PAGES = [
     ("stages.html", "Stages de voile", ""),
+    ("team-building.html", "Team building voile", ""),   # tâche 26, 01/12/2026
+    ("comparatif-team-building.html", "Comparatif team building", "sous-page"),
     ("regates.html", "Calendrier des régates", ""),
     ("cours.html", "Cours théoriques", ""),
     # « Références » devient une sous-page des cours théoriques le 27/11/2026, à la demande de
@@ -1702,15 +1704,14 @@ def formulaire_kit(adresse: str = "hello.sailingmore" + "@" + "gmail.com") -> st
 
 
 PACKS = (
-    ("p1_nom", "p1_ce", "150 €", "Essai une semaine", "2 publications · 1 concours", 2, 1, "7 j"),
-    ("p2_nom", "p2_ce", "605 €", "Présence un mois", "4 publications · 2 concours", 4, 2, "30 j"),
-    ("p3_nom", "p3_ce", "790 €", "Parité un mois", "5 publications · 2 concours", 5, 2, "30 j"),
-    ("p4_nom", "p4_ce", "1 800 €", "Trimestre", "12 publications · 6 concours", 12, 6, "90 j"),
+    ("p1_nom", "p1_ce", "390 €", "Essai une semaine", "2 publications", 2, "7 j"),
+    ("p2_nom", "p2_ce", "490 €", "Présence un mois", "4 publications", 4, "30 j"),
+    ("p3_nom", "p3_ce", "590 €", "Parité un mois", "5 publications", 5, "30 j"),
+    ("p4_nom", "p4_ce", "1 290 €", "Trimestre", "12 publications", 12, "90 j"),
 )
 """
-Les quatre blocs de la grille (Nicolas, 20/11/2026, 21 h 40 : « 1 » — les quatre blocs aux prix du
-document, le bloc à 500 € disparaît). Le bloc unique de lancement est donc retiré, pas complété :
-`blocs-parite-2026-11-20.md` fait foi pour les prix et les contenus.
+Les quatre formules (Nicolas, 01/12/2026) : 490 € cible, 390 € plancher, et plus de concours.
+Prix HT. Cette table est la seule source : `marque.py` la lit, et `accueil_site.py` passe par lui.
 
 Le cinquième champ de chaque ligne est le texte français écrit dans la page, pour qu'elle reste lisible
 quand le script de traduction ne tourne pas. Les mêmes contenus vivent dans `accueil_site.py` pour les
@@ -1721,19 +1722,15 @@ six langues, sous les clés `p1_nom` à `p4_ce`.
 def detail_packs(fr: dict | None = None) -> str:
     """Ce que chaque formule contient, ligne par ligne (Nicolas, 20/11/2026 : « détaillé plus »).
 
-    Les quantités viennent de `PACKS` et du document `3-offre/blocs-parite-2026-11-20.md`. Les cellules
+    Les quantités viennent de `PACKS`. Les cellules
     qui ne dépendent d'aucune langue restent des nombres, un ✓ ou un tiret : seuls les intitulés de
     ligne passent par le dictionnaire (`d1` … `d8`, `d_legende`).
     """
-    P, C, D = 5, 6, 7
+    P, D = 5, 6
     fr = fr or {}
     lignes = [
         ("d1", "Publications dédiées, Facebook et Instagram",
          [str(p[P]) for p in PACKS]),
-        ("d2", "Jeux concours de 7 jours, avec votre lot et votre logo sur l'affiche",
-         [str(p[C]) for p in PACKS]),
-        ("d3", "Stories pour annoncer le concours", [str(p[C]) for p in PACKS]),
-        ("d4", "Tirage au sort, et le gagnant annoncé", ["oui"] * 4),
         ("d5", "Rapport de portée sous 72 h, chiffres Meta", ["oui"] * 4),
         ("d6", "La mention « partenariat rémunéré »", ["oui"] * 4),
         ("d7", "Durée du pack", [p[D] for p in PACKS]),
@@ -1757,16 +1754,16 @@ def detail_packs(fr: dict | None = None) -> str:
             '<tbody>' + corps + '</tbody></table>'
             '<p class="tarif-notes" data-t="d_legende">Une publication dédiée, c\'est un post '
             'Facebook et un post Instagram sur votre marque, avec votre visuel et le lien que vous '
-            'voulez. Le concours met votre lot en jeu, sur une affiche qui porte votre logo. La coche '
+            'voulez. La coche '
             'veut dire que c\'est compris. Les images sont les nôtres ou les vôtres ; celle d\'un '
-            'tiers, seulement avec son accord écrit. Et le lot du concours vient de vous.</p>'
+            'tiers, seulement avec son accord écrit.</p>'
             '</details>')
 
 
 # Nicolas, 21/11/2026 : l'engagement six mois disparaît, et l'année passe de 8 900 à 6 000 €.
 HORS_GRILLE = (
     ("h2_nom", "h2_ce", "5 400 €", "Douze mois",
-     "l'année entière, concours et publications répartis"),
+     "l'année entière, les publications réparties"),
     ("h3_nom", "h3_ce", "sur devis", "Sur mesure",
      "un budget plus gros, ou un événement : on écrit la formule ensemble"),
     ("h4_nom", "h4_ce", "sur devis", "Sponsoring d'un format",

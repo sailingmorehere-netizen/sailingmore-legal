@@ -48,7 +48,7 @@ LANGUES = tuple(_LANGUES_SITE)
 NB_FICHES_MIN = 6   # plancher ; le compte réel est celui du JSON (chaque chant doit citer sa source)
 ANNEES = {"haul": "~1840", "wellerman": "~1865", "merck": "1622–1626", "lurrighan": "≤1900",
           "trimartolod": "~1800", "santiano": "~1850"}   # les six d'origine ; les autres portent « ≤ année du livre »
-FAMILLES = ("hisser", "virer", "pompe", "festif", "melancolique")   # ordre des groupes et du sommaire
+FAMILLES = ("festif", "hisser", "virer", "pompe", "melancolique")   # ordre des groupes et du sommaire
 CLES_UI = ("titrePage", "chapo", "chercher", "famille", "tous", "hisser", "virer", "pompe", "festif", "melancolique",
            "compte", "comptes", "paroles", "ecouter", "accords", "tonalite", "dp", "pro", "aucun", "faqT",
            "cockpit", "quitter", "pied", "note", "video", "lic", "an", "faq", "sommaire", "srcLib")
@@ -140,12 +140,86 @@ body.cockpit-on .titre{font-size:1.4rem}
 body.cockpit-on .paroles{font-size:1.2rem;line-height:2}
 """
 
+CSS_D5 = """
+/* ── Peau D5, parti V1 « le sommaire » (tâche 20, 01/12/2026). Mêmes couleurs que les régates, les cours et les
+   stages. Sert la liste et, par le même gabarit, les pages de chant. Préfixe `body` : passe devant la feuille
+   d'équilibre et CSS_PLUS. Revenir en arrière : retirer CSS_D5. ── */
+body{--bleu:#1c46ff;--rouge:#1c46ff;--panneau:#fff;--ivoire:#0b1220;--gris:#475067;background:#f5f7fc;color:#0b1220}
+body .mer-fond{display:none}
+body .page{padding-top:1.4rem}
+body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em;margin:.8rem 0 0}
+body .page h1::after{height:4px;margin:.6rem 0 .7rem}
+body .page a{color:#1c46ff}
+body .page :focus-visible{outline:2px solid #1c46ff}
+body .chapo,body .chapo.note{color:#475067}
+body .chapo.note{margin:0 0 1.2rem}
+
+/* Le sommaire d'abord : une case par famille, la première (les festifs) sur toute la largeur. */
+body .sommaire{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:0 0 1.4rem}
+body .sommaire .etiq{grid-column:1/-1;margin:0}
+body .page .sommaire a{display:flex;justify-content:space-between;align-items:center;gap:.6rem;min-height:56px;padding:.6rem .9rem;
+  background:#fff;border:1px solid #dde2ee;border-radius:8px;color:#0b1220;font-size:.95rem;font-weight:700}
+body .page .sommaire a:hover{border-color:#1c46ff}
+body .sommaire a b{color:#1c46ff;font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums;margin:0}
+body .page .sommaire a:first-of-type{grid-column:1/-1;min-height:84px;background:#1c46ff;border-color:#1c46ff;color:#fff;font-size:1.35rem}
+body .sommaire a:first-of-type b{color:#fff;font-size:2.6rem}
+
+body .panneau{background:#fff;border:1px solid #dde2ee;border-radius:8px;box-shadow:none}
+body .barre{background:#fff;border-bottom:1px solid #dde2ee;border-radius:8px 8px 0 0}
+body .champ{background:#fff;border-color:#8a93ab}
+body .champ:focus-within{border-color:#1c46ff}
+body .champ input::placeholder{color:#5f6880}
+body .champ svg *{stroke:#0b1220}
+body .etiq,body .compte,body .fam,body .fiche h3,body .src,body .vide,body .transp span,body .son-lien em,body .gt span{color:#5f6880}
+body .puce{color:#0b1220;border-color:#8a93ab}
+body .puce:hover{color:#0b1220;border-color:#1c46ff}
+body .puce[aria-pressed="true"]{color:#fff;background:#1c46ff;border-color:#1c46ff}
+body .page .gt{color:#0b1220;font-size:1.05rem!important;font-weight:800;letter-spacing:0;text-transform:none;border-bottom:3px solid #1c46ff}
+body .fiche{border-top-color:#dde2ee}
+body .page .titre{color:#0b1220;font-size:1.15rem!important;font-weight:800}
+body .fam{font-weight:400}
+body .annee,body .txt{color:#26304a}
+body .annee b{color:#0b1220}
+body .badge{color:#475067;border-color:#c3cada}
+body .badge.dp{color:#0f6b43;border-color:#0f6b43}
+body .badge.pro{color:#a3151a;border-color:#a3151a}
+body .badge.lng{color:#1c46ff;border-color:#9fb0ff}
+body .illus img{border-color:#dde2ee}
+body .illus figcaption{color:#5f6880}
+body .paroles,body .paroles-chant{color:#0b1220;border-left-color:#1c46ff}
+body .acords{color:#0b1220;background:#e8edff}
+body .transp button{color:#0b1220;border-color:#8a93ab}
+body .lecteur{background:#fff;border-color:#c3cada}
+body .lecteur button.play,body .lecteur button.play:hover{background:#1c46ff;color:#fff}
+body .lecteur .barre-t{background:#dde2ee}
+body .lecteur .barre-t i{background:#1c46ff}
+body .lecteur .nom{color:#0b1220}
+body .lecteur .ligne{color:#5f6880}
+body .page .son-lien{color:#0b1220;border-color:#c3cada}
+body .page .son-lien:hover{border-color:#1c46ff}
+body .page h2.sec{color:#0b1220;font-size:1.15rem!important;font-weight:800;text-transform:none;letter-spacing:0}
+body .faq details{border-top-color:#dde2ee}
+body .faq summary{color:#0b1220}
+body .faq p{color:#26304a}
+body .pied{color:#475067;border-top-color:#dde2ee}
+body .cockpit{background:#1c46ff}
+body .copyright-site{color:#475067!important}
+
+/* Pages de chant (gabarit de chants_chanson.py). */
+body .fil-ariane,body .chapeau-chant,body .note-chant,body .source-chant{color:#475067}
+body .page .bloc-chant h2{color:#5f6880}
+body .prev-suiv{border-top-color:#dde2ee}
+body .prev-suiv small{color:#5f6880}
+body .page a.retour{border-bottom-color:#1c46ff}
+"""
+CSS += CSS_D5
+
 # Le script de la page : même rendu que `fiche_html` (la version française est déjà dans le HTML, pour qu'aucune
 # page ne soit blanche sans JavaScript ni pour un moteur de recherche). La langue vient de `?lang=`, puis de la
 # barre du site (`localStorage` « sm-langue », boutons cachés `#langues button[data-lang]`), puis du navigateur.
 JS = r"""
 (function(){
-var D=JSON.parse(document.getElementById('chants-donnees').textContent),SIX=D.langues,L='fr',fam='tous',T=D.ui.fr,FAM=['hisser','virer','pompe','festif','melancolique'];
+var D=JSON.parse(document.getElementById('chants-donnees').textContent),SIX=D.langues,L='fr',fam='tous',T=D.ui.fr,FAM=['festif','hisser','virer','pompe','melancolique'];
 function choisir(){
   try{var q=new URLSearchParams(location.search).get('lang');if(q&&SIX.indexOf(q)>=0)return q}catch(e){}
   var v='auto';try{v=localStorage.getItem('sm-langue')||'auto'}catch(e){}
@@ -407,6 +481,10 @@ def construire(d: dict) -> str:
              f'<h1 id="h1">{H.escape(fr["titrePage"])}</h1>'
              f'<p class="chapo" id="chapo">{H.escape(fr["chapo"])}</p>'
              f'<p class="chapo note" id="note">{H.escape(fr["note"])}</p>'
+             f'<nav class="sommaire" id="sommaire"><span class="etiq">{H.escape(fr["sommaire"])}</span>'
+             + "".join(f'<a href="#g-{f}">{H.escape(fr[f])} <b>{sum(1 for c in d["chants"] if c["type"] == f)}</b></a>'
+                       for f in FAMILLES if any(c["type"] == f for c in d["chants"]))
+             + '</nav>'
              '<div class="panneau"><div class="barre"><div class="champ">'
              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9db2c6" stroke-width="2" aria-hidden="true">'
              '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
@@ -415,10 +493,6 @@ def construire(d: dict) -> str:
              + "".join(f'<button class="puce" data-f="{f}" aria-pressed="{"true" if f == "tous" else "false"}">{H.escape(fr[f])}</button>'
                        for f in ("tous",) + FAMILLES)
              + f'<span class="compte" id="compte">{n} {H.escape(fr["comptes"])}</span></div></div>'
-             f'<nav class="sommaire" id="sommaire"><span class="etiq">{H.escape(fr["sommaire"])}</span>'
-             + "".join(f'<a href="#g-{f}">{H.escape(fr[f])} <b>{sum(1 for c in d["chants"] if c["type"] == f)}</b></a>'
-                       for f in FAMILLES if any(c["type"] == f for c in d["chants"]))
-             + '</nav>'
              f'<div id="liste">' + "".join(
                  f'<section class="groupe" data-g="{f}" id="g-{f}"><h2 class="gt">{H.escape(fr[f])} '
                  f'<span>{sum(1 for c in d["chants"] if c["type"] == f)}</span></h2>'
