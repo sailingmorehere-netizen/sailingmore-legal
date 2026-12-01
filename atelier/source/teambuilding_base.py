@@ -170,6 +170,9 @@ o("cyc-team-building-regattas", "Croatia Yachting Charter", "Team building regat
   note="Week-end ou semaine ; seul le week-end entre dans le périmètre.")
 o("croatiayachts-regatta", "CroatiaYachts.com", "Regatta charter, team building d'entreprise", "Croatie", "Split",
   "https://croatiayachts.com/en/services/regatta-charter", 3, 0, 0, note="Exemple d'itinéraire de 3 jours ; encadrement à confirmer.")
+o("navigare-bricks-event", "Navigare Yachting", "Bricks Event Sailing Concepts, événement d'entreprise sur catamaran", "Croatie", "Croatie ou Grèce (bases Navigare)",
+  "https://navigare-yachting.com/en/blog/yacht-charter-services/bricks-event-sailing-concepts", 0, 0, 0,
+  note="Article de 2019 : forfait de base avec options, équipage skipper et hôtesse ; seuls des suppléments sont chiffrés (skipper 69 EUR/jour, régate d'annexes 15 EUR par personne) : aucun prix repris.")
 o("saltymiles-corporate", "Salty Miles", "One-day training et régates d'entreprise", "Croatie", "Adriatique",
   "https://saltymiles.com/en/corporate-events", 1, 0, 0)
 o("sail-la-vie-challenge", "Sail la Vie", "Team Building Challenge", "Grèce", "Plusieurs bases",
