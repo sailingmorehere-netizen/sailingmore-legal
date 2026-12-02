@@ -643,14 +643,26 @@ def script_langue() -> str:
     /* 1. l'adresse demandée */
     var q = null; try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
     if(q){ var b = base(q); if(connue(b)){ retenir(b); return b; } }
+    /* 1 bis. la langue de la page physique (/de/, /en/… : attribut posé par tete_page.py), sauf choix
+       explicite fait pendant cette visite dans le sélecteur */
+    var pl = document.documentElement.getAttribute('data-sm-page-langue');
+    var choisi = false; try{ choisi = sessionStorage.getItem('sm-choix') === '1'; }catch(e){}
+    if(pl && !choisi && connue(pl)) return pl;
     /* 2. le choix du visiteur, s'il en a fait un */
     var v = lu('sm-langue');
     if(v && v !== 'auto' && connue(v)) return (v === 'fr' && lu('sm-bzh') === '1') ? 'bzh' : v;
     /* 3. le français, toujours : aucune détection par le navigateur (25/11/2026) */
     return 'fr';
   };
-  window.smChoisirLangue = function(v){ retenir(v); };
+  window.smChoisirLangue = function(v){ try{ sessionStorage.setItem('sm-choix','1'); }catch(e){} retenir(v); };
   window.SM_LANGUES = L;
+  /* Un choix fait dans le sélecteur l'emporte, pour cette visite, sur la langue de la page physique. */
+  document.addEventListener('change', function(e){
+    var c = e.target;
+    if(c && (c.id === 'langue-sel' || (c.matches && c.matches('[data-sm-langue], .sel-langue')))){
+      try{ sessionStorage.setItem('sm-choix', '1'); }catch(x){}
+    }
+  }, true);
   /* Avant le premier pixel : la langue retenue dans l'attribut, pour le CSS et pour les pages. */
   try{
     var retenu = window.smLangue();

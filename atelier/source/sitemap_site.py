@@ -30,7 +30,10 @@ PAGES = ["index.html", "cours.html", "references.html", "lexique.html", "regles-
 # c'est l'écrivain qu'il faut corriger, pas sa sortie).
 LEGALES = ["mentions-legales.html", "confidentialite.html", "delete.html"]
 NS = ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-      'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">')
+      'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" '
+      'xmlns:xhtml="http://www.w3.org/1999/xhtml">')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tete_page  # noqa: E402  (liste et adresses des pages multilingues : une seule source)
 
 
 def _indexable(f: Path) -> bool:
@@ -88,6 +91,7 @@ def fusionner(site: Path) -> int:
     # La clé IndexNow n'est pas une page : elle vit à la racine (`<clé>.txt`) et dans la copie gardée
     # sous `cache/atelier/...`, jamais au sitemap — un sitemap liste des pages, et l'y mettre faisait
     # compter un fichier de 32 caractères comme « page vide » par `pages_vivantes` (28/11/2026).
+    multilingues = set(tete_page.pages_indexables(site)) if site.is_dir() else set()
     for nom in dict.fromkeys(list(noms) + mot + story):
         p = site / nom
         if not _indexable(p):
@@ -95,6 +99,18 @@ def fusionner(site: Path) -> int:
         # une page de dossier se cite sans son index.html : /bateaux/ et /ports/, pas /bateaux/index.html
         loc = f"{URL}/" if nom == "index.html" else (f"{URL}/{nom[:-10]}" if nom.endswith("/index.html") else f"{URL}/{nom}")
         lm = _lastmod(p, nom, dates)
+        if nom in multilingues:
+            # Page à six langues (tâche 70) : une entrée par langue, chacune avec les 7 alternatives.
+            alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{tete_page.url_langue(nom, l)}"/>'
+                          for l in tete_page.LANGUES)
+            alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{tete_page.url_langue(nom, "fr")}"/>'
+            for l in tete_page.LANGUES:
+                if l != "fr" and not (site / l / nom).is_file():
+                    continue
+                lloc = tete_page.url_langue(nom, l)
+                lignes.append(f"<url><loc>{lloc}</loc><lastmod>{lm}</lastmod>"
+                              f"{images.get(lloc, images.get(loc, '')) if l == 'fr' else ''}{alt}</url>")
+            continue
         lignes.append(f"<url><loc>{loc}</loc><lastmod>{lm}</lastmod>{images.get(loc, '')}</url>")
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + NS + "\n" + "\n".join(lignes) + "\n</urlset>\n",
                  encoding="utf-8")

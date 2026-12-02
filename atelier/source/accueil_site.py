@@ -1598,6 +1598,14 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"socle SEO : {_socle['touchees']} page(s) corrigée(s) sur {_socle['vues']}")
     except Exception as e:  # noqa: BLE001
         print(f"socle SEO non passé : {e}")
+    # Tête de page unique (tâche 70, 02/12/2026) : lang, canonical, 7 hreflang, og:image, et une page
+    # physique par langue (/de/, /en/, /es/, /it/, /pt/). Après le socle SEO, avant le sitemap.
+    try:
+        import tete_page
+        _tp = tete_page.passer(SITE)
+        print(f"tête de page : {_tp['pages']} page(s) françaises, {_tp['copies']} copie(s) de langue")
+    except Exception as e:  # noqa: BLE001
+        print(f"tête de page non posée : {e}")
     # Le sitemap est reconstruit ici, après le socle SEO dont il lit les dates : c'est le seul écrivain de la liste
     # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
     # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur
