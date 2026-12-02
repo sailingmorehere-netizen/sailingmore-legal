@@ -414,7 +414,7 @@ def charger() -> dict:
 
 def affichable(o: dict, aujourdhui: date | None = None) -> bool:
     aujourdhui = aujourdhui or date.today()
-    if o.get("hors_offre"):  # page d'info, galerie, actualité : pas un stage (drapeau réversible)
+    if o.get("hors_offre") or o.get("info"):  # page d'info, galerie, actualité : pas un stage (drapeau réversible)
         return False
     try:
         fin = date.fromisoformat(o["fin"]) if o.get("fin") else None
