@@ -1,22 +1,24 @@
 # © 2026 Sailing More — tous droits réservés. All rights reserved.
-"""L'accueil 2026 de sailingmore.fr : des cases, deux familles de chiffres, rien d'animé.
+"""L'accueil de sailingmore.fr : peau D5, parti V3 « par où commencer ».
 
-Tâche n°47 (Nicolas, 24/11/2026). Une seule source par objet :
-  - le gabarit (en-tête, sélecteur de langue) reste celui du site : on le reprend de la page qu'on reçoit ;
-  - tout le corps de page est écrit ici ;
+SEUL ÉCRIVAIN de `index.html` (02/12/2026) :
+  - `ecrire(dossier)` est la seule fonction qui écrit la page ; `accueil_site.py` et
+    `site_story_du_jour.py` l'appellent, ils n'écrivent plus `index.html` eux-mêmes ;
+  - `page(racine)` fabrique la page entière : plus rien n'est repris de l'ancien gabarit sombre ;
+  - la page porte `MARQUE_D5` : les passes d'habillage de `accueil_site.py` (équilibre et ses
+    webfonts, ancienne barre, mer) la sautent ;
   - les chiffres ne sont jamais saisis : ils sortent des fichiers de données (voir `mesures()`).
 
-Deux usages, un seul chemin :
-  python3 scripts/accueil_2026.py            réécrit projets/sailingmore/site/index.html en place
-  accueil_2026.refondre(html_ancien, racine) appelé par accueil_site.py au moment d'écrire index.html
+  python3 scripts/accueil_2026.py            réécrit projets/sailingmore/site/index.html
 
-Ordre des cases de la première rangée : stages · régates · cours (JOB-LIST 2026-11-23 § 5, révisé par Nicolas).
-La carte du Léman est dans la seconde rangée, jamais devant.
+Charte : projets/sailingmore-designs/CHARTE-D5.md (sept valeurs, pile système, filets 1,5 px,
+ni dégradé ni ombre). Barre : `peau_d5.NAV`, source unique. Maquette : pub/d5/accueil-V3.html.
 """
 from __future__ import annotations
 
 import datetime
 import json
+import os
 import re
 import sqlite3
 import sys
@@ -217,167 +219,222 @@ def textes(x: dict) -> dict:
     return T
 
 
-# --------------------------------------------------------------------------- pictogrammes (24 × 24, trait)
-PICTO = {
-    "stages": '<path d="M12 3v14M12 4c4 2 6 6 6 11h-6M12 7c-3 2-5 5-5 8h5M4 19h16l-2 2H6z"/>',
-    "regates": '<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>',
-    "cours": '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
-    "leman": '<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
-    "regles": '<path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/>',
-    "lexique": '<path d="M3 19 8 5l5 14M5 14h6M16 8h5M16 12h5M16 16h5"/>',
-    "ports": '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 11h10M5 15c0 3 3 6 7 6s7-3 7-6"/>',
-    "bateaux": '<path d="M3 15h18l-3 5H6zM12 3v12M12 4l6 9h-6"/>',
-    "chants": '<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
-}
+# --------------------------------------------------------------------------- peau D5
+MARQUE_D5 = '<meta name="sm-peau" content="d5">'
+URL = "https://sailingmore.fr/"
 
-
-def _svg(nom: str) -> str:
-    return ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" '
-            'stroke-linecap="round" stroke-linejoin="round">' + PICTO[nom] + "</svg>")
-
-
+# Sept valeurs de CHARTE-D5.md, pas une de plus (contrôle : scripts/verifier_accueil_d5.py).
 CSS = """
-.tete{max-width:62rem;margin:0 auto;padding:2.4rem 1.4rem 1.6rem;text-align:left}
-.tete .marque{margin:0 0 .6rem;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f05a5e}
-.tete h1{display:block;font-size:clamp(1.7rem,5.6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;text-transform:none;
-  font-weight:800;max-width:40rem;text-wrap:balance}
-.tete .sous{margin:.8rem 0 0;color:#9db2c6;font-size:.95rem}
-.cases-2{margin-top:.9rem}
-.chiffres-2026{max-width:62rem;margin:2.4rem auto 0;padding:0 1.4rem;display:grid;gap:1.4rem;grid-template-columns:3fr 2fr}
-.blocn{border-top:1px solid rgba(226,58,62,.55);padding-top:.8rem;background:rgba(6,18,33,.6)}
-.blocn h2{margin:0;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#eef3f7}
-.blocn .date{margin:.15rem 0 .9rem;font-size:.78rem;color:#9db2c6}
-.nombres{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
-.blocn-site .nombres{grid-template-columns:repeat(3,1fr)}
-.nombre b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:300;letter-spacing:-.02em;color:#fff;line-height:1.05}
-.nombre span{display:block;margin-top:.3rem;font-size:.82rem;color:#eef3f7}
-.nombre small{display:block;margin-top:.2rem;font-size:.7rem;line-height:1.3;color:#9db2c6}
-.liens-sobres{max-width:62rem;margin:1.8rem auto 0;padding:0 1.4rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.88rem;color:#9db2c6}
-.liens-sobres a{border-bottom:1px dotted rgba(159,179,200,.5)}
-.liens-sobres a:hover{color:#fff}
-/* Finition (tâche 51, 28/11/2026) : pas de nouvelle charte, seulement des états et des mesures.
-   Échelle des écarts : .5 / 1 / 1.4 / 2.4 rem. Gris de texte unique : #9db2c6 (≥ 7:1 sur le fond nuit). */
-.nombre b{font-variant-numeric:tabular-nums}
-.nombre small{font-size:.74rem;line-height:1.35}
-.blocn{padding-top:1rem}
-.blocn .date{margin-bottom:1rem}
-.liens-sobres{gap:.2rem 1.4rem}
-.liens-sobres a{padding:.45rem 0;border-bottom:0;text-decoration:underline dotted rgba(159,179,200,.5);
-  text-underline-offset:.3em;transition:color .18s ease,text-decoration-color .18s ease}
-.liens-sobres a:hover{text-decoration-color:#e23a3e}
-.liens-sobres a:focus-visible{outline:2px solid #e23a3e;outline-offset:3px;color:#fff}
-@media (prefers-reduced-motion:reduce){.liens-sobres a{transition:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#0b0b0c;font:400 16px/1.5 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:#1c46ff}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(30px,5.6vw,54px);max-width:22ch;text-wrap:balance}
+p{margin:0 0 .8rem;color:#41454b}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
+.entete{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap;padding:.8rem 1.3rem;border-bottom:1.5px solid #e6e6e8;
+  background:#ffffff;position:sticky;top:0;z-index:50}
+.marque{font-weight:800;font-size:17px;letter-spacing:-.05em;text-decoration:none;color:#0b0b0c}
+.marque span{color:#1c46ff}
+.lg{margin-left:auto}
+.lg>span{display:none}
+.lg select{font:inherit;font-size:13px;color:#0b0b0c;background:#ffffff;border:1.5px solid #e6e6e8;border-radius:2px;padding:.35rem .4rem;max-width:11rem}
+.nav-cta{display:inline-flex;align-items:center;gap:.38rem;background:#0b0b0c;color:#ffffff;text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.5rem .9rem}
+.nav{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:14px}
+.nav a{display:inline-flex;align-items:center;gap:.38rem;color:#6b7076;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#1c46ff}
+.nav a.sous-page{font-size:.86em;margin-left:-.45rem;padding-left:.5rem;border-left:1.5px solid #e6e6e8}
+.avis-construction{position:sticky;top:var(--avis-top,6rem);z-index:29;display:flex;align-items:center;justify-content:center;
+  height:var(--h-avis,1.6rem);margin:0;padding:0 .6rem;overflow:hidden;background:#f4f5f7;color:#0b0b0c;
+  border-bottom:1.5px solid #e6e6e8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+.enveloppe{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.chapo{font-size:17.5px;max-width:54ch;margin:1rem 0 1.8rem}
+.etiquette{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8rem}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:0 0 2rem}
+.portes h2{grid-column:1/-1;font-size:20px}
+.porte{display:block;border-top:3px solid #0b0b0c;background:#f4f5f7;padding:1.1rem 1.1rem 1.3rem;text-decoration:none;color:#0b0b0c}
+.porte:hover{border-top-color:#1c46ff}
+.porte .pico{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #e6e6e8;background:#ffffff;margin-bottom:.7rem}
+.porte small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c46ff}
+.porte b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:.4rem 0 .35rem}
+.porte .f{display:block;font-size:13.5px;color:#41454b}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:0 0 .6rem}
+.case{display:grid;grid-template-columns:24px 1fr;gap:.15rem .7rem;align-content:start;border:1.5px solid #e6e6e8;border-radius:2px;
+  padding:.85rem .95rem;text-decoration:none;color:#0b0b0c}
+.case:hover{border-color:#1c46ff;background:#f4f5f7}
+.case svg{color:#6b7076;grid-row:span 3;margin-top:.1rem}
+.case b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.case .l{font-size:13px;color:#6b7076}
+.case .v{font-size:13px;font-weight:650;color:#0b0b0c;margin-top:.3rem}
+.bloc-chiffres{border-top:3px solid #0b0b0c;padding-top:.9rem;margin-top:2.2rem}
+.bloc-chiffres h2{font-size:20px}
+.date{font-size:12.5px;color:#6b7076;margin:.3rem 0 .8rem}
+.nombres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.nombre{border:1.5px solid #e6e6e8;padding:.9rem}
+.nombre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nombre span{display:block;font-size:12.5px;color:#41454b;margin-top:.35rem}
+.nombre small{display:block;font-size:11.5px;color:#6b7076;margin-top:.25rem;line-height:1.35}
+.liens-sobres{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:2rem;font-size:14px}
+.liens-sobres a{padding:.45rem 0}
+#stages-proches{max-width:1100px!important;padding:0 1.3rem!important}
+#stages-proches h2{letter-spacing:-.035em}
+.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:62rem;margin:0 auto;display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff;border:1.5px solid #0b0b0c;padding:.8rem 1rem;font-size:13px}
+.cookies p{margin:0}
+.cookies button{background:#0b0b0c;color:#ffffff;border:0;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+#cookies[hidden]{display:none}
+body:has(#cookies:not([hidden])) .pied{padding-bottom:7rem}
+.pied{border-top:1.5px solid #e6e6e8;padding:2rem 1.3rem;font-size:13px;color:#6b7076;display:flex;flex-wrap:wrap;gap:.7rem 1.1rem}
+.pied a{color:#6b7076}
+.pied a:hover{color:#1c46ff}
+.pied span{flex:0 0 100%}
 @media (max-width:760px){
-  .cases-2{margin-top:.6rem}
-  .tete{padding:1.4rem 1.4rem 1rem}
-  .chiffres-2026{grid-template-columns:1fr}
-  .nombres{grid-template-columns:1fr 1fr 1fr;gap:.7rem}
+  .entete{padding:.55rem .9rem .5rem;gap:.4rem .5rem}
+  .nav{flex-wrap:nowrap;overflow-x:auto;gap:.95rem;font-size:13px;padding:.2rem 0;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;min-height:32px}
+  .lg select{max-width:5.5rem}
+  .nav-cta{font-size:12px;padding:.4rem .55rem}
+  .enveloppe{padding:1.4rem .9rem 2.4rem}
+  h1{font-size:28px}
+  .chapo{font-size:15.5px}
 }
-@media (max-width:420px){.nombres{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.nombres{grid-template-columns:1fr}}
 """
 
-import site_blocks  # noqa: E402  (le composant des carrés : une seule feuille, accueil et cours)
 
-CSS = site_blocks.CASES_CSS + CSS
-
-
-
-def _case(grande: bool, nom: str, href: str, plus: str = "") -> str:
-    cls = "case case-grande" if grande else "case"
-    v = f'<span class="v" data-t="v_{nom}"></span>' if grande else ""
-    return (f'<a class="{cls}" href="{href}">{_svg(nom)}'
-            f'<b data-t="c_{nom}"></b><span class="l" data-t="l_{nom}"></span>{v}</a>')
+def _peau(racine: Path):
+    """`work/peau_d5.py` : la barre (`NAV`) et les icônes. Une seule source, jamais recopiée."""
+    dossier = str(racine / "projets/sailingmore-designs/work")
+    if dossier not in sys.path:
+        sys.path.insert(0, dossier)
+    import peau_d5  # noqa: PLC0415
+    return peau_d5
 
 
-def corps(x: dict, T: dict) -> str:
+def barre(x: dict, T: dict, racine: Path) -> str:
+    """La barre D5. Ordre et libellés : `peau_d5.NAV` ; adresses en ligne : `site_blocks.MENU_PAGES`
+    (les maquettes de NAV pointent vers des planches). La sous-page « Les N chants » n'a pas d'adresse
+    propre : elle mène à la page des chants."""
+    import site_blocks  # noqa: PLC0415
+    P = _peau(racine)
+    adresses = {titre: fichier for fichier, titre, _ in site_blocks.MENU_PAGES}
+    retrait = ' class="sous-page"'
+    liens = "".join(
+        f'<a href="{adresses.get(titre, "chants-de-marin.html")}"{retrait if sous else ""}>'
+        f'{P.ic(P.NAV_IC.get(titre, "fleche"), "", 13 if sous else 17)}<span>{titre}</span></a>'
+        for _, titre, sous in P.NAV)
+    return ('<header class="entete"><a class="marque" href="/" aria-label="Sailing More, retour à l’accueil">'
+            'Sailing<span>More</span></a>'
+            + site_blocks.selecteur_langue(site_blocks.LANGUES)
+            + f'<a class="nav-cta" href="stages.html">{P.ic("sailboat", "", 17)}<span data-t="n_off">{T["fr"]["n_off"]}</span> <span data-t="c_stages">{T["fr"]["c_stages"]}</span></a>'
+            + f'<nav class="nav" aria-label="Toutes les pages du site">{liens}</nav></header>')
+
+
+def _scripts_partages() -> str:
+    """Bandeau « en construction » et sélecteur de langue : ceux de `site_blocks`, sans leur feuille
+    sombre (le style vit dans CSS) ; seul l'encart breton est recoloré."""
+    import site_blocks  # noqa: PLC0415
+    avis = site_blocks.avis_construction().replace(site_blocks._AVIS_CSS, "")
+    langue = (site_blocks._LANGUE_JS.replace("#0e2338", "#f4f5f7").replace("#e8eef4", "#0b0b0c")
+              .replace("rgba(255,255,255,.16)", "#e6e6e8"))
+    return avis + langue
+
+
+def corps(x: dict, T: dict, racine: Path) -> str:
     """Le HTML français ; la page se traduit ensuite par data-t à partir de T (même table, six langues)."""
+    import stages_page  # noqa: PLC0415
+    P = _peau(racine)
     f = T["fr"]
-    # on pose le texte français dans le HTML : lisible sans JavaScript, et par les moteurs de recherche
-    def cas(grande, nom, href):
-        h = _case(grande, nom, href)
-        return re.sub(r'data-t="([^"]+)"></(b|span)>', lambda m: f'data-t="{m.group(1)}">{f[m.group(1)]}</{m.group(2)}>', h)
 
-    grandes = "".join(cas(True, n, h) for n, h in [("stages", "stages.html"), ("regates", "regates.html"), ("cours", "cours.html")])
-    petites = "".join(cas(False, n, h) for n, h in [("regles","regles-de-course.html"), ("lexique", "lexique.html"),
-                                                      ("ports", "ports.html"), ("bateaux", "bateaux.html"), ("chants", "chants-de-marin.html")])
+    def t(cle, balise="span", classe=""):
+        c = f' class="{classe}"' if classe else ""
+        return f'<{balise}{c} data-t="{cle}">{f[cle]}</{balise}>'
+
+    def porte(i, href, icone):
+        return (f'<a class="porte" href="{href}"><span class="pico">{P.ic(icone, "", 24)}</span>'
+                + t(f"p{i}_pub", "small") + t(f"p{i}_act", "b") + t(f"p{i}_fait", "span", "f") + "</a>")
+
+    def case(nom, href, icone, grande=False):
+        return (f'<a class="case" href="{href}">{P.ic(icone, "", 22)}' + t(f"c_{nom}", "b") + t(f"l_{nom}", "span", "l")
+                + (t(f"v_{nom}", "span", "v") if grande else "") + "</a>")
+
+    portes = (f'<section class="portes" aria-label="Par où commencer">{t("p_titre", "h2")}'
+              + porte(1, "stages.html", "bouee") + porte(2, "cours.html", "livre") + porte(3, "regates.html", "fanion")
+              + "</section>")
+    grandes = "".join(case(n, h, i, True) for n, h, i in
+                      [("stages", "stages.html", "sailboat"), ("regates", "regates.html", "fanion"),
+                       ("cours", "cours.html", "livre")])
+    petites = "".join(case(n, h, i) for n, h, i in
+                      [("regles", "cours-regles-de-course.html", "regle"), ("lexique", "lexique.html", "lexique"),
+                       ("ports", "ports.html", "carte"), ("bateaux", "bateaux.html", "barre"),
+                       ("chants", "chants-de-marin.html", "note")])
 
     def nb(cle_n, cle_l, cle_d=None, exact=""):
-        d = f'<small data-t="{cle_d}">{f[cle_d]}</small>' if cle_d else ""
-        t = f' title="{exact}"' if exact else ""
-        return f'<div class="nombre"><b data-t="{cle_n}"{t}>{f[cle_n]}</b><span data-t="{cle_l}">{f[cle_l]}</span>{d}</div>'
+        titre = f' title="{exact}"' if exact else ""
+        return (f'<div class="nombre"><b data-t="{cle_n}"{titre}>{f[cle_n]}</b>' + t(cle_l)
+                + (t(cle_d, "small") if cle_d else "") + "</div>")
 
-    fr_n = lambda v: _n(v, "fr")
-    reseaux = (
-        '<div class="blocn blocn-reseaux"><h2><span data-t="r_titre">%s</span></h2>'
-        '<p class="date"><span data-t="r_date">%s</span> <span data-t="rdate">%s</span></p><div class="nombres">%s%s%s</div></div>'
-    ) % (f["r_titre"], f["r_date"], f["rdate"],
-         nb("n_abo", "r_abo", "abo_d", fr_n(x["abonnes"])),
-         nb("n_vues", "r_vues", "r_vues_d", fr_n(x["vues_mesurees"])),
-         nb("n_cont", "r_cont", "r_cont_d"))
-    site = (
-        '<div class="blocn blocn-site"><h2><span data-t="s_titre">%s</span></h2>'
-        '<p class="date"><span data-t="s_date">%s</span> <span data-t="sdate">%s</span></p><div class="nombres">%s%s%s</div></div>'
-    ) % (f["s_titre"], f["s_date"], f["sdate"],
-         nb("n_off", "s_off"), nb("n_eco", "s_eco"), nb("n_reg", "s_reg"))
+    def bloc(titre, date_l, date_v, nombres):
+        return (f'<section class="bloc-chiffres">{t(titre, "h2")}<p class="date">{t(date_l)} {t(date_v)}</p>'
+                f'<div class="nombres">{nombres}</div></section>')
+
+    reseaux = bloc("r_titre", "r_date", "rdate",
+                   nb("n_abo", "r_abo", "abo_d", _n(x["abonnes"], "fr"))
+                   + nb("n_vues", "r_vues", "r_vues_d", _n(x["vues_mesurees"], "fr"))
+                   + nb("n_cont", "r_cont", "r_cont_d"))
+    contenu = bloc("s_titre", "s_date", "sdate", nb("n_off", "s_off") + nb("n_eco", "s_eco") + nb("n_reg", "s_reg"))
     liens = "".join(f'<a href="{h}" data-t="{k}">{f[k]}</a>' for k, h in
                     [("k_fav", "mes-favoris.html"), ("k_compte", "mon-compte.html"), ("k_ann", "annonceurs.html")])
-    # les mêmes adresses de réseaux que l'ancien accueil, en liens sobres (noms propres, pas de traduction)
-    reso = "".join(f'<a href="{h}" target="_blank" rel="noopener">{n}</a>' for n, h in
-                   [("Facebook", "https://www.facebook.com/SailingMore"), ("Instagram", "https://www.instagram.com/sailingmorehere/"),
-                    ("YouTube", "https://www.youtube.com/@SailingMore"), ("Telegram", "https://t.me/sailingmorehere"),
-                    ("X", "https://x.com/SailingMore")])
-    liens += reso
-    # Parti V3 : trois portes, en HTML réel (lisible sans JavaScript), chiffres lus dans les données
-    def porte(i, href):
-        return (f'<a class="porte" href="{href}"><small data-t="p{i}_pub">{f[f"p{i}_pub"]}</small>'
-                f'<b data-t="p{i}_act">{f[f"p{i}_act"]}</b><span data-t="p{i}_fait">{f[f"p{i}_fait"]}</span></a>')
-    portes = (
-        '<style>.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.5rem 0}'
-        '.portes h2{grid-column:1/-1;margin:0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}'
-        '.porte{display:block;padding:1rem 1.1rem;border:1px solid currentColor;border-radius:2px;text-decoration:none;color:inherit;background:rgba(255,255,255,.04)}'
-        '.porte small{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}'
-        '.porte b{display:block;font-size:1.15rem;margin:.3rem 0}.porte span{font-size:.9rem;opacity:.85}</style>'
-        f'<section class="portes" aria-label="Par où commencer"><h2 data-t="p_titre">{f["p_titre"]}</h2>'
-        + porte(1, "stages.html") + porte(2, "cours.html") + porte(3, "regates.html") + '</section>')
+    liens += "".join(f'<a href="{h}" target="_blank" rel="noopener">{n}</a>' for n, h in
+                     [("Facebook", "https://www.facebook.com/SailingMore"), ("Instagram", "https://www.instagram.com/sailingmorehere/"),
+                      ("YouTube", "https://www.youtube.com/@SailingMore"), ("Telegram", "https://t.me/sailingmorehere"),
+                      ("X", "https://x.com/SailingMore")])
     return f"""<!--accueil-2026-->
-<style id="accueil-2026">{CSS}</style>
-<section class="tete"><p class="marque">Sailing More</p><h1 data-t="h1">{f['h1']}</h1><p class="sous" data-t="sous">{f['sous']}</p></section>
-
+{P.SPRITE}
+{barre(x, T, racine)}
+{_scripts_partages()}
+<main class="enveloppe">
+{t("h1", "h1")}
+{t("sous", "p", "chapo")}
 {portes}
-<section class="cases cases-1" aria-label="Stages, régates, cours">{grandes}</section>
-<section class="cases cases-2" aria-label="Carte du Léman, règles, lexique, ports, bateaux, chants">{petites}</section>
-
-<section class="chiffres-2026" aria-label="Chiffres">{reseaux}{site}</section>
+<section class="cases" aria-label="Stages, régates, cours">{grandes}</section>
+<section class="cases" aria-label="Règles, lexique, ports, bateaux, chants">{petites}</section>
+{reseaux}
+{contenu}
 <nav class="liens-sobres" aria-label="Favoris, compte, annonceurs">{liens}</nav>
+</main>
 
 <div class="cookies" id="cookies" hidden>
-  <p><span data-t="cook_t">{f['cook_t']}</span> <a href="confidentialite.html" data-t="cook_l">{f['cook_l']}</a></p>
+  <p>{t("cook_t")} <a href="confidentialite.html" data-t="cook_l">{f['cook_l']}</a></p>
   <button id="cookies-ok" data-t="cook_b">{f['cook_b']}</button>
 </div>
 
-<footer>
+<footer class="pied">
   <a href="stages.html">Stages · Courses</a>
   <a href="regates.html">Régates · Regattas</a>
   <a href="cours.html">Cours · Lessons</a>
-  <a href="regles-de-course.html">Règles · Rules</a>
+  <a href="cours-regles-de-course.html">Règles · Rules</a>
   <a href="lexique.html">Lexique · Glossary</a>
   <a href="mentions-legales.html">Mentions légales · Legal notice</a>
   <a href="confidentialite.html">Confidentialité · Privacy</a>
   <a href="delete.html">Suppression de données · Data deletion</a>
   <span>© 2026 Sailing More</span>
 </footer>
-</div>
 
 <script>
 const T = {json.dumps(T, ensure_ascii=False, separators=(",", ":"))};
 function choisir() {{
-  let force = null;
-  try {{ force = localStorage.getItem("sm-langue"); }} catch (e) {{}}
-  if (force && force !== "auto" && T[force]) return force;
-  return "fr";
+  const l = (typeof window.smLangue === "function") ? window.smLangue() : "fr";
+  return T[l] ? l : "fr";
 }}
 function appliquer(l) {{
-  const d = T[l] || T.en;
+  const d = T[l] || T.fr;
   document.documentElement.lang = l;
   document.title = d.titre;
   document.querySelectorAll("[data-t]").forEach(el => {{ const v = d[el.dataset.t]; if (v !== undefined) el.textContent = v; }});
@@ -395,61 +452,80 @@ document.querySelectorAll("#langues button").forEach(b => b.addEventListener("cl
   if (!vu) b.hidden = false;
   document.getElementById("cookies-ok").addEventListener("click", () => {{
     try {{ localStorage.setItem("sm-cookies", "1"); }} catch (e) {{}}
-    b.setAttribute("hidden", ""); b.style.display = "none";
+    b.setAttribute("hidden", "");
   }});
 }})();
 appliquer(choisir());
 </script>
+{stages_page.BLOC_HTML}
 </body>
 </html>
 """
 
 
 # --------------------------------------------------------------------------- assemblage
-PRIORITE = ["index.html", "stages.html", "regates.html", "cours.html"]
-
-
-def _ordonner_menu(mid: str) -> str:
-    """Le menu suit l'ordre des priorités : accueil, stages, régates, cours, puis le reste, dans son ordre."""
-    m = re.search(r'(<nav aria-label="Toutes les pages du site">)(.*?)(</nav>)', mid, re.S)
-    if not m:
-        return mid
-    liens = re.findall(r"<a .*?</a>", m.group(2), re.S)
-    cle = lambda a: re.search(r'href="([^"]+)"', a).group(1)
-    tete = [a for p in PRIORITE for a in liens if cle(a) == p]
-    reste = [a for a in liens if cle(a) not in PRIORITE]
-    return mid[:m.start(2)] + "".join(tete + reste) + mid[m.end(2):]
-
-
-def refondre(html: str, racine: Path) -> str:
-    """Prend une page d'accueil (ancienne ou déjà refondue), garde son gabarit, remplace tout le corps."""
+def page(racine: Path, verification: str = "") -> str:
+    """La page d'accueil entière. `verification` : le bloc Search Console déjà posé, qu'on garde."""
+    import jsonld  # noqa: PLC0415
+    import site_blocks  # noqa: PLC0415
+    import tete_page  # noqa: PLC0415
     x = mesures(racine)
     T = textes(x)
-    i_body = html.index("<body>") + len("<body>")
-    i_contenu = html.index('<div class="contenu">')
-    i_fin = min(i for i in (html.find("<!--accueil-2026-->"), html.find('<section class="hero')) if i >= 0)
-    mid = _ordonner_menu(html[i_contenu:i_fin])
-    # les titres et la description du gabarit suivent la nouvelle promesse
-    tete = html[:i_body]
-    tete = re.sub(r"<title>.*?</title>", f"<title>{T['fr']['titre']}</title>", tete, flags=re.S)
-    # Audit SEO du 24/11/2026, correction 4 : texte de l'audit, les trois nombres viennent des mesures.
+    titre = T["fr"]["titre"]
     sp_ = lambda v: f"{v:,}".replace(",", " ")
+    # Audit SEO du 24/11/2026, correction 4 : texte de l'audit, les trois nombres viennent des mesures.
     desc = (f"{sp_(x['offres'])} stages de voile à prix publiés dans {x['pays_offres']} pays, {sp_(x['regates'])} "
             "régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.")
-    tete = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', tete)
-    tete = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{T["fr"]["titre"]}">', tete)
-    tete = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{desc}">', tete)
-    return tete + "\n\n" + mid + corps(x, T)
+    html = f"""<!doctype html>
+<!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
+<html lang="fr">
+<head>{verification}<!--langue-debut-->{site_blocks.script_langue()}<!--langue-fin-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{MARQUE_D5}
+<title>{titre}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{titre}">
+<meta property="og:description" content="{desc}">
+{jsonld.bloc(jsonld.site_web(), jsonld.organisation())}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sailing More">
+<meta property="og:image" content="{URL}og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sailing More — la voile et la course au large, en images">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{URL}og-image.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="Sailing More" href="{URL}feed.xml">
+<style id="accueil-d5">{CSS}</style>
+</head>
+<body>
+""" + corps(x, T, racine)
+    return tete_page.appliquer(html, "index.html")
+
+
+def ecrire(dossier: Path, racine: Path | None = None) -> Path:
+    """LE seul écrivain de `index.html`."""
+    racine = racine or Path(__file__).resolve().parents[1]
+    cible = Path(dossier) / "index.html"
+    ancien = cible.read_text(encoding="utf-8") if cible.exists() else ""
+    m = re.search(r"<!--gsc-debut-->.*?<!--gsc-fin-->", ancien, re.S)
+    cible.parent.mkdir(parents=True, exist_ok=True)
+    cible.write_text(page(racine, m.group(0) if m else ""), encoding="utf-8")
+    return cible
 
 
 def main() -> int:
     racine = Path(__file__).resolve().parents[1]
-    cible = racine / "projets/sailingmore/site/index.html"
-    neuf = refondre(cible.read_text(encoding="utf-8"), racine)
-    cible.write_text(neuf, encoding="utf-8")
-    x = mesures(racine)
-    print(f"écrit {cible} · {len(neuf.encode('utf-8'))} octets")
-    for k, v in x.items():
+    # lancé à la main dans une copie : tous les modules lisent cette copie, pas /opt/data
+    os.environ.setdefault("SITE_ROOT", str(racine))
+    cible = ecrire(racine / "projets/sailingmore/site", racine)
+    print(f"écrit {cible} · {cible.stat().st_size} octets")
+    for k, v in mesures(racine).items():
         print(f"  {k} = {v}")
     return 0
 

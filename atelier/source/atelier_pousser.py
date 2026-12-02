@@ -23,6 +23,9 @@ BRANCHE = "claude"
 JETON = (RACINE / "credentials/github-token.txt").read_text().strip()
 SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.py", "equilibre.css",
           "marque.py", "regates_page.py",
+          # Tracé des côtes de la carte des épreuves (55 Ko, `carte_cotes.txt`) : absent de l'atelier,
+          # la reconstruction retombait sur le vieux PNG de points et les 65 pages perdaient leurs côtes.
+          "carte_cotes.txt",
           # Flux RSS et sitemap (24/11/2026) : `accueil_site` les importe ; sans eux dans l'atelier,
           # la reconstruction du site s'arrête ou publie un flux périmé.
           "feed_rss.py", "sitemap_site.py",
@@ -56,6 +59,8 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # et porte le corps de l'accueil ; `securite_page.py` pose la page de sécurité. Sans eux
           # dans l'atelier, une correction faite ici n'atteint jamais le site.
           "accueil_2026.py", "securite_page.py",
+          # Accueil D5 (02/12/2026) : `accueil_2026` lit la barre et les icônes de la peau.
+          "peau_d5.py", "icones.py", "icones_def.py", "chants-menu.json",
           # Trois générateurs oubliés dans cette liste : sans eux, une modification faite ici ne
           # pouvait pas entrer dans l'atelier, donc n'était jamais publiée — le 23/11/2026, neuf
           # tâches cochées « faites » n'avaient rien en ligne pour cette seule raison.
@@ -103,13 +108,18 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # `accueil_site` la lance à chaque reconstruction pour refaire `go-liens.json` ; sans elle
           # dans l'atelier, la liste blanche reste périmée et les liens sortants tombent en 404.
           "clics_sortants.py",
+          # Menu du 26/11 (tâche 71) : `accueil_site` l'importe ; sans lui les anciens liens reviennent.
+          "sections_cours.py",
           # Fiches bateaux en six langues (01/12/2026) : `accueil_site` importe `fiches_bateaux`, qui lit ces textes.
           "fiches_bateaux.py", "bateaux_i18n.py", "bateaux_i18n_notes.py"}
 
 # Les fichiers de données voyagent sous `donnees/projets/sailingmore/`, là où le générateur les lit
 # quand il tourne dans l'atelier. Sans cette carte, `equivalences.json` arriverait à côté du code et
 # la page serait reconstruite vide, squelette à la place du contenu.
-DEST = {"equivalences.json": "atelier/donnees/projets/sailingmore/equivalences.json",
+DEST = {**{n: "atelier/donnees/projets/sailingmore-designs/work/" + n
+           for n in ("peau_d5.py", "icones.py", "icones_def.py")},
+        "chants-menu.json": "atelier/donnees/projets/sailingmore/chants-menu.json",
+        "equivalences.json": "atelier/donnees/projets/sailingmore/equivalences.json",
         "chants-de-marin.json": "atelier/donnees/projets/sailingmore/chants-de-marin.json",
         # Le moteur WebGL n'est pas écrit dans `mer-louvoyage.js` : `mer_louvoyage.py` l'extrait de
         # cette démonstration (23/11/2026 : le suivi de la souris a été écrit là). Sans elle dans
@@ -120,7 +130,10 @@ DEST = {"equivalences.json": "atelier/donnees/projets/sailingmore/equivalences.j
         "simulateur.html": "atelier/donnees/projets/sailingmore/pages/simulateur.html"}
 # Et sa source locale ne vit pas dans `scripts/` comme les autres données : ce fichier est né dans
 # le projet, pas dans les scripts.
-SRC = {"equivalences.json": RACINE / "projets/sailingmore/equivalences.json",
+SRC = {**{n: RACINE / "projets/sailingmore-designs/work" / n
+          for n in ("peau_d5.py", "icones.py", "icones_def.py")},
+       "chants-menu.json": RACINE / "projets/sailingmore/chants-menu.json",
+       "equivalences.json": RACINE / "projets/sailingmore/equivalences.json",
        "chants-de-marin.json": RACINE / "projets/sailingmore/chants-de-marin.json",
        "demo-v3-detaillee.html": RACINE / "cache/documents/demo-v3-detaillee.html",
        "ports.html": RACINE / "projets/sailingmore/pages/ports.html",

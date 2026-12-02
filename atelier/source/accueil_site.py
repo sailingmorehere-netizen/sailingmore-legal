@@ -1340,27 +1340,6 @@ RE_AVIS = re.compile(
     re.S)
 
 
-def page_accueil(jeu: str, blocs: str = "") -> str:
-    """L'accueil habillé, écrit d'un seul endroit : maquette Signal B, carte, mer et héros compris.
-
-    Deux constructions écrivaient l'accueil le 20/11/2026 : `sortir_le_site()` celle-ci, et
-    `site_story_du_jour.py` un `page()` **nu**, sans maquette ni mer. Ce second chemin remettait donc
-    en ligne l'ancien design (page de 112 Ko) et effaçait les réglages du héros à chaque passage de la
-    story du soir — deux commits « site : story du 2026-11-19 » ont ainsi annulé, à 16 h 22 et 16 h 26,
-    des retouches publiées une minute plus tôt. Les deux appellent maintenant cette fonction.
-    """
-    m = MAQUETTES["signal-B-cap"]
-    depart = {k: globals()[k] for k in ("NUIT", "NUIT2", "EAU", "CREME", "GRIS", "ROUGE", "AMBRE", "TOILE")}
-    try:
-        globals().update(
-            NUIT=m["nuit"], NUIT2=m["nuit2"], EAU=m["eau"], CREME=m["creme"],
-            GRIS=m["gris"], ROUGE=m["rouge"], AMBRE=m["ambre"], TOILE=m["toile"])
-        # Accueil 2026 (tâche 47) : le gabarit reste, tout le corps vient de `accueil_2026.py`.
-        return accueil_2026.refondre(habillage(page(jeu, blocs, site_blocks.html_carte(), mer_louvoyage.html_fond()), m), RACINE)
-    finally:
-        globals().update(depart)
-
-
 def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
     """Écrit le site complet dans projets/sailingmore/site, habillé en Signal B « CAP ».
 
@@ -1377,7 +1356,6 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         # `.kit-bloc` avec son `form.kit-form` en anglais (« Advertisers »), revenu par cette ligne
         # quand le chemin `page()` l'avait perdu. Un seul CTA par page : le bouton du héros renvoie
         # vers `annonceurs.html`, qui porte le formulaire.
-        accueil = page_accueil(jeu, blocs)
         merci = habillage(page_merci(), m)
         annonceurs = habillage(page_annonceurs(), m)
     finally:
@@ -1402,7 +1380,8 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         for _p in sorted(pages_src.glob("*.html")):
             _sh2.copy2(_p, SITE / _p.name)
         print(f"pages écrites par Claude : {len(list(pages_src.glob('*.html')))} recopiée(s)")
-    (SITE / "index.html").write_text(accueil)
+    # Accueil D5 (02/12/2026) : `accueil_2026.ecrire` est le seul écrivain de index.html.
+    accueil_2026.ecrire(SITE, RACINE)
     (SITE / "jeux.html").write_text(page_jeu(), encoding="utf-8")
     (SITE / "merci.html").write_text(merci)
     (SITE / "annonceurs.html").write_text(annonceurs)
@@ -1632,6 +1611,13 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"tête de page : {_tp['pages']} page(s) françaises, {_tp['copies']} copie(s) de langue")
     except Exception as e:  # noqa: BLE001
         print(f"tête de page non posée : {e}")
+    # Menu du 26/11/2026 : règles et simulateur sont des sections des cours, plus aucun lien vers les
+    # quatre anciennes adresses. Après toutes les pages, avant le sitemap qui découvre les deux neuves.
+    try:
+        import sections_cours
+        print(f"sections des cours : liens réécrits sur {sections_cours.passer(SITE)['liens']} fichier(s)")
+    except Exception as e:  # noqa: BLE001
+        print(f"sections des cours non posées : {e}")
     # Le sitemap est reconstruit ici, après le socle SEO dont il lit les dates : c'est le seul écrivain de la liste
     # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
     # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur
@@ -1678,6 +1664,8 @@ def poser_equilibre(dossier: Path) -> int:
     fait = 0
     for page in sorted(dossier.glob("*.html")):
         html = page.read_text(encoding="utf-8")
+        if accueil_2026.MARQUE_D5 in html:   # peau D5 : ni feuille d'équilibre ni ses webfonts
+            continue
         html = re.sub(r'<style id="equilibre">.*?</style>\n?', "", html, flags=re.S)
         if "</head>" not in html or _est_redirection(html):
             continue
@@ -1883,7 +1871,7 @@ def poser_entete_partout() -> int:
     fait = 0
     for page in sorted(SITE.glob("*.html")):
         html = page.read_text(encoding="utf-8")
-        if _est_redirection(html):
+        if _est_redirection(html) or accueil_2026.MARQUE_D5 in html:   # D5 : sa barre est la sienne
             continue
         avant = html
         if "<!--entete-debut-->" in html:
@@ -1962,7 +1950,7 @@ def poser_mer_partout() -> int:
                 html = html.split("<!--mer-debut-->")[0] + html.split("<!--mer-fin-->")[-1]
                 page.write_text(_sans_commandes(html))
             continue
-        if _est_redirection(html):
+        if _est_redirection(html) or accueil_2026.MARQUE_D5 in html:
             continue
         if page.name == "index.html" and "<!--mer-debut-->" not in html:
             continue
@@ -2230,8 +2218,6 @@ def main() -> int:
         # Ni les reels ni le rappel annonceurs ne sont sur l'accueil (Nicolas, 19/11/2026) : le
         # bouton du héros ouvre la page du formulaire, le reste de la page parle aux marins.
     ])
-    # la carte passe après les chiffres, pas au milieu des stories (Nicolas, 19/11/2026)
-    carte = site_blocks.html_carte()
     # Un seul chemin : ce qui part est ce que `--site` vient d'écrire, et rien d'autre. Sans cette
     # ligne, `--publier` seul reprenait l'ancien gabarit resté dans SORTIE et l'envoyait — le retour
     # en arrière du 20/11 à 17 h 20, et le motif du cron `site_du_jour` qui ne publiait plus rien
@@ -2246,7 +2232,7 @@ def main() -> int:
         return 0
     if "--site" in sys.argv or "--publier" in sys.argv:
         return sortir_le_site(jeu, blocs)
-    (SORTIE / "index.html").write_text(accueil_2026.refondre(page(jeu, blocs, carte, kit=site_blocks.html_kit(fr=TEXTES['fr'])), RACINE))
+    accueil_2026.ecrire(SORTIE, RACINE)
     (SORTIE / "jeux.html").write_text(page_jeu(), encoding="utf-8")
     print(f"écrit {SORTIE / 'index.html'} · {SORTIE / 'jeux.html'}")
     print(f"chiffres au {chiffres().get('maj')} · prochain jeu {jeu} · {len(citations())} citations")
