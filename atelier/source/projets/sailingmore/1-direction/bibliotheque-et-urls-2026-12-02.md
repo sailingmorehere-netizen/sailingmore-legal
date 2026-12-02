@@ -87,3 +87,17 @@ Anciennes adresses : redirection 301 vers la nouvelle, jamais un 404. `carte.htm
   au-dessus de A`, ni `N au-dessus de A` (« plus de course aujourd'hui, rentrée au port »). Les 42
   pavillons expliquent leur sens en course, pas la combinaison. C'est exactement le manque que la page
   des procédures doit combler.
+
+## La page ne s'appelle pas « procédure de départ », 02/12
+
+- **Nom retenu : « Cas de régate », adresse anglaise `/library/race-situations/`.** « Cas de départ »
+  serait trop étroit : la page traite aussi la bouée, l'arrivée, l'annulation, la pénalité. En anglais,
+  « race situations » plutôt que « starting procedure » — c'est ce que tape un débutant qui cherche
+  « qu'est-ce que je fais quand le comité hisse N au-dessus de A », et ça ne promet pas un mode d'emploi
+  de départ.
+- **La procédure de départ n'est plus une page, c'est la première section** de celle-ci : les cinq
+  minutes en quatre cartes (5:00 / 4:00 / 1:00 / 0:00), puis les cas classés par moment de course.
+- **Claude reçoit la chasse aux cas** : un maximum de situations avec pavillons, toutes sourcées (RRS
+  2025-2028, Case Book numéroté, Race Signals), pour nourrir à la fois cette page et les cours. Un cas
+  sans référence ne s'écrit pas. Demande posée le 02/12 à 10 h 37.
+- **Maquette validée dans sa forme** : `cache/documents/cas-de-regate-apercu.html`.
