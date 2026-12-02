@@ -1,8 +1,15 @@
-# © 2026 Sailing More — tous droits réservés. All rights reserved.
-import json
-F = 'projets/sailingmore/stages.json'
-d = json.load(open(F, encoding='utf-8'))
-L = d if isinstance(d, list) else max([v for v in d.values() if isinstance(v, list)], key=len)
-for i, x in enumerate(L):
-    if x.get('prix_eur') in (None, '', []) and not x.get('hors_offre'):
-        print(i, x.get('ecole'), '|', x.get('titre'), '|', x.get('debut'), x.get('fin'), x.get('duree_jours'), x.get('type'), '|', (x.get('lien') or '')[-50:])
+import json, collections
+R = "projets/sailingmore/"
+s = json.load(open(R + "stages.json", encoding="utf-8"))
+e = json.load(open(R + "ecoles.json", encoding="utf-8"))
+def lst(d):
+    return d if isinstance(d, list) else max((v for v in d.values() if isinstance(v, list)), key=len)
+S, E = lst(s), lst(e)
+print(type(s).__name__, len(S), type(e).__name__, len(E))
+print(json.dumps(S[0], ensure_ascii=False)[:700])
+print(json.dumps(E[0], ensure_ascii=False)[:700])
+vide = lambda v: v is None or v == "" or v == []
+print("sans lieu", sum(vide(x.get("lieu")) for x in S), "sans image", sum(vide(x.get("image")) for x in S))
+for x in S:
+    if vide(x.get("lieu")):
+        print({k: x.get(k) for k in x if k in ("id", "ecole", "ecole_id", "slug", "titre", "url", "lieu", "ville", "region")})
