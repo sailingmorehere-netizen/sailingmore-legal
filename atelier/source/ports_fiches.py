@@ -33,6 +33,9 @@ MANIFESTE = RACINE / "cache/ports-fiches.json"
 # Les notices rédigées, une par port retenu : hors de la base (refaite par les imports OSM) et hors
 # du site (le JSON n'a rien à faire en ligne).
 DESCRIPTIFS = RACINE / "ports-descriptions.json"
+# Photo et webcam par port : correspondance `id -> {photo, webcam}`, hors du HTML (tâche 83).
+MEDIAS = RACINE / "projets/sailingmore/ports-medias.json"
+WEBCAM_VALIDITE_JOURS = 21   # une webcam non revérifiée depuis plus longtemps ne s'affiche pas
 BASE_URL = "https://sailingmore.fr"
 
 # Le lien de signalement ne porte aucune adresse en clair : le HTML ne contient que les deux
@@ -616,8 +619,57 @@ def charger_descriptifs():
         return {}
 
 
+_MEDIAS = None
+
+
+def charger_medias():
+    """Correspondance port -> photo/webcam. Absente ou illisible : aucune fiche n'en reçoit."""
+    global _MEDIAS
+    if _MEDIAS is None:
+        try:
+            _MEDIAS = json.loads(MEDIAS.read_text(encoding="utf-8")).get("ports", {})
+        except (OSError, ValueError):
+            _MEDIAS = {}
+    return _MEDIAS
+
+
+def bloc_medias(p, aujourdhui=None):
+    """Photo (avec licence, auteur, lien source) et webcam (date de relevé + lien sortant).
+
+    Rien n'est affiché sans les champs qui le rendent légitime : une photo sans licence, sans
+    auteur ou sans page source est ignorée ; une webcam sans date de vérification récente aussi.
+    Jamais d'iframe : la caméra est un lien, la page ne casse pas quand elle tombe.
+    """
+    m = charger_medias().get(str(p["id"]))
+    if not m:
+        return ""
+    import datetime as _dt
+    auj = aujourdhui or _dt.date.today()
+    out = []
+    ph = m.get("photo") or {}
+    if all(ph.get(k) for k in ("url", "licence", "auteur", "source")) and str(ph["url"]).startswith("https://"):
+        out.append(
+            f'<figure class="photo-port"><img src="{echappe(ph["url"])}" loading="lazy" width="800" '
+            f'alt="{echappe(ph.get("alt") or "Port de " + p["nom"])}">'
+            f'<figcaption>{echappe(ph["auteur"])}, {echappe(ph["licence"])} — '
+            f'<a href="{echappe(ph["source"])}" rel="nofollow noopener" target="_blank">source</a></figcaption></figure>')
+    wc = m.get("webcam") or {}
+    if wc.get("url") and wc.get("verifie_le"):
+        try:
+            age = (auj - _dt.date.fromisoformat(wc["verifie_le"])).days
+        except ValueError:
+            age = None
+        if age is not None and 0 <= age <= WEBCAM_VALIDITE_JOURS:
+            nom_wc = wc.get("nom") or "voir l'image en direct"
+            out.append(
+                f'<p class="webcam-port">Webcam : <a href="{echappe(wc["url"])}" rel="nofollow noopener" '
+                f'target="_blank">{echappe(nom_wc)}</a> '
+                f'(lien vérifié le {date_fr(wc["verifie_le"])}).</p>')
+    return "\n".join(out)
+
+
 def page_fiche(p, proches, par_pays, textes=None):
-    pays = pays_fr(p["pays"], p["pays_nom"])
+    pays =pays_fr(p["pays"], p["pays_nom"])
     typ = TYPES.get(p["type"], p["type"])
     indexe = indexable(p)
     article = ARTICLES.get(typ, "un")
@@ -796,6 +848,8 @@ def page_fiche(p, proches, par_pays, textes=None):
 <span class="pt" style="--c:#2ecc71"></span>courses <span class="pt" style="--c:#9db2c6"></span>autres ports</p>
 
 <p>{echappe(chapeau)}</p>
+
+{bloc_medias(p)}
 
 <h2>Informations</h2>
 {table}
