@@ -22,7 +22,7 @@ URL = "https://sailingmore.fr"
 # Ordre du sitemap. `index.html` -> « / ». equivalences.html : absente tant qu'elle est noindex (page vide).
 PAGES = ["index.html", "cours.html", "references.html", "lexique.html", "regles-de-course.html", "regates.html", "stages.html", "ecoles.html", "comparatif-stages.html",
          "team-building.html", "comparatif-team-building.html",
-         "ports.html", "ports/index.html", "simulateur.html", "bateaux.html", "bateaux/index.html", "chants-de-marin.html",
+         "ports.html", "ports/index.html", "simulateur.html", "boat-diagram.html", "bateaux/index.html", "chants-de-marin.html",
          "equivalences.html", "securite-obligatoire.html", "annonceurs.html",
          "bourse-equipiers.html", "qui-sommes-nous.html"]
 # Pages légales : indexables et déclarées comme le reste (26/11/2026 — elles avaient été oubliées, et

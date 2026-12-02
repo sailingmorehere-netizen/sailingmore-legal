@@ -508,7 +508,7 @@ MENU_PAGES = [
     ("references.html", "Références", "sous-page"),
     ("permis-bateau-europe.html", "Permis en Europe", "sous-page"),
     ("bourse-equipiers.html", "Bourse aux équipiers", ""),
-    ("bateaux.html", "Bateaux", ""),
+    ("boat-diagram.html", "Bateaux", ""),
     ("lexique.html", "Lexique", ""),
     ("ports.html", "Ports du monde", ""),
     ("chants-de-marin.html", "Chants de marins", ""),

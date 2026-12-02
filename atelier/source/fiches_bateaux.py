@@ -629,7 +629,8 @@ def sommaire(pub: list[dict]) -> str:
                 "chefs": f'{T(lg, "s_chefs")} : {liens}', "classes": T(lg, "h_classes")}
     z = zones("fr")
     out = [f'<div data-i="retour">{z["retour"]}</div>\n<h1 data-i="h1">{z["h1"]}</h1>\n<p data-i="chapo">{z["chapo"]}</p>\n'
-           f'<p class="d" data-i="chefs">{z["chefs"]}</p>']
+           f'<p class="d" data-i="chefs">{z["chefs"]}</p>\n'
+           '<p><a href="../comparatif-bateaux.html">Comparatif des bateaux du cours</a></p>']
     if classes:
         out.append(f'<h2 id="classes" data-i="classes">{z["classes"]}</h2>' + li(classes))
     for ch in chantiers:

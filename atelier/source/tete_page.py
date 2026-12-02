@@ -37,7 +37,7 @@ SITE = Path(__file__).resolve().parent.parent / "projets" / "sailingmore" / "sit
 PAGES = ["index.html", "cours.html", "references.html", "lexique.html", "regles-de-course.html",
          "regates.html", "stages.html", "ecoles.html", "comparatif-stages.html",
          "team-building.html", "comparatif-team-building.html", "carte.html", "simulateur.html",
-         "bateaux.html", "bateaux/index.html", "chants-de-marin.html", "securite-obligatoire.html",
+         "boat-diagram.html", "bateaux/index.html", "chants-de-marin.html", "securite-obligatoire.html",
          "annonceurs.html", "bourse-equipiers.html", "qui-sommes-nous.html",
          "mentions-legales.html", "confidentialite.html", "delete.html"]
 
