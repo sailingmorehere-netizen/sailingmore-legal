@@ -41,7 +41,7 @@ SRC_IMG = PROJET / "images-src" / "bateaux"
 MANIFESTE = RACINE / "bateaux-images.json"
 URL = "https://sailingmore.fr"
 from site_blocks import LANGUES  # noqa: E402  (une seule liste pour toutes les pages)
-BATEAUX = BATEAUX_1 + BATEAUX_2
+BATEAUX = sorted(BATEAUX_1 + BATEAUX_2, key=lambda b: (b.get("cote") or {}).get("loa_m") or 0)  # du plus court au plus long
 
 W = 480            # largeur du repère local ; le dessin est posé à (260, 40) dans un cadre de 1000
 DX, DY = 260, 40
