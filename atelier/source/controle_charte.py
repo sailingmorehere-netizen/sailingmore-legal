@@ -77,7 +77,7 @@ def main():
         with open(p, encoding='utf-8') as f:
             t = f.read()
         r = mesure_page(t, j)
-        ill_ok = set(j['illustration'].get(nom, {}))
+        ill_ok = set(j['illustration'].get(nom, {})) | set(j.get('illustration_commune', []))
         f_ = []
         if bloc not in t:
             f_.append('bloc <style id="jetons"> absent ou différent de celui que produit jetons_charte.py')

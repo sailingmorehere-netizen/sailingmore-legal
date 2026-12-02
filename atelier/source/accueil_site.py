@@ -1017,6 +1017,25 @@ def date_longue(iso: str) -> str:
     return f"{JOURS_FR[d.weekday()]} {d.day} {MOIS_FR[d.month - 1]} {d.year}"
 
 
+def page_redirection(cible: str) -> str:
+    """Une ancienne adresse qui renvoie vers `cible` (nom de fichier du site)."""
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url=/{cible}">
+<meta name="robots" content="noindex">
+<title>Sailing More</title>
+<link rel="canonical" href="https://sailingmore.fr/{cible}">
+</head>
+<body>
+<p><a href="/{cible}">Continuer vers Sailing More</a></p>
+</body>
+</html>
+"""
+
+
 def page_jeu() -> str:
     """jeux.html ne porte plus de contenu : redirection vers l'accueil (Nicolas, 01/12/2026)."""
     return """<!doctype html>
@@ -1367,11 +1386,10 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
     # recopie à chaque construction pour qu'il n'y ait jamais deux versions en circulation
     # (23/11/2026 : la version à deux modes est restée dans le dossier du projet pendant que le
     # site publiait celle de la veille).
-    carte_src = ICI.parent / "projets" / "sailingmore" / "carte-leman" / "carte-leman-modes.html"
-    if carte_src.exists():
-        import shutil as _sh  # noqa: PLC0415
-        _sh.copy2(carte_src, SITE / "carte.html")
-        print(f"carte : {carte_src.name} recopiée dans {SITE.name}/carte.html")
+    # Tâche 77 (Nicolas, 26/11/2026, réponse « 1 ») : la carte du Léman est supprimée. `carte.html`
+    # n'est plus recopiée de son atelier ; l'adresse renvoie vers les ports du monde. Hébergement
+    # statique : pas de 301 possible, donc `meta refresh` + canonical vers la cible (équivalent SEO).
+    (SITE / "carte.html").write_text(page_redirection("ports.html"), encoding="utf-8")
     # Pages entières écrites par Claude, jamais publiées jusqu'au 24/11/2026 : elles vivaient dans
     # sa copie de travail et le générateur ne les connaissait pas. Elles sont recopiées depuis
     # `projets/sailingmore/pages/` (RACINE, donc aussi `donnees/` dans l'atelier), et la barre du

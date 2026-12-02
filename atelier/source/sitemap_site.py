@@ -22,7 +22,7 @@ URL = "https://sailingmore.fr"
 # Ordre du sitemap. `index.html` -> « / ». equivalences.html : absente tant qu'elle est noindex (page vide).
 PAGES = ["index.html", "cours.html", "references.html", "lexique.html", "regles-de-course.html", "regates.html", "stages.html", "ecoles.html", "comparatif-stages.html",
          "team-building.html", "comparatif-team-building.html",
-         "carte.html", "ports.html", "ports/index.html", "simulateur.html", "bateaux.html", "bateaux/index.html", "chants-de-marin.html",
+         "ports.html", "ports/index.html", "simulateur.html", "bateaux.html", "bateaux/index.html", "chants-de-marin.html",
          "equivalences.html", "securite-obligatoire.html", "annonceurs.html",
          "bourse-equipiers.html", "qui-sommes-nous.html"]
 # Pages légales : indexables et déclarées comme le reste (26/11/2026 — elles avaient été oubliées, et
@@ -104,12 +104,8 @@ def fusionner(site: Path) -> int:
             alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{tete_page.url_langue(nom, l)}"/>'
                           for l in tete_page.LANGUES)
             alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{tete_page.url_langue(nom, "fr")}"/>'
-            for l in tete_page.LANGUES:
-                if l != "fr" and not (site / l / nom).is_file():
-                    continue
-                lloc = tete_page.url_langue(nom, l)
-                lignes.append(f"<url><loc>{lloc}</loc><lastmod>{lm}</lastmod>"
-                              f"{images.get(lloc, images.get(loc, '')) if l == 'fr' else ''}{alt}</url>")
+            # une seule entrée par page (adresse nue), alternatives en `?lang=xx` : aucun sitemap par langue
+            lignes.append(f"<url><loc>{loc}</loc><lastmod>{lm}</lastmod>{images.get(loc, '')}{alt}</url>")
             continue
         lignes.append(f"<url><loc>{loc}</loc><lastmod>{lm}</lastmod>{images.get(loc, '')}</url>")
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + NS + "\n" + "\n".join(lignes) + "\n</urlset>\n",

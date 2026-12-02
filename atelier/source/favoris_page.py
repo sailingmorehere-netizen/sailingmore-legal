@@ -320,7 +320,7 @@ JS_FAVORIS_UI = r'''/* favoris-ui.js — boutons « enregistrer » et page « me
       nom: /^r\d+$/.test(f.id) ? t("regleU") + " " + f.id.slice(1) : f.id };
     if(f.type === "bateau") return { href: "bateaux/" + encodeURIComponent(f.id) + ".html", nom: f.id.replace(/-/g, " ") };
     if(f.type === "stage") return { href: sur(f.id) ? f.id : null, nom: f.id.replace(/^https?:\/\/(www\.)?/i, "") };
-    return { href: "carte.html", nom: f.id };
+    return { href: "ports.html", nom: f.id };
   }
   function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
 

@@ -225,6 +225,37 @@ def _premiere_image(html: str, page: str = "") -> str | None:
 
 # --------------------------------------------------------------------------- JSON-LD
 
+FOND = ("lexique.html", "regles-de-course.html", "bateaux.html", "chants-de-marin.html", "equivalences.html")
+_AUTEUR = {"@type": "Organization", "name": NOM, "url": f"{SITE_URL}/"}
+
+
+def _auteur(html: str, page: str) -> str:
+    """Tâche 76 : une page de fond dit qui l'écrit (`author`, `publisher`) à côté de `dateModified`.
+    Posé sur la WebPage/Article/CollectionPage de la page, jamais écrasé s'il existe déjà."""
+    if page not in FOND:
+        return html
+    for m in list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)):
+        brut = m.group(1)
+        try:
+            donnees = json.loads(brut)
+        except (ValueError, TypeError):
+            continue
+        noeuds = donnees.get("@graph") if isinstance(donnees, dict) else None
+        if not isinstance(noeuds, list):
+            noeuds = [donnees] if isinstance(donnees, dict) else []
+        change = False
+        for n in noeuds:
+            if isinstance(n, dict) and n.get("@type") in ("WebPage", "CollectionPage", "Article"):
+                for cle in ("author", "publisher"):
+                    if cle not in n:
+                        n[cle] = dict(_AUTEUR)
+                        change = True
+        if change:
+            neuf = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            return html.replace(brut, neuf, 1)
+    return html
+
+
 def _jsonld_insert(html: str, date_maj: str, canonique: str, titre: str, langue: str) -> str:
     """Pose `dateModified` dans les données structurées, ou crée un nœud WebPage s'il n'y en a pas."""
     blocs = list(re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S))
@@ -359,6 +390,10 @@ def reparer(html: str, page: str, date_maj: str) -> tuple[str, list[str]]:
     if "dateModified" not in html:
         corrige.append("date de modification")
     html = _jsonld_insert(html, date_maj, canonique, titre_neuf or NOM, langue)
+    avant = html
+    html = _auteur(html, page)
+    if html != avant:
+        corrige.append("auteur des données structurées")
     return html, corrige
 
 

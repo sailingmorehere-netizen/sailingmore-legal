@@ -53,8 +53,10 @@ def chemin_url(chemin: str) -> str:
 
 
 def url_langue(chemin: str, langue: str) -> str:
-    """Adresse absolue d'une page dans une langue : français à la racine, les autres sous `/xx/`."""
-    return f"{URL}/{'' if langue == 'fr' else langue + '/'}{chemin_url(chemin)}"
+    """Adresse absolue d'une page dans une langue : l'adresse nue pour le français (et x-default),
+    `<adresse>?lang=xx` pour les autres. Une seule page physique par adresse (décision de Nicolas)."""
+    base = f"{URL}/{chemin_url(chemin)}"
+    return base if langue == "fr" else f"{base}?lang={langue}"
 
 
 def hreflangs(chemin: str) -> str:
@@ -73,7 +75,7 @@ def tete_page(langue: str, chemin: str, indexable: bool, titre: str = "", descri
     - non indexable : `robots noindex`, rien d'autre — ni canonical, ni hreflang."""
     if not indexable:
         return f'{_MARQUE[0]}<meta name="robots" content="noindex">{_MARQUE[1]}'
-    canon = url_langue(chemin, langue)
+    canon = url_langue(chemin, "fr")      # le canonical est toujours l'adresse nue
     image = image or IMAGE_DEFAUT
     if not image.startswith(("http://", "https://")):
         image = f"{URL}/{image.lstrip('/')}"
@@ -136,25 +138,28 @@ def appliquer(html: str, chemin: str, langue: str = "fr", indexable: bool = True
 # ------------------------------------------------------------------ le site
 
 def pages_indexables(site: Path = SITE) -> list[str]:
-    """Les pages de `PAGES` qui existent et ne sont pas `noindex` : la seule liste du sitemap multilingue."""
-    return [p for p in PAGES if (site / p).is_file()
+    """Pages indexables qui publient les six langues : `PAGES`, plus toute page de la racine ou du lexique
+    qui porte le détecteur de langue (`smLangue`). Les `noindex`, les fichiers `_xxx` et 404 en sont exclus.
+    La liste unique du sitemap multilingue."""
+    noms = list(PAGES)
+    for f in sorted(site.glob("*.html")) + sorted((site / "lexique").glob("*.html")):
+        r = f.relative_to(site).as_posix()
+        if r in noms or f.name.startswith("_") or f.name == "404.html":
+            continue
+        if "smLangue" in f.read_text(encoding="utf-8", errors="ignore"):
+            noms.append(r)
+    return [p for p in noms if (site / p).is_file()
             and not _NOINDEX.search((site / p).read_text(encoding="utf-8"))]
 
 
 def passer(site: Path = SITE) -> dict:
-    """Français sur place, une copie par autre langue. Rend {'pages': n, 'copies': n}."""
-    n = c = 0
+    """Pose la tête de langue sur place. Aucune copie `/de/` : une adresse, une page."""
+    n = 0
     for p in pages_indexables(site):
         f = site / p
-        fr = appliquer(f.read_text(encoding="utf-8"), p, "fr")
-        f.write_text(fr, encoding="utf-8")
+        f.write_text(appliquer(f.read_text(encoding="utf-8"), p, "fr"), encoding="utf-8")
         n += 1
-        for l in AUTRES:
-            cible = site / l / p
-            cible.parent.mkdir(parents=True, exist_ok=True)
-            cible.write_text(appliquer(fr, p, l), encoding="utf-8")
-            c += 1
-    return {"pages": n, "copies": c}
+    return {"pages": n, "copies": 0}
 
 
 if __name__ == "__main__":

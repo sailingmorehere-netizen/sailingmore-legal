@@ -71,7 +71,15 @@ def types(bloc):
     return [x for x in out if x]
 
 
+PAGES_CONTENU = ('index', 'stages', 'regates', 'carte', 'cours', 'ports', 'bateaux', 'lexique',
+                 'regles-de-course', 'chants-de-marin', 'equivalences', 'comparatif-stages', 'bourse-equipiers')
+MOTS_MIN, LIENS_MIN = 600, 8  # tâche 76 : contenu lisible sans JavaScript, liens internes en dur
+
+
 def main():
+    global SITE
+    if '--site' in sys.argv:  # tâche 76 : `--site <dossier>` ; sans option, le site de la copie
+        SITE = os.path.abspath(sys.argv[sys.argv.index('--site') + 1])
     n_ex = 3
     if '--exemples' in sys.argv:
         n_ex = int(sys.argv[sys.argv.index('--exemples') + 1])
@@ -117,6 +125,12 @@ def main():
         liens = re.findall(r'<a\s[^>]*href="(/[^"#]*|[^"#:]*\.html[^"]*)"', corps, re.I)
         if not liens:
             note('maillage_absent', chemin)
+        if os.path.relpath(chemin, SITE).removesuffix('.html') in PAGES_CONTENU:
+            mots = len(re.sub(r'<[^>]+>', ' ', re.sub(r'<style.*?</style>', '', corps, flags=re.S | re.I)).split())
+            if mots < MOTS_MIN:
+                note('contenu_pauvre_sans_js', chemin)
+            if len(liens) < LIENS_MIN:
+                note('maillage_insuffisant', chemin)
         blocs = jsonld(t)
         if not blocs:
             note('jsonld_absent', chemin)
@@ -134,7 +148,7 @@ def main():
     cles = ['og_image', 'og_image_alt', 'og_title', 'og_description', 'og_url',
             'title_longueur', 'description_longueur', 'maillage_absent',
             'jsonld_absent', 'jsonld_fil_ariane_seul', 'date_modified_absente',
-            'og_image_relative', 'hors_sitemap']
+            'og_image_relative', 'hors_sitemap', 'contenu_pauvre_sans_js', 'maillage_insuffisant']
     print('pages : %d, noindex écartées : %d, mesurées : %d' % (total, noindex, total - noindex))
     for c in cles:
         print('%-26s %6d  %s' % (c, cpt[c], ', '.join(ex[c])))

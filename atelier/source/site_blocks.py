@@ -497,18 +497,16 @@ CARTE_CSS = """
 # « retire les mentions légales du menu ») : mentions légales, confidentialité et suppression de
 # données restent atteignables par le pied de page, comme les licences.
 MENU_PAGES = [
+    # Ordre tranché par Nicolas le 26/11/2026 : dix entrées, pas une de plus. Plus d'« Accueil »
+    # (le titre « Sailing More » de la barre ramène à /), plus de « Règles de course » ni de
+    # simulateur (sections des cours), plus de carte ni de jeux (retirés), plus de team building
+    # (page conservée, hors menu). « Références » et « Permis en Europe » restent des sous-pages
+    # des cours, en retrait, et ne comptent pas parmi les dix.
     ("stages.html", "Stages de voile", ""),
-    ("team-building.html", "Team building voile", ""),   # tâche 26, 01/12/2026
-    ("comparatif-team-building.html", "Comparatif team building", "sous-page"),
     ("regates.html", "Calendrier des régates", ""),
     ("cours.html", "Cours théoriques", ""),
-    # « Références » devient une sous-page des cours théoriques le 27/11/2026, à la demande de
-    # Nicolas : tout ce que le site sait, chapitre par chapitre, pavillons et règles compris.
     ("references.html", "Références", "sous-page"),
-    ("permis-bateau-europe.html", "Permis en Europe", "sous-page"),   # tâche 28, 01/12/2026
-    # « Règles de course » entre dans le menu le 26/11/2026, à la demande de Nicolas, juste après
-    # les cours théoriques : c'est la même matière, la règle du jeu.
-    ("regles-de-course.html", "Règles de course", ""),
+    ("permis-bateau-europe.html", "Permis en Europe", "sous-page"),
     ("bourse-equipiers.html", "Bourse aux équipiers", ""),
     ("bateaux.html", "Bateaux", ""),
     ("lexique.html", "Lexique", ""),

@@ -583,14 +583,47 @@ def _liste_html(offres: list[dict], ecoles_max: int = 12, par_famille: int = 3) 
     return "".join(blocs)
 
 
+def _catalogue_html(offres: list[dict]) -> str:
+    """TOUTES les offres en HTML réel (tâche 76, 02/12/2026) : un robot qui n'exécute pas JavaScript
+    (GPTBot, ClaudeBot, PerplexityBot…) lit ici chaque offre — intitulé, école, pays, langue, prix,
+    durée, dates, lien. Posé dans un <details> fermé : le filtre JS ne le touche pas, aucune offre
+    ne naît d'un fetch. Retirer cette fonction et son appel dans `_html` pour revenir en arrière."""
+    par = {}
+    for o in offres:
+        par.setdefault((o.get("ecole_slug") or o.get("ecole") or "", o.get("ecole") or ""), []).append(o)
+    blocs = []
+    for (slug, nom), lot in sorted(par.items(), key=lambda x: x[0][1].lower()):
+        lis = []
+        for o in lot:
+            if not o.get("debut"):
+                dates = "dates sur demande"
+            elif o.get("fin") and o["fin"] != o["debut"]:
+                dates = f'du {_dt(o["debut"])} au {_dt(o["fin"])}'
+            else:
+                dates = _dt(o["debut"])
+            lieu = ", ".join(dict.fromkeys(x for x in (o.get("lieu"), o.get("pays_nom")) if x))
+            langue = LANGUES.get(o.get("langue") or "", (o.get("langue") or "").upper())
+            prix = "prix sur demande" if o.get("prix") is None else _prix(o)
+            duree = (f'{o["duree_jours"]} jour' + ("s" if o["duree_jours"] != 1 else "")) if o.get("duree_jours") else ""
+            infos = [x for x in (lieu, langue, prix, duree, dates) if x]
+            lis.append(f'<li><a href="{H.escape(o.get("lien") or "")}" rel="noopener nofollow">'
+                       f'{H.escape(o.get("titre") or "")}</a> — {" · ".join(H.escape(re.sub("<[^>]+>", "", str(x))) for x in infos)}</li>')
+        blocs.append(f'<section class="cat-ecole"><h3><a href="ecole-{_slug_fichier(slug)}.html">{H.escape(nom)}</a> '
+                     f'({len(lot)})</h3><ul>{"".join(lis)}</ul></section>')
+    return (f'<details class="catalogue" id="catalogue"><summary>Liste complète : {len(offres)} offres, école par école</summary>'
+            + "".join(blocs) + "</details>")
+
+
 def _itemlist(offres: list[dict]) -> dict:
-    """La liste des offres du premier lot, pour les moteurs : un `ItemList` de `Course`."""
+    """Toutes les offres pour les moteurs : un `ItemList` de `Course`, chacune avec son `Offer`
+    (prix, devise, disponibilité, adresse) quand le prix est publié."""
     return {"@type": "ItemList", "numberOfItems": len(offres), "itemListElement": [
         {"@type": "ListItem", "position": i + 1,
          "item": {"@type": "Course", "name": o.get("titre") or "", "url": o.get("lien") or "",
                   "inLanguage": o.get("langue") or "fr",
                   "provider": {"@type": "Organization", "name": o.get("ecole") or ""},
                   **({"offers": {"@type": "Offer", "price": o["prix"], "priceCurrency": o.get("devise") or "EUR",
+                                 "availability": "https://schema.org/InStock",
                                  "url": o.get("lien") or ""}} if o.get("prix") is not None else {})}}
         for i, o in enumerate(offres)]}
 
@@ -686,7 +719,7 @@ def _html(d: dict) -> str:
              f"<title>{H.escape(seo_titre)}</title>"
              "<link rel=\"canonical\" href=\"https://sailingmore.fr/stages.html\">"
              f"{__import__('jsonld').page_simple('stages.html', UI['fr']['titre'])}"
-             + __import__('jsonld').bloc(_itemlist(offres[:48])) +
+             + __import__('jsonld').bloc(_itemlist(offres)) +
              f"<meta name=\"description\" content=\"{H.escape(seo_desc, quote=True)}\">"
              + __import__('jsonld').social("stages.html", seo_titre, seo_desc) +
              f"<style>{site_blocks.ENTETE_CSS}{CSS}</style></head><body>\n"
@@ -737,6 +770,7 @@ def _html(d: dict) -> str:
              + carte_epreuves.html() +
              f"<p class=\"compte\" id=\"compte\" role=\"status\" aria-live=\"polite\">{compte_texte}</p>"
              f"<div class=\"liste\" id=\"liste\">{statique}</div>"
+             + _catalogue_html(offres)
              + _glisse_html(offres) +
              f"<p class=\"pied\" data-t=\"pied\">{H.escape(UI['fr']['pied'])}</p>"
              f"<p class=\"pied\"><a href=\"comparatif-stages.html\" data-t=\"comparatif\">"

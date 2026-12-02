@@ -980,7 +980,8 @@ def epreuves_pour_page(d: dict) -> list[dict]:
 
 
 ZONES = ("Léman", "France", "Suisse", "Monde")
-STATIQUE_MAX = 200  # épreuves écrites en HTML réel dans la page, lisibles sans JavaScript
+STATIQUE_MAX = 100000  # TOUTES les épreuves en HTML réel (tâche 76, 02/12/2026 ; avant : 200) ; le JS filtre par-dessus
+# Revenir en arrière : remettre 200.
 
 
 def zone(e: dict) -> int:
@@ -1009,7 +1010,13 @@ def html_epreuves(epreuves: list[dict], n: int = STATIQUE_MAX) -> str:
             courant = cle
         j = lambda s: f"{int(s[8:10])}/{int(s[5:7])}/{s[2:4]}"  # noqa: E731
         dates = j(e["debut"]) + (f" → {j(e['fin'])}" if e["fin"] and e["fin"] != e["debut"] else "")
-        lieu = " · ".join(v for v in (e["ville"], e["club"]) if v)
+        lieu = e["ville"] or ""
+        classes = ", ".join(c for c in e["classes"] if c)
+        if classes:
+            lieu += f" · classe : {classes}"
+        if e.get("club"):
+            lieu += f" · organisateur : {e['club']}"
+        lieu = lieu.lstrip(" ·")
         lien = (f'<a href="{x(e["lien"])}" target="_blank" rel="noopener">{e["lien_quoi"]} →</a>'
                 if e["lien"] else "")
         sortie.append(

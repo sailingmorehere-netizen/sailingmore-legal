@@ -282,6 +282,62 @@ def lignes_page(d: dict, apercu: bool) -> list[dict]:
 
 # --------------------------------------------------------------------------- page
 
+# Description de la balise <meta> : 165 caractères au plus (garde-fou SEO). Le chapô de la page reste entier.
+DESC_FR = ("Quel niveau FFVoile, SKS ou ICC correspond à un stage RYA ? Chaque équivalence cite un document "
+           "officiel et a été relue par un moniteur.")
+
+
+def _lignes_html(lignes: list[dict]) -> str:
+    """Les mêmes lignes que le script, écrites en HTML réel : un robot sans JavaScript lit le tableau
+    (tâche 76). Le script les remplace au premier dessin, filtres par-dessus."""
+    fr = UI["fr"]
+    out = []
+    for x in lignes:
+        src = (f'<a href="{H.escape(x["source_url"])}" rel="noopener" target="_blank">{H.escape(fr["voir_source"])}</a>'
+               if x.get("source_url") else "—")
+        badge = "" if x.get("valide") else f'<span class="badge">{H.escape(fr["a_verifier"])}</span>'
+        out.append(
+            f'<tr class="{"" if x.get("valide") else "non-valide"}">'
+            f'<td><span class="ref">{H.escape(x["de"])}</span>{badge}<span class="niv">{H.escape(x["niveau_source"])}</span></td>'
+            f'<td><span class="ref">{H.escape(x["vers"])}</span><span class="niv">{H.escape(x["niveau_cible"])}</span></td>'
+            f'<td>{H.escape(x["prerequis"] or "—")}</td><td>{H.escape(x["passerelle"] or "—")}</td><td>{src}</td></tr>')
+    return "".join(out)
+
+
+def _texte_fond(lignes: list[dict]) -> str:
+    """Texte de fond sous le tableau : comment lire une équivalence et d'où elle vient. Aucun fait
+    chiffré : seulement ce que la page fait déjà (source citée, relecture par un moniteur)."""
+    sources = sorted({x["de"] for x in lignes if x.get("de")} | {x["vers"] for x in lignes if x.get("vers")})
+    return (
+        "<section class=\"fond\" lang=\"fr\"><h2>Comment lire une équivalence</h2>"
+        "<p>Les diplômes de voile ne se superposent pas toujours : une école britannique forme selon les "
+        "niveaux de la RYA (Royal Yachting Association), une école française selon ceux de la FFVoile, et le "
+        "certificat international ICC (International Certificate of Competence) sert de passerelle pour "
+        "louer un bateau à l'étranger. Chaque ligne du tableau relie un diplôme de départ à un diplôme "
+        "d'arrivée et indique le niveau de chacun, ce qu'il faut avoir fait avant (prérequis) et, quand il "
+        "existe, la passerelle à suivre pour passer de l'un à l'autre.</p>"
+        "<p>Une équivalence n'est publiée que si elle cite un document officiel, accessible par le lien de la "
+        "colonne « source », et si un moniteur l'a relue. Une ligne marquée « à vérifier » n'est pas encore "
+        "validée : ne vous y fiez pas pour louer un bateau ou vous inscrire à un stage. Les règles changent : "
+        "avant de réserver, confirmez toujours auprès de l'organisme qui délivre le diplôme ou auprès de "
+        "l'école.</p>"
+        + (f"<p>Diplômes et certificats couverts par cette page : {H.escape(', '.join(sources))}.</p>" if sources else "")
+        + "<p>Vous cherchez un stage qui prépare l'un de ces diplômes ? La <a href=\"stages.html\">liste des stages "
+        "de voile</a> indique pour chaque offre l'école, le pays, la langue, le prix et la durée, avec un "
+        "lien vers la fiche de l'école. Le <a href=\"comparatif-stages.html\">comparatif des stages</a> aide à choisir, "
+        "et le <a href=\"cours.html\">cours de voile en ligne</a> prépare la théorie.</p></section>")
+
+
+def _article(fr: dict, lignes: list[dict]) -> dict:
+    """JSON-LD de la page : un Article de fond (auteur, éditeur, date) et la liste des équivalences."""
+    return {"@type": "Article", "@id": f"{URL}/{PAGE}#article", "headline": fr["titre"], "inLanguage": "fr",
+            "description": DESC_FR, "url": f"{URL}/{PAGE}", "mainEntityOfPage": f"{URL}/{PAGE}",
+            "dateModified": date.today().isoformat(),
+            "author": {"@type": "Organization", "name": "Sailing More", "url": f"{URL}/"},
+            "publisher": {"@type": "Organization", "name": "Sailing More", "url": f"{URL}/"},
+            "about": "Équivalences entre diplômes de voile (RYA, FFVoile, ICC)"}
+
+
 def construire(d: dict, apercu: bool = False) -> str:
     import jsonld
     lignes = lignes_page(d, apercu)
@@ -293,15 +349,15 @@ def construire(d: dict, apercu: bool = False) -> str:
     tete = ("<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             f"<title>{H.escape(fr['titre'])} — Sailing More</title>"
-            f"<meta name=\"description\" content=\"{H.escape(fr['chapo'], quote=True)}\">")
+            f"<meta name=\"description\" content=\"{H.escape(DESC_FR, quote=True)}\">")
     # noindex tant qu'aucune correspondance n'est publiable (25/11/2026) : levé tout seul dès la première.
     vide = not any(publiable(x) for x in d.get("correspondances") or [] if isinstance(x, dict))
     if apercu or vide:
         tete += "<meta name=\"robots\" content=\"noindex,nofollow\">"
     if not apercu:
         tete += (f"<link rel=\"canonical\" href=\"{URL}/{PAGE}\">"
-                 + jsonld.page_simple(PAGE, fr["titre"])
-                 + jsonld.social(PAGE, f"{fr['titre']} — Sailing More", fr["chapo"]))
+                 + jsonld.bloc(jsonld.fil(PAGE, fr["titre"]), _article(fr, lignes))
+                 + jsonld.social(PAGE, f"{fr['titre']} — Sailing More", DESC_FR))
     entetes = "".join(f'<th data-tl="{k}">{H.escape(fr[k])}</th>'
                       for k in ("niveau_source", "niveau_cible", "prerequis", "passerelle", "source"))
     corps = (f"<style>{CSS}</style></head><body><main class=\"page\">"
@@ -315,10 +371,11 @@ def construire(d: dict, apercu: bool = False) -> str:
              "</div>"
              "<p class=\"compte\" id=\"eq-compte\" aria-live=\"polite\"></p>"
              f"<p class=\"vide\" id=\"eq-vide\" hidden>{H.escape(fr['vide'])}</p>"
-             f"<table class=\"eq\" id=\"eq-table\" hidden><thead><tr>{entetes}</tr></thead>"
-             "<tbody id=\"eq-corps\"></tbody></table>"
+             f"<table class=\"eq\" id=\"eq-table\"{'' if lignes else ' hidden'}><thead><tr>{entetes}</tr></thead>"
+             f"<tbody id=\"eq-corps\">{_lignes_html(lignes)}</tbody></table>"
              # Sans JavaScript, le message d'attente reste lisible.
              f"<noscript><p class=\"vide\">{H.escape(fr['vide'])}</p></noscript>"
+             + _texte_fond(lignes) +
              f"<p><a class=\"lien-stages\" href=\"stages.html\" data-t=\"stages\">{H.escape(fr['stages'])}</a></p>"
              f"<p class=\"pied\" data-t=\"pied\">{H.escape(fr['pied'])}</p>"
              "</main>"
