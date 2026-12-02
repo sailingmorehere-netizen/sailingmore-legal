@@ -5,24 +5,31 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Wed, 02 Dec 2026 22:38:59 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 22:59:58 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
   <generator>sailingmore.fr/feed_rss.py</generator>
   <item>
-    <title>Cours théorique de voile gratuit | Sailing More</title>
-    <link>https://sailingmore.fr/cours.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Wed, 02 Dec 2026 22:38:57 +0000</pubDate>
-    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
-  </item>
-  <item>
     <title>Lexique de la voile : 505 mots définis | Sailing More</title>
     <link>https://sailingmore.fr/lexique.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
-    <pubDate>Wed, 02 Dec 2026 22:36:13 +0000</pubDate>
+    <pubDate>Wed, 02 Dec 2026 22:59:57 +0000</pubDate>
     <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
+  </item>
+  <item>
+    <title>Cours théorique de voile gratuit | Sailing More</title>
+    <link>https://sailingmore.fr/cours.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
+    <pubDate>Wed, 02 Dec 2026 22:59:56 +0000</pubDate>
+    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
+  </item>
+  <item>
+    <title>Stages, régates et cours de voile en Europe | Sailing More</title>
+    <link>https://sailingmore.fr/</link>
+    <guid isPermaLink="true">https://sailingmore.fr/</guid>
+    <pubDate>Wed, 02 Dec 2026 22:56:31 +0000</pubDate>
+    <description>866 stages de voile à prix publiés dans 31 pays, 2 601 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
   </item>
   <item>
     <title>Stages de voile en Europe, prix publiés | Sailing More</title>
@@ -40,15 +47,15 @@
   </item>
   <item>
     <title>Simulateur de priorités — règles de course et RIPAM — Sailing More</title>
-    <link>https://sailingmore.fr/simulateur.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/simulateur.html</guid>
+    <link>https://sailingmore.fr/cours-simulateur.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/cours-simulateur.html</guid>
     <pubDate>Wed, 02 Dec 2026 18:53:35 +0000</pubDate>
     <description>50 scénarios pour s&#x27;entraîner aux priorités en mer : règles de course, RIPAM de jour et feux de nuit. Schéma, règle applicable et explication en une phrase, en six langues.</description>
   </item>
   <item>
     <title>Règles de course à la voile (RCV 2025-2028) | Sailing More</title>
-    <link>https://sailingmore.fr/regles-de-course.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/regles-de-course.html</guid>
+    <link>https://sailingmore.fr/cours-regles-de-course.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/cours-regles-de-course.html</guid>
     <pubDate>Wed, 02 Dec 2026 18:53:35 +0000</pubDate>
     <description>Toutes les règles de course à la voile 2025-2028 résumées en clair, avec un exemple pour chaque règle. Cherchez une règle par numéro ou par mot.</description>
   </item>
@@ -58,13 +65,6 @@
     <guid isPermaLink="true">https://sailingmore.fr/ports.html</guid>
     <pubDate>Wed, 02 Dec 2026 18:53:35 +0000</pubDate>
     <description>22139 ports, marinas et mouillages (OpenStreetMap et EMODnet) : cherchez par nom ou par pays, voyez la carte et calculez la distance entre deux ports.</description>
-  </item>
-  <item>
-    <title>Stages, régates et cours de voile en Europe | Sailing More</title>
-    <link>https://sailingmore.fr/</link>
-    <guid isPermaLink="true">https://sailingmore.fr/</guid>
-    <pubDate>Wed, 02 Dec 2026 18:53:33 +0000</pubDate>
-    <description>866 stages de voile à prix publiés dans 31 pays, 2 601 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
   </item>
   <item>
     <title>Chants de marins : paroles et histoire | Sailing More</title>

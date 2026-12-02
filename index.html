@@ -48,15 +48,13 @@
 </script><!--langue-fin-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="sm-peau" content="d5">
 <title>Stages, régates et cours de voile en Europe | Sailing More</title>
 <meta name="description" content="866 stages de voile à prix publiés dans 31 pays, 2 601 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.">
 <meta property="og:title" content="Stages, régates et cours de voile en Europe | Sailing More">
 <meta property="og:description" content="866 stages de voile à prix publiés dans 31 pays, 2 601 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.">
-
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sailingmore.fr/#site","name":"Sailing More","url":"https://sailingmore.fr/","inLanguage":"fr","publisher":{"@id":"https://sailingmore.fr/#organisation"}},{"@type":"Organization","@id":"https://sailingmore.fr/#organisation","name":"Sailing More","url":"https://sailingmore.fr/","logo":"https://sailingmore.fr/icon-512.png","sameAs":["https://www.facebook.com/SailingMore","https://www.instagram.com/sailingmorehere/","https://www.youtube.com/@SailingMore","https://t.me/sailingmorehere","https://x.com/SailingMore"]},{"@type":"WebPage","@id":"https://sailingmore.fr/#page","url":"https://sailingmore.fr/","name":"Stages, régates et cours de voile en Europe | Sailing More","inLanguage":"fr","dateModified":"2026-12-02","isPartOf":{"@id":"https://sailingmore.fr/#site"}}]}</script>
-
 <meta property="og:type" content="website">
-
 <meta property="og:site_name" content="Sailing More">
 
 <meta property="og:image:width" content="1200">
@@ -64,705 +62,99 @@
 <meta property="og:image:alt" content="Sailing More — la voile et la course au large, en images">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sailingmore.fr/og-image.jpg">
-<meta name="theme-color" content="#0a1a2b">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>
-  :root{--nuit:#0a1a2b;--nuit2:#0f2438;--eau:#e23a3e;--creme:#eef3f7;--gris:#9db2c6;--rouge:#e23a3e;
-    --ambre:#eef3f7;--toile:#ffffff}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:#071c31;
-    color:var(--creme);font-family:system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;overflow-x:clip}
-  a{color:inherit;text-decoration:none}
-  .entete{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-    padding:.7rem 1.2rem;background:rgba(6,16,32,.72);backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(126,214,214,.14)}
-  .entete .nom{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:var(--gris)}
-  .entete .menu{margin-left:auto;margin-right:1.1rem;font-size:.78rem;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--creme);border-bottom:1px solid rgba(226,58,62,.55);
-    padding-bottom:1px}
-  .entete .menu:hover{color:#fff;border-bottom-color:var(--rouge)}
-  @media (max-width:520px){.entete .menu{font-size:.7rem;margin-right:.6rem}}
-  .langues{display:flex;gap:.15rem;align-items:center}
-  .langues button{background:none;border:0;color:var(--gris);font:inherit;font-size:.76rem;
-    letter-spacing:.09em;text-transform:uppercase;padding:.28rem .45rem;border-radius:.35rem;cursor:pointer}
-  .langues button[aria-pressed="true"]{color:var(--nuit);background:var(--eau);font-weight:700}
-  section{padding:0 1.4rem}
-  .hero{padding:8.6rem 0 6.5rem;max-width:52rem;margin:0 auto;text-align:center}
-  h1{font-size:clamp(3rem,12vw,6.4rem);line-height:.88;letter-spacing:-.03em;margin:0;
-    text-transform:uppercase;font-weight:800}
-  h1 span{display:block;color:var(--toile)}
-  .filet{width:5rem;height:2px;background:var(--rouge);margin:2.2rem auto 2.2rem}
-  .surtitre{margin:0 auto .85rem;font-size:clamp(1.5rem,5.4vw,2.5rem);line-height:1.12;
-    max-width:32rem;font-weight:800;letter-spacing:-.022em;color:#fff;text-wrap:balance}
-  .accroche{font-size:clamp(1.12rem,2.6vw,1.34rem);line-height:1.45;margin:0 auto;max-width:32rem;
-    color:#f2f7fb;font-weight:500;letter-spacing:.01em;text-wrap:balance}
-  .accroche .rouge{color:#e23a3e}
-  .sous{color:var(--gris);margin:0;font-size:.93rem}
-  /* Nicolas, 20/11/2026 : « les logos touchent les bords sur mobile, diminuez les icônes et gardez
-     centré ». Cinq icônes à 2,6 rem et 2,6 rem d'écart font 374 px : plus que les 345 px utiles d'un
-     écran de 390. L'écart et la taille suivent maintenant la largeur, et le groupe passe à la ligne
-     plutôt que de déborder. */
-  .reseaux-barre{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
-    gap:clamp(.6rem,3.2vw,2.6rem);margin:0}
-  .reseaux-apres{max-width:52rem;margin:0 auto 6.5rem;padding:0 1.4rem;text-align:center}
-  .reseau svg{width:clamp(2.4rem,6.4vw,3.4rem);height:clamp(2.4rem,6.4vw,3.4rem);display:block;
-    filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .18s ease}
-  .reseau:hover svg{transform:translateY(-4px) scale(1.07)}
-  .chiffres{max-width:52rem;margin:0 auto 6.5rem}
-  h2{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);
-    font-weight:600;margin:0 0 1.4rem;text-align:center}
-  .cadre{border:1px solid rgba(126,214,214,.3);border-radius:1.4rem;
-    background:radial-gradient(120% 160% at 50% 0%,rgba(126,214,214,.10),transparent 60%),
-      linear-gradient(160deg,rgba(14,44,72,.8),rgba(8,22,40,.92));
-    padding:2.6rem 1.2rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1.3rem .6rem;
-    text-align:center;box-shadow:0 20px 60px -30px rgba(126,214,214,.35)}
-  .grand b{display:block;font-size:clamp(1.05rem,2vw,1.7rem);font-weight:800;letter-spacing:-.02em;
-    font-variant-numeric:tabular-nums;color:var(--ambre);white-space:nowrap;
-    text-shadow:0 0 22px rgba(232,176,75,.18)}
-  .grand span{display:block;margin-top:.4rem;font-size:.7rem;line-height:1.25;color:var(--gris);
-    letter-spacing:.05em;text-transform:uppercase}
-  .citations{position:relative;margin:0 auto;padding:6.5rem 0 6.5rem}
-  .titre-cit{margin:0 auto 2.7rem;text-align:center;font-size:.76rem;letter-spacing:.36em;
-    text-transform:uppercase;font-weight:600;color:rgba(195,214,230,.85)}
-  .fenetre{overflow:hidden;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-  .fenetre:active{cursor:grabbing}
-  .piste{display:flex;width:max-content;will-change:transform;align-items:stretch}
-  .citation{--acc:#8ad4d0;flex:none;width:min(29rem,85vw);margin:0;padding:2.1rem 2.5rem 1.2rem;
-    position:relative;border-left:1px solid rgba(244,239,228,.075)}
-  .citation:first-child{border-left:0}
-  .citation::before{content:"“";position:absolute;left:.7rem;top:.1rem;font-size:3.4rem;
-    line-height:1;color:var(--acc);opacity:.3;font-family:Georgia,"Times New Roman",serif}
-  .citation blockquote{margin:0 0 1.2rem;line-height:1.45}
-  .citation figcaption{font-size:.78rem;color:var(--gris);display:flex;flex-direction:column;gap:.2rem}
-  .citation figcaption strong{display:block;color:var(--acc);font-weight:600;letter-spacing:.09em;
-    text-transform:uppercase;font-size:.66rem}
-  .siecle{display:block;margin-top:.55rem;font-size:.56rem;letter-spacing:.3em;
-    text-transform:uppercase;color:rgba(159,179,200,.4)}
-  /* XVIIIe — le récit de voyage gravé : centré, italique, très aéré, filets fins */
-  .ep18{--acc:#e3c98f}
-  .ep18 blockquote{font-family:"Iowan Old Style","Apple Garamond",Garamond,Georgia,serif;
-    font-style:italic;font-size:1.06rem;line-height:1.85;letter-spacing:.03em;color:#efe1c4;
-    text-align:center;padding:.2rem .4rem;font-variant-ligatures:common-ligatures;
-    border-top:1px solid rgba(244,239,228,.22);border-bottom:1px solid rgba(244,239,228,.22)}
-  .ep18 blockquote::before{content:"❧";display:block;color:var(--rouge);font-size:1rem;
-    font-style:normal;margin-bottom:.7rem}
-  .ep18 figcaption{text-align:center;align-items:center}
-  .ep18 figcaption strong{font-variant:small-caps;text-transform:none;letter-spacing:.13em;
-    font-size:.76rem;color:#e8d6b0;font-weight:600}
-
-  /* XIXe — le roman victorien : justifié, lettrine immense */
-  .ep19{--acc:#8ad4d0}
-  .ep19 blockquote{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
-    font-size:1.2rem;line-height:1.6;color:#f7f0e0;text-align:justify;hyphens:auto;
-    padding-right:.7rem}
-  .ep19 blockquote::first-letter{font-size:3.6rem;line-height:.84;float:left;color:var(--eau);
-    font-weight:700;margin:.16rem .5rem 0 0;letter-spacing:0}
-  .ep19 figcaption strong{font-variant:small-caps;text-transform:none;letter-spacing:.16em;
-    font-size:.84rem}
-
-  /* XXe — le carnet de bord dactylographié : monospace, à gauche, jamais justifié */
-  .ep20{--acc:#a9c1d4}
-  .ep20 blockquote{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
-    font-size:.96rem;line-height:1.8;letter-spacing:-.015em;color:#dfeae0;text-align:left;
-    padding:.3rem .2rem .2rem .9rem;border-left:1px dotted rgba(169,193,212,.55)}
-  .ep20 blockquote::after{content:none}
-  .ep20 figcaption{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.72rem;
-    letter-spacing:.02em}
-  .ep20 figcaption strong{letter-spacing:.02em;text-transform:none;font-size:.74rem}
-
-  /* XXIe — l'enseigne : capitales serrées, très gras, sans ornement */
-  .ep21{--acc:#e23a3e}
-  .ep21 blockquote{font-family:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
-    font-size:1.16rem;font-weight:900;letter-spacing:.002em;text-transform:uppercase;
-    line-height:1.28;color:#fff;padding:.1rem 0 .1rem 1rem;border-left:6px solid var(--acc)}
-  .ep21 figcaption strong{letter-spacing:.14em;font-size:.68rem;color:#fff}
-  /* Nicolas, 20/11/2026 : « les boutons, un peu moins droits, qu'il y ait un rectangle, peut-être mettre
-     les lignes ». Le bouton perd son aplat plein et devient un rectangle qui respire : un filet rouge
-     à la place du fond, un mot en capitales espacées, et une flèche qui avance au survol. Coins
-     presque vifs (3 px) pour rester dans la charte Signal B, où le rouge souligne plus qu'il ne remplit. */
-  .bouton{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 1.7rem;border-radius:3px;
-    font-weight:600;font-size:.74rem;line-height:1.1;letter-spacing:.17em;text-transform:uppercase;
-    font-family:inherit;cursor:pointer;text-decoration:none;
-    color:#fff;background:transparent;border:1px solid rgba(226,58,62,.85);
-    position:relative;overflow:hidden;isolation:isolate;transition:color .22s ease,border-color .22s ease}
-  /* la ligne qui monte du bas au survol : le rouge remplit le rectangle, lentement */
-  .bouton::before{content:"";position:absolute;inset:0;z-index:-1;background:#c62a2e;
-    transform:translateY(101%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
-  .bouton:hover{color:#fff;border-color:#e23a3e}
-  .bouton:hover::before{transform:translateY(0)}
-  .bouton:focus-visible{outline:2px solid #a8ecec;outline-offset:4px}
-  .bouton .fleche{display:inline-block;transition:transform .22s ease}
-  .bouton:hover .fleche{transform:translateX(4px)}
-  .cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:9;max-width:62rem;margin:0 auto;
-    display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
-    background:rgba(10,26,46,.97);border:1px solid rgba(126,214,214,.24);border-radius:.9rem;
-    padding:.8rem 1rem;font-size:.82rem;line-height:1.4;color:var(--gris);
-    box-shadow:0 14px 40px rgba(0,0,0,.4)}
-  .cookies p{margin:0}
-  .cookies a{color:var(--eau);text-decoration:none;margin-left:.35rem}
-  .cookies button{background:var(--eau);color:#06202a;border:0;border-radius:.55rem;
-    padding:.45rem .85rem;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
-  body #cookies[hidden]{display:none!important}
-  body:has(#cookies:not([hidden])) footer{padding-bottom:6rem}
-  footer{border-top:1px solid rgba(126,214,214,.14);margin-top:6.5rem;padding:2.4rem 1.4rem 2.4rem;
-    display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;justify-content:center;color:var(--gris);font-size:.84rem}
-  footer a{border-bottom:1px dotted rgba(159,179,200,.45)}
-  footer a:hover{color:var(--eau)}
-  @media (max-width:760px){
-    .cadre{grid-template-columns:repeat(2,1fr);padding:1.8rem 1rem}
-    .grand:last-child{grid-column:span 2}
-  }
-  @media (max-width:620px){
-    .citation{width:86vw;padding:0 1.2rem}
-    .hero{padding:3.6rem 0 3.2rem}
-    .siecle{top:-1.2rem;right:1rem}
-  }
-
-  .stories,.reels,.monde{max-width:62rem;margin:0 auto 6.5rem;padding:0 1.4rem}
-  /* Nicolas, 20/11/2026 : « d'un coup il y a un grand espace, d'un coup moins ». Un seul rythme entre
-     deux sections : 6,5 rem. Les vieilles surcharges de maquette (104 px → 5,5 rem, 88 px) sont
-     neutralisées plus bas, pas ici, pour ne pas casser les peaux qui suivent. */
-  .stories h2,.reels h2,.monde h2{white-space:nowrap;font-size:clamp(.98rem,3.05vw,1.62rem);
-    letter-spacing:-.012em;margin:0 0 1.5rem;line-height:1.15;color:var(--toile);
-    font-weight:700}
-  .pelli{position:relative;height:clamp(22rem,52vw,30rem);
-    display:flex;align-items:center;justify-content:center;overflow-x:auto;overflow-y:hidden;
-    user-select:none;-webkit-user-select:none;
-    padding:1.2rem .2rem 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-    scroll-snap-type:x proximity;cursor:grab}
-  .pelli.saisie{cursor:grabbing;scroll-snap-type:none}
-  .pelli::-webkit-scrollbar{display:none}
-  .pelli>*{scroll-snap-align:center}
-  /* Les stories tenues en éventail, comme un jeu de cartes (Nicolas, 20/11/2026). C'est la présentation
-     de la bande sur le site, rien d'autre : ni les fiches publiées, ni leur ordre ne changent. Chaque
-     vignette est inclinée depuis son bas (transform-origin) et décalée par son rang. */
-  /* L'inclinaison n'est plus fixée par le rang : elle suit la main, calculée par ESQUIF ci-dessous.
-     La règle de secours ci-dessous vaut quand le script ne tourne pas (JS coupé). */
-  .pelli .vignette:nth-child(1){transform:rotate(-8deg) translate(-30%,7%)}
-  .pelli .vignette:nth-child(2){transform:rotate(-4deg) translate(-15%,2%)}
-  .pelli .vignette:nth-child(4){transform:rotate(4deg) translate(15%,2%)}
-  .pelli .vignette:nth-child(5){transform:rotate(8deg) translate(30%,7%)}
-  .pelli .vignette:nth-child(n+6){display:none}
-  .vignette{flex:none;width:clamp(7.4rem,25vw,12rem);
-    transform-origin:50% 100%;position:relative;text-decoration:none;
-    transition:transform .22s ease}
-  .vignette .anneau{display:block;padding:3px;border-radius:1.15rem;
-    background:linear-gradient(150deg,#f9ce34,#ee2a7b 46%,#6228d7)}
-  .vignette:hover{transform:rotate(0deg) translate(0,-6%);z-index:9}
-  .vignette img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;
-    border-radius:.95rem;border:3px solid var(--nuit)}
-  .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
-  .carte-reel{margin:0}
-  .carte-reel .ig{position:absolute;top:.5rem;left:.5rem;width:1.55rem;height:1.55rem;
-    border-radius:50%;background:rgba(8,22,42,.66);display:flex;align-items:center;
-    justify-content:center;pointer-events:none}
-  .carte-reel .ig svg{width:1rem;height:1rem}
-  .carte-reel .credit{margin-top:.4rem}
-  .reel{position:relative;display:block;border-radius:.9rem;overflow:hidden;
-    border:1px solid rgba(126,214,214,.22);background:#0a1a2e}
-  .reel img{display:block;width:100%;height:auto}
-  .duree{position:absolute;right:.5rem;bottom:.5rem;font-size:.72rem;font-weight:700;
-    padding:.16rem .45rem;border-radius:.35rem;background:rgba(6,16,32,.82);color:var(--creme)}
-  .credit{display:block;margin:.45rem 0 0;font-size:.74rem;letter-spacing:.04em;color:var(--gris)}
-  .planisphere{position:relative;border-radius:1.1rem;overflow:hidden;
-    border:1px solid rgba(126,214,214,.18);background:#08162a}
-  .planisphere img{display:block;width:100%;height:auto;opacity:.92}
-  .pt-v{position:absolute;transform:translate(-50%,-50%);display:block}
-  .pt-v i{display:block;border-radius:50%;background:var(--eau);
-    box-shadow:0 0 0 .18rem rgba(126,214,214,.16),0 0 12px 2px rgba(126,214,214,.45);
-    opacity:.92}
-  .pt-v:nth-child(-n+5) i{opacity:1;background:#a8ecec}
-  .legende{margin:.85rem 0 0;text-align:center;font-size:.74rem;letter-spacing:.03em;
-    color:#c3d6e6;line-height:1.6}
-  .note{margin:.9rem 0 0;text-align:center;font-size:.78rem;color:var(--gris)}
-  .kit-bloc{max-width:62rem;margin:0 auto 6.5rem;padding:0 1.4rem}
-  .carte-kit{border:1px solid rgba(126,214,214,.28);border-radius:1.1rem;padding:2rem 1.7rem;
-    background:radial-gradient(120% 150% at 15% 0%,rgba(126,214,214,.12),rgba(13,36,64,.55) 60%,rgba(8,22,42,.9));
-    box-shadow:0 18px 40px -28px rgba(0,0,0,.9)}
-  .carte-kit h3{margin:0 0 .5rem;font-size:clamp(1.25rem,2.6vw,1.7rem);letter-spacing:-.01em}
-  .carte-kit p{margin:0 0 1.3rem;color:#cfe0ee;max-width:34rem}
-  /* Le bouton du formulaire suit le style commun (`.bouton`) : filet rouge, capitales espacées, et le
-     rouge qui monte au survol. Ne garder ici que la pose. */
-  .carte-kit .bouton{padding:1rem 1.7rem;text-decoration:none}
-  @media (max-width:900px){
-    .vignette{width:clamp(6.6rem,24vw,8.6rem)}
-    .pelli{height:clamp(15rem,54vw,18rem)}
-    .pelli .vignette:nth-child(1){transform:rotate(-7deg) translate(-24%,7%)}
-    .pelli .vignette:nth-child(2){transform:rotate(-3.5deg) translate(-12%,2%)}
-    .pelli .vignette:nth-child(4){transform:rotate(3.5deg) translate(12%,2%)}
-    .pelli .vignette:nth-child(5){transform:rotate(7deg) translate(24%,7%)}
-    .pelli{justify-content:flex-start}
-    .trois{grid-template-columns:repeat(3,1fr);gap:.6rem}
-    .legende{font-size:.68rem}
-  }
-
-/* Le formulaire annonceurs (Nicolas, 19/11/2026) : trois champs, pas d'arrondi, le rouge au focus. */
-.kit-form{display:grid;gap:.75rem;margin:1.6rem 0 1rem;max-width:30rem;text-align:left}
-.kit-form label{display:grid;gap:.32rem}
-.kit-form label span{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(238,241,244,.6);font-weight:500}
-.kit-form input{background:rgba(7,28,49,.55);border:1px solid rgba(255,255,255,.22);color:#eef1f4;
-  padding:.72rem .8rem;font:inherit;font-size:.9rem;border-radius:0;outline:none;width:100%}
-.kit-form input:focus{border-color:#e23a3e;background:rgba(7,28,49,.85)}
-.kit-form input.miel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
-/* Le bouton du formulaire ne redéfinit rien : il hérite de `.bouton` (rectangle à filet, rouge qui monte
-   au survol). Seule la pose reste — c'est ici que le bouton était encore un aplat plein carré. */
-.carte-kit .kit-form button{justify-self:start;margin-top:.5rem;cursor:pointer}
-/* La bande des prix (Nicolas, 19/11/2026) : une bande, filet rouge dessus, filet blanc dessous. */
-.tarifs{margin:1.6rem 0 .4rem;border-top:3px solid #e23a3e;border-bottom:1px solid rgba(255,255,255,.30)}
-.tarif-ligne{display:grid;grid-template-columns:1fr auto;gap:.15rem 1.1rem;padding:.85rem 0;
-  border-top:1px solid rgba(255,255,255,.10);text-align:left;align-items:baseline}
-.tarif-ligne:first-child{border-top:0}
-.tarif-nom{font-size:.94rem;font-weight:600;color:#fff}
-.tarif-ce{grid-column:1;font-size:.74rem;color:rgba(238,241,244,.58);line-height:1.45}
-.tarif-prix{grid-row:1 / span 2;grid-column:2;font-size:1.18rem;font-weight:300;
-  color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tarif-long .tarif-prix{font-size:1rem}
-.tarif-notes{margin:1rem 0 0;font-size:.72rem;line-height:1.6;color:rgba(238,241,244,.55);text-align:left}
-.detail-packs{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:.76rem;color:#fff}
-.detail-packs th{padding:.5rem .35rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
-  color:#9db2c6;font-weight:400;text-align:center;line-height:1.3}
-.detail-packs th:first-child{text-align:left}
-.detail-packs td{padding:.62rem .35rem;border-top:1px solid rgba(255,255,255,.10);text-align:center;
-  font-weight:300}
-.detail-packs .det-intitule{text-align:left;color:rgba(238,241,244,.8);line-height:1.45;
-  font-size:.74rem;padding-right:.8rem}
-.detail-packs .det-oui{color:#f05a5e;font-weight:600}
-.detail-packs .det-vide{color:rgba(238,241,244,.22)}
-@media (max-width:520px){.detail-packs{font-size:.7rem}.detail-packs td{padding:.5rem .2rem}
-  .detail-packs th{font-size:.55rem}.detail-packs .det-intitule{font-size:.68rem}}
-.plis{margin:1.2rem 0 0;border-top:1px solid rgba(255,255,255,.14)}
-.plis>summary{cursor:pointer;list-style:none;padding:.9rem 0;font-size:.7rem;letter-spacing:.14em;
-  text-transform:uppercase;color:rgba(238,241,244,.72)}
-.plis>summary::-webkit-details-marker{display:none}
-.plis>summary::after{content:"+";float:right;color:#f05a5e;font-size:.9rem;letter-spacing:0}
-.plis[open]>summary::after{content:"–"}
-.plis>summary:hover{color:#fff}
-.hors-titre{margin:2rem 0 .4rem;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;
-  color:#fff;font-weight:400}
-.hors-intro{margin:0;font-size:.78rem;line-height:1.6;color:rgba(238,241,244,.7)}
-.tarifs.hors{border-bottom:0;margin-top:1.1rem}
-.tarifs.hors .tarif-prix{font-size:1rem;color:#fff}
-@media (max-width:520px){.tarif-prix{font-size:1.02rem}.tarif-long .tarif-prix{font-size:.9rem}}
-
-.tarifs{margin:1.6rem 0 .4rem;border-top:3px solid #e23a3e;border-bottom:1px solid rgba(255,255,255,.30)}
-.tarif-ligne{display:grid;grid-template-columns:1fr auto;gap:.15rem 1.1rem;padding:.85rem 0;
-  border-top:1px solid rgba(255,255,255,.10);text-align:left;align-items:baseline}
-.tarif-ligne:first-child{border-top:0}
-.tarif-nom{font-size:.94rem;font-weight:600;color:#fff}
-.tarif-ce{grid-column:1;font-size:.74rem;color:rgba(238,241,244,.58);line-height:1.45}
-.tarif-prix{grid-row:1 / span 2;grid-column:2;font-size:1.18rem;font-weight:300;
-  color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tarif-long .tarif-prix{font-size:1rem}
-.tarif-notes{margin:1rem 0 0;font-size:.72rem;line-height:1.6;color:rgba(238,241,244,.55);text-align:left}
-.detail-packs{width:100%;border-collapse:collapse;margin:1.5rem 0 0;font-size:.76rem;color:#fff}
-.detail-packs th{padding:.5rem .35rem;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
-  color:#9db2c6;font-weight:400;text-align:center;line-height:1.3}
-.detail-packs th:first-child{text-align:left}
-.detail-packs td{padding:.62rem .35rem;border-top:1px solid rgba(255,255,255,.10);text-align:center;
-  font-weight:300}
-.detail-packs .det-intitule{text-align:left;color:rgba(238,241,244,.8);line-height:1.45;
-  font-size:.74rem;padding-right:.8rem}
-.detail-packs .det-oui{color:#f05a5e;font-weight:600}
-.detail-packs .det-vide{color:rgba(238,241,244,.22)}
-@media (max-width:520px){.detail-packs{font-size:.7rem}.detail-packs td{padding:.5rem .2rem}
-  .detail-packs th{font-size:.55rem}.detail-packs .det-intitule{font-size:.68rem}}
-.plis{margin:1.2rem 0 0;border-top:1px solid rgba(255,255,255,.14)}
-.plis>summary{cursor:pointer;list-style:none;padding:.9rem 0;font-size:.7rem;letter-spacing:.14em;
-  text-transform:uppercase;color:rgba(238,241,244,.72)}
-.plis>summary::-webkit-details-marker{display:none}
-.plis>summary::after{content:"+";float:right;color:#f05a5e;font-size:.9rem;letter-spacing:0}
-.plis[open]>summary::after{content:"–"}
-.plis>summary:hover{color:#fff}
-.hors-titre{margin:2rem 0 .4rem;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;
-  color:#fff;font-weight:400}
-.hors-intro{margin:0;font-size:.78rem;line-height:1.6;color:rgba(238,241,244,.7)}
-.tarifs.hors{border-bottom:0;margin-top:1.1rem}
-.tarifs.hors .tarif-prix{font-size:1rem;color:#fff}
-@media (max-width:520px){.tarif-prix{font-size:1.02rem}.tarif-long .tarif-prix{font-size:.9rem}}
-
-.carte-kit .kit-preuve{font-size:.86rem;color:rgba(238,241,244,.86);margin:.2rem 0 0}
-.carte-kit .kit-note{font-size:.7rem;color:rgba(238,241,244,.52);margin:.2rem 0 0;line-height:1.55}
-.carte-kit .kit-ou{font-size:.76rem;color:rgba(238,241,244,.6);margin:.9rem 0 0}
-.kit-rappel{max-width:1180px;margin:0 auto;padding:0 1.4rem 4.5rem;text-align:left}
-.kit-rappel .bouton{margin:0}
-
-/* Le bouton du héros : le seul pas vers le formulaire depuis le haut de page (Nicolas, 19/11/2026). */
-/* Nicolas, 20/11/2026 : les boutons passent au rectangle à filet — plus d'aplat plein, un trait rouge,
-   un mot en capitales espacées, et le rouge qui monte du bas au survol. Cette règle ne garde que la
-   pose du bouton dans le héros : couleur, bordure et rayon viennent de `.bouton` (accueil_site.py). */
-.hero .bouton-hero{margin:5rem 0 0;text-decoration:none;pointer-events:auto}
-@media(max-width:640px){.hero .bouton-hero{margin-top:2.6rem}}
-
-  .entete .menu-d{position:relative;margin-left:auto;margin-right:1.1rem}
-  .entete .menu-d summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.45rem;
-    font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--creme);
-    border-bottom:1px solid rgba(226,58,62,.55);padding-bottom:1px}
-  .entete .menu-d summary::-webkit-details-marker{display:none}
-  .entete .menu-d summary::after{content:"";width:0;height:0;border:4px solid transparent;
-    border-top-color:currentColor;transform:translateY(1px);transition:transform .18s ease}
-  .entete .menu-d[open] summary{color:#fff;border-bottom-color:var(--rouge)}
-  .entete .menu-d[open] summary::after{transform:translateY(-1px) rotate(180deg)}
-  .entete .menu-d nav{position:absolute;right:0;top:calc(100% + .4rem);z-index:40;
-    display:grid;grid-template-columns:1fr 1fr;gap:.2rem;width:min(86vw,23rem);padding:.55rem;
-    max-height:calc(100vh - var(--h-entete) - 1rem);overflow-y:auto;
-    border-radius:.9rem;background:linear-gradient(180deg,rgba(12,27,44,.985),rgba(7,17,29,.985));
-    border:1px solid rgba(238,243,247,.14);box-shadow:0 24px 48px -18px rgba(0,0,0,.92);
-    animation:menu-descend .16s ease both}
-  @keyframes menu-descend{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-  .entete .menu-d nav a{padding:.6rem .7rem;border-radius:.55rem;font-size:.82rem;line-height:1.2;
-    color:#e9f1f7;transition:background .14s ease,color .14s ease}
-  /* Une sous-page : plus petite et en retrait de couleur, sous sa page mère (le menu se range en
-     colonnes, un retrait en pixels ne se verrait pas). */
-  .entete .menu-d nav a.sous-page{font-size:.75rem;opacity:.82;padding:.34rem .7rem .28rem}
-  .entete .menu-d nav a:hover,.entete .menu-d nav a:focus-visible{background:rgba(126,214,214,.14);
-    color:#fff;outline:none}
-  .entete .menu-d nav a[aria-current="page"]{color:#fff;box-shadow:inset 2px 0 0 var(--rouge);
-    background:rgba(226,58,62,.10)}
-  .entete .menu-d nav a.legal{font-size:.74rem;color:var(--gris)}
-  .entete .menu-d nav a.legal:hover{color:#fff}
-  /* Téléphone : une seule colonne, du texte lisible, des lignes qu'on touche (23/11/2026 : « refais le
-     menu il est illisible sur tel »). En deux colonnes sur 390 px, les libellés se coupaient
-     (« Calendrier des / régates ») et chaque ligne mesurait 35 px, sous la cible tactile de 48 px. */
-  @media(max-width:600px){
-    .entete .menu-d{position:static;margin-right:.4rem}
-    .entete .menu-d summary{font-size:.78rem;min-height:44px;padding:0 .15rem}
-    .entete .menu-d nav{left:.4rem;right:.4rem;top:calc(100% + .3rem);width:auto;
-      grid-template-columns:1fr;gap:.1rem;padding:.45rem;background:#081624}
-    .entete .menu-d nav a{display:flex;align-items:center;min-height:48px;
-      padding:.6rem .8rem;font-size:1rem;line-height:1.25}
-    .entete .menu-d nav a.legal{min-height:42px;font-size:.9rem;padding:.5rem .8rem}
-    .entete .menu-d nav a.legal:first-of-type{margin-top:.35rem;
-      border-top:1px solid rgba(238,243,247,.14);padding-top:.7rem}
-  }
-
-:root{--h-barre:3.2rem;--h-entete:calc(var(--h-barre) + var(--h-avis,1.6rem))}
-html{scroll-padding-top:calc(var(--h-entete) + .6rem)}
-[id]{scroll-margin-top:calc(var(--h-entete) + .6rem)}
-header.entete{position:sticky;top:0;z-index:30;height:var(--h-barre);flex-wrap:nowrap;
-  padding-top:0;padding-bottom:0}
-@media(max-width:600px){
-  :root{--h-barre:48px}
-  header.entete{padding-left:.7rem;padding-right:.7rem;gap:.4rem}
-  header.entete .nom{white-space:nowrap}
+<link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
+<style id="accueil-d5">
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#0b0b0c;font:400 16px/1.5 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:#1c46ff}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(30px,5.6vw,54px);max-width:22ch;text-wrap:balance}
+p{margin:0 0 .8rem;color:#41454b}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
+.entete{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap;padding:.8rem 1.3rem;border-bottom:1.5px solid #e6e6e8;
+  background:#ffffff;position:sticky;top:0;z-index:50}
+.marque{font-weight:800;font-size:17px;letter-spacing:-.05em;text-decoration:none;color:#0b0b0c}
+.marque span{color:#1c46ff}
+.lg{margin-left:auto}
+.lg>span{display:none}
+.lg select{font:inherit;font-size:13px;color:#0b0b0c;background:#ffffff;border:1.5px solid #e6e6e8;border-radius:2px;padding:.35rem .4rem;max-width:11rem}
+.nav-cta{display:inline-flex;align-items:center;gap:.38rem;background:#0b0b0c;color:#ffffff;text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.5rem .9rem}
+.nav{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:14px}
+.nav a{display:inline-flex;align-items:center;gap:.38rem;color:#6b7076;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#1c46ff}
+.nav a.sous-page{font-size:.86em;margin-left:-.45rem;padding-left:.5rem;border-left:1.5px solid #e6e6e8}
+.avis-construction{position:sticky;top:var(--avis-top,6rem);z-index:29;display:flex;align-items:center;justify-content:center;
+  height:var(--h-avis,1.6rem);margin:0;padding:0 .6rem;overflow:hidden;background:#f4f5f7;color:#0b0b0c;
+  border-bottom:1.5px solid #e6e6e8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+.enveloppe{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.chapo{font-size:17.5px;max-width:54ch;margin:1rem 0 1.8rem}
+.etiquette{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8rem}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:0 0 2rem}
+.portes h2{grid-column:1/-1;font-size:20px}
+.porte{display:block;border-top:3px solid #0b0b0c;background:#f4f5f7;padding:1.1rem 1.1rem 1.3rem;text-decoration:none;color:#0b0b0c}
+.porte:hover{border-top-color:#1c46ff}
+.porte .pico{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #e6e6e8;background:#ffffff;margin-bottom:.7rem}
+.porte small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c46ff}
+.porte b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:.4rem 0 .35rem}
+.porte .f{display:block;font-size:13.5px;color:#41454b}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:0 0 .6rem}
+.case{display:grid;grid-template-columns:24px 1fr;gap:.15rem .7rem;align-content:start;border:1.5px solid #e6e6e8;border-radius:2px;
+  padding:.85rem .95rem;text-decoration:none;color:#0b0b0c}
+.case:hover{border-color:#1c46ff;background:#f4f5f7}
+.case svg{color:#6b7076;grid-row:span 3;margin-top:.1rem}
+.case b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.case .l{font-size:13px;color:#6b7076}
+.case .v{font-size:13px;font-weight:650;color:#0b0b0c;margin-top:.3rem}
+.bloc-chiffres{border-top:3px solid #0b0b0c;padding-top:.9rem;margin-top:2.2rem}
+.bloc-chiffres h2{font-size:20px}
+.date{font-size:12.5px;color:#6b7076;margin:.3rem 0 .8rem}
+.nombres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.nombre{border:1.5px solid #e6e6e8;padding:.9rem}
+.nombre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nombre span{display:block;font-size:12.5px;color:#41454b;margin-top:.35rem}
+.nombre small{display:block;font-size:11.5px;color:#6b7076;margin-top:.25rem;line-height:1.35}
+.liens-sobres{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:2rem;font-size:14px}
+.liens-sobres a{padding:.45rem 0}
+#stages-proches{max-width:1100px!important;padding:0 1.3rem!important}
+#stages-proches h2{letter-spacing:-.035em}
+.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:62rem;margin:0 auto;display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff;border:1.5px solid #0b0b0c;padding:.8rem 1rem;font-size:13px}
+.cookies p{margin:0}
+.cookies button{background:#0b0b0c;color:#ffffff;border:0;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+#cookies[hidden]{display:none}
+body:has(#cookies:not([hidden])) .pied{padding-bottom:7rem}
+.pied{border-top:1.5px solid #e6e6e8;padding:2rem 1.3rem;font-size:13px;color:#6b7076;display:flex;flex-wrap:wrap;gap:.7rem 1.1rem}
+.pied a{color:#6b7076}
+.pied a:hover{color:#1c46ff}
+.pied span{flex:0 0 100%}
+@media (max-width:760px){
+  .entete{padding:.55rem .9rem .5rem;gap:.4rem .5rem}
+  .nav{flex-wrap:nowrap;overflow-x:auto;gap:.95rem;font-size:13px;padding:.2rem 0;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;min-height:32px}
+  .lg select{max-width:5.5rem}
+  .nav-cta{font-size:12px;padding:.4rem .55rem}
+  .enveloppe{padding:1.4rem .9rem 2.4rem}
+  h1{font-size:28px}
+  .chapo{font-size:15.5px}
 }
-
-
-  body{background:#0a1a2b}
-  .entete{background:rgba(10,26,43,.94);border-bottom:1px solid rgba(226,58,62,.5)}
-  h1{font-weight:300;letter-spacing:-.01em;line-height:.94;color:#fff}
-  h1 span{font-weight:300;color:#fff;letter-spacing:-.05em}
-  .filet{background:linear-gradient(90deg,#e23a3e 0 34%,rgba(255,255,255,.18) 34% 100%);
-    width:100%;max-width:16rem;height:1px}
-  .surtitre{font-weight:300;letter-spacing:-.01em;color:#dbe6ef}
-  h2{color:#9db2c6;font-weight:500;letter-spacing:.22em;font-size:.64rem}
-  .cadre{border-radius:0;border:0;border-top:1px solid rgba(226,58,62,.45);border-bottom:1px solid rgba(255,255,255,.16);
-    background:transparent;box-shadow:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-    gap:0;padding:1.6rem 0}
-  .grand{padding:0 1.1rem;border-left:1px solid rgba(255,255,255,.1)}
-  .grand:first-child{border-left:0;padding-left:0}
-  .grand b{color:#fff;font-weight:300;letter-spacing:-.02em;text-shadow:none}
-  .grand:first-child b{color:#fff;font-weight:300}
-  .grand span{color:#9db2c6;letter-spacing:.14em;font-size:.58rem}
-  .titre-cit{color:#9db2c6;letter-spacing:.22em;font-size:.64rem}
-  .citation{--acc:#e23a3e;border-left:0;border-top:1px solid rgba(255,255,255,.14);
-    background:transparent;width:min(26rem,86vw)}
-  .citation blockquote{color:#dbe6ef}
-  .ep22{}
-  .ep21 blockquote{color:#fff;font-weight:700}
-  .citation figcaption strong{color:#fff} .citation figcaption span{color:#9db2c6}
-  .siecle{color:#f05a5e;letter-spacing:.2em;font-size:.55rem}
-  .stories h2,.reels h2,.monde h2{color:#fff;font-weight:300;letter-spacing:.02em;
-    text-transform:uppercase;white-space:normal}
-  .planisphere{border-radius:0;border-color:rgba(255,255,255,.14);background:#081521}
-  .pt-v i{background:#e23a3e;box-shadow:none}
-  .carte-kit{border-radius:0;border:0;border-top:1px solid rgba(226,58,62,.22);
-    border-bottom:1px solid rgba(255,255,255,.09);background:transparent;box-shadow:none}
-  /* ---- les boutons deviennent des filets : un mot, un trait rouge dessous (Nicolas, 19/11/2026) ----
-     « les boutons en dessous, essaye qu'ils soient un peu comme tes barres » */
-  .reel{border-radius:0;border-color:rgba(255,255,255,.14);background:#0a1a2b}
-  .reel img{background:#0a1a2b}
-  .carte-reel{background:transparent}
-  footer{color:#9db2c6}
-  .cookies{background:rgba(8,21,33,.98);border:1px solid rgba(255,255,255,.18);border-radius:0}
-  .cookies button{background:#e23a3e;color:#000;border-radius:0}
-
-  /* ---- en-tête sur téléphone : le nom tient sur une ligne, les langues respirent ---- */
-  @media(max-width:600px){
-    .entete{padding:.55rem .7rem;gap:.4rem}
-    .entete .nom{font-size:.6rem;letter-spacing:.1em;white-space:nowrap}
-    .langues{gap:0}
-    .langues button{font-size:.56rem;padding:.15rem .26rem;letter-spacing:0}
-    .langues button[aria-pressed="true"]{padding:.15rem .34rem}
-  }
-
-  /* ---- les traits droits : ni vague ni cordage (19/11/2026) ----
-     Les douze lignes décoratives ont été retirées à la demande de Nicolas. Ce qui reste : les filets
-     du cadre CAP d'origine — rouge au-dessus des chiffres, blanc cassé en dessous, un trait plein. */
-  /* Nicolas, 20/11/2026 : « la barre doit être pile entre les deux, à la même distance ». Un interligne
-     ne se mesure pas à l'œil : le titre est une colonne (`flex-direction:column`) avec un écart fixe de
-     `.72rem`, et la barre se pose au milieu exact de cet écart (`top:calc(-.72rem / 2 - 1.5px)`, 1,5 px
-     étant la moitié de ses 3 px). Distance égale par construction, quelle que soit la taille de police. */
-  .hero h1{display:flex;flex-direction:column;align-items:center;row-gap:.72rem;
-    margin-bottom:5rem;line-height:1.16;letter-spacing:-.035em}
-  .hero .filet{display:none}
-  .cadre{margin-top:3.2rem}
-  .citation{padding-top:1.4rem}
-  /* le filet fin de l'époque, hérité : on le retire, il est remplacé par la teinte du siècle */
-  .ep20 blockquote{border-left:0}
-  .ep20 blockquote::before{content:none}
-  .citation blockquote{padding-bottom:.9rem}
-  /* le fond suit le siècle : le bleu s'installe et se réchauffe au fil des années (19/11/2026).
-     En 1771 presque rien, en 1840 un filet de brume, en 1906 le panneau, en 2026 le bleu de la nuit. */
-  .citation:has(> blockquote){} 
-  .citation>blockquote{padding:1.1rem 1.3rem}
-
-  /* ---- chaque siècle a son fond ET sa typographie (Nicolas, 19/11/2026) : quatre matières, pas
-     quatre teintes du même bleu. On doit reconnaître l'époque sans lire la date. ---- */
-  .citation>blockquote{padding:1.1rem 1.3rem;border:0}
-
-  /* XVIIIe — la page d'un livre ancien : papier verge, encre sépia, italique centrée, double filet */
-  .citation.ep-t18>blockquote{
-    background:
-      repeating-linear-gradient(90deg,rgba(120,97,60,.05) 0 1px,transparent 1px 8px),
-      linear-gradient(180deg,#e9dfc6,#e0d2b2);
-    color:#3b2d17;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Garamond,Georgia,serif;
-    font-style:italic;font-size:1.02rem;line-height:1.82;letter-spacing:.01em;text-align:center;
-    box-shadow:inset 0 0 0 1px rgba(92,71,38,.42),inset 0 0 0 4px #e9dfc6,inset 0 0 0 5px rgba(92,71,38,.26)}
-  .citation.ep-t18>blockquote::before{content:"❧";display:block;color:#8f3a2c;font-style:normal;
-    font-size:1.15rem;line-height:1;margin:0 0 .55rem}
-  .citation.ep-t18 figcaption strong{color:#e8d6b0}
-
-  /* XIXe — le livre relié du XIXe : papier ivoire, encre noire, lettrine rouge, filets d'encre */
-  .citation.ep-t19>blockquote{
-    background:linear-gradient(180deg,#f4eddc,#ece2cb);
-    color:#1b1b17;font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
-    font-size:1.06rem;line-height:1.72;text-align:left;
-    border-top:1px solid rgba(27,27,23,.6);border-bottom:1px solid rgba(27,27,23,.6);
-    box-shadow:inset 0 4px 0 -3px rgba(27,27,23,.45),inset 0 -4px 0 -3px rgba(27,27,23,.45)}
-  .citation.ep-t19>blockquote::first-letter{font-size:3.2rem;line-height:.78;float:left;
-    color:#8c2b22;font-weight:700;margin:.12rem .5rem 0 0}
-  .citation.ep-t19 figcaption strong{color:#e6dcc0}
-
-  /* XXe — la feuille dactylographiée : papier bistre, encre bleu-noir, marge rouge, monospace */
-  .citation.ep-t20>blockquote{
-    background:
-      linear-gradient(90deg,transparent 24px,rgba(168,58,48,.45) 24px 25px,transparent 25px),
-      linear-gradient(180deg,#f0ebdf,#e4ddcd);
-    color:#202a3a;font-family:ui-monospace,"Courier New",Courier,monospace;
-    font-size:.9rem;line-height:1.75;letter-spacing:-.005em;text-align:left;padding-left:2.5rem;
-    box-shadow:inset 0 0 0 1px rgba(60,58,48,.22),0 1px 0 rgba(0,0,0,.18)}
-  .citation.ep-t20 figcaption{font-family:ui-monospace,"Courier New",monospace;color:#93a3ad}
-  .citation.ep-t20 figcaption strong{color:#e2e8ec}
-
-  /* XXIe — l'enseigne : aplat rouge plein, capitales serrées, blanc pur */
-  .citation.ep-t21>blockquote{
-    background:#e23a3e;color:#fff;
-    font-family:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
-    font-size:1rem;font-weight:800;letter-spacing:.005em;text-transform:uppercase;
-    line-height:1.34;text-align:left;padding:1.25rem 1.35rem;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-  .citation.ep-t21 figcaption strong{color:#fff}
-
-  /* ---- le filet au-dessus de chaque citation : plus fin, et la citation posée dessous (19/11/2026) ----
-     Nicolas : « mettre un peu moins gras, et mettre une barre rouge, la barre rouge là qui est sur le MORE
-     tout le long entre ces lignes, mais en plus fin ». La barre rouge du MORE court donc sur toute la
-     largeur de l'écran, en 1 px, et chaque citation s'ouvre sur un filet fin qui reprend la teinte de son siècle. */
-  .fenetre{padding-left:calc(max(1.2rem,(100vw - 64rem)/2))}
-  .fenetre::before,.fenetre::after{content:"";position:absolute;left:0;right:0;height:1px;z-index:2;pointer-events:none}
-  .fenetre::before{top:0;background:#e23a3e}
-  .fenetre::after{bottom:0;background:rgba(255,255,255,.16)}
-  .citation{border-top:1px solid rgba(255,255,255,.16);position:relative}
-  .citation::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
-    background:var(--teinte,rgba(255,255,255,.3))}
-
-  /* ---- le fond change avec le siècle de la citation ---- */
-  .ep-t18{--teinte:#5f7f9c}
-  .ep-t19{--teinte:#9db2c6}
-  .ep-t20{--teinte:#e23a3e}
-  .ep-t21{--teinte:#8fd3e8}
-  .titre-cit{
-    color:#9db2c6;font-size:.64rem;letter-spacing:.22em;font-weight:500;text-transform:uppercase;
-    max-width:64rem;margin:0 auto 1.5rem;padding:0 1.2rem;display:flex;align-items:center;gap:.9rem}
-  .titre-cit::after{content:"";flex:1 1 auto;height:1px;
-    background:linear-gradient(90deg,rgba(226,58,62,.75),rgba(226,58,62,0))}
-
-  /* ---- les chiffres : le rouge sur les vues, le blanc sur les abonnés ---- */
-  .grand b{font-weight:300;color:#fff}
-  .grand.rouge b{color:#e23a3e;font-weight:500}
-
-  /* ---- les annonceurs prennent le cadre des chiffres ---- */
-  /* le cadre des chiffres, repris tel quel : filet rouge en haut, filet blanc en bas, et l'échelle de la
-     grille au lieu de la largeur que le bloc avait */
-  /* le cadre des chiffres : filet rouge franc en haut, filet clair en bas, la même colonne que la grille */
-  .kit-bloc{width:min(100% - 2.4rem,64rem) !important;margin:6.5rem auto !important;
-    /* le même rythme que l'accueil vaut aussi pour les pages légales */
-    padding:0 !important;max-width:none !important}
-  .kit-bloc .carte-kit{width:100%}
-  .carte-kit{border-radius:0;border:0;border-top:1px solid rgba(226,58,62,.22);
-    border-bottom:1px solid rgba(255,255,255,.09);background:transparent;box-shadow:none;
-    padding:1.9rem 2rem;margin:0;width:auto}
-  .kit-bloc{width:min(100% - 2.4rem,64rem) !important;margin:5.5rem auto !important;padding:0 !important;max-width:none !important}
-  .kit-bloc .carte-kit{width:100%}
-  .carte-kit h3{font-weight:300;letter-spacing:-.015em;font-size:clamp(1.5rem,3.4vw,2rem)}
-  .titre-idee{display:flex;align-items:center;gap:.9rem;margin:0 0 1.5rem;padding:0 .2rem;
-    color:#9db2c6;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase}
-  .titre-idee::after{content:"";flex:1 1 auto;height:1px;
-    background:linear-gradient(90deg,rgba(226,58,62,.6),rgba(226,58,62,0))}
-
-  /* ---- les reels un peu plus petits : ils prenaient toute la largeur ---- */
-  .reels .trois{max-width:36rem;margin:0 auto;gap:.7rem}
-
-  /* ---- la barre rouge passe entre SAILING et MORE, à la largeur du mot MORE (Nicolas, 19/11/2026) ----
-     Le trait ne traverse plus la page : c'est la main courante du bloc, elle s'arrête au bord du MORE.
-     Réglé sur .hero seulement : ailleurs (page du jeu, pages légales) un h1 porte un mot, pas un titre
-     en deux lignes, et la barre y tombait au milieu du texte. */
-  html{overflow-x:clip}
-  /* Nicolas, 20/11/2026 : « la barre doit être pile entre les deux, à la même distance ». Un interligne
-     ne se mesure pas à l'œil : le titre est une colonne (`flex-direction:column`) avec un écart fixe de
-     `.72rem`, et la barre se pose au milieu exact de cet écart (`top:calc(-.72rem / 2 - 1.5px)`, 1,5 px
-     étant la moitié de ses 3 px). Distance égale par construction, quelle que soit la taille de police. */
-  .hero h1{display:flex;flex-direction:column;align-items:center;row-gap:.72rem;
-    margin-bottom:5rem;line-height:1.16;letter-spacing:-.035em}
-  .hero h1 span{box-shadow:none;position:relative;display:block;width:max-content;max-width:100%;
-    margin-inline:auto}
-  /* Nicolas, 20/11/2026 (deux fois) : « la ligne rouge doit être entre sailing et more ». Ni un
-     soulignement du mot, ni un trait dans les lettres : un séparateur court, centré, posé dans le blanc
-     qui sépare les deux lignes. `top:-.30em` le met dans l'interligne, `left:50%` + `translateX(-50%)` le
-     centre sur le titre — MORE étant centré lui aussi, le trait tombe juste entre les deux mots. */
-  /* Le trait est centré sur l'écart de `.72rem` : moitié de l'écart, moins la moitié de ses 3 px, plus
-     `0,95 px` de compensation — l'espace au-dessus d'une capitale n'est pas l'espace sous elle, et la
-     mesure à l'écran donne 4,1 px de chaque côté à 48 px de corps, 4,1 et 4,2 à 102 px. Sans ce
-     correctif, la barre penche vers MORE (5,2 au-dessus, 3,0 en dessous). */
-  .hero h1 span::before{content:"";position:absolute;left:50%;transform:translateX(-50%);
-    top:calc(-.72rem / 2 - 2.45px);width:5rem;height:3px;background:#e23a3e}
-  .hero h1 span::after{content:none}
-  /* les deux filets du cadre des chiffres étaient trop marqués : ils s'effacent presque */
-  .cadre{border-top-color:rgba(226,58,62,.22) !important;border-bottom-color:rgba(255,255,255,.09) !important}
-
-
-  /* ---- le cordage respire : la tresse glisse d'une tuile pile, lentement, chaque ligne à son rythme ---- */
-  @keyframes corde168{from{background-position-x:0}to{background-position-x:168px}}
-  @keyframes corde126{from{background-position-x:0}to{background-position-x:126px}}
-  @keyframes corde220{from{background-position-x:0}to{background-position-x:220px}}
-  @keyframes corde240{from{background-position-x:0}to{background-position-x:240px}}
-  .entete{animation:corde168 110s linear infinite}
-  .citation blockquote{animation:corde126 132s linear infinite}
-  
-  footer{animation:corde168 121s linear infinite;animation-delay:-23s}
-  .cookies{animation:corde220 143s linear infinite;animation-delay:-61s}
-  /* socle commun aux déclinaisons : grille tenue, citations de même hauteur */
-  .chiffres{max-width:64rem}
-  /* les blocs du site gardent leur géométrie ; chaque direction dessine ses cartes elle-même,
-     sinon le socle repeint par-dessus et les cartes ne ressemblent plus au cadre des chiffres */
-  .carte-kit p{color:rgba(238,241,244,.72)}
-  .planisphere{border-color:rgba(255,255,255,.14);background:rgba(15,36,56,.6)}
-
-  .reel{border-color:rgba(255,255,255,.14);background:#0b0c0e}
-  .pt-v i{box-shadow:none}
-  .cadre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:1.4rem 0}
-  .grand{min-width:0}
-  .grand b{font-size:clamp(1.05rem,1.72vw,2.05rem);letter-spacing:-.03em;white-space:nowrap}
-  .chiffres{margin-bottom:3.2rem}
-  .citation{display:flex;flex-direction:column;min-height:15rem;overflow:hidden}
-  .citation blockquote{overflow-wrap:break-word;hyphens:none;text-align:left}
-  .ep19 blockquote::first-letter{font-size:inherit;float:none;margin:0;color:inherit;
-    line-height:inherit;font-weight:inherit}
-  .citation blockquote{flex:1 1 auto}
-  .citation::before{content:none}
-  .ep18 blockquote::before{content:none}
-  @media(max-width:820px){
-    .cadre{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.4rem}
-    .citation{min-height:0}
-  }
-
-</style>
-  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
-<style id="equilibre">
-/* Rééquilibrage design — 20/11/2026. Posé en dernier dans chaque page : il l'emporte sur les styles d'origine. */
-
-/* 1. Une police de marque, la même sur tous les appareils (Inter, licence SIL OFL, hébergée sur le site) */
-@font-face{font-family:"Inter SM";src:url(fonts/inter-light.woff) format("woff");font-weight:300;font-display:swap}
-@font-face{font-family:"Inter SM";src:url(fonts/inter-regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter SM";src:url(fonts/inter-semibold.woff) format("woff");font-weight:500 700;font-display:swap}
-@font-face{font-family:"Inter SM";src:url(fonts/inter-black.woff) format("woff");font-weight:800 900;font-display:swap}
-body,button,input,textarea,select{font-family:"Inter SM",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-
-/* 2. Les couleurs de la charte : marine, panneaux, crème, rouge. Le turquoise et l'or rentrent dans le rang. */
-:root{--eau:#f4efe4;--ambre:#f4efe4}
-.grand b{color:#f4efe4!important}
-
-/* 3. « Le rouge souligne, il n'écrit pas » */
-.accroche .rouge{color:inherit!important;text-decoration:underline;text-decoration-color:#e23a3e;
-  text-decoration-thickness:2px;text-underline-offset:.24em}
-.bulle i,.bulle i span{color:#f4efe4!important}
-.bulle{border-left:2px solid #e23a3e!important}
-
-/* 4. « Filets droits, rien de franchement arrondi » */
-.cadre,.carte-kit,.planisphere,.bulle,.carte-jeu,.cookies,.cookies button,.langues button,
-.anneau,.anneau img,.vignette img{border-radius:0!important}
-.cadre,.carte-kit,.carte-jeu{background-image:none!important;background-color:#0f2438!important;
-  border:1px solid rgba(244,239,228,.12)!important;box-shadow:none!important}
-.anneau{background:rgba(244,239,228,.22)!important}
-
-/* 5. Rien sous 12 px : le cœur de cible a souvent plus de 50 ans */
-.grand span,.tarif-ce,.tarif-notes,.kit-note,label span,.bulle b,.bulle i,.bulle i span,
-figcaption strong,figcaption span:not(.siecle),.retour,.ann-carte,.page h2,.date,.geste,.bouton span{font-size:12px!important}
-.siecle{font-size:11px!important;color:rgba(195,214,230,.75)!important}
-
-/* 6. Réseaux en crème, couleur d'origine au survol */
-.reseau svg{filter:grayscale(1) brightness(2.4);transition:filter .2s}
-.reseau:hover svg,.reseau:focus-visible svg{filter:none}
-
-/* 7. Bandeau cookies : une ligne fine sous l'en-tête, dans le vide du haut de page, qui ne cache plus les chiffres */
-.cookies{top:3.4rem!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);
-  width:max-content;max-width:calc(100% - 1.2rem)!important;margin:0!important;display:flex!important;align-items:center;gap:.9rem;
-  padding:.45rem .55rem .45rem .9rem!important;font-size:12px!important;line-height:1.35;background:#0f2438!important;
-  border:1px solid rgba(244,239,228,.15)!important;border-left:2px solid #e23a3e!important;box-shadow:none!important;animation:none!important}
-.cookies[hidden]{display:none!important}
-.cookies p{margin:0!important}
-.cookies button{flex:none;background:transparent!important;color:#f4efe4!important;border:1px solid #e23a3e!important;
-  padding:.35rem .8rem!important;font-size:12px!important;margin:0!important}
-.cookies a{text-decoration:underline;text-decoration-color:#e23a3e}
-body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
-
-/* 8. En-tête mobile : le nom sur une ligne */
-.entete .nom{white-space:nowrap}
-@media (max-width:480px){
-  .entete .nom{font-size:.72rem;letter-spacing:.1em}
-  .langues button{padding-left:.3rem!important;padding-right:.3rem!important}
-  .accroche{padding:0 1.2rem}
-  .cookies{top:auto!important;bottom:.6rem!important;left:.6rem!important;right:.6rem!important;transform:none;width:auto;
-    max-width:none!important;gap:.6rem;padding:.4rem .45rem .4rem .7rem!important;font-size:11.5px!important}
-  .cookies button{padding:.3rem .6rem!important}
-}
-
-/* 9. Un seul style de titre pour les pages secondaires */
-.page h1{font-weight:300;text-transform:uppercase;letter-spacing:.02em}
+@media (max-width:520px){.nombres{grid-template-columns:1fr}}
 </style>
 <!--sm-tete--><link rel="canonical" href="https://sailingmore.fr/"><link rel="alternate" hreflang="fr" href="https://sailingmore.fr/"><link rel="alternate" hreflang="de" href="https://sailingmore.fr/?lang=de"><link rel="alternate" hreflang="en" href="https://sailingmore.fr/?lang=en"><link rel="alternate" hreflang="es" href="https://sailingmore.fr/?lang=es"><link rel="alternate" hreflang="it" href="https://sailingmore.fr/?lang=it"><link rel="alternate" hreflang="pt" href="https://sailingmore.fr/?lang=pt"><link rel="alternate" hreflang="x-default" href="https://sailingmore.fr/"><meta property="og:url" content="https://sailingmore.fr/"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://sailingmore.fr/og-image.jpg"><meta property="og:title" content="Stages, régates et cours de voile en Europe | Sailing More"><meta property="og:description" content="866 stages de voile à prix publiés dans 31 pays, 2 601 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile."><!--/sm-tete--></head>
 <body>
-
-<div class="contenu">
-<svg style="display:none" aria-hidden="true"><symbol id="i-voilier" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M13 6.5 18.5 15H13z"/><path d="M11 8 6 15h5z"/><path d="M3.5 15.5h17l-2.2 3.5H5.7z"/></symbol><symbol id="i-ancre" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.9"/><path d="M12 6.5V19"/><path d="M8.2 9.4h7.6"/><path d="M4.2 14.2a8 8 0 0 0 15.6 0"/><path d="M4.2 14.2 2.5 12.6M4.2 14.2l2.4-.4M19.8 14.2l1.7-1.6M19.8 14.2l-2.4-.4"/></symbol><symbol id="i-barre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 4.8v3.4M12 15.8v3.4M4.8 12h3.4M15.8 12h3.4M6.9 6.9l2.4 2.4M14.7 14.7l2.4 2.4M17.1 6.9l-2.4 2.4M9.3 14.7l-2.4 2.4"/></symbol><symbol id="i-bouee" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M7.6 7.6l2.4 2.4M14 14l2.4 2.4M16.4 7.6 14 10M10 14l-2.4 2.4"/></symbol><symbol id="i-fanion" viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-3.6 4.6 3.6 4.6H5z"/></symbol><symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.8" y="5.8" width="16.4" height="14.4" rx="1.6"/><path d="M3.8 10.4h16.4"/><path d="M8.2 3.4v4M15.8 3.4v4"/><path d="M8.2 14.6h2.6M13.2 14.6h2.6"/></symbol><symbol id="i-carte" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></symbol><symbol id="i-livre" viewBox="0 0 24 24"><path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v15.2H7a2.8 2.8 0 0 0-2.8 2.8z"/><path d="M4.2 5.6v15.4"/><path d="M8.4 7.6h6.8M8.4 11h4.8"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><circle cx="8.6" cy="17.4" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/><path d="M11 17.4V7.2l8-1.6v10"/></symbol><symbol id="i-lexique" viewBox="0 0 24 24"><path d="M4.4 19.6 9.6 4.4h2.2l5.2 15.2"/><path d="M6.6 14.6h8.2"/><path d="M17.4 8.4h3.2M19 6.8v3.2"/></symbol><symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.7 15.7 20.4 20.4"/></symbol><symbol id="i-prix" viewBox="0 0 24 24"><path d="M3.4 12.2 12 3.6h7.2a1.2 1.2 0 0 1 1.2 1.2V12l-8.6 8.6z"/><circle cx="16.2" cy="7.8" r="1.5"/></symbol><symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></symbol><symbol id="i-niveau" viewBox="0 0 24 24"><path d="M4.6 19.4v-4M9.5 19.4v-7.4M14.4 19.4V8M19.3 19.4V4.6"/></symbol><symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4.6 12h14.2M13.4 6.6 19.4 12l-6 5.4"/></symbol><symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4.6 21 19.4H3L12 4.6Z"/><path d="M12 10v4.1"/><path d="M12 16.9h.01"/></symbol><symbol id="i-ecole" viewBox="0 0 24 24"><path d="M3.8 20.4V10.6L12 4.4l8.2 6.2v9.8"/><path d="M9.4 20.4v-5.6h5.2v5.6"/><path d="M12 4.4V1.6"/></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M3.6 8.6h9.8a2.6 2.6 0 1 0-2.6-2.6"/><path d="M3.6 13.2h13a2.6 2.6 0 1 1-2.6 2.6"/><path d="M3.6 17.8h6.2"/></symbol><symbol id="i-gilet" viewBox="0 0 24 24"><path d="M8.4 3.6h7.2l2.6 4.6v11.6h-3.4v-5.4h-5.6v5.4H5.8V8.2z"/><path d="M10.4 3.6v5.2M13.6 3.6v5.2"/></symbol><symbol id="i-partager" viewBox="0 0 24 24"><circle cx="17.6" cy="5.6" r="2.6"/><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="18.4" r="2.6"/><path d="M8.8 10.7 15.3 6.9M8.8 13.3l6.5 3.8"/></symbol></svg><style>svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}.ic-24{width:24px;height:24px}.ic-gris{color:#6b7076}.ic-bleu{color:#1c46ff}.ic-carre{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid currentColor;border-radius:8px;color:#1c46ff;flex:0 0 auto}</style><header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html">Cours théoriques</a><a href="team-building.html" class="sous-page">Team building à la voile</a><a href="comparatif-team-building.html" class="sous-page">Comparatif team building</a><a href="references.html" class="sous-page">Références</a><a href="permis-bateau-europe.html" class="sous-page">Permis en Europe</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="boat-diagram.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
-:root{--h-avis:1.6rem}
-.avis-construction{position:sticky;top:var(--avis-top,var(--h-barre,3.2rem));z-index:29;display:flex;
-  align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
-  box-sizing:border-box;background:#e23a3e;color:#fff;overflow:hidden;
-  font:700 .68rem/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  letter-spacing:.12em;text-transform:uppercase;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.28)}
-.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.avis-construction span[hidden]{display:none}
-@media (max-width:600px){:root{--h-avis:1.5rem}
-  .avis-construction{font-size:.59rem;letter-spacing:.06em;padding:0 .35rem}}
-@media (prefers-contrast:more){.avis-construction{background:#fff;color:#8f1114}}
-</style><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu, à ne pas partager</span><span data-l="en" hidden>Site under construction — preview, do not share</span><span data-l="de" hidden>Website im Aufbau — Vorschau, nicht weitergeben</span><span data-l="it" hidden>Sito in costruzione — anteprima da non condividere</span><span data-l="es" hidden>Sitio en construcción — vista previa, no compartir</span><span data-l="pt" hidden>Site em construção — pré-visualização, não partilhar</span><span data-l="bzh" hidden>Lec'hienn war sevel — n'eo ket publik</span><span data-l="pl" hidden>Strona w budowie — podgląd, nie udostępniać</span></p><script>
+<!--accueil-2026-->
+<svg style="display:none" aria-hidden="true"><symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M13 6.5 18.5 15H13z"/><path d="M11 8 6 15h5z"/><path d="M3.5 15.5h17l-2.2 3.5H5.7z"/></symbol><symbol id="i-ancre" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.9"/><path d="M12 6.5V19"/><path d="M8.2 9.4h7.6"/><path d="M4.2 14.2a8 8 0 0 0 15.6 0"/><path d="M4.2 14.2 2.5 12.6M4.2 14.2l2.4-.4M19.8 14.2l1.7-1.6M19.8 14.2l-2.4-.4"/></symbol><symbol id="i-barre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 4.8v3.4M12 15.8v3.4M4.8 12h3.4M15.8 12h3.4M6.9 6.9l2.4 2.4M14.7 14.7l2.4 2.4M17.1 6.9l-2.4 2.4M9.3 14.7l-2.4 2.4"/></symbol><symbol id="i-bouee" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M7.6 7.6l2.4 2.4M14 14l2.4 2.4M16.4 7.6 14 10M10 14l-2.4 2.4"/></symbol><symbol id="i-fanion" viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-3.6 4.6 3.6 4.6H5z"/></symbol><symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.8" y="5.8" width="16.4" height="14.4" rx="1.6"/><path d="M3.8 10.4h16.4"/><path d="M8.2 3.4v4M15.8 3.4v4"/><path d="M8.2 14.6h2.6M13.2 14.6h2.6"/></symbol><symbol id="i-carte" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></symbol><symbol id="i-livre" viewBox="0 0 24 24"><path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v15.2H7a2.8 2.8 0 0 0-2.8 2.8z"/><path d="M4.2 5.6v15.4"/><path d="M8.4 7.6h6.8M8.4 11h4.8"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><circle cx="8.6" cy="17.4" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/><path d="M11 17.4V7.2l8-1.6v10"/></symbol><symbol id="i-lexique" viewBox="0 0 24 24"><path d="M4.4 19.6 9.6 4.4h2.2l5.2 15.2"/><path d="M6.6 14.6h8.2"/><path d="M17.4 8.4h3.2M19 6.8v3.2"/></symbol><symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.7 15.7 20.4 20.4"/></symbol><symbol id="i-prix" viewBox="0 0 24 24"><path d="M3.4 12.2 12 3.6h7.2a1.2 1.2 0 0 1 1.2 1.2V12l-8.6 8.6z"/><circle cx="16.2" cy="7.8" r="1.5"/></symbol><symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></symbol><symbol id="i-niveau" viewBox="0 0 24 24"><path d="M4.6 19.4v-4M9.5 19.4v-7.4M14.4 19.4V8M19.3 19.4V4.6"/></symbol><symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4.6 12h14.2M13.4 6.6 19.4 12l-6 5.4"/></symbol><symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4.6 21 19.4H3L12 4.6Z"/><path d="M12 10v4.1"/><path d="M12 16.9h.01"/></symbol><symbol id="i-regle" viewBox="0 0 24 24"><rect x="4" y="9.4" width="16" height="5.2" rx=".8"/><path d="M8 9.4v2.2M11 9.4v2.2M14 9.4v2.2M17 9.4v2.2"/></symbol><symbol id="i-ecole" viewBox="0 0 24 24"><path d="M3.8 20.4V10.6L12 4.4l8.2 6.2v9.8"/><path d="M9.4 20.4v-5.6h5.2v5.6"/><path d="M12 4.4V1.6"/></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M3.6 8.6h9.8a2.6 2.6 0 1 0-2.6-2.6"/><path d="M3.6 13.2h13a2.6 2.6 0 1 1-2.6 2.6"/><path d="M3.6 17.8h6.2"/></symbol><symbol id="i-gilet" viewBox="0 0 24 24"><path d="M8.4 3.6h7.2l2.6 4.6v11.6h-3.4v-5.4h-5.6v5.4H5.8V8.2z"/><path d="M10.4 3.6v5.2M13.6 3.6v5.2"/></symbol><symbol id="i-partager" viewBox="0 0 24 24"><circle cx="17.6" cy="5.6" r="2.6"/><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="18.4" r="2.6"/><path d="M8.8 10.7 15.3 6.9M8.8 13.3l6.5 3.8"/></symbol></svg>
+<header class="entete"><a class="marque" href="/" aria-label="Sailing More, retour à l’accueil">Sailing<span>More</span></a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><a class="nav-cta" href="stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span data-t="n_off">866</span> <span data-t="c_stages">Stages</span></a><nav class="nav" aria-label="Toutes les pages du site"><a href="stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><a href="team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Team building à la voile</span></a><a href="comparatif-team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Comparatif team building</span></a><a href="regates.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fanion"/></svg><span>Calendrier des régates</span></a><a href="cours.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livre"/></svg><span>Cours théoriques</span></a><a href="references.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Références</span></a><a href="permis-bateau-europe.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Permis en Europe</span></a><a href="bourse-equipiers.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bouee"/></svg><span>Bourse aux équipiers</span></a><a href="boat-diagram.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-barre"/></svg><span>Bateaux</span></a><a href="lexique.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lexique"/></svg><span>Lexique</span></a><a href="ports.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-carte"/></svg><span>Ports du monde</span></a><a href="chants-de-marin.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><span>Chants de marins</span></a><a href="chants-de-marin.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Les 130 chants</span></a><a href="annonceurs.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-partager"/></svg><span>Annonceurs</span></a><a href="qui-sommes-nous.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ecole"/></svg><span>Qui sommes-nous ?</span></a></nav></header>
+<!--avis-debut--><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu, à ne pas partager</span><span data-l="en" hidden>Site under construction — preview, do not share</span><span data-l="de" hidden>Website im Aufbau — Vorschau, nicht weitergeben</span><span data-l="it" hidden>Sito in costruzione — anteprima da non condividere</span><span data-l="es" hidden>Sitio en construcción — vista previa, no compartir</span><span data-l="pt" hidden>Site em construção — pré-visualização, não partilhar</span><span data-l="bzh" hidden>Lec'hienn war sevel — n'eo ket publik</span><span data-l="pl" hidden>Strona w budowie — podgląd, nie udostępniać</span></p><script>
 (function(){
   var p = document.querySelector(".avis-construction"), b = document.querySelector(".entete");
   if(!p || !b) return;
@@ -833,34 +225,7 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
       .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
   }
 })();
-</script><!--avis-fin--><style>
-/* La langue : une pastille du site, pas un contrôle du système (Nicolas, 23/11/2026 : « pour la barre
-   des langues il faut un truc plus joli »). Plus de cadre blanc : un globe, le code de la langue en
-   capitales comme les libellés de la barre, le filet rouge de MENU dessous, et le <select> natif posé
-   transparent par-dessus — la roue iOS/Android et les lecteurs d'écran gardent leur menu à eux. */
-.lg{position:relative;display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .1rem;margin-left:.25rem;
-  border-bottom:1px solid rgba(226,58,62,.6);cursor:pointer;line-height:1}
-.lg:hover{border-bottom-color:#fff}
-.lg:focus-within{outline:1px solid #e23a3e;outline-offset:4px}
-.lg .globe{width:.86rem;height:.86rem;flex:0 0 auto;opacity:.85;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8eef4' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E") center/contain no-repeat}
-.lg .code{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#e8eef4}
-.lg .chev{width:.36rem;height:.36rem;margin:-.14rem .1rem 0 .18rem;opacity:.7;
-  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
-.lg select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem;
-  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:transparent}
-.lg select:focus{outline:none}
-.lg option{color:#10161f;background:#fff}
-@media (max-width:520px){.lg{padding:.3rem .1rem}}
-@media (pointer:coarse){.lg{min-height:44px;min-width:3.4rem;justify-content:center;gap:.34rem}}
-</style><script>
-(function(){
-  var d = document.querySelector('.entete .menu-d');
-  if(!d) return;
-  document.addEventListener('click', function(e){ if(!d.contains(e.target)) d.open = false; });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') d.open = false; });
-})();
-</script><script>
+</script><!--avis-fin--><script>
 (function(){
   /* La carte plein écran se cale sous la barre du site : elle en mesure la hauteur réelle.
      Avant tout le reste — une page sans menu de langues a quand même une carte à caler.
@@ -899,8 +264,8 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
     if(!h) return;
     e = document.createElement("p");
     e.id = "encart-bzh"; e.setAttribute("role", "note");
-    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#0e2338;color:#e8eef4;font-size:.9rem;" +
-      "border-bottom:1px solid rgba(255,255,255,.16)";
+    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#f4f5f7;color:#0b0b0c;font-size:.9rem;" +
+      "border-bottom:1px solid #e6e6e8";
     e.appendChild(document.createTextNode("Cette page n’est pas encore traduite en breton. Écrivez-nous à "));
     var a = document.createElement("a");
     a.className = "courriel"; a.style.color = "inherit";
@@ -958,108 +323,42 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 
 })();
 </script>
-
-
-<!--accueil-2026-->
-<style id="accueil-2026">
-.cases{max-width:62rem;margin:0 auto;padding:0 1.4rem;display:grid;gap:.9rem;grid-template-columns:repeat(3,1fr)}
-.case{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 1.2rem;background:rgba(10,26,43,.82);
-  border:1px solid rgba(126,214,214,.2);border-radius:4px;color:#eef3f7;min-width:0}
-.case:hover,.case:focus-visible{border-color:#e23a3e;background:rgba(15,36,56,.95)}
-.case:focus-visible{outline:2px solid #a8ecec;outline-offset:3px}
-.case svg{width:1.7rem;height:1.7rem;color:#e23a3e;flex:0 0 auto}
-.case b{font-size:1.02rem;letter-spacing:.01em}
-.case span.l{font-size:.86rem;line-height:1.35;color:#9db2c6}
-.case-grande{min-height:11.5rem;border-top:3px solid #e23a3e;padding:1.4rem}
-.case-grande svg{width:2.8rem;height:2.8rem}
-.case-grande b{font-size:1.5rem;letter-spacing:-.01em}
-.case-grande span.l{font-size:.95rem;color:#c9d6e2}
-.case-grande .v{margin-top:auto;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#eef3f7}
-@media (max-width:760px){
-  .cases{grid-template-columns:1fr;gap:.6rem}
-  .case-grande{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:.9rem;row-gap:.1rem;padding:1rem 1.1rem}
-  .case-grande svg{width:2.2rem;height:2.2rem}
-  .case-grande b{flex:1 1 0}
-  .case-grande span.l{flex:1 0 100%}
-  .case-grande .v{display:none}
-  .case{padding:.8rem 1rem}
-}
-
-.tete{max-width:62rem;margin:0 auto;padding:2.4rem 1.4rem 1.6rem;text-align:left}
-.tete .marque{margin:0 0 .6rem;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f05a5e}
-.tete h1{display:block;font-size:clamp(1.7rem,5.6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;text-transform:none;
-  font-weight:800;max-width:40rem;text-wrap:balance}
-.tete .sous{margin:.8rem 0 0;color:#9db2c6;font-size:.95rem}
-.cases-2{margin-top:.9rem}
-.chiffres-2026{max-width:62rem;margin:2.4rem auto 0;padding:0 1.4rem;display:grid;gap:1.4rem;grid-template-columns:3fr 2fr}
-.blocn{border-top:1px solid rgba(226,58,62,.55);padding-top:.8rem;background:rgba(6,18,33,.6)}
-.blocn h2{margin:0;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#eef3f7}
-.blocn .date{margin:.15rem 0 .9rem;font-size:.78rem;color:#9db2c6}
-.nombres{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
-.blocn-site .nombres{grid-template-columns:repeat(3,1fr)}
-.nombre b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:300;letter-spacing:-.02em;color:#fff;line-height:1.05}
-.nombre span{display:block;margin-top:.3rem;font-size:.82rem;color:#eef3f7}
-.nombre small{display:block;margin-top:.2rem;font-size:.7rem;line-height:1.3;color:#9db2c6}
-.liens-sobres{max-width:62rem;margin:1.8rem auto 0;padding:0 1.4rem;display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-size:.88rem;color:#9db2c6}
-.liens-sobres a{border-bottom:1px dotted rgba(159,179,200,.5)}
-.liens-sobres a:hover{color:#fff}
-/* Finition (tâche 51, 28/11/2026) : pas de nouvelle charte, seulement des états et des mesures.
-   Échelle des écarts : .5 / 1 / 1.4 / 2.4 rem. Gris de texte unique : #9db2c6 (≥ 7:1 sur le fond nuit). */
-.nombre b{font-variant-numeric:tabular-nums}
-.nombre small{font-size:.74rem;line-height:1.35}
-.blocn{padding-top:1rem}
-.blocn .date{margin-bottom:1rem}
-.liens-sobres{gap:.2rem 1.4rem}
-.liens-sobres a{padding:.45rem 0;border-bottom:0;text-decoration:underline dotted rgba(159,179,200,.5);
-  text-underline-offset:.3em;transition:color .18s ease,text-decoration-color .18s ease}
-.liens-sobres a:hover{text-decoration-color:#e23a3e}
-.liens-sobres a:focus-visible{outline:2px solid #e23a3e;outline-offset:3px;color:#fff}
-@media (prefers-reduced-motion:reduce){.liens-sobres a{transition:none}}
-@media (max-width:760px){
-  .cases-2{margin-top:.6rem}
-  .tete{padding:1.4rem 1.4rem 1rem}
-  .chiffres-2026{grid-template-columns:1fr}
-  .nombres{grid-template-columns:1fr 1fr 1fr;gap:.7rem}
-}
-@media (max-width:420px){.nombres{grid-template-columns:1fr 1fr}}
-</style>
-<section class="tete"><p class="marque">Sailing More</p><h1 data-t="h1">La plateforme de la voile.</h1><p class="sous" data-t="sous">Stages, régates, cours et règles, au même endroit.</p></section>
-
-<style>.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.5rem 0}.portes h2{grid-column:1/-1;margin:0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}.porte{display:block;padding:1rem 1.1rem;border:1px solid currentColor;border-radius:2px;text-decoration:none;color:inherit;background:rgba(255,255,255,.04)}.porte small{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.porte b{display:block;font-size:1.15rem;margin:.3rem 0}.porte span{font-size:.9rem;opacity:.85}</style><section class="portes" aria-label="Par où commencer"><h2 data-t="p_titre">Par où commencer</h2><a class="porte" href="stages.html"><small data-t="p1_pub">Je n'ai jamais navigué</small><b data-t="p1_act">Trouver un stage près de chez moi</b><span data-t="p1_fait">866 offres de stage, triées par distance puis par prix.</span></a><a class="porte" href="cours.html"><small data-t="p2_pub">Je veux un brevet</small><b data-t="p2_act">Réviser</b><span data-t="p2_fait">Les leçons de cours, les règles de course et 505 termes de lexique.</span></a><a class="porte" href="regates.html"><small data-t="p3_pub">Je régate déjà</small><b data-t="p3_act">Le calendrier et la règle de course</b><span data-t="p3_fait">2 601 régates à venir, dans 45 pays.</span></a></section>
-<section class="cases cases-1" aria-label="Stages, régates, cours"><a class="case case-grande" href="stages.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14M12 4c4 2 6 6 6 11h-6M12 7c-3 2-5 5-5 8h5M4 19h16l-2 2H6z"/></svg><b data-t="c_stages">Stages</b><span class="l" data-t="l_stages">866 offres de stage, dans 31 pays.</span><span class="v" data-t="v_stages">Voir les stages</span></a><a class="case case-grande" href="regates.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h11l-2 4 2 4H6"/></svg><b data-t="c_regates">Régates</b><span class="l" data-t="l_regates">2 601 régates à venir, dans 45 pays.</span><span class="v" data-t="v_regates">Voir les régates</span></a><a class="case case-grande" href="cours.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><b data-t="c_cours">Cours</b><span class="l" data-t="l_cours">Les cours théoriques de voile, pour préparer la mer.</span><span class="v" data-t="v_cours">Voir les cours</span></a></section>
-<section class="cases cases-2" aria-label="Carte du Léman, règles, lexique, ports, bateaux, chants"><a class="case" href="regles-de-course.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg><b data-t="c_regles">Règles de course</b><span class="l" data-t="l_regles">Les règles, expliquées en clair.</span></a><a class="case" href="lexique.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 8 5l5 14M5 14h6M16 8h5M16 12h5M16 16h5"/></svg><b data-t="c_lexique">Lexique</b><span class="l" data-t="l_lexique">505 termes en 6 langues.</span></a><a class="case" href="ports.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M7 11h10M5 15c0 3 3 6 7 6s7-3 7-6"/></svg><b data-t="c_ports">Carte des ports</b><span class="l" data-t="l_ports">33 119 ports et marinas.</span></a><a class="case" href="bateaux.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-3 5H6zM12 3v12M12 4l6 9h-6"/></svg><b data-t="c_bateaux">Bateaux</b><span class="l" data-t="l_bateaux">9 bateaux, pièce par pièce.</span></a><a class="case" href="chants-de-marin.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b data-t="c_chants">Chants de marins</b><span class="l" data-t="l_chants">130 chants de marins, présentés un à un.</span></a></section>
-
-<section class="chiffres-2026" aria-label="Chiffres"><div class="blocn blocn-reseaux"><h2><span data-t="r_titre">Sailing More sur les réseaux</span></h2><p class="date"><span data-t="r_date">relevé le</span> <span data-t="rdate">30 novembre 2026</span></p><div class="nombres"><div class="nombre"><b data-t="n_abo" title="142 164">142 164</b><span data-t="r_abo">abonnés</span><small data-t="abo_d">Facebook 123 962 · Instagram 17 019 · YouTube 1 120 · Telegram 63</small></div><div class="nombre"><b data-t="n_vues" title="40 194 904">40,2 M</b><span data-t="r_vues">vues mesurées</span><small data-t="r_vues_d">≈ 59,4 M au total, Instagram estimé</small></div><div class="nombre"><b data-t="n_cont">994</b><span data-t="r_cont">contenus publiés</span><small data-t="r_cont_d">publications Instagram et vidéos YouTube</small></div></div></div><div class="blocn blocn-site"><h2><span data-t="s_titre">Ce que contient le site</span></h2><p class="date"><span data-t="s_date">compté le</span> <span data-t="sdate">2 décembre 2026</span></p><div class="nombres"><div class="nombre"><b data-t="n_off">866</b><span data-t="s_off">offres de stage</span></div><div class="nombre"><b data-t="n_eco">166</b><span data-t="s_eco">écoles, dans 31 pays</span></div><div class="nombre"><b data-t="n_reg">2 601</b><span data-t="s_reg">régates à venir</span></div></div></div></section>
+<main class="enveloppe">
+<h1 data-t="h1">La plateforme de la voile.</h1>
+<p class="chapo" data-t="sous">Stages, régates, cours et règles, au même endroit.</p>
+<section class="portes" aria-label="Par où commencer"><h2 data-t="p_titre">Par où commencer</h2><a class="porte" href="stages.html"><span class="pico"><svg class="ic " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bouee"/></svg></span><small data-t="p1_pub">Je n'ai jamais navigué</small><b data-t="p1_act">Trouver un stage près de chez moi</b><span class="f" data-t="p1_fait">866 offres de stage, triées par distance puis par prix.</span></a><a class="porte" href="cours.html"><span class="pico"><svg class="ic " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livre"/></svg></span><small data-t="p2_pub">Je veux un brevet</small><b data-t="p2_act">Réviser</b><span class="f" data-t="p2_fait">Les leçons de cours, les règles de course et 505 termes de lexique.</span></a><a class="porte" href="regates.html"><span class="pico"><svg class="ic " width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fanion"/></svg></span><small data-t="p3_pub">Je régate déjà</small><b data-t="p3_act">Le calendrier et la règle de course</b><span class="f" data-t="p3_fait">2 601 régates à venir, dans 45 pays.</span></a></section>
+<section class="cases" aria-label="Stages, régates, cours"><a class="case" href="stages.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><b data-t="c_stages">Stages</b><span class="l" data-t="l_stages">866 offres de stage, dans 31 pays.</span><span class="v" data-t="v_stages">Voir les stages</span></a><a class="case" href="regates.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fanion"/></svg><b data-t="c_regates">Régates</b><span class="l" data-t="l_regates">2 601 régates à venir, dans 45 pays.</span><span class="v" data-t="v_regates">Voir les régates</span></a><a class="case" href="cours.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livre"/></svg><b data-t="c_cours">Cours</b><span class="l" data-t="l_cours">Les cours théoriques de voile, pour préparer la mer.</span><span class="v" data-t="v_cours">Voir les cours</span></a></section>
+<section class="cases" aria-label="Règles, lexique, ports, bateaux, chants"><a class="case" href="cours-regles-de-course.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-regle"/></svg><b data-t="c_regles">Règles de course</b><span class="l" data-t="l_regles">Les règles, expliquées en clair.</span></a><a class="case" href="lexique.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lexique"/></svg><b data-t="c_lexique">Lexique</b><span class="l" data-t="l_lexique">505 termes en 6 langues.</span></a><a class="case" href="ports.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-carte"/></svg><b data-t="c_ports">Carte des ports</b><span class="l" data-t="l_ports">33 119 ports et marinas.</span></a><a class="case" href="bateaux.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-barre"/></svg><b data-t="c_bateaux">Bateaux</b><span class="l" data-t="l_bateaux">9 bateaux, pièce par pièce.</span></a><a class="case" href="chants-de-marin.html"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><b data-t="c_chants">Chants de marins</b><span class="l" data-t="l_chants">130 chants de marins, présentés un à un.</span></a></section>
+<section class="bloc-chiffres"><h2 data-t="r_titre">Sailing More sur les réseaux</h2><p class="date"><span data-t="r_date">relevé le</span> <span data-t="rdate">30 novembre 2026</span></p><div class="nombres"><div class="nombre"><b data-t="n_abo" title="142 164">142 164</b><span data-t="r_abo">abonnés</span><small data-t="abo_d">Facebook 123 962 · Instagram 17 019 · YouTube 1 120 · Telegram 63</small></div><div class="nombre"><b data-t="n_vues" title="40 194 904">40,2 M</b><span data-t="r_vues">vues mesurées</span><small data-t="r_vues_d">≈ 59,4 M au total, Instagram estimé</small></div><div class="nombre"><b data-t="n_cont">994</b><span data-t="r_cont">contenus publiés</span><small data-t="r_cont_d">publications Instagram et vidéos YouTube</small></div></div></section>
+<section class="bloc-chiffres"><h2 data-t="s_titre">Ce que contient le site</h2><p class="date"><span data-t="s_date">compté le</span> <span data-t="sdate">2 décembre 2026</span></p><div class="nombres"><div class="nombre"><b data-t="n_off">866</b><span data-t="s_off">offres de stage</span></div><div class="nombre"><b data-t="n_eco">166</b><span data-t="s_eco">écoles, dans 31 pays</span></div><div class="nombre"><b data-t="n_reg">2 601</b><span data-t="s_reg">régates à venir</span></div></div></section>
 <nav class="liens-sobres" aria-label="Favoris, compte, annonceurs"><a href="mes-favoris.html" data-t="k_fav">Favoris</a><a href="mon-compte.html" data-t="k_compte">Mon compte</a><a href="annonceurs.html" data-t="k_ann">Annonceurs</a><a href="https://www.facebook.com/SailingMore" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/sailingmorehere/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@SailingMore" target="_blank" rel="noopener">YouTube</a><a href="https://t.me/sailingmorehere" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/SailingMore" target="_blank" rel="noopener">X</a></nav>
+</main>
 
 <div class="cookies" id="cookies" hidden>
   <p><span data-t="cook_t">Aucun cookie de mesure ni de publicité.</span> <a href="confidentialite.html" data-t="cook_l">En savoir plus</a></p>
   <button id="cookies-ok" data-t="cook_b">J'ai compris</button>
 </div>
 
-<footer>
+<footer class="pied">
   <a href="stages.html">Stages · Courses</a>
   <a href="regates.html">Régates · Regattas</a>
   <a href="cours.html">Cours · Lessons</a>
-  <a href="regles-de-course.html">Règles · Rules</a>
+  <a href="cours-regles-de-course.html">Règles · Rules</a>
   <a href="lexique.html">Lexique · Glossary</a>
   <a href="mentions-legales.html">Mentions légales · Legal notice</a>
   <a href="confidentialite.html">Confidentialité · Privacy</a>
   <a href="delete.html">Suppression de données · Data deletion</a>
   <span>© 2026 Sailing More</span>
 </footer>
-</div>
 
 <script>
 const T = {"fr":{"rdate":"30 novembre 2026","sdate":"2 décembre 2026","n_abo":"142 164","n_vues":"40,2 M","n_cont":"994","n_off":"866","n_eco":"166","n_reg":"2 601","abo_d":"Facebook 123 962 · Instagram 17 019 · YouTube 1 120 · Telegram 63","titre":"Stages, régates et cours de voile en Europe | Sailing More","h1":"La plateforme de la voile.","sous":"Stages, régates, cours et règles, au même endroit.","p_titre":"Par où commencer","p1_pub":"Je n'ai jamais navigué","p1_act":"Trouver un stage près de chez moi","p1_fait":"866 offres de stage, triées par distance puis par prix.","p2_pub":"Je veux un brevet","p2_act":"Réviser","p2_fait":"Les leçons de cours, les règles de course et 505 termes de lexique.","p3_pub":"Je régate déjà","p3_act":"Le calendrier et la règle de course","p3_fait":"2 601 régates à venir, dans 45 pays.","c_stages":"Stages","c_regates":"Régates","c_cours":"Cours","l_stages":"866 offres de stage, dans 31 pays.","l_regates":"2 601 régates à venir, dans 45 pays.","l_cours":"Les cours théoriques de voile, pour préparer la mer.","v_stages":"Voir les stages","v_regates":"Voir les régates","v_cours":"Voir les cours","c_leman":"Carte du Léman","l_leman":"Préparer une sortie sur le lac.","c_regles":"Règles de course","l_regles":"Les règles, expliquées en clair.","c_lexique":"Lexique","l_lexique":"505 termes en 6 langues.","c_ports":"Carte des ports","l_ports":"33 119 ports et marinas.","c_bateaux":"Bateaux","l_bateaux":"9 bateaux, pièce par pièce.","c_chants":"Chants de marins","l_chants":"130 chants de marins, présentés un à un.","r_titre":"Sailing More sur les réseaux","r_date":"relevé le","r_abo":"abonnés","r_vues":"vues mesurées","r_vues_d":"≈ 59,4 M au total, Instagram estimé","r_cont":"contenus publiés","r_cont_d":"publications Instagram et vidéos YouTube","s_titre":"Ce que contient le site","s_date":"compté le","s_off":"offres de stage","s_eco":"écoles, dans 31 pays","s_reg":"régates à venir","k_fav":"Favoris","k_compte":"Mon compte","k_ann":"Annonceurs","cook_t":"Aucun cookie de mesure ni de publicité.","cook_l":"En savoir plus","cook_b":"J'ai compris"},"en":{"rdate":"November 30, 2026","sdate":"December 2, 2026","n_abo":"142,164","n_vues":"40.2 M","n_cont":"994","n_off":"866","n_eco":"166","n_reg":"2,601","abo_d":"Facebook 123,962 · Instagram 17,019 · YouTube 1,120 · Telegram 63","titre":"Sailing More — sailing courses, regattas and lessons","h1":"The sailing platform.","sous":"Courses, regattas, lessons and rules, in one place.","p_titre":"Where to start","p1_pub":"I have never sailed","p1_act":"Find a course near me","p1_fait":"866 course offers, sorted by distance then by price.","p2_pub":"I want a licence","p2_act":"Revise","p2_fait":"Lessons, racing rules and 505 glossary terms.","p3_pub":"I already race","p3_act":"The calendar and the racing rules","p3_fait":"2,601 upcoming regattas in 45 countries.","c_stages":"Courses","c_regates":"Regattas","c_cours":"Lessons","l_stages":"866 course offers in 31 countries.","l_regates":"2,601 upcoming regattas in 45 countries.","l_cours":"Sailing theory lessons, to get ready for the sea.","v_stages":"See courses","v_regates":"See regattas","v_cours":"See lessons","c_leman":"Lake Geneva map","l_leman":"Plan an outing on the lake.","c_regles":"Racing rules","l_regles":"The rules, explained plainly.","c_lexique":"Glossary","l_lexique":"505 terms in 6 languages.","c_ports":"Port map","l_ports":"33,119 ports and marinas.","c_bateaux":"Boats","l_bateaux":"9 boats, part by part.","c_chants":"Sea shanties","l_chants":"130 sea shanties, presented one by one.","r_titre":"Social networks","r_date":"as of","r_abo":"followers","r_vues":"measured views","r_vues_d":"≈ 59.4 M in total, Instagram estimated","r_cont":"posts published","r_cont_d":"Instagram posts and YouTube videos","s_titre":"Site","s_date":"counted on","s_off":"course offers","s_eco":"schools, in 31 countries","s_reg":"upcoming regattas","k_fav":"Favorites","k_compte":"My account","k_ann":"Advertise","cook_t":"No analytics or advertising cookies.","cook_l":"Learn more","cook_b":"Got it"},"de":{"rdate":"30. November 2026","sdate":"2. Dezember 2026","n_abo":"142.164","n_vues":"40,2 Mio.","n_cont":"994","n_off":"866","n_eco":"166","n_reg":"2.601","abo_d":"Facebook 123.962 · Instagram 17.019 · YouTube 1.120 · Telegram 63","titre":"Sailing More — Segelkurse, Regatten und Theorie","h1":"Die Plattform fürs Segeln.","sous":"Kurse, Regatten, Theorie und Regeln an einem Ort.","p_titre":"Wo anfangen","p1_pub":"Ich bin noch nie gesegelt","p1_act":"Einen Kurs in meiner Nähe finden","p1_fait":"866 Kursangebote, nach Entfernung, dann nach Preis sortiert.","p2_pub":"Ich will einen Schein","p2_act":"Lernen","p2_fait":"Lektionen, Wettsegelregeln und 505 Glossarbegriffe.","p3_pub":"Ich segle schon Regatten","p3_act":"Kalender und Wettsegelregeln","p3_fait":"2.601 kommende Regatten in 45 Ländern.","c_stages":"Segelkurse","c_regates":"Regatten","c_cours":"Theorie","l_stages":"866 Kursangebote in 31 Ländern.","l_regates":"2.601 kommende Regatten in 45 Ländern.","l_cours":"Segeltheorie, zur Vorbereitung aufs Wasser.","v_stages":"Kurse ansehen","v_regates":"Regatten ansehen","v_cours":"Unterricht ansehen","c_leman":"Karte des Genfersees","l_leman":"Einen Ausflug auf dem See planen.","c_regles":"Wettsegelregeln","l_regles":"Die Regeln, klar erklärt.","c_lexique":"Glossar","l_lexique":"505 Begriffe in 6 Sprachen.","c_ports":"Hafenkarte","l_ports":"33.119 Häfen und Marinas.","c_bateaux":"Boote","l_bateaux":"9 Boote, Teil für Teil.","c_chants":"Seemannslieder","l_chants":"130 Seemannslieder, einzeln vorgestellt.","r_titre":"Soziale Netzwerke","r_date":"Stand:","r_abo":"Follower","r_vues":"gemessene Aufrufe","r_vues_d":"≈ 59,4 Mio. insgesamt, Instagram geschätzt","r_cont":"veröffentlichte Beiträge","r_cont_d":"Instagram-Beiträge und YouTube-Videos","s_titre":"Website","s_date":"gezählt am","s_off":"Kursangebote","s_eco":"Schulen, in 31 Ländern","s_reg":"kommende Regatten","k_fav":"Favoriten","k_compte":"Mein Konto","k_ann":"Werben","cook_t":"Keine Mess- oder Werbe-Cookies.","cook_l":"Mehr erfahren","cook_b":"Verstanden"},"it":{"rdate":"30 novembre 2026","sdate":"2 dicembre 2026","n_abo":"142.164","n_vues":"40,2 mln","n_cont":"994","n_off":"866","n_eco":"166","n_reg":"2.601","abo_d":"Facebook 123.962 · Instagram 17.019 · YouTube 1.120 · Telegram 63","titre":"Sailing More — corsi di vela, regate e lezioni","h1":"La piattaforma della vela.","sous":"Corsi, regate, lezioni e regole, in un posto.","p_titre":"Da dove iniziare","p1_pub":"Non ho mai navigato","p1_act":"Trovare un corso vicino a me","p1_fait":"866 offerte di corsi, ordinate per distanza e poi per prezzo.","p2_pub":"Voglio una patente","p2_act":"Ripassare","p2_fait":"Lezioni, regole di regata e 505 termini di glossario.","p3_pub":"Regato già","p3_act":"Il calendario e le regole di regata","p3_fait":"2.601 regate in programma in 45 paesi.","c_stages":"Corsi","c_regates":"Regate","c_cours":"Lezioni","l_stages":"866 offerte di corsi in 31 paesi.","l_regates":"2.601 regate in programma in 45 paesi.","l_cours":"Lezioni teoriche di vela, per prepararsi al mare.","v_stages":"Vedi i corsi","v_regates":"Vedi le regate","v_cours":"Vedi le lezioni","c_leman":"Mappa del Lemano","l_leman":"Preparare un'uscita sul lago.","c_regles":"Regole di regata","l_regles":"Le regole, spiegate con chiarezza.","c_lexique":"Glossario","l_lexique":"505 termini in 6 lingue.","c_ports":"Mappa dei porti","l_ports":"33.119 porti e marine.","c_bateaux":"Barche","l_bateaux":"9 barche, pezzo per pezzo.","c_chants":"Canti di marinai","l_chants":"130 canti di marinai, presentati uno a uno.","r_titre":"Social","r_date":"rilevato il","r_abo":"follower","r_vues":"visualizzazioni misurate","r_vues_d":"≈ 59,4 mln in totale, Instagram stimato","r_cont":"contenuti pubblicati","r_cont_d":"post Instagram e video YouTube","s_titre":"Sito","s_date":"contato il","s_off":"offerte di corsi","s_eco":"scuole, in 31 paesi","s_reg":"regate in programma","k_fav":"Preferiti","k_compte":"Il mio account","k_ann":"Pubblicità","cook_t":"Nessun cookie di misurazione o pubblicità.","cook_l":"Scopri di più","cook_b":"Ho capito"},"es":{"rdate":"30 de noviembre de 2026","sdate":"2 de diciembre de 2026","n_abo":"142.164","n_vues":"40,2 M","n_cont":"994","n_off":"866","n_eco":"166","n_reg":"2.601","abo_d":"Facebook 123.962 · Instagram 17.019 · YouTube 1.120 · Telegram 63","titre":"Sailing More — cursos de vela, regatas y clases","h1":"La plataforma de la vela.","sous":"Cursos, regatas, clases y reglas, en un sitio.","p_titre":"Por dónde empezar","p1_pub":"Nunca he navegado","p1_act":"Encontrar un curso cerca de mí","p1_fait":"866 ofertas de cursos, ordenadas por distancia y luego por precio.","p2_pub":"Quiero un título","p2_act":"Repasar","p2_fait":"Clases, reglas de regata y 505 términos de glosario.","p3_pub":"Ya regateo","p3_act":"El calendario y las reglas de regata","p3_fait":"2.601 regatas próximas en 45 países.","c_stages":"Cursos","c_regates":"Regatas","c_cours":"Clases","l_stages":"866 ofertas de cursos en 31 países.","l_regates":"2.601 regatas próximas en 45 países.","l_cours":"Clases teóricas de vela, para preparar la mar.","v_stages":"Ver los cursos","v_regates":"Ver las regatas","v_cours":"Ver las clases","c_leman":"Mapa del Lemán","l_leman":"Preparar una salida en el lago.","c_regles":"Reglas de regata","l_regles":"Las reglas, explicadas con claridad.","c_lexique":"Glosario","l_lexique":"505 términos en 6 idiomas.","c_ports":"Mapa de puertos","l_ports":"33.119 puertos y marinas.","c_bateaux":"Barcos","l_bateaux":"9 barcos, pieza a pieza.","c_chants":"Cantos de marineros","l_chants":"130 cantos de marineros, presentados uno a uno.","r_titre":"Redes","r_date":"datos del","r_abo":"seguidores","r_vues":"visualizaciones medidas","r_vues_d":"≈ 59,4 M en total, Instagram estimado","r_cont":"contenidos publicados","r_cont_d":"publicaciones de Instagram y vídeos de YouTube","s_titre":"Sitio","s_date":"contado el","s_off":"ofertas de cursos","s_eco":"escuelas, en 31 países","s_reg":"regatas próximas","k_fav":"Favoritos","k_compte":"Mi cuenta","k_ann":"Anunciar","cook_t":"Ninguna cookie de medición ni de publicidad.","cook_l":"Más información","cook_b":"Entendido"},"pt":{"rdate":"30 de novembro de 2026","sdate":"2 de dezembro de 2026","n_abo":"142.164","n_vues":"40,2 M","n_cont":"994","n_off":"866","n_eco":"166","n_reg":"2.601","abo_d":"Facebook 123.962 · Instagram 17.019 · YouTube 1.120 · Telegram 63","titre":"Sailing More — cursos de vela, regatas e aulas","h1":"A plataforma da vela.","sous":"Cursos, regatas, aulas e regras, num só lugar.","p_titre":"Por onde começar","p1_pub":"Nunca naveguei","p1_act":"Encontrar um curso perto de mim","p1_fait":"866 ofertas de cursos, ordenadas por distância e depois por preço.","p2_pub":"Quero uma carta","p2_act":"Rever a matéria","p2_fait":"Aulas, regras de regata e 505 termos de glossário.","p3_pub":"Já regato","p3_act":"O calendário e as regras de regata","p3_fait":"2.601 regatas a seguir em 45 países.","c_stages":"Cursos","c_regates":"Regatas","c_cours":"Aulas","l_stages":"866 ofertas de cursos em 31 países.","l_regates":"2.601 regatas a seguir em 45 países.","l_cours":"Aulas teóricas de vela, para preparar o mar.","v_stages":"Ver os cursos","v_regates":"Ver as regatas","v_cours":"Ver as aulas","c_leman":"Mapa do Lemano","l_leman":"Preparar uma saída no lago.","c_regles":"Regras de regata","l_regles":"As regras, explicadas com clareza.","c_lexique":"Glossário","l_lexique":"505 termos em 6 idiomas.","c_ports":"Mapa de portos","l_ports":"33.119 portos e marinas.","c_bateaux":"Barcos","l_bateaux":"9 barcos, peça a peça.","c_chants":"Cantos de marinheiros","l_chants":"130 cantos de marinheiros, apresentados um a um.","r_titre":"Redes","r_date":"dados de","r_abo":"seguidores","r_vues":"visualizações medidas","r_vues_d":"≈ 59,4 M no total, Instagram estimado","r_cont":"conteúdos publicados","r_cont_d":"publicações do Instagram e vídeos do YouTube","s_titre":"Site","s_date":"contado em","s_off":"ofertas de cursos","s_eco":"escolas, em 31 países","s_reg":"regatas a seguir","k_fav":"Favoritos","k_compte":"Minha conta","k_ann":"Anunciar","cook_t":"Nenhum cookie de medição ou de publicidade.","cook_l":"Saiba mais","cook_b":"Entendi"}};
 function choisir() {
-  let force = null;
-  try { force = localStorage.getItem("sm-langue"); } catch (e) {}
-  if (force && force !== "auto" && T[force]) return force;
-  return "fr";
+  const l = (typeof window.smLangue === "function") ? window.smLangue() : "fr";
+  return T[l] ? l : "fr";
 }
 function appliquer(l) {
-  const d = T[l] || T.en;
+  const d = T[l] || T.fr;
   document.documentElement.lang = l;
   document.title = d.titre;
   document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (v !== undefined) el.textContent = v; });
@@ -1077,10 +376,11 @@ document.querySelectorAll("#langues button").forEach(b => b.addEventListener("cl
   if (!vu) b.hidden = false;
   document.getElementById("cookies-ok").addEventListener("click", () => {
     try { localStorage.setItem("sm-cookies", "1"); } catch (e) {}
-    b.setAttribute("hidden", ""); b.style.display = "none";
+    b.setAttribute("hidden", "");
   });
 })();
 appliquer(choisir());
 </script>
-<!--stages-proches--><section id="stages-proches" style="max-width:60rem;margin:2rem auto;padding:0 1.2rem" hidden></section><script src="/stages-proches.js" defer></script></body>
+<!--stages-proches--><section id="stages-proches" style="max-width:60rem;margin:2rem auto;padding:0 1.2rem" hidden></section><script src="/stages-proches.js" defer></script>
+</body>
 </html>

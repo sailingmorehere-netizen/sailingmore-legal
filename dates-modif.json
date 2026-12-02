@@ -9904,6 +9904,11 @@
 "empreinte": "973ebecb519d7b28",
 "v": 2
 },
+"cours-regles-de-course.html": {
+"date": "2026-11-30",
+"empreinte": "db4969c0ef24d5b7",
+"v": 2
+},
 "cours-revision-de.html": {
 "date": "2026-12-01",
 "empreinte": "741f2d9157e11c5f",
@@ -9992,6 +9997,11 @@
 "cours-securite-en-mer.html": {
 "date": "2026-12-02",
 "empreinte": "517e941cee385b4c",
+"v": 2
+},
+"cours-simulateur.html": {
+"date": "2026-11-30",
+"empreinte": "f90f111810110ace",
 "v": 2
 },
 "cours.html": {
@@ -11186,7 +11196,7 @@
 },
 "index.html": {
 "date": "2026-12-02",
-"empreinte": "9243d670b588d6ec",
+"empreinte": "c60fbe96eced9238",
 "v": 2
 },
 "it/annonceurs.html": {
