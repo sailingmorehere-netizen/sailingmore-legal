@@ -630,7 +630,9 @@ def sommaire(pub: list[dict]) -> str:
     z = zones("fr")
     out = [f'<div data-i="retour">{z["retour"]}</div>\n<h1 data-i="h1">{z["h1"]}</h1>\n<p data-i="chapo">{z["chapo"]}</p>\n'
            f'<p class="d" data-i="chefs">{z["chefs"]}</p>\n'
-           '<p><a href="../comparatif-bateaux.html">Comparatif des bateaux du cours</a></p>']
+           '<p><a href="../comparatif-bateaux.html">Comparatif des bateaux du cours</a> (prix neuf et prix d\'occasion)</p>\n'
+           '<p class="d">Et ensuite : <a href="../questionnaire-bateau.html">un questionnaire pour trouver son bateau</a>, '
+           'puis <a href="../comparatif-bateaux.html">un comparatif</a>, et un <a href="../comparatif-bateaux.html#guide">guide d\'achat — neuf et occasion</a>.</p>']
     if classes:
         out.append(f'<h2 id="classes" data-i="classes">{z["classes"]}</h2>' + li(classes))
     for ch in chantiers:

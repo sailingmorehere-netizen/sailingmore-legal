@@ -35,8 +35,12 @@ for page in sorted(API.glob("[!_]*.php")):
     verifie(re.search(motif, page.name) is None, f"api/.htaccess laisse passer {page.name}")
 
 interdits = ("config*.php", "smtp.json", "*.key", ".env", "*.sql", "*.pem")
+# Exception : les migrations de schéma (api/sql/*.sql) n'ont aucun secret ; le .htaccess de api/ les refuse en HTTP (contrôlé plus bas).
 presents = [str(p.relative_to(SITE)) for p in SITE.rglob("*")
-            if p.is_file() and any(fnmatch.fnmatch(p.name, m) for m in interdits)]
+            if p.is_file() and any(fnmatch.fnmatch(p.name, m) for m in interdits)
+            and not (p.suffix == ".sql" and p.parent == API / "sql")]
+for sql in sorted((API / "sql").glob("*.sql")):
+    verifie(re.search(motif, sql.name) is not None, f"api/.htaccess refuse la migration {sql.name} en HTTP")
 verifie(not presents, f"aucun fichier de secrets dans le dossier web {presents or ''}")
 
 # Mot de passe écrit en dur : affectation littérale à une clé ou variable de mot de passe.

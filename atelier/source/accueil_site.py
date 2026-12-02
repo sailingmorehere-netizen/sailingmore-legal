@@ -1284,7 +1284,9 @@ def fichiers_a_publier() -> list[str]:
     pages += sorted(p.name for p in SITE.glob("ecole-*.html"))
     # Une page par mot du lexique : 505 fichiers dans `lexique/`, avec leur dossier.
     pages += sorted(p.relative_to(SITE).as_posix() for p in (SITE / "lexique").glob("*.html"))
-    images = [n for n in ("og-image.jpg", "icon-512.png", "icon-180.png", "favicon-32.png",
+    # Cas de régate (tâche 86) : /library/race-situations/, écrite par cas_page.py.
+    pages += [n for n in ("library/race-situations/index.html",) if (SITE / n).exists()]
+    images =[n for n in ("og-image.jpg", "icon-512.png", "icon-180.png", "favicon-32.png",
                           "carte-monde.png") if (SITE / n).exists()]
     medias = sorted(p.relative_to(SITE).as_posix() for d in ("stories", "reels", "drapeaux")
                     for p in (SITE / d).glob("*") if p.suffix.lower() in {".jpg", ".png"})
@@ -1433,6 +1435,12 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"règles de course : {regles_page.ecrire_page(SITE)} entrées")
     except SystemExit as e:
         print(f"règles de course non écrites : {e}")
+    # Cas de régate (tâche 86) : /library/race-situations/ ; 0 sans rien écrire si cas-de-regate.json est refusé.
+    try:
+        import cas_page
+        print(f"cas de régate : {cas_page.ecrire_page(SITE)} cas")
+    except (SystemExit, ImportError) as e:
+        print(f"cas de régate non écrits : {e}")
     # Stages et cours de voile (22/11/2026) : même chemin que le calendrier, jamais d'écriture à la main.
     try:
         import stages_page

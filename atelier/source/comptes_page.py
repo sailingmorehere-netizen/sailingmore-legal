@@ -5,9 +5,10 @@ Nicolas, 24/11/2026 : « il peut coder les comptes sans changement d'hébergemen
 tout ce qui est écran, non pour ce qui garde les mots de passe. Ce module écrit les écrans et la couche
 d'appel ; le serveur (api.sailingmore.fr, hachage, e-mails) reste chez Nicolas.
 
-L'INTERRUPTEUR : `window.SM_CONFIG.comptes` (js/config.js, écrit par favoris_page.py), « local » par défaut.
-  - « local » : les pages s'affichent avec une seule phrase vraie (« les comptes ouvrent le 1er décembre »).
-    Il n'y a AUCUN <form> et AUCUN <input> : ni dans le HTML, ni créé par le script. Aucune requête ne part.
+L'INTERRUPTEUR : `window.SM_CONFIG.comptes` (js/config.js, écrit par favoris_page.py), « api » depuis le 02/12/2026
+(comptes réels : api/*.php, PHP + MySQL, même origine, aucun CORS).
+  - Le HTML ne contient AUCUN <form> ni <input> : les formulaires sont créés par le script, et seulement après un
+    GET /api/health.php « ok ». API absente ou en panne (ou mode « local ») : une phrase vraie, aucun champ.
     Pas de lien dans le menu (site_blocks.MENU_PAGES n'a pas ces pages), `noindex`, hors sitemap.
   - « api » : le script construit les formulaires et appelle js/comptes.js.
 INTERDITS (tests : scripts/test_comptes_page.py) : stocker un mot de passe (localStorage, sessionStorage,
@@ -26,31 +27,37 @@ PAGES = {
     "mon-compte.html": ("compte", "Mon compte — Sailing More"),
 }
 
-JS_COMPTES = r'''/* comptes.js — la couche d'appel des comptes (contrat : hebergement/architecture-comptes-2026-11-24.md).
-   Écrite, testable, JAMAIS appelée tant que window.SM_CONFIG.comptes vaut "local" : chaque fonction refuse
-   avant tout fetch. Le mot de passe n'existe que le temps de l'appel : il n'est écrit nulle part
-   (aucun stockage du navigateur, aucun cookie), seul le serveur le garde (haché, chez lui).
+JS_COMPTES = r'''/* comptes.js — la couche d'appel des comptes : fetch MÊME ORIGINE vers /api/*.php (cookie de session HttpOnly posé par le serveur,
+   aucun CORS). Tant que window.SM_CONFIG.comptes vaut "local", chaque fonction refuse avant tout fetch.
+   Le mot de passe n'existe que le temps de l'appel : il n'est écrit nulle part (ni stockage du navigateur, ni cookie).
    Chaque fonction renvoie une Promise ; en cas d'échec elle rejette une Error dont .code est l'un de :
-   fermes, email, court, prise, identifiants, expire, trop, reseau, serveur. */
+   fermes, email, court, prise, identifiants, expire, trop, compteExistant, google, gnv, googleDeja, reseau, serveur. */
 (function(){
   "use strict";
   var MIN = 10;   /* longueur minimale du mot de passe ; le serveur reste juge, ceci évite un aller-retour */
 
   function cfg(){ return window.SM_CONFIG || {}; }
   function ouvert(){ return cfg().comptes === "api"; }
-  function base(){ return String(cfg().api || "https://api.sailingmore.fr").replace(/\/+$/, ""); }
+  function base(){ return String(cfg().api || "").replace(/\/+$/, ""); }   /* "" = même origine */
   function echec(code){ var e = new Error(code); e.code = code; return Promise.reject(e); }
+  function langue(){
+    var l = null; try{ l = localStorage.getItem("sm-langue"); }catch(e){}
+    if(/^(fr|en|de|it|es|pt|pl)$/.test(l || "")) return l;
+    var h = (document.documentElement.getAttribute("lang") || "fr").slice(0, 2).toLowerCase();
+    return /^(fr|en|de|it|es|pt|pl)$/.test(h) ? h : "fr";
+  }
 
-  function emailValide(a){ return typeof a === "string" && a.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.trim()); }
+  function emailValide(a){ return typeof a === "string" && a.length <= 190 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.trim()); }
   function mdpValide(m){ return typeof m === "string" && m.length >= MIN && m.length <= 200; }
 
   /* Le serveur dit {erreur: "<code>"} ; à défaut, le statut HTTP. Rien d'autre ne sort d'ici. */
-  var CODES = { email: 1, court: 1, prise: 1, identifiants: 1, expire: 1, trop: 1 };
+  var CODES = { email: "email", court: "court", identifiants: "identifiants", expire: "expire", trop: "trop",
+    compte_existant: "compteExistant", jeton_google_invalide: "google", adresse_non_verifiee_par_google: "gnv",
+    google_deja_rattache: "googleDeja", google_autre_compte: "googleDeja" };
   function codeDe(statut, corps){
-    if(corps && typeof corps.erreur === "string" && CODES[corps.erreur]) return corps.erreur;
+    if(corps && typeof corps.erreur === "string" && CODES[corps.erreur]) return CODES[corps.erreur];
     if(statut === 409) return "prise";
     if(statut === 401) return "identifiants";
-    if(statut === 410) return "expire";
     if(statut === 429) return "trop";
     if(statut === 400 || statut === 422) return "court";
     return "serveur";
@@ -58,59 +65,124 @@ JS_COMPTES = r'''/* comptes.js — la couche d'appel des comptes (contrat : hebe
 
   function appel(methode, chemin, corps){
     if(!ouvert()) return echec("fermes");           /* l'interrupteur : aucune requête en mode local */
-    var o = { method: methode, credentials: "include", headers: { "Accept": "application/json" } };
+    var o = { method: methode, credentials: "same-origin", headers: { "Accept": "application/json" } };
     if(corps !== undefined){ o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(corps); }
     return fetch(base() + chemin, o).then(function(r){
       return r.json().catch(function(){ return null; }).then(function(j){
-        if(!r.ok){ var e = new Error("api " + r.status); e.code = codeDe(r.status, j); throw e; }
+        if(!r.ok){ var e = new Error("api " + r.status); e.code = codeDe(r.status, j); e.status = r.status; throw e; }
         return j;
       });
     }, function(){ return echec("reseau"); });
   }
 
+  /* L'API répond-elle ? Une seule sonde par page. Sans réponse « ok », les écrans de compte n'affichent aucun formulaire. */
+  var sonde = null;
+  function disponible(){
+    if(!ouvert()) return Promise.resolve(false);
+    if(!sonde) sonde = fetch(base() + "/api/health.php", { credentials: "same-origin", headers: { "Accept": "application/json" } })
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ return !!(j && j.ok === true); }, function(){ return false; });
+    return sonde;
+  }
+
+  /* Après une connexion réussie : le navigateur sait qu'il a une session (simple indice, jamais une preuve : le serveur juge),
+     puis import unique des favoris et réglages locaux. */
+  function apresConnexion(j){
+    var F = window.SMFav;
+    if(!F) return j;
+    F.marquerConnecte(true);
+    return F.importerLocal().then(function(){ return j; }, function(){ return j; });
+  }
+
   window.SMCompte = {
     MIN: MIN,
     ouvert: ouvert,
+    disponible: disponible,
     emailValide: emailValide,
     mdpValide: mdpValide,
-    /* POST /comptes/inscription {email, motDePasse} */
+    langue: langue,
+    /* POST /api/inscription.php : crée le compte NON confirmé ; un lien de confirmation part par courriel */
     inscrire: function(email, mdp){
       if(!ouvert()) return echec("fermes");
       if(!emailValide(email)) return echec("email");
       if(!mdpValide(mdp)) return echec("court");
-      return appel("POST", "/comptes/inscription", { email: email.trim(), motDePasse: mdp });
+      return appel("POST", "/api/inscription.php", { email: email.trim(), password: mdp, lang: langue() });
     },
-    /* POST /comptes/connexion {email, motDePasse} (adresse du contrat d'architecture ; la tâche écrivait « /connexion ») */
+    /* POST /api/verification.php : le jeton du lien de confirmation */
+    confirmer: function(jeton){
+      if(typeof jeton !== "string" || !jeton) return echec("expire");
+      return appel("POST", "/api/verification.php", { jeton: jeton });
+    },
+    /* POST /api/connexion.php */
     connecter: function(email, mdp){
       if(!ouvert()) return echec("fermes");
       if(!emailValide(email)) return echec("email");
       if(typeof mdp !== "string" || !mdp) return echec("identifiants");
-      return appel("POST", "/comptes/connexion",{ email: email.trim(), motDePasse: mdp });
+      return appel("POST", "/api/connexion.php", { email: email.trim(), password: mdp }).then(apresConnexion);
     },
-    /* POST /comptes/mot-de-passe {email} : demande d'un lien par e-mail */
+    /* POST /api/google-connexion.php {credential} : le jeton d'identité Google, vérifié côté serveur */
+    google: function(credential){
+      return appel("POST", "/api/google-connexion.php", { credential: credential, lang: langue() }).then(apresConnexion);
+    },
+    /* POST /api/google-rattacher.php : depuis une session ouverte */
+    rattacherGoogle: function(credential){
+      return appel("POST", "/api/google-rattacher.php", { credential: credential, lang: langue() });
+    },
+    /* GET /api/public.php : { google_client_id } ou null */
+    configPublique: function(){ return appel("GET", "/api/public.php"); },
+    /* POST /api/mot-de-passe-oublie.php : demande d'un lien par e-mail */
     demanderLien: function(email){
       if(!ouvert()) return echec("fermes");
       if(!emailValide(email)) return echec("email");
-      return appel("POST", "/comptes/mot-de-passe", { email: email.trim() });
+      return appel("POST", "/api/mot-de-passe-oublie.php", { email: email.trim(), lang: langue() });
     },
-    /* POST /comptes/mot-de-passe {jeton, motDePasse} : choisir le nouveau mot de passe (lien reçu) */
+    /* POST /api/reinitialisation.php : choisir le nouveau mot de passe (lien reçu) */
     changerMotDePasse: function(jeton, mdp){
       if(!ouvert()) return echec("fermes");
       if(typeof jeton !== "string" || !jeton) return echec("expire");
       if(!mdpValide(mdp)) return echec("court");
-      return appel("POST", "/comptes/mot-de-passe", { jeton: jeton, motDePasse: mdp });
+      return appel("POST", "/api/reinitialisation.php", { jeton: jeton, password: mdp });
     },
-    /* GET /comptes : qui est connecté, selon le SERVEUR (jamais selon le navigateur). {email} ou rejet "identifiants". */
-    moi: function(){ return appel("GET", "/comptes"); },
-    /* DELETE /comptes : supprime le compte et ses favoris (RGPD) */
-    supprimer: function(){ return appel("DELETE", "/comptes"); }
+    /* GET /api/compte.php : qui est connecté, selon le SERVEUR. {email,…} ou rejet "identifiants". */
+    moi: function(){
+      return appel("GET", "/api/compte.php").then(function(j){
+        if(window.SMFav) window.SMFav.marquerConnecte(true);
+        return j;
+      }, function(e){
+        if(e && e.status === 401 && window.SMFav) window.SMFav.marquerConnecte(false);
+        throw e;
+      });
+    },
+    /* POST /api/deconnexion.php : les favoris du compte sont d'abord recopiés dans le navigateur (on les y retrouve) */
+    deconnecter: function(){
+      var F = window.SMFav;
+      var copie = F ? F.copierVersLocal().catch(function(){}) : Promise.resolve();
+      return copie.then(function(){ return appel("POST", "/api/deconnexion.php", {}); }).then(function(j){
+        if(F) F.marquerConnecte(false);
+        return j;
+      });
+    },
+    /* DELETE /api/compte.php {password} : supprime le compte et ses données (RGPD) */
+    supprimer: function(mdp){
+      return appel("DELETE", "/api/compte.php", { password: mdp || "" }).then(function(j){
+        if(window.SMFav) window.SMFav.marquerConnecte(false);
+        return j;
+      });
+    },
+    /* GET /api/export.php : le fichier d'export (JSON, texte) */
+    exporter: function(){
+      if(!ouvert()) return echec("fermes");
+      return fetch(base() + "/api/export.php", { credentials: "same-origin" }).then(function(r){
+        if(!r.ok){ var e = new Error("api " + r.status); e.code = codeDe(r.status, null); throw e; }
+        return r.text();
+      }, function(){ return echec("reseau"); });
+    }
   };
 })();
 '''
 
 JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / mon compte. Ne parle QU'À window.SMCompte (js/comptes.js)
    et window.SMFav (export des favoris). Libellés : six langues ; le breton s'affiche sur le texte français.
-   Mode "local" : une phrase, aucun formulaire, aucune requête. Mode "api" : les formulaires sont construits ici. */
+   Mode "local" ou API absente (health) : une phrase, aucun formulaire. Mode "api" et API en ligne : les formulaires sont construits ici. */
 (function(){
   "use strict";
   var C = window.SMCompte;
@@ -209,6 +281,66 @@ JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / m
       e_reseau: "Der Server ist nicht erreichbar. Es wurde nichts geändert.", e_serveur: "Ein Fehler ist aufgetreten. Es wurde nichts geändert.", e_fermes: "Die Konten sind nicht geöffnet." }
   };
 
+
+  /* Compléments pour les comptes réels (API) : mêmes six langues que ci-dessus ; ces clés l'emportent sur les précédentes. */
+  var T2 = {
+    fr: { ferme: "Les comptes ne sont pas disponibles pour le moment. Vos favoris restent sur cet appareil.",
+      confirmeEnvoye: "Si l'adresse est valable, un message de confirmation vient d'être envoyé. Ouvrez le lien qu'il contient pour activer votre compte.",
+      confirmeOk: "Adresse confirmée. Vous pouvez vous connecter.", google: "Continuer avec Google", ou: "ou",
+      deconnecter: "Se déconnecter", deconnecte: "Vous êtes déconnecté.", mdpConfirme: "Mot de passe (pour confirmer)",
+      rattacher: "Rattacher Google à ce compte", googleRattache: "Google est rattaché à votre compte.",
+      exportAide: "Un fichier JSON : votre adresse, vos réglages et vos favoris.",
+      supprAide: "Supprime votre compte, vos sessions et vos favoris enregistrés sur le serveur. Irréversible.",
+      e_compteExistant: "Un compte existe déjà avec cette adresse : connectez-vous avec votre mot de passe, puis rattachez Google depuis Mon compte.",
+      e_google: "La connexion Google a échoué.", e_gnv: "Google n'a pas confirmé cette adresse.", e_googleDeja: "Un compte Google est déjà rattaché." },
+    en: { ferme: "Accounts are not available at the moment. Your favourites stay on this device.",
+      confirmeEnvoye: "If the address is valid, a confirmation message has just been sent. Open the link it contains to activate your account.",
+      confirmeOk: "Address confirmed. You can now sign in.", google: "Continue with Google", ou: "or",
+      deconnecter: "Sign out", deconnecte: "You are signed out.", mdpConfirme: "Password (to confirm)",
+      rattacher: "Link Google to this account", googleRattache: "Google is linked to your account.",
+      exportAide: "A JSON file: your address, your settings and your favourites.",
+      supprAide: "Deletes your account, your sessions and the favourites stored on the server. Irreversible.",
+      e_compteExistant: "An account already exists for this address: sign in with your password, then link Google from My account.",
+      e_google: "Google sign-in failed.", e_gnv: "Google has not verified this address.", e_googleDeja: "A Google account is already linked." },
+    it: { ferme: "Gli account non sono disponibili al momento. I tuoi preferiti restano su questo dispositivo.",
+      confirmeEnvoye: "Se l'indirizzo è valido, è appena stato inviato un messaggio di conferma. Apri il link che contiene per attivare l'account.",
+      confirmeOk: "Indirizzo confermato. Ora puoi accedere.", google: "Continua con Google", ou: "oppure",
+      deconnecter: "Esci", deconnecte: "Hai effettuato l'uscita.", mdpConfirme: "Password (per confermare)",
+      rattacher: "Collega Google a questo account", googleRattache: "Google è collegato al tuo account.",
+      exportAide: "Un file JSON: il tuo indirizzo, le tue impostazioni e i tuoi preferiti.",
+      supprAide: "Elimina il tuo account, le sessioni e i preferiti salvati sul server. Irreversibile.",
+      e_compteExistant: "Esiste già un account con questo indirizzo: accedi con la password, poi collega Google da Il mio account.",
+      e_google: "Accesso con Google non riuscito.", e_gnv: "Google non ha verificato questo indirizzo.", e_googleDeja: "Un account Google è già collegato." },
+    es: { ferme: "Las cuentas no están disponibles por el momento. Sus favoritos se quedan en este dispositivo.",
+      confirmeEnvoye: "Si la dirección es válida, se acaba de enviar un mensaje de confirmación. Abra el enlace que contiene para activar su cuenta.",
+      confirmeOk: "Dirección confirmada. Ya puede iniciar sesión.", google: "Continuar con Google", ou: "o",
+      deconnecter: "Cerrar sesión", deconnecte: "Ha cerrado la sesión.", mdpConfirme: "Contraseña (para confirmar)",
+      rattacher: "Vincular Google a esta cuenta", googleRattache: "Google está vinculado a su cuenta.",
+      exportAide: "Un archivo JSON: su dirección, sus ajustes y sus favoritos.",
+      supprAide: "Elimina su cuenta, sus sesiones y los favoritos guardados en el servidor. Irreversible.",
+      e_compteExistant: "Ya existe una cuenta con esta dirección: inicie sesión con su contraseña y luego vincule Google desde Mi cuenta.",
+      e_google: "Ha fallado el acceso con Google.", e_gnv: "Google no ha verificado esta dirección.", e_googleDeja: "Ya hay una cuenta de Google vinculada." },
+    pt: { ferme: "As contas não estão disponíveis neste momento. Os seus favoritos ficam neste dispositivo.",
+      confirmeEnvoye: "Se o endereço for válido, acabámos de enviar uma mensagem de confirmação. Abra a ligação que ela contém para ativar a conta.",
+      confirmeOk: "Endereço confirmado. Já pode iniciar sessão.", google: "Continuar com o Google", ou: "ou",
+      deconnecter: "Terminar sessão", deconnecte: "Sessão terminada.", mdpConfirme: "Palavra-passe (para confirmar)",
+      rattacher: "Associar o Google a esta conta", googleRattache: "O Google está associado à sua conta.",
+      exportAide: "Um ficheiro JSON: o seu endereço, as suas definições e os seus favoritos.",
+      supprAide: "Elimina a sua conta, as sessões e os favoritos guardados no servidor. Irreversível.",
+      e_compteExistant: "Já existe uma conta com este endereço: inicie sessão com a palavra-passe e depois associe o Google a partir de A minha conta.",
+      e_google: "O início de sessão com o Google falhou.", e_gnv: "O Google não verificou este endereço.", e_googleDeja: "Já existe uma conta Google associada." },
+    de: { ferme: "Die Konten sind im Moment nicht verfügbar. Ihre Favoriten bleiben auf diesem Gerät.",
+      confirmeEnvoye: "Falls die Adresse gültig ist, wurde soeben eine Bestätigungsnachricht gesendet. Öffnen Sie den Link darin, um Ihr Konto zu aktivieren.",
+      confirmeOk: "Adresse bestätigt. Sie können sich jetzt anmelden.", google: "Weiter mit Google", ou: "oder",
+      deconnecter: "Abmelden", deconnecte: "Sie sind abgemeldet.", mdpConfirme: "Passwort (zur Bestätigung)",
+      rattacher: "Google mit diesem Konto verknüpfen", googleRattache: "Google ist mit Ihrem Konto verknüpft.",
+      exportAide: "Eine JSON-Datei: Ihre Adresse, Ihre Einstellungen und Ihre Favoriten.",
+      supprAide: "Löscht Ihr Konto, Ihre Sitzungen und die auf dem Server gespeicherten Favoriten. Nicht umkehrbar.",
+      e_compteExistant: "Zu dieser Adresse besteht bereits ein Konto: Melden Sie sich mit Ihrem Passwort an und verknüpfen Sie Google dann unter Mein Konto.",
+      e_google: "Die Google-Anmeldung ist fehlgeschlagen.", e_gnv: "Google hat diese Adresse nicht bestätigt.", e_googleDeja: "Ein Google-Konto ist bereits verknüpft." }
+  };
+  Object.keys(T2).forEach(function(l){ Object.keys(T2[l]).forEach(function(k){ T[l][k] = T2[l][k]; }); });
+
   function lg(){
     var l = null;
     try{ l = localStorage.getItem("sm-langue"); }catch(e){}
@@ -239,7 +371,7 @@ JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / m
       ".cpt-page small{color:#9db2c6;text-transform:none;letter-spacing:0}" +
       ".cpt-btn{font:inherit;font-size:.64rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:#fff;border:0;border-bottom:1px solid #e23a3e;border-radius:0;padding:.5rem 0;margin:.4rem 0;cursor:pointer;justify-self:start;min-height:2.4rem}" +
       ".cpt-btn:disabled{opacity:.5;cursor:default}" +
-      ".cpt-msg{min-height:1.4rem;color:#9db2c6;font-size:.9rem}.cpt-msg.err{color:#ffb3b5}" +
+      ".cpt-google{margin:.6rem 0}.cpt-msg{min-height:1.4rem;color:#9db2c6;font-size:.9rem}.cpt-msg.err{color:#ffb3b5}" +
       ".cpt-bloc{padding:1rem 0;border-top:1px solid rgba(255,255,255,.12);margin-top:1.4rem}" +
       "@media (pointer:coarse){.cpt-btn{min-height:44px}}";
     document.head.appendChild(s);
@@ -278,9 +410,35 @@ JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / m
     return f;
   }
 
+  /* Bouton « Continuer avec Google » : n'apparaît que si le serveur donne un client_id ET que le script de Google se charge.
+     Le jeton d'identité part tel quel au serveur, qui le vérifie (signature, iss, aud, exp, email_verified). */
+  function boutonGoogle(zone, quandJeton, msg){
+    C.configPublique().then(function(j){
+      var id = j && j.google_client_id; if(!id) return;
+      var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+      s.onload = function(){
+        if(!window.google || !google.accounts || !google.accounts.id) return;
+        var cible = el("div", "cpt-google");
+        google.accounts.id.initialize({ client_id: id, callback: function(r){
+          if(!r || !r.credential) return;
+          dire(msg, t("attente"));
+          quandJeton(r.credential).then(null, function(e){ erreur(msg, e); });
+        } });
+        zone.appendChild(cible);
+        google.accounts.id.renderButton(cible, { theme: "outline", size: "large", text: "continue_with", shape: "rectangular", locale: lg() });
+      };
+      document.head.appendChild(s);
+    }, function(){ /* pas de bouton : jamais un bouton qui pointe vers rien */ });
+  }
+
   function ecranConnexion(zone){
-    var p = new URLSearchParams(location.search), jeton = p.get("jeton");
+    var p = new URLSearchParams(location.search), jeton = p.get("jeton"), confirmer = p.get("confirmer");
+    var msg0 = el("p", "cpt-msg"); msg0.setAttribute("role", "status");
     zone.appendChild(el("p", null, t("chapoCo")));
+    if(confirmer){                                         /* lien de confirmation d'adresse reçu par e-mail */
+      zone.appendChild(msg0); dire(msg0, t("attente"));
+      C.confirmer(confirmer).then(function(){ dire(msg0, t("confirmeOk")); }, function(e){ erreur(msg0, e); });
+    }
     if(jeton){                                             /* lien de réinitialisation reçu par e-mail */
       var nv = champ("password", "cpt-nv", t("nouveau"), "new-password", t("mdpAide"));
       zone.appendChild(formulaire([nv], t("valider"), function(msg){
@@ -293,6 +451,9 @@ JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / m
       /* « connecté » ne s'écrit que si le serveur répond 2xx */
       return C.connecter(em.input.value, pw.input.value).then(function(){ dire(msg, t("connecte")); location.href = "mon-compte.html"; });
     }));
+    var gm = el("p", "cpt-msg"); gm.setAttribute("role", "status");
+    boutonGoogle(zone, function(cred){ return C.google(cred).then(function(){ dire(gm, t("connecte")); location.href = "mon-compte.html"; }); }, gm);
+    zone.appendChild(gm);
     var em2 = champ("email", "cpt-email2", t("oublie"), "email");
     var bloc = el("div", "cpt-bloc");
     bloc.appendChild(formulaire([em2], t("lien"), function(msg){
@@ -307,9 +468,12 @@ JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / m
     zone.appendChild(el("p", null, t("chapoIns")));
     var em = champ("email", "cpt-email", t("email"), "email"), pw = champ("password", "cpt-mdp", t("mdp"), "new-password", t("mdpAide"));
     zone.appendChild(formulaire([em, pw], t("creer"), function(msg){
-      /* « compte créé » ne s'écrit que si le serveur répond 2xx */
-      return C.inscrire(em.input.value, pw.input.value).then(function(){ dire(msg, t("inscrit")); });
+      /* le message ne promet que ce que le serveur a fait : un lien de confirmation part si l'adresse est valable */
+      return C.inscrire(em.input.value, pw.input.value).then(function(){ dire(msg, t("confirmeEnvoye")); });
     }));
+    var gm = el("p", "cpt-msg"); gm.setAttribute("role", "status");
+    boutonGoogle(zone, function(cred){ return C.google(cred).then(function(){ dire(gm, t("connecte")); location.href = "mon-compte.html"; }); }, gm);
+    zone.appendChild(gm);
     var pied = el("p"); pied.append(t("dejaCompte") + " ", lien("connexion.html", t("co")));
     zone.appendChild(pied);
   }
@@ -328,24 +492,45 @@ JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / m
       if(!m || typeof m.email !== "string") throw Object.assign(new Error("identifiants"), { code: "identifiants" });
       var qui = el("p"); qui.append(t("connecteAs") + " ", el("strong", null, m.email));
       zone.appendChild(qui);
+      /* Un compte vu connecté dans ce navigateur : le local est importé UNE fois (si ce n'était pas déjà fait), puis plus relu. */
+      if(window.SMFav) window.SMFav.importerLocal().catch(function(){});
+
       var ex = el("div", "cpt-bloc"), bEx = el("button", "cpt-btn", t("export")); bEx.type = "button";
       ex.append(bEx, el("p", null, t("exportAide")));
       bEx.addEventListener("click", function(){
-        var fav = window.SMFav ? window.SMFav.lister() : Promise.resolve([]);
-        fav.then(function(l){
-          telecharger("sailingmore-compte-" + new Date().toISOString().slice(0, 10) + ".json",
-            JSON.stringify({ format: "sailingmore-compte", version: 1, exporte: new Date().toISOString(), email: m.email, favoris: l }, null, 2));
+        C.exporter().then(function(texte){
+          telecharger("sailingmore-compte-" + new Date().toISOString().slice(0, 10) + ".json", texte);
         }).catch(function(e){ erreur(msg, e); });
       });
+
+      var bloc = [qui, ex];
+      if(!m.google){
+        var gz = el("div", "cpt-bloc"), gm = el("p", "cpt-msg"); gm.setAttribute("role", "status");
+        boutonGoogle(gz, function(cred){ return C.rattacherGoogle(cred).then(function(){ dire(gm, t("googleRattache")); }); }, gm);
+        gz.appendChild(gm); bloc.push(gz); zone.appendChild(gz);
+      }
+
+      var dc = el("div", "cpt-bloc"), bDc = el("button", "cpt-btn", t("deconnecter")); bDc.type = "button";
+      dc.appendChild(bDc);
+      bDc.addEventListener("click", function(){
+        occupe(bDc, true);
+        C.deconnecter().then(function(){ bloc.forEach(function(b){ b.hidden = true; }); dc.hidden = su.hidden = true; dire(msg, t("deconnecte")); },
+          function(e){ occupe(bDc, false); erreur(msg, e); });
+      });
+
       var su = el("div", "cpt-bloc"), bSu = el("button", "cpt-btn", t("suppr")); bSu.type = "button";
+      var pwS = m.mot_de_passe ? champ("password", "cpt-suppr", t("mdpConfirme"), "current-password") : null;
+      if(pwS) pwS.input.required = false;
+      if(pwS) su.appendChild(pwS.label);
       su.append(bSu, el("p", null, t("supprAide")));
       bSu.addEventListener("click", function(){
+        if(pwS && !pwS.input.value){ pwS.input.focus(); return; }
         if(!confirm(t("confirmer"))) return;
         occupe(bSu, true);
-        C.supprimer().then(function(){ dire(msg, t("supprOk")); ex.hidden = su.hidden = qui.hidden = true; },
-          function(e){ occupe(bSu, false); erreur(msg, e); });
+        C.supprimer(pwS ? pwS.input.value : "").then(function(){ bloc.forEach(function(b){ b.hidden = true; }); dc.hidden = su.hidden = true; dire(msg, t("supprOk")); },
+          function(e){ occupe(bSu, false); if(pwS) pwS.input.value = ""; erreur(msg, e); });
       });
-      zone.append(ex, su, msg);
+      zone.append(ex, dc, su, msg);
     }).catch(function(e){
       zone.appendChild(el("p", null, e && e.code === "identifiants" ? t("nonConnecte") : t("e_" + ((e && e.code) || "serveur"))));
       zone.appendChild(lien("connexion.html", t("co")));
@@ -362,16 +547,21 @@ JS_COMPTES_UI = r'''/* comptes-ui.js — les écrans connexion / inscription / m
     document.title = t(titre) + " — Sailing More";
     document.documentElement.setAttribute("lang", lg());
     racine.classList.add("cpt-page");
-    racine.textContent = "";
-    if(!C || !C.ouvert()){
-      /* L'interrupteur est sur « local » : la vérité, et rien d'autre. Aucun champ, aucune requête. */
+    var ferme = function(){
+      /* L'API ne répond pas (ou le mode est « local ») : la vérité, et rien d'autre. Aucun champ, aucun formulaire, aucune requête de compte. */
+      racine.textContent = "";
       racine.appendChild(el("p", "cpt-verite", t("ferme")));
       racine.appendChild(lien("mes-favoris.html", t("favoris")));
-      return;
-    }
-    if(ecran === "inscription") ecranInscription(racine);
-    else if(ecran === "compte") ecranCompte(racine);
-    else ecranConnexion(racine);
+    };
+    if(!C || !C.ouvert()){ ferme(); return; }
+    /* Sans JavaScript, le texte de repli du HTML reste affiché. Avec JavaScript : on ne construit un formulaire qu'après un health « ok ». */
+    C.disponible().then(function(ok){
+      if(!ok){ ferme(); return; }
+      racine.textContent = "";
+      if(ecran === "inscription") ecranInscription(racine);
+      else if(ecran === "compte") ecranCompte(racine);
+      else ecranConnexion(racine);
+    });
   }
   /* un changement de langue redessine l'écran (sans mot de passe à conserver : tout est reconstruit vide) */
   function relancer(){ setTimeout(demarrer, 60); }
@@ -398,7 +588,7 @@ HTML_PAGE = r'''<!doctype html>
 <div class="page">
 <a class="retour" href="/" data-cpt-retour>← Sailing More</a>
 <h1 data-cpt-titre>@H1@</h1>
-<div id="comptes" data-ecran="@ECRAN@"><p>Les comptes ouvrent le 1er décembre. D'ici là, rien n'est enregistré ici : vos favoris restent sur cet appareil.</p></div>
+<div id="comptes" data-ecran="@ECRAN@"><p>Les comptes ont besoin de JavaScript. Sans lui, rien n'est enregistré ici : vos favoris restent sur cet appareil.</p></div>
 <noscript><p>Cette page a besoin de JavaScript.</p></noscript>
 </div>
 </body></html>

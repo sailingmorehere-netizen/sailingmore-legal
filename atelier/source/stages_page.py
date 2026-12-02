@@ -41,6 +41,7 @@ import clics_sortants  # noqa: E402  (comptage des clics sortants, sans cookie)
 import carte_epreuves  # noqa: E402
 
 import stages_niveaux  # noqa: E402
+import stages_questionnaire  # noqa: E402  (questionnaire d'arrivée, tâche 92)
 
 JSON = ICI / "projets/sailingmore/stages.json"
 AJOUT = ICI / "projets/sailingmore/stages-ajout-2026-11-25.json"
@@ -761,6 +762,7 @@ def _html(d: dict) -> str:
              "<label><span data-t=\"quand\">Date</span><select id=\"f-quand\"></select></label>"
              "<label><span data-t=\"tri\">Trier</span><select id=\"f-tri\"></select></label>"
              "<label><span data-t=\"prix\">Prix max.</span><input id=\"f-prix\" type=\"number\" min=\"0\" step=\"50\" inputmode=\"numeric\"></label>"
+             + stages_questionnaire.FILTRES_HTML +
              "<label><span data-c=\"support\">Support</span><select id=\"f-support\"></select></label>"
              "<label><span data-c=\"du\">Du</span><input id=\"f-debut\" type=\"date\"></label>"
              "<label><span data-c=\"au\">Au</span><input id=\"f-fin\" type=\"date\"></label>"
@@ -778,9 +780,10 @@ def _html(d: dict) -> str:
              f"<p class=\"pied\"><a href=\"equivalences.html\" data-t=\"equivalences\">"
              f"{H.escape(LIBELLES_NIVEAU['fr']['equivalences'])}</a></p>"
              "</main>"
+             + stages_questionnaire.PANNEAU_HTML +
              "<script id=\"donnees\" type=\"application/json\">"
              + json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
-             + "</script><script src=\"/geo-accueil.js\"></script><script>" + carte_epreuves.js() + JS + "</script></body></html>")
+             + "</script><script src=\"/pays-visiteur.js\"></script><script src=\"/geo-accueil.js\"></script><script>" + carte_epreuves.js() + JS + "</script></body></html>")
     return corps
 
 
@@ -835,6 +838,7 @@ body .une-l .une-i{display:block;color:#475067;font-size:.82rem}
 }
 """
 CSS += CSS_D5
+CSS += stages_questionnaire.CSS
 
 # Les mots de la une, rangés avec le reste de l'interface (`t(k)` les lit dans la page).
 UNE_TEXTES = {
@@ -846,6 +850,9 @@ UNE_TEXTES = {
     "pt": ("O mais perto de si", "Próximas partidas", "Posição aproximada, com base na sua ligação."),
     "pl": ("Najbliżej Ciebie", "Najbliższe terminy", "Przybliżone położenie na podstawie połączenia."),
 }
+for _lg, _qt in stages_questionnaire.TEXTES.items():   # les mots du questionnaire, lus par t(k)
+    if _lg in UI:
+        UI[_lg].update(_qt)
 for _lg, (_a, _b, _n) in UNE_TEXTES.items():
     if _lg in UI:
         UI[_lg].update(une_proche=_a, une_departs=_b, une_ip=_n)
@@ -968,6 +975,7 @@ function remplir(){
     +Object.keys(U).map(function(c){return '<option value="'+c+'"'+(c===L?' selected':'')+'>'+(NOMS[c]||c.toUpperCase())+'</option>'}).join('')+'</select>';
   l.querySelector('select').onchange=function(){L=this.value;try{if(window.smChoisirLangue)window.smChoisirLangue(L)}catch(e){}remplir();dessiner()};
   etiquettesCmp();
+  qsLangue();
 }
 /* Position du visiteur : le navigateur d'abord (il demande l'accord), l'adresse IP ensuite si elle
    est refusée ou indisponible. Aucune position n'est envoyée ni conservée : elle sert à trier. */
@@ -1162,6 +1170,8 @@ function dessiner(){
   var nv=document.getElementById('f-niveau').value,qd=document.getElementById('f-quand').value;
   var ty='';  /* l'ancien filtre « Type » (pratique/théorie) est remplacé par le Support (25/11/2026) */
   var px=parseFloat(document.getElementById('f-prix').value||'0');
+  var pmn=document.getElementById('f-prix-min').value,gn=document.getElementById('f-genre').value;  /* questionnaire (tâche 92) */
+  var ra=parseFloat(document.getElementById('f-rayon').value||'0');
   var sp=document.getElementById('f-support').value;
   var d1=document.getElementById('f-debut').value,d2=document.getElementById('f-fin').value;
   var tol=parseInt(document.getElementById('f-tol').value||'0',10)||0;
@@ -1179,6 +1189,9 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
     if(nv&&o.niveau!==nv)return false;
     if(ty&&((ty==='theorie')!==(o.type==='theorie')))return false;
     if(px&&(o.prix_eur||o.prix||0)>px)return false;
+    if(pmn!==''&&(o.prix_eur==null||o.prix_eur<parseFloat(pmn)))return false;   /* prix minimum : exige un prix connu */
+    if(gn&&o.type!==gn)return false;                                              /* genre : apprentissage, théorie, croisière, traversée */
+    if(ra&&POS){var dr=distance(o);if(dr==null||dr>ra)return false}               /* rayon autour de la position, quand on la connaît */
     if(qd==='avenir'&&!futur(o))return false;
     if(qd==='mois'&&(!o.debut||o.debut.slice(0,7)!==mois))return false;
     if(q){var s=(o.titre+' '+o.ecole+' '+o.lieu+' '+o.pays_nom+' '+o.region).toLowerCase();if(s.indexOf(q)<0)return false}
@@ -1239,7 +1252,7 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
   document.getElementById('compte').textContent=txt;
 }
 ['f-q','f-langue','f-pays','f-pays-ecole','f-ecole','f-niveau','f-quand','f-prix','f-tri',
- 'f-support','f-debut','f-fin','f-tol','f-duree','f-regate'].forEach(function(i){
+ 'f-support','f-debut','f-fin','f-tol','f-duree','f-regate','f-prix-min','f-genre','f-rayon'].forEach(function(i){
   var e=document.getElementById(i);if(e){e.addEventListener('input',dessiner);e.addEventListener('change',dessiner)}});
 /* « Tout effacer » (zéro résultat) : vide tous les filtres, garde le tri. */
 document.getElementById('liste').addEventListener('click',function(ev){
@@ -1252,7 +1265,8 @@ document.getElementById('liste').addEventListener('click',function(ev){
    une valeur inconnue est ignorée. */
 var CLES_URL=[['q','f-q'],['langue','f-langue'],['pays','f-pays'],['pays_ecole','f-pays-ecole'],['ecole','f-ecole'],
   ['niveau','f-niveau'],['quand','f-quand'],['prix','f-prix'],['tri','f-tri'],
-  ['support','f-support'],['debut','f-debut'],['fin','f-fin'],['pres','f-tol'],['duree','f-duree'],['regate','f-regate']];
+  ['support','f-support'],['debut','f-debut'],['fin','f-fin'],['pres','f-tol'],['duree','f-duree'],['regate','f-regate'],
+  ['prix_min','f-prix-min'],['genre','f-genre'],['rayon','f-rayon']];
 var BASE_URL={};
 function lireUrl(){
   var p;try{p=new URLSearchParams(location.search)}catch(x){return}
@@ -1260,7 +1274,7 @@ function lireUrl(){
     var v=p.get(c[0]);if(v===null)return;
     var e=document.getElementById(c[1]);if(!e)return;
     if(v==='tous')v='';
-    if(c[1]==='f-q'||c[1]==='f-prix'){e.value=v.slice(0,80);return}
+    if(c[1]==='f-q'||c[1]==='f-prix'||c[1]==='f-prix-min'){e.value=v.slice(0,80);return}
     if(c[1]==='f-debut'||c[1]==='f-fin'){if(/^\d{4}-\d{2}-\d{2}$/.test(v))e.value=v;return}
     if(Array.prototype.some.call(e.options,function(o){return o.value===v}))e.value=v;
   });
@@ -1419,6 +1433,7 @@ function majBadge(){
   var b = document.getElementById('filtre-n');
   if(b) b.textContent = n ? String(n) : '';
 }
+__QUESTIONNAIRE__
 remplir();
 if(fb && zoneF){
   fb.addEventListener('click', function(){
@@ -1426,7 +1441,7 @@ if(fb && zoneF){
     fb.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
   });
   ['f-q','f-langue','f-pays','f-pays-ecole','f-ecole','f-niveau','f-quand','f-prix',
-   'f-support','f-debut','f-fin','f-tol','f-duree','f-regate'].forEach(function(id){
+   'f-support','f-debut','f-fin','f-tol','f-duree','f-regate','f-prix-min','f-genre','f-rayon'].forEach(function(id){
     var e = document.getElementById(id);
     DEFAUT[id] = e ? e.value : '';
     if(e) e.addEventListener('change', majBadge);
@@ -1437,6 +1452,7 @@ CLES_URL.forEach(function(c){var e=document.getElementById(c[1]);BASE_URL[c[1]]=
 lireUrl();majBadge();
 if(CMP.length)ouvrirCmp(true,true);
 dessiner();poserPosition();
+qInit();
 """
 
 SITE = ICI / "projets/sailingmore/site"
@@ -1564,6 +1580,7 @@ for _lg, _t, _s in (("fr", "Régate", "Stages de régate"), ("en", "Racing", "Ra
     CMP_TEXTES[_lg].update(regate=_t, regate_seul=_s)
 
 JS = JS.replace("__CMP__", json.dumps(CMP_TEXTES, ensure_ascii=False))
+JS = JS.replace("__QUESTIONNAIRE__", stages_questionnaire.JS)   # tâche 92 : une seule source, scripts/stages_questionnaire.py
 
 JS_BLOC = r"""(function(){
 var T=__TEXTES__;

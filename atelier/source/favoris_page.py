@@ -16,16 +16,17 @@ from pathlib import Path
 
 PAGE = "mes-favoris.html"
 
-JS_CONFIG = r'''/* La ligne qui choisit où vivent les favoris : "local" (cet appareil, en service) ou "api" (comptes, plus tard).
-   Contrat : hebergement/architecture-comptes-2026-11-24.md. Pour basculer, changer cette ligne et remplir js/favoris.js. */
-window.SM_CONFIG = Object.assign({ comptes: "local" }, window.SM_CONFIG || {});
+JS_CONFIG = r'''/* La ligne qui choisit où vivent les favoris et les comptes : "local" (cet appareil, aucune requête) ou "api" (comptes sur le serveur,
+   même origine : /api/*.php, aucun CORS). Mode "api" : si /api/health.php ne répond pas, les pages de compte n'affichent AUCUN formulaire
+   (js/comptes-ui.js) et les favoris restent sur l'appareil (js/favoris.js). */
+window.SM_CONFIG = Object.assign({ comptes: "api" }, window.SM_CONFIG || {});
 '''
 
 JS_FAVORIS = r'''/* favoris.js — LE module qui parle au stockage des favoris (contrat : hebergement/architecture-comptes-2026-11-24.md).
    Aucune page, aucun bouton ne touche au stockage : tout passe par window.SMFav.
    Le stockage se choisit par une seule ligne :  window.SM_CONFIG = { comptes: "local" }   ("local" | "api").
-   - "local" : localStorage du navigateur, aucune requête réseau. EN SERVICE.
-   - "api"   : mêmes fonctions, en fetch vers les adresses du contrat. Écrit, JAMAIS appelé tant que le mode est "local".
+   - "local" : localStorage du navigateur, aucune requête réseau.
+   - "api"   : connecté (indice sm-connecte) → fetch vers /api/favoris.php, même origine ; sinon localStorage. Aucune requête pour un visiteur anonyme.
    Toutes les fonctions renvoient une Promise, dans les deux modes : le jour de la bascule, rien d'autre ne change.
    Un favori = { type, id, ajoute (ISO), langue }.  Types : regle, bateau, port, stage. */
 (function(){
@@ -38,7 +39,7 @@ JS_FAVORIS = r'''/* favoris.js — LE module qui parle au stockage des favoris (
 
   function cfg(){ return window.SM_CONFIG || {}; }
   function mode(){ return cfg().comptes === "api" ? "api" : "local"; }
-  function base(){ return String(cfg().api || "https://api.sailingmore.fr").replace(/\/+$/, ""); }
+  function base(){ return String(cfg().api || "").replace(/\/+$/, ""); }
 
   function langue(){
     var l = null;
@@ -89,27 +90,64 @@ JS_FAVORIS = r'''/* favoris.js — LE module qui parle au stockage des favoris (
     vider: function(){ try{ localStorage.removeItem(CLE); }catch(e){} return Promise.resolve([]); }
   };
 
-  /* ---------- stockage « api » (contrat) : écrit, jamais appelé en mode local ---------- */
-  function appel(methode, chemin, corps){
-    var o = { method: methode, credentials: "include", headers: {} };
+  /* ---------- stockage « api » : fetch même origine vers /api/favoris.php (cookie de session HttpOnly) ----------
+     Le navigateur ne sait « être connecté » que par un indice (sm-connecte) posé après une connexion réussie ; le serveur juge.
+     Pas d'indice = aucune requête, stockage local. 401 = la session a fini : l'indice tombe et on retombe sur le local. */
+  var INDICE = "sm-connecte", FAIT = "sm-import-fait";
+  function connecte(){ try{ return localStorage.getItem(INDICE) === "1"; }catch(e){ return false; } }
+  function marquerConnecte(oui){ try{ if(oui) localStorage.setItem(INDICE, "1"); else localStorage.removeItem(INDICE); }catch(e){} }
+
+  function appel(methode, corps){
+    var o = { method: methode, credentials: "same-origin", headers: { "Accept": "application/json" } };
     if(corps !== undefined){ o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(corps); }
-    return fetch(base() + chemin, o).then(function(r){
-      if(!r.ok) throw new Error("api " + r.status);
-      return r.status === 204 ? null : r.json().catch(function(){ return null; });
+    return fetch(base() + "/api/favoris.php", o).then(function(r){
+      if(!r.ok){ var e = new Error("api " + r.status); e.status = r.status; throw e; }
+      return r.json();
     });
   }
+  function liste(j){ return Array.isArray(j && j.favoris) ? sansDoublon(j.favoris) : []; }
+  function ou401(e, repli){ if(e && e.status === 401){ marquerConnecte(false); return repli(); } throw e; }
   var api = {
-    lister: function(){ return appel("GET", "/favoris").then(function(l){ return Array.isArray(l) ? sansDoublon(l) : []; }); },
-    ajouter: function(type, id){ return appel("POST", "/favoris", { type: type, id: String(id) }).then(api.lister); },
-    retirer: function(type, id){ return appel("DELETE", "/favoris", { type: type, id: String(id) }).then(api.lister); },
+    lister: function(){ return appel("GET").then(liste).catch(function(){ return local.lister(); }); },
+    ajouter: function(type, id){
+      var p = propre({ type: type, id: id }); if(!p) return api.lister();
+      return appel("POST", { type: p.type, id: p.id, langue: p.langue }).then(liste).catch(function(e){ return ou401(e, function(){ return local.ajouter(type, id); }); });
+    },
+    retirer: function(type, id){
+      return appel("DELETE", { type: type, id: String(id) }).then(liste).catch(function(e){ return ou401(e, function(){ return local.retirer(type, id); }); });
+    },
     vider: function(){
       return api.lister().then(function(l){
-        return Promise.all(l.map(function(f){ return appel("DELETE", "/favoris", { type: f.type, id: f.id }); }));
+        return Promise.all(l.map(function(f){ return appel("DELETE", { type: f.type, id: f.id }); }));
       }).then(function(){ return []; });
     }
   };
 
-  function st(){ return mode() === "api" ? api : local; }
+  function st(){ return (mode() === "api" && connecte()) ? api : local; }
+
+  /* L'API répond-elle ? (health) Une seule sonde par page ; sans « ok », aucune phrase ne renvoie vers un compte. */
+  var sonde = null;
+  function disponible(){
+    if(mode() !== "api") return Promise.resolve(false);
+    if(!sonde) sonde = fetch(base() + "/api/health.php", { credentials: "same-origin", headers: { "Accept": "application/json" } })
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ return !!(j && j.ok === true); }, function(){ return false; });
+    return sonde;
+  }
+
+  /* Import UNIQUE, au premier login : les favoris et la langue du navigateur partent vers le compte, puis le local n'est plus relu. */
+  function importerLocal(){
+    if(mode() !== "api") return Promise.resolve(null);
+    try{ if(localStorage.getItem(FAIT) === "1") return Promise.resolve(null); }catch(e){}
+    return appel("POST", { importer: local.lire(), reglages: { langue: langue() } }).then(function(r){
+      try{ localStorage.setItem(FAIT, "1"); }catch(e){}
+      return r;
+    });
+  }
+  /* À la déconnexion : la liste du compte est recopiée dans le navigateur, qui la retrouve une fois déconnecté. */
+  function copierVersLocal(){
+    if(!(mode() === "api" && connecte())) return Promise.resolve([]);
+    return appel("GET").then(function(j){ return local.ecrire(liste(j)); });
+  }
 
   /* ---------- export / import : communs aux deux modes ---------- */
   function exporter(){
@@ -130,8 +168,8 @@ JS_FAVORIS = r'''/* favoris.js — LE module qui parle au stockage des favoris (
       var connus = {}; avant.forEach(function(f){ connus[cle(f)] = 1; });
       var nouveaux = entrants.filter(function(f){ return !connus[cle(f)]; });
       var suite = Promise.resolve();
-      if(mode() === "api"){
-        nouveaux.forEach(function(f){ suite = suite.then(function(){ return appel("POST", "/favoris", { type: f.type, id: f.id }); }); });
+      if(mode() === "api" && connecte()){
+        suite = suite.then(function(){ return appel("POST", { importer: nouveaux }); });
       }else{
         suite = suite.then(function(){ local.ecrire(sansDoublon(avant.concat(nouveaux))); });
       }
@@ -149,7 +187,12 @@ JS_FAVORIS = r'''/* favoris.js — LE module qui parle au stockage des favoris (
     retirer: function(type, id){ return st().retirer(type, id); },
     vider: function(){ return st().vider(); },
     exporter: exporter,
-    importer: importer
+    importer: importer,
+    connecte: connecte,
+    disponible: disponible,
+    marquerConnecte: marquerConnecte,
+    importerLocal: importerLocal,
+    copierVersLocal: copierVersLocal
   };
 })();
 '''
@@ -340,7 +383,11 @@ JS_FAVORIS_UI = r'''/* favoris-ui.js — boutons « enregistrer » et page « me
       var r = document.querySelector("[data-fav-retour]"); if(r) r.textContent = t("retour");
       document.title = t("titre") + " — Sailing More";
       document.documentElement.setAttribute("lang", lg());
-      verite.textContent = F.mode() === "api" ? t("api") : t("local");
+      verite.textContent = t("local"); verite.hidden = false;
+      if(F.mode() === "api"){
+        if(F.connecte()) verite.hidden = true;                       /* connecté : les favoris sont ceux du compte */
+        else F.disponible().then(function(ok){ if(ok) verite.textContent = t("api"); });   /* jamais « connectez-vous » sans API */
+      }
       bExp.textContent = t("exporter"); bImp.textContent = t("importer"); bVid.textContent = t("vider");
     }
     function dessiner(l){

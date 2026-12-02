@@ -72,6 +72,17 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # d'accueil perd la section des équivalences et grossit de 30 % de moins que la page en
           # ligne, donc le garde-fou refuse de publier et plus rien ne passe (ni le breton après).
           "equivalences_page.py", "stages_niveaux.py", "bateaux_dessins.py", "equivalences.json",
+          # Trois modules de la page des bateaux oubliés ici (02/12/2026) : `bateaux_page` les
+          # importe tous les trois (`bateaux_dessins2` = cinq des neuf dessins, `bateaux_mots`,
+          # `bateaux_rendu`). Sans eux dans cette liste, une correction faite ici ne pouvait pas
+          # entrer dans l'atelier : `atelier_pousser.py` la refusait, et la reconstruction suivante
+          # repartait de l'ancienne version — le piège de `simulateur_exercice.py`, en silence.
+          "bateaux_dessins2.py", "bateaux_mots.py", "bateaux_rendu.py",
+          # Les cotes réelles des neuf bateaux (02/12/2026) : `bateaux_dessins.cotes_reelles()` les lit
+          # à côté de lui (`bateaux_cotes.json`). Sans ce fichier dans la liste, le module partait seul
+          # et chaque reconstruction cassait — « schémas des bateaux non posés », atelier bloqué de
+          # 07 h 30 à 09 h 00, une publication toutes les quinze minutes refusée.
+          "bateaux_cotes.json",
           # La démonstration d'où sort le moteur WebGL (23/11/2026) : elle est la vraie source du
           # suivi de la souris, et `mer_louvoyage.py` la lit pour régénérer `mer-louvoyage.js`.
           "demo-v3-detaillee.html",
@@ -124,10 +135,26 @@ DONNEES = ["ecoles.json", "stages-ajout-2026-11-25.json", "stages-ajout-discipli
            "toponymes-monde.json", "bassins.json", "chants-catalogue.json", "chants-menu.json",
            # Les treize groupes de la bourse aux équipiers (26/11/2026) : sans lui, corriger une
            # zone ici ne changeait rien en ligne — la reconstruction relisait la copie de l'atelier.
-           "bourses.json", "teambuilding.json"]
+           "bourses.json", "teambuilding.json",
+           # Les données des chapitres pavillons / signaux de course / VHF (02/12/2026, tâche 90) : lues par
+           # `pavillons_cours.py` ; sans ce fichier dans l'atelier, le module s'arrête sur FileNotFoundError.
+           "pavillons-cours.json"]
 SOURCE |= set(DONNEES)
 SRC.update({n: RACINE / "projets/sailingmore" / n for n in DONNEES})
 DEST.update({n: f"atelier/donnees/projets/sailingmore/{n}" for n in DONNEES})
+
+# Les documents de direction voyagent dans l'atelier (02/12/2026) : Claude y renvoie pour exécuter un
+# brief, et ne les trouvait pas — la tâche 80 est restée bloquée sur « fichiers absents ». Un brief
+# qu'il ne peut pas lire n'est pas un brief.
+DOCS = {"bibliotheque-et-urls-2026-12-02.md":
+          ("projets/sailingmore/1-direction/bibliotheque-et-urls-2026-12-02.md",
+           "atelier/source/projets/sailingmore/1-direction/bibliotheque-et-urls-2026-12-02.md"),
+        "00-ARCHITECTURE.md":
+          ("projets/sailingmore/00-ARCHITECTURE.md", "atelier/source/projets/sailingmore/00-ARCHITECTURE.md")}
+SOURCE |= set(DOCS)
+for _n, (_src, _dst) in DOCS.items():
+    SRC[_n] = RACINE / _src
+    DEST[_n] = _dst
 
 
 def appel(chemin: str, methode: str = "GET", corps: dict | None = None):

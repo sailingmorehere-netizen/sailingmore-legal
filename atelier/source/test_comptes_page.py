@@ -29,7 +29,8 @@ for nom in comptes_page.PAGES:
     h = (tmp / nom).read_text(encoding="utf-8")
     ok('name="robots" content="noindex' in h, f"{nom}: pas de noindex")
     ok("<input" not in h and "<form" not in h, f"{nom}: un champ ou un formulaire dans le HTML")
-    ok("1er décembre" in h, f"{nom}: phrase honnête absente")
+    ok("sur cet appareil" in h, f"{nom}: phrase honnête (repli sans JavaScript) absente")
+    ok("1er décembre" not in h, f"{nom}: ancienne date d'ouverture encore affichée")
 
 # 2. aucun enregistrement de mot de passe, nulle part
 for nom, src in (("comptes.js", comptes), ("comptes-ui.js", ui)):
@@ -38,15 +39,22 @@ for nom, src in (("comptes.js", comptes), ("comptes-ui.js", ui)):
 ok("localStorage.getItem" in ui and ui.count("localStorage") == 1, "comptes-ui.js: localStorage ne sert qu'à lire sm-langue")
 
 # 3. l'interrupteur : le mode local refuse avant tout fetch ; un seul fetch dans la couche d'appel
-ok(comptes.count("fetch(") == 1, "comptes.js: plus d'un fetch")
+# trois fetch, tous derrière l'interrupteur : appel(), disponible() (sonde health), exporter()
+ok(comptes.count("fetch(") == 3, "comptes.js: le nombre de fetch a changé (appel, disponible, exporter)")
+ok(comptes.count("if(!ouvert()) return") >= 3, "comptes.js: un fetch sans garde 'local'")
 ok(comptes.index('cfg().comptes === "api"') < comptes.index("fetch("), "comptes.js: l'interrupteur doit précéder le fetch")
+ok("api.sailingmore.fr" not in comptes and "api.sailingmore.fr" not in ui, "un appel vers un autre domaine (CORS) : l'API est même origine")
+ok('credentials: "include"' not in comptes, "comptes.js: credentials include (même origine : same-origin)")
 ok("fetch(" not in ui and "XMLHttpRequest" not in ui, "comptes-ui.js: appel réseau direct")
 ok(re.search(r'function appel\(.*?\n\s*if\(!ouvert\(\)\) return echec', comptes, re.S), "appel(): pas de garde 'local'")
 # les formulaires ne se construisent que si le mode est api
 ok(ui.index("if(!C || !C.ouvert())") < ui.index("ecranInscription(racine)"), "comptes-ui.js: formulaire avant l'interrupteur")
+ok(ui.index("C.disponible()") < ui.index("ecranInscription(racine)"), "comptes-ui.js: formulaire construit avant la sonde health")
 
 # 4. les quatre adresses du contrat
-for adr in ('"/comptes/inscription"', '"/comptes/connexion"', '"/comptes/mot-de-passe"', 'appel("DELETE", "/comptes")'):
+for adr in ('"/api/inscription.php"', '"/api/connexion.php"', '"/api/mot-de-passe-oublie.php"', '"/api/reinitialisation.php"',
+            '"/api/verification.php"', '"/api/google-connexion.php"', '"/api/deconnexion.php"', 'appel("DELETE", "/api/compte.php"',
+            '"/api/health.php"', '"/api/export.php"'):
     ok(adr in comptes, f"comptes.js: {adr} absent")
 
 # 5. aucun lien dans le menu, aucune page dans le sitemap des sources
@@ -55,7 +63,8 @@ ok(not liens & set(comptes_page.PAGES), "une page de compte est dans MENU_PAGES"
 ok(all(site_blocks.balises_comptes(p) for p in comptes_page.PAGES) and not site_blocks.balises_comptes("index.html"), "balises_comptes")
 
 # 6. sept langues : six blocs complets, mêmes clés
-zone = ui[ui.index("var T = {"):ui.index("function lg()")]
+zone = ui[ui.index("var T = {"):ui.index("var T2 = {")]
+zone2 = ui[ui.index("var T2 = {"):ui.index("function lg()")]
 morceaux = re.split(r"\n    (fr|en|it|es|pt|de): \{", zone)
 cles = {morceaux[i]: set(re.findall(r"\b([a-zA-Z_]+): \"", morceaux[i + 1])) for i in range(1, len(morceaux), 2)}
 ok(len(cles) == 6, f"langues trouvées: {sorted(cles)}")
@@ -65,6 +74,15 @@ if cles:
         ok(c == ref, f"{l}: clés différentes de fr ({sorted(ref ^ c)})")
     for k in ("e_prise", "e_court", "e_expire", "ferme"):
         ok(k in ref, f"clé {k} absente")
+    # compléments (T2) : mêmes clés dans les six langues
+    m2 = re.split(r"\n    (fr|en|it|es|pt|de): \{", zone2)
+    c2 = {m2[i]: set(re.findall(r"\b([a-zA-Z_]+): \"", m2[i + 1])) for i in range(1, len(m2), 2)}
+    ok(len(c2) == 6, f"T2: langues trouvées {sorted(c2)}")
+    ref2 = c2.get("fr", set())
+    for l, c in c2.items():
+        ok(c == ref2, f"T2 {l}: clés différentes de fr ({sorted(ref2 ^ c)})")
+    for k in ("confirmeEnvoye", "google", "deconnecter", "e_compteExistant", "e_google"):
+        ok(k in ref2, f"T2: clé {k} absente")
 
 # 7. syntaxe JS si node est là (sinon dit non vérifié)
 node = shutil.which("node")
