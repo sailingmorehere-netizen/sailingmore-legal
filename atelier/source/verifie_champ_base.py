@@ -1,30 +1,20 @@
 #!/usr/bin/env python3
-"""Sort 0 si le champ est vide sur au plus MAX % des entrées de la base.
-Usage : verifie_champ_base.py <base.json> <champ> <max_pct> [--hors-info]
---hors-info : ignore les entrées sans debut, fin, duree_jours ni prix_eur (pages d'information)."""
+"""Sort en 0 si le nombre de valeurs manquantes d'un champ d'une base du site est <= seuil.
+Usage : verifie_champ_base.py <base.json> <champ> <max_manquant>
+0 / 0.0 comptent comme remplis (lat=0.0 = equateur) ; '' / None / [] comptent comme vides."""
 import json, os, sys
 
-def charge(nom):
-    for r in ('/opt/data/projets/sailingmore', 'projets/sailingmore', '.'):
-        p = os.path.join(r, nom)
-        if os.path.exists(p):
-            return json.load(open(p, encoding='utf-8'))
-    sys.exit('base introuvable : ' + nom)
-
-def liste(d):
-    if isinstance(d, list):
-        return d
-    return max((v for v in d.values() if isinstance(v, list)), key=len)
-
-def main():
-    nom, champ, mx = sys.argv[1], sys.argv[2], float(sys.argv[3])
-    L = liste(charge(nom))
-    vide = lambda v: v in (None, '', [])
-    if '--hors-info' in sys.argv:
-        L = [e for e in L if not all(vide(e.get(c)) for c in ('debut', 'fin', 'duree_jours', 'prix_eur'))]
-    n = sum(vide(e.get(champ)) for e in L)
-    pct = 100 * n / max(1, len(L))
-    print(f'{nom} {champ}: {n}/{len(L)} vides ({pct:.1f} %), seuil {mx} %')
-    sys.exit(0 if pct <= mx else 1)
-
-main()
+base, champ, seuil = sys.argv[1], sys.argv[2], int(sys.argv[3])
+for racine in ("/opt/data/projets/sailingmore", "projets/sailingmore"):
+    p = os.path.join(racine, base)
+    if os.path.exists(p):
+        break
+else:
+    sys.exit("base introuvable : " + base)
+d = json.load(open(p, encoding="utf-8"))
+if isinstance(d, dict):
+    d = max((v for v in d.values() if isinstance(v, list)), key=len)
+vide = lambda v: v is None or v == "" or v == []
+manque = sum(1 for e in d if vide(e.get(champ)))
+print(f"{base} {champ}: {manque}/{len(d)} manquants (seuil {seuil})")
+sys.exit(0 if manque <= seuil else 1)
