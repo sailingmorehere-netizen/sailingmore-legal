@@ -59,10 +59,10 @@ PAYS_FR = {"FRA": "France", "SUI": "Suisse", "ITA": "Italie", "GER": "Allemagne"
            "TAH": "Tahiti"}
 
 # ── Position des épreuves, pour « près de moi » ─────────────────────────────────────────────────
-# regates.json ne porte pas de coordonnées : on les déduit ici de la ville (table ci-dessous), à
-# défaut du centre du pays (marqué approximatif, « ~ » dans la page). Une ville inconnue n'a pas
-# de position : l'épreuve reste dans la liste, sans distance. Pour ajouter un port : une entrée
-# « nom lat lon » (nom sans accent, en minuscules).
+# regates.json ne porte pas de coordonnées : on les déduit ici de la ville (table ci-dessous, puis cache
+# géocodé). Une ville inconnue n'a AUCUNE position sur la page des régates : l'épreuve reste dans la
+# liste, sans distance (02/12/2026). Pour ajouter un port : une entrée « nom lat lon » (nom sans accent,
+# en minuscules).
 _LIEUX_TXT = """
 nyon 46.383 6.239;rolle 46.459 6.337;cully 46.488 6.727;la tour-de-peilz 46.452 6.857;lausanne 46.519 6.633;
 villeneuve 46.397 6.927;morges 46.508 6.498;pully 46.510 6.665;cologny 46.216 6.187;geneve 46.204 6.143;
@@ -106,7 +106,7 @@ antigua 17.070 -61.800;english harbour 17.000 -61.760;dubai 25.200 55.270;perth 
 auckland -36.850 174.760;sydney -33.870 151.210;manly -33.800 151.290;hong kong 22.320 114.170;
 rio de janeiro -22.900 -43.200;arue -17.530 -149.500
 """
-# Centre approximatif des pays, quand la ville est absente de la table. Marqué « ~ » dans la page.
+# Centre approximatif des pays : sert à la seule page des stages, qui le signale. Jamais aux régates.
 _PAYS_CENTRE = {"FRA": (46.6, 2.5), "SUI": (46.8, 8.2), "ITA": (42.5, 12.5), "GER": (51.0, 10.3),
                 "ESP": (40.2, -3.7), "BEL": (50.6, 4.6), "NED": (52.2, 5.3), "GBR": (53.0, -1.5),
                 "POR": (39.6, -8.0), "DEN": (56.0, 10.0), "SWE": (60.0, 15.0), "NOR": (60.5, 8.5),
@@ -148,16 +148,36 @@ def _coords_osm() -> dict:
     return _COORDS_OSM
 
 
-def position(e: dict) -> tuple[float, float, bool] | None:
-    """(lat, lon, approximative) d'une épreuve, ou None. Ville connue = précis ; sinon centre du pays."""
+def position(e: dict, centre_pays: bool = True) -> tuple[float, float, bool] | None:
+    """(lat, lon, approximative) d'un lieu, ou None. La page des régates appelle avec
+    `centre_pays=False` : ville non résolue = None. Le repli « centre du pays » ne reste que pour
+    `stages_page`, qui le marque « ~ » et l'écarte de ses offres proches."""
     m = _LIEUX_RE.search(_sans_accent(e.get("ville", "")))
     if m:
         return (*_LIEUX[m.group(1)], False)
     c = _coords_osm().get(regates_lieux_cle(e.get("ville", "")))
     if c:
         return (c[0], c[1], False)
-    c = _PAYS_CENTRE.get(e.get("pays") or "")
+    c = _PAYS_CENTRE.get(e.get("pays") or "") if centre_pays else None
     return (*c, True) if c else None
+
+
+def _mots(s: str) -> str:
+    return " ".join(_sans_accent(s).replace("-", " ").split())
+
+
+def ville_dans_club(ville: str, club: str) -> bool:
+    """Le nom du club dit déjà la ville : mot entier, casse, accents et traits d'union ignorés."""
+    v = _mots(ville)
+    return bool(v and club and re.search(r"(?<![a-z])" + re.escape(v) + r"(?![a-z])", _mots(club)))
+
+
+def lieu_ligne(e: dict) -> str:
+    """La ligne sous le nom de la régate : le club une seule fois, la ville devant s'il ne la dit pas."""
+    ville, club = e.get("ville") or "", e.get("club") or ""
+    if club and ville_dans_club(ville, club):
+        ville = ""
+    return " · ".join(x for x in (ville, club) if x)
 
 
 CSS = """
@@ -350,15 +370,15 @@ body .pli-carte .carte-regates h2{display:none}
 body .page .mois h2{font-size:1.05rem!important;letter-spacing:0;text-transform:none;font-weight:800;color:#0b1220;
   border-top:0;border-bottom:3px solid var(--bleu);padding:.8rem 0 .3rem}
 body .mois h2 span{font-size:.75rem;font-weight:400}
-body .epreuve{grid-template-columns:9.5rem 1fr auto;align-items:start;border-bottom:1px solid #dde2ee}
+body .epreuve{grid-template-columns:9.5rem minmax(0,1fr) auto;align-items:start;border-bottom:1px solid #dde2ee}
 body .epreuve:hover{background:#f0f3ff}
 body .quand{white-space:normal;text-transform:none;letter-spacing:0;color:var(--gris);font-size:.95rem;line-height:1.3}
 body .quand .j{color:var(--bleu);font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
 body .dist{color:#0b1220;font-size:.78rem;font-weight:700}
 body .epreuve>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
-body .ou{order:-1;margin:0;font-size:.85rem}
-body .ou .vil{color:#0b1220;font-size:1rem;font-weight:700}
-body .titre{color:#26304a;font-size:.92rem;margin-top:.1rem}
+body .titre{color:#0b1220;font-size:1.05rem;font-weight:700;margin:0}
+body .ou{margin:.1rem 0 0;font-size:.8rem;color:#5f6880;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
+body .ou .vil{color:#5f6880;font-size:.8rem;font-weight:400}
 body .dr{box-shadow:0 0 0 1px rgba(11,18,32,.3)}
 body .tag,body .tag.type{color:#475067;border-color:#c3cada}
 body .tag.leman{color:#fff;background:var(--bleu);border-color:var(--bleu)}
@@ -375,7 +395,7 @@ body .pied{color:var(--gris);border-top-color:#dde2ee}
 body .pied a{color:var(--gris);text-decoration-color:var(--bleu)}
 body #stages-proches:not([hidden]){background:#0b1220;color:#eef3f7;border-radius:8px;padding-top:1rem!important;padding-bottom:1rem!important}
 @media (max-width:640px){
-  body .epreuve{grid-template-columns:1fr}
+  body .epreuve{grid-template-columns:minmax(0,1fr)}
 }
 """
 CSS += CSS_D5
@@ -414,24 +434,24 @@ JS = r"""
   var L = T[lang] || T.fr;
   // « Près de moi » : textes dans les six langues. {n} = nom de l'épreuve, {d} = distance.
   var GT = {
-    fr:{btn:'Près de moi', stop:'Quitter « près de moi »', tri:'Du plus proche au plus lointain', attente:'Recherche de votre position…',
+    fr:{btn:'Près de moi', stop:'Quitter « près de moi »', tri:'Les plus proches d\'abord, puis par date', attente:'Recherche de votre position…',
         plus:'La plus proche : {n}, à {d} km.', aucune:'Aucune épreuve avec une position ne correspond à ces filtres.',
-        refus:'Position refusée ou indisponible : la liste reste par date.', note:'Votre position reste dans votre navigateur ; elle n\'est ni envoyée ni enregistrée. « ~ » = distance approximative (centre du pays).'},
-    de:{btn:'In meiner Nähe', stop:'« In meiner Nähe » beenden', tri:'Vom nächsten zum entferntesten', attente:'Standort wird ermittelt…',
+        refus:'Position refusée ou indisponible : la liste reste par date.', note:'Votre position reste dans votre navigateur ; elle n\'est ni envoyée ni enregistrée. Une épreuve sans lieu précis n\'a pas de distance : elle est en fin de liste.'},
+    de:{btn:'In meiner Nähe', stop:'« In meiner Nähe » beenden', tri:'Die nächsten zuerst, dann nach Datum', attente:'Standort wird ermittelt…',
         plus:'Am nächsten: {n}, {d} km entfernt.', aucune:'Keine Veranstaltung mit Standort passt zu diesen Filtern.',
-        refus:'Standort verweigert oder nicht verfügbar: die Liste bleibt nach Datum sortiert.', note:'Ihr Standort bleibt in Ihrem Browser; er wird weder gesendet noch gespeichert. „~“ = ungefähre Entfernung (Landesmitte).'},
-    en:{btn:'Near me', stop:'Leave “near me”', tri:'Nearest first', attente:'Finding your position…',
+        refus:'Standort verweigert oder nicht verfügbar: die Liste bleibt nach Datum sortiert.', note:'Ihr Standort bleibt in Ihrem Browser; er wird weder gesendet noch gespeichert. Veranstaltungen ohne genauen Ort haben keine Entfernung und stehen am Ende der Liste.'},
+    en:{btn:'Near me', stop:'Leave “near me”', tri:'Nearest first, then by date', attente:'Finding your position…',
         plus:'Nearest: {n}, {d} km away.', aucune:'No race with a known position matches these filters.',
-        refus:'Position denied or unavailable: the list stays in date order.', note:'Your position stays in your browser; it is neither sent nor stored. “~” = approximate distance (country centre).'},
-    it:{btn:'Vicino a me', stop:'Esci da «vicino a me»', tri:'Dal più vicino al più lontano', attente:'Ricerca della tua posizione…',
+        refus:'Position denied or unavailable: the list stays in date order.', note:'Your position stays in your browser; it is neither sent nor stored. A race without an exact place has no distance: it is at the end of the list.'},
+    it:{btn:'Vicino a me', stop:'Esci da «vicino a me»', tri:'Prima le più vicine, poi per data', attente:'Ricerca della tua posizione…',
         plus:'La più vicina: {n}, a {d} km.', aucune:'Nessuna regata con posizione nota corrisponde a questi filtri.',
-        refus:'Posizione negata o non disponibile: l\'elenco resta in ordine di data.', note:'La tua posizione resta nel tuo browser; non viene inviata né salvata. «~» = distanza approssimativa (centro del paese).'},
-    es:{btn:'Cerca de mí', stop:'Salir de «cerca de mí»', tri:'De la más cercana a la más lejana', attente:'Buscando tu posición…',
+        refus:'Posizione negata o non disponibile: l\'elenco resta in ordine di data.', note:'La tua posizione resta nel tuo browser; non viene inviata né salvata. Una regata senza luogo preciso non ha distanza: è in fondo all\'elenco.'},
+    es:{btn:'Cerca de mí', stop:'Salir de «cerca de mí»', tri:'Primero las más cercanas, luego por fecha', attente:'Buscando tu posición…',
         plus:'La más cercana: {n}, a {d} km.', aucune:'Ninguna regata con posición conocida coincide con estos filtros.',
-        refus:'Posición denegada o no disponible: la lista sigue por fecha.', note:'Tu posición se queda en tu navegador; no se envía ni se guarda. «~» = distancia aproximada (centro del país).'},
-    pt:{btn:'Perto de mim', stop:'Sair de «perto de mim»', tri:'Da mais próxima à mais distante', attente:'A procurar a tua posição…',
+        refus:'Posición denegada o no disponible: la lista sigue por fecha.', note:'Tu posición se queda en tu navegador; no se envía ni se guarda. Una regata sin lugar preciso no tiene distancia: va al final de la lista.'},
+    pt:{btn:'Perto de mim', stop:'Sair de «perto de mim»', tri:'Primeiro as mais próximas, depois por data', attente:'A procurar a tua posição…',
         plus:'A mais próxima: {n}, a {d} km.', aucune:'Nenhuma regata com posição conhecida corresponde a estes filtros.',
-        refus:'Posição recusada ou indisponível: a lista continua por data.', note:'A tua posição fica no teu navegador; não é enviada nem guardada. «~» = distância aproximada (centro do país).'}
+        refus:'Posição recusada ou indisponível: a lista continua por data.', note:'A tua posição fica no teu navegador; não é enviada nem guardada. Uma regata sem local preciso não tem distância: fica no fim da lista.'}
   };
   var G = GT[lang] || GT.fr;
   function km(a, b){
@@ -499,16 +519,20 @@ JS = r"""
     return nom + ' ' + a;
   }
 
+  var TRANCHE_KM = 50;
   function dessine(){
     var gardes = data.epreuves.filter(passe);
     // « Près de moi » : la position reste dans le navigateur (jamais envoyée, jamais stockée) ;
     // la liste passe en ordre de distance, les épreuves sans position à la fin.
     if(etat.moi){
       gardes.forEach(function(e){ e.km = (e.lat === undefined) ? null : km(etat.moi, e); });
+      // Distances comparables = même tranche de 50 km ; dans la tranche, la date la plus proche d'abord.
+      var tranche = function(e){ return e.km === null ? 1e9 : Math.floor(e.km / TRANCHE_KM); };
       gardes = gardes.slice().sort(function(a,b){
-        if(a.km === null) return b.km === null ? 0 : 1;
-        if(b.km === null) return -1;
-        return a.km - b.km;
+        var ta = tranche(a), tb = tranche(b);
+        if(ta !== tb) return ta - tb;
+        if(a.debut !== b.debut) return a.debut < b.debut ? -1 : 1;
+        return (a.km || 0) - (b.km || 0);
       });
     }
     var groupes = [], vus = {};
@@ -525,7 +549,7 @@ JS = r"""
       l.forEach(function(e){
         var an = e.debut.slice(0,4) !== data.aujourdhui.slice(0,4) || etat.quand === 'tout';
         var dates = (e.fin && e.fin !== e.debut) ? jour(e.debut, an) + ' → ' + jour(e.fin, an) : jour(e.debut, an);
-        var lieu = [e.ville, e.club].filter(Boolean).join(' · ') || e.pays_fr;
+        var lieu = [e.vd ? '' : e.ville, e.club].filter(Boolean).map(casse).join(' · ') || e.pays_fr;
         var tags = '';
         if(e.region === 'Léman') tags += '<span class="tag leman">Léman</span>';
         else if(e.region) tags += '<span class="tag">' + e.region + '</span>';
@@ -534,11 +558,11 @@ JS = r"""
         else tags += '<span class="sans-classe">' + L.sans + '</span>';
         if(e.annulee) tags += '<span class="tag rouge">Annulée</span>';
         var dr = drapeau(e);
-        var dist = (etat.moi && e.km !== null && e.km !== undefined) ? '<span class="dist">' + (e.ap ? '~' : '') + Math.round(e.km) + ' km</span>' : '';
+        var dist = (etat.moi && e.km !== null && e.km !== undefined) ? '<span class="dist">' + Math.round(e.km) + ' km</span>' : '';
         html += '<article class="epreuve ' + (CADRE[e.type] || '') + '">'
              + '<div class="quand"><span class="j">' + dates + '</span>' + dist + '</div>'
              + '<div><div class="titre">' + casse(e.nom) + '</div>'
-             + ((dr || lieu) ? '<div class="ou">' + dr + (lieu ? '<span class="vil">' + casse(lieu) + '</span>' : '') + '</div>' : '')
+             + ((dr || lieu) ? '<div class="ou">' + dr + (lieu ? '<span class="vil">' + lieu + '</span>' : '') + '</div>' : '')
              + (tags ? '<div class="tags">' + tags + '</div>' : '')
              + '</div>'
              + '<div class="cles"><button class="btn-ics" type="button" data-ics="' + gardesCourantes.indexOf(e) + '" title="' + echappe(I.titre) + '">+ ' + I.un + '</button>' + (e.lien ? '<a href="' + e.lien + '" target="_blank" rel="noopener">' + (e.lien_quoi||'site') + ' →</a>' : '') + '</div>'
@@ -557,15 +581,25 @@ JS = r"""
     compte.innerHTML = '<span><b>' + gardes.length + '</b> épreuve' + (gardes.length>1?'s':'') + '</span>'
       + (etat.quand==='venir' && gardes.length && !etat.moi ? '<span>la prochaine : <b>' + casse(gardes.slice().sort(function(a,b){ return a.debut < b.debut ? -1 : a.debut > b.debut ? 1 : 0; })[0].nom) + '</b></span>' : '');
     if(etat.moi){
-      var p = gardes[0];
+      var p = gardes.reduce(function(m, e){ return e.km !== null && (!m || e.km < m.km) ? e : m; }, null);
       msgProche.hidden = false;
-      msgProche.innerHTML = (p && p.km !== null)
-        ? G.plus.replace('{n}', '<b>' + echappe(casse(p.nom)) + '</b>').replace('{d}', (p.ap ? '~' : '') + Math.round(p.km)) + ' <span>' + G.note + '</span>'
+      msgProche.innerHTML = p
+        ? G.plus.replace('{n}', '<b>' + echappe(casse(p.nom)) + '</b>').replace('{d}', Math.round(p.km)) + ' <span>' + G.note + '</span>'
         : G.aucune + ' <span>' + G.note + '</span>';
     }
   }
   // ── Carte : brique commune carte_epreuves.py (côtes, pastilles de 44 px, regroupement, clavier).
-  var carte = CarteEpreuves.creer({});
+  var NOTE_CARTE = {
+    fr:'{n} sur la carte, {m} sans lieu précis (dans la liste ci-dessous, sans distance).',
+    en:'{n} on the map, {m} without an exact place (in the list below, with no distance).',
+    de:'{n} auf der Karte, {m} ohne genauen Ort (in der Liste unten, ohne Entfernung).',
+    it:'{n} sulla mappa, {m} senza luogo preciso (nell\'elenco qui sotto, senza distanza).',
+    es:'{n} en el mapa, {m} sin lugar preciso (en la lista de abajo, sin distancia).',
+    pt:'{n} no mapa, {m} sem local preciso (na lista abaixo, sem distância).'
+  };
+  var textesCarte = {};
+  Object.keys(NOTE_CARTE).forEach(function(l){ textesCarte[l] = {compte: NOTE_CARTE[l]}; });
+  var carte = CarteEpreuves.creer({textes: textesCarte});
   document.getElementById('carte-titre').textContent = carte.titre;
   // Carte repliée : elle se mesure à largeur nulle, on la redessine à l'ouverture (écoute « resize »).
   document.getElementById('pli-titre').textContent = carte.titre;
@@ -579,7 +613,7 @@ JS = r"""
       var an = e.debut.slice(0,4) !== data.aujourdhui.slice(0,4);
       var dates = (e.fin && e.fin !== e.debut) ? jour(e.debut, an) + ' → ' + jour(e.fin, an) : jour(e.debut, an);
       return {
-        lat: e.lat, lon: e.lon, ap: e.ap, champ: e.type === 'championnat',
+        lat: e.lat, lon: e.lon, champ: e.type === 'championnat',
         label: casse(e.nom) + (e.ville ? ', ' + casse(e.ville) : '') + ', ' + dateLongue(e.debut),
         html: '<b>' + echappe(casse(e.nom)) + '</b> — ' + dates
           + (e.ville ? ' · ' + echappe(casse(e.ville)) : '')
@@ -587,22 +621,6 @@ JS = r"""
       };
     });
     carte.montre(pts, liste.length);
-  }
-  // Fuseau horaire → pays (codes de regates.json). Seulement ce que le navigateur sait déjà : aucun envoi.
-  var FUSEAU = {'Europe/Paris':'FRA','Europe/Zurich':'SUI','Europe/Rome':'ITA','Europe/Berlin':'GER','Europe/Madrid':'ESP',
-    'Europe/Brussels':'BEL','Europe/Amsterdam':'NED','Europe/London':'GBR','Europe/Lisbon':'POR','Europe/Copenhagen':'DEN',
-    'Europe/Stockholm':'SWE','Europe/Oslo':'NOR','Europe/Helsinki':'FIN','Europe/Vienna':'AUT','Europe/Monaco':'MON',
-    'Europe/Zagreb':'CRO','Europe/Athens':'GRE','Europe/Dublin':'IRL','Europe/Warsaw':'POL','Europe/Istanbul':'TUR'};
-  var FZ = {
-    fr:'Position estimée d\'après votre fuseau horaire (pays) ; précisez avec le menu « Lieu ».',
-    de:'Standort aus Ihrer Zeitzone geschätzt (Land); verfeinern Sie mit dem Menü „Lieu“.',
-    en:'Position estimated from your time zone (country); refine with the “Lieu” (place) menu.',
-    it:'Posizione stimata dal tuo fuso orario (paese); affina con il menu «Lieu».',
-    es:'Posición estimada por tu zona horaria (país); afina con el menú «Lieu».',
-    pt:'Posição estimada pelo teu fuso horário (país); afina com o menu «Lieu».'
-  };
-  function paysDuFuseau(){
-    try { return FUSEAU[Intl.DateTimeFormat().resolvedOptions().timeZone] || ''; } catch(x){ return ''; }
   }
   var msgProche = document.getElementById('proche-msg');
   var btnProche = document.getElementById('btn-proche');
@@ -628,17 +646,9 @@ JS = r"""
         btnProche.textContent = G.stop;
         dessine();
       }, function(){
+        // Position refusée : aucune position devinée, la liste reste par date.
         btnProche.disabled = false;
-        // Position refusée : le pays se déduit du fuseau horaire (rien ne sort du navigateur) ;
-        // le resserrage fin se fait avec le menu « Lieu ».
-        var c = paysDuFuseau();
-        if(c && data.centres[c]){
-          etat.moi = {lat: data.centres[c][0], lon: data.centres[c][1]};
-          btnProche.classList.add('actif');
-          btnProche.textContent = G.stop;
-          dessine();
-          msgProche.innerHTML += ' <span>' + (FZ[lang] || FZ.fr) + '</span>';
-        } else msgProche.textContent = G.refus;
+        msgProche.textContent = G.refus;
       }, {enableHighAccuracy:false, timeout:15000, maximumAge:600000});
     });
   }
@@ -954,10 +964,12 @@ def epreuves_pour_page(d: dict) -> list[dict]:
         # Le repli mène à la page du club, pas à une inscription (« club » se lit dans les six langues).
         lien_quoi = ("club" if e.get("lien_repli") == "club"
                      else "inscription" if "manage2sail" in e.get("lien", "") else "site")
-        pos = position(e)
+        pos = position(e, centre_pays=False)
         out.append({
-            # Position pour « près de moi » : lat/lon arrondis, `ap` = centre du pays faute de ville connue.
-            **({"lat": round(pos[0], 2), "lon": round(pos[1], 2), "ap": pos[2]} if pos else {}),
+            # Position pour « près de moi » : lat/lon arrondis, seulement si la ville est résolue.
+            **({"lat": round(pos[0], 2), "lon": round(pos[1], 2)} if pos else {}),
+            # `vd` : le club dit déjà la ville, la ligne ne la répète pas.
+            **({"vd": 1} if ville_dans_club(e["ville"], e["club"]) else {}),
             "nom": e["nom"],
             "debut": e["debut"],
             "fin": e["fin"],
@@ -1012,19 +1024,17 @@ def html_epreuves(epreuves: list[dict], n: int = STATIQUE_MAX) -> str:
             courant = cle
         j = lambda s: f"{int(s[8:10])}/{int(s[5:7])}/{s[2:4]}"  # noqa: E731
         dates = j(e["debut"]) + (f" → {j(e['fin'])}" if e["fin"] and e["fin"] != e["debut"] else "")
-        lieu = e["ville"] or ""
+        lieu, pays = lieu_ligne(e), e["pays_fr"] or ""
         classes = ", ".join(c for c in e["classes"] if c)
+        sous = f'<span class="vil">{x(lieu)}</span>' + (" · " if lieu and pays else "") + x(pays)
         if classes:
-            lieu += f" · classe : {classes}"
-        if e.get("club"):
-            lieu += f" · organisateur : {e['club']}"
-        lieu = lieu.lstrip(" ·")
+            classes = f'<div class="tags"><span class="tag">classe : {x(classes)}</span></div>'
         lien = (f'<a href="{x(e["lien"])}" target="_blank" rel="noopener">{e["lien_quoi"]} →</a>'
                 if e["lien"] else "")
         sortie.append(
             f'<article class="epreuve"><div class="quand"><span class="j">{dates}</span></div>'
             f'<div><div class="titre">{x(e["nom"])}</div>'
-            f'<div class="ou"><span class="vil">{x(lieu)}</span> · {x(e["pays_fr"] or "")}</div></div>'
+            f'<div class="ou">{sous}</div>{classes}</div>'
             f'<div class="cles">{lien}</div></article>')
     if courant is not None:
         sortie.append("</section>")
@@ -1122,7 +1132,6 @@ def construire(d: dict) -> str:
         "aujourdhui": date.today().isoformat(),
         # URL publique du relais d'alertes ; vide = le bouton « m'alerter » reste caché.
         "alertes_url": os.environ.get("ALERTES_BASE_URL", ""),
-        "centres": {c: list(v) for c, v in _PAYS_CENTRE.items()},
         "mois": MOIS_FR[1:],
         "zones": list(ZONES),
         "epreuves": epreuves,
