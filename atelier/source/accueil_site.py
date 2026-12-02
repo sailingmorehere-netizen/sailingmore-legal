@@ -1793,7 +1793,15 @@ def poser_langue_partout() -> int:
     """
     bloc = "<!--langue-debut-->" + site_blocks.script_langue() + "<!--langue-fin-->"
     fait = 0
-    for page in sorted(SITE.glob("*.html")):
+    # Les versions linguistiques vivent dans es/, de/, en/, it/, pt/, pl/, bzh/ : sans elles dans
+    # cette boucle, un visiteur arrivé sur la page allemande n'avait aucun moyen de changer de
+    # langue (mesuré le 02/12/2026 : huit pages de/en/it/pt, deux par langue). Le détecteur n'était
+    # posé que sur la racine.
+    pages = list(SITE.glob("*.html"))
+    for dossier in ("es", "de", "en", "it", "pt", "pl", "bzh"):
+        if (SITE / dossier).is_dir():
+            pages += list((SITE / dossier).glob("*.html"))
+    for page in sorted(pages):
         html = page.read_text(encoding="utf-8")
         if 'name="sm-langue-fixe"' in html:   # une seule langue par adresse (permis en Europe)
             continue
