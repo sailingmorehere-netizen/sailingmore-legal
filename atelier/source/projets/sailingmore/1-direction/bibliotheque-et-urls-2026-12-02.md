@@ -101,3 +101,10 @@ Anciennes adresses : redirection 301 vers la nouvelle, jamais un 404. `carte.htm
   2025-2028, Case Book numéroté, Race Signals), pour nourrir à la fois cette page et les cours. Un cas
   sans référence ne s'écrit pas. Demande posée le 02/12 à 10 h 37.
 - **Maquette validée dans sa forme** : `cache/documents/cas-de-regate-apercu.html`.
+
+## Les états de pavillon, 02/12
+
+Trois états, pas deux — c'est la notation officielle des Race Signals : **↑ hissé**, **↓ amené**, et
+**⟳ reste en l'air** jusqu'à ce qu'on l'amène. La page doit l'enseigner comme un vocabulaire constant,
+parce que c'est ce qu'on lit sur l'eau : ce n'est pas « un pavillon est là », c'est « depuis quand ».
+Mise en page retenue : à trancher par Nicolas parmi trois maquettes D5 (`cache/documents/d5-a|b|c.html`).
