@@ -164,7 +164,7 @@ JS_COMPTES = r'''/* comptes.js — la couche d'appel des comptes : fetch MÊME O
     /* DELETE /api/compte.php {password} : supprime le compte et ses données (RGPD) */
     supprimer: function(mdp){
       return appel("DELETE", "/api/compte.php", { password: mdp || "" }).then(function(j){
-        if(window.SMFav) window.SMFav.marquerConnecte(false);
+        if(window.SMFav){ window.SMFav.marquerConnecte(false); window.SMFav.oublierImport(); }
         return j;
       });
     },

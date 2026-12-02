@@ -143,6 +143,7 @@ JS_FAVORIS = r'''/* favoris.js — LE module qui parle au stockage des favoris (
       return r;
     });
   }
+  function oublierImport(){ try{ localStorage.removeItem(FAIT); }catch(e){} }
   /* À la déconnexion : la liste du compte est recopiée dans le navigateur, qui la retrouve une fois déconnecté. */
   function copierVersLocal(){
     if(!(mode() === "api" && connecte())) return Promise.resolve([]);
@@ -192,6 +193,7 @@ JS_FAVORIS = r'''/* favoris.js — LE module qui parle au stockage des favoris (
     disponible: disponible,
     marquerConnecte: marquerConnecte,
     importerLocal: importerLocal,
+    oublierImport: oublierImport,
     copierVersLocal: copierVersLocal
   };
 })();
@@ -386,7 +388,7 @@ JS_FAVORIS_UI = r'''/* favoris-ui.js — boutons « enregistrer » et page « me
       verite.textContent = t("local"); verite.hidden = false;
       if(F.mode() === "api"){
         if(F.connecte()) verite.hidden = true;                       /* connecté : les favoris sont ceux du compte */
-        else F.disponible().then(function(ok){ if(ok) verite.textContent = t("api"); });   /* jamais « connectez-vous » sans API */
+        else F.disponible().then(function(ok){ if(!ok) return; var a = el("a"); a.href = "/connexion.html"; a.textContent = t("api"); verite.textContent = ""; verite.appendChild(a); });   /* jamais « connectez-vous » sans API */
       }
       bExp.textContent = t("exporter"); bImp.textContent = t("importer"); bVid.textContent = t("vider");
     }

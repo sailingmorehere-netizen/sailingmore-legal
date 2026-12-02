@@ -192,6 +192,25 @@ o("match-race-denmark", "Match Racing Denmark", "Événements de match racing", 
 o("premium-yachting-tricity", "Premium Yachting", "Sorties et intégration d'entreprise à la voile", "Pologne", "Gdańsk",
   "https://pomorskie-prestige.eu/?p=14124", 0, 0, 120, note="Source : article de présentation, à confirmer chez le prestataire.")
 
+# Ajouts du 02/12 (tâche 14)
+o("justperfect-team-strengthening", "Just Perfect", "Team building à la voile : cohésion d'équipe", "Croatie", "Adriatique",
+  "https://justperfect-sailing.com/en/teambuilding.html", 2, 0, 0, note="2 à 3 jours ou sur accord.")
+o("justperfect-energy-boost", "Just Perfect", "Team building à la voile : action et régates", "Croatie", "Adriatique",
+  "https://justperfect-sailing.com/en/teambuilding.html", 2, 0, 0, note="2 à 3 jours ou sur accord.")
+o("zadar-regatta-day", "Fiche Office de tourisme de la région de Zadar", "Journée régate en équipe au départ de Zadar", "Croatie", "Zadar",
+  "https://www.zadar.hr/en/experience/meetings-events/incentive-ideas/sailing-regatta-a-day-of-team-thrills-and-costal-vibes",
+  1, 0, 0, note="Fiche d'idée incentive : prestataire non nommé.")
+o("navtik-kanal-regate", "Navtik Kanal", "Régates de team building", "Slovénie", "Izola",
+  "https://www.portoroz.si/en/what-to-do/water-sports/sailing/obj/59767-navtik-kanal/", 0, 0, 150,
+  note="Le tarif de 780 € affiché concerne une sortie découverte : non repris.")
+o("sailingcenter-tegernsee", "Sailingcenter Tegernsee", "Sail and team : initiation et régate en voiliers monotypes", "Allemagne", "Tegernsee",
+  "https://www.tegernsee.com/en/a-sail-team-incentive", 1, 3, 0, note="Jusqu'à 3 h ou journée ; 5 par bateau.")
+o("traunsee-abenteuer-segeln", "Segelcharter Traunsee Abenteuer Segeln", "Sortie d'entreprise à la voile sur le Traunsee", "Autriche", "Gmunden",
+  "https://www.salzkammergut.at/oesterreich-poi/detail/430003247/segelcharter-traunsee-abenteuer-segeln.html",
+  1, 0, 0, note="Journée ou demi-journée ; 8 personnes maxi par bateau.")
+o("seafarer-corporate", "Seafarer", "Journée team building ou régate d'entreprise", "Grèce", "Plusieurs bases",
+  "https://www.seafarer.gr/corporate-yacht-charters/", 1, 0, 0, note="Jour, week-end ou semaine ; d'un bateau à 20 en régate.")
+
 # Lues puis écartées : une ligne à déplacer si le périmètre change.
 COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
 for nom, lien in [
@@ -209,6 +228,10 @@ for nom, lien in [
     ("teamgeist Alster 1 h 30", "https://www.teamgeist.com/en/team-sailing-on-the-alster/"),
     ("SeaBookings Lisbonne 3 h", "https://seabookings.com/experience/team-building-regatta-lisbon"),
     ("Portofino Coast 3-4 h", "https://www.portofinocoast.it/?p=6990"),
+    ("Visit Raahe, voilier traditionnel 4 h", "https://visitraahe.fi/en/corporate-team-sailing-guided-sail-training-experience"),
+    ("Funbooker Concarneau, 2 h à la demi-journée", "https://www.funbooker.com/fr/annonce/team-building-balade-en-bateau-a-concarneau-29/voir"),
+    ("teamgeist Munich 3 h", "https://www.teamgeist.com/en/sailing-munich/"),
+    ("Hirschfeld Starnberg 2 h", "https://www.hirschfeld.de/event/0021440-wir-sitzen-alle-in-einem-boot/"),
     ("Club Náutico Altea 3 h", "https://www.comunitatvalenciana.com/experiencias/team-building-en-club-nautico-altea"),
 ]:
     hors(nom, lien, COURT)

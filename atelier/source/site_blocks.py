@@ -503,6 +503,9 @@ MENU_PAGES = [
     # (page conservée, hors menu). « Références » et « Permis en Europe » restent des sous-pages
     # des cours, en retrait, et ne comptent pas parmi les dix.
     ("stages.html", "Stages de voile", ""),
+    # 29/11/2026 (« Team building voile en Europe ») : sous-pages des stages, hors des dix entrées.
+    ("team-building.html", "Team building à la voile", "sous-page"),
+    ("comparatif-team-building.html", "Comparatif team building", "sous-page"),
     ("regates.html", "Calendrier des régates", ""),
     ("cours.html", "Cours théoriques", ""),
     ("references.html", "Références", "sous-page"),
