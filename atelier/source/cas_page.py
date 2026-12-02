@@ -140,47 +140,78 @@ UI = {
            "desc": "Casos de regata: situações reais com as suas bandeiras (partida, bóia, chegada, anulação, penalizações, segurança) e a resposta das regras, cada uma com a sua referência."},
 }
 
+ETATS = {
+    "fr": ["↑ MONTE", "RESTE EN L'AIR", "↓ DESCEND"],
+    "en": ["↑ GOES UP", "STAYS UP", "↓ COMES DOWN"],
+    "de": ["↑ STEIGT", "BLEIBT OBEN", "↓ FÄLLT"],
+    "it": ["↑ SALE", "RESTA ISSATA", "↓ SCENDE"],
+    "es": ["↑ SUBE", "SIGUE IZADA", "↓ BAJA"],
+    "pt": ["↑ SOBE", "FICA HASTEADA", "↓ DESCE"],
+}
+for _l, _e in ETATS.items():
+    UI[_l]["etats"] = _e
+
+# La frise : une ligne par minute. Chaque ligne cite le cas du JSON dont elle tire sa référence (aucune référence
+# écrite ici) ; les pavillons portent leur état : 0 = monte, 1 = reste en l'air, 2 = descend.
+FRISE = [("depart-avertissement-5-minutes", [("CLASSE", 0)]),
+         ("depart-preparatoire-p", [("CLASSE", 1), ("P", 0)]),
+         ("depart-retrait-du-preparatoire", [("CLASSE", 1), ("P", 2)]),
+         ("depart-signal-de-depart", [("CLASSE", 2)])]
+CLASSES_ETAT = ["up", "stay", "down"]
+
 CSS = """
-body{background:#0a1a2b;color:#eef3f7;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.55;margin:0}
-.cas-page{max-width:60rem;margin:0 auto;padding:0 1.2rem 4rem}
-.cas-page .chemin{color:#6f879d;font-size:.72rem;letter-spacing:.06em;margin-top:2rem}
+body{background:#f5f7fc;color:#0b1220;font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+.cas-page{--bleu:#1c46ff;--encre:#0b1220;--gris:#475067;--trait:#dde2ee;max-width:50rem;margin:0 auto;padding:0 1.4rem 4rem}
+.cas-page .chemin{color:#8a93ab;font-size:.72rem;letter-spacing:.04em;margin-top:2rem}
 .cas-page .chemin a{color:inherit;text-decoration:none}
-.cas-page h1{font-weight:300;font-size:clamp(1.9rem,5vw,2.7rem);margin:.7rem 0 .3rem}
-.cas-page .chapo{color:#c3d2e0;max-width:38rem;margin:0 0 1rem}
-.cas-page .filet{height:1px;max-width:16rem;background:linear-gradient(90deg,#e23a3e 0 34%,rgba(255,255,255,.18) 34% 100%);margin:1rem 0 2rem}
-.cas-page h2{color:#9db2c6;font-weight:500;letter-spacing:.18em;font-size:.7rem;text-transform:uppercase;margin:2.6rem 0 .9rem;scroll-margin-top:6rem}
-.cas-page h2 span{color:#6f879d;margin-left:.6rem;letter-spacing:.06em}
-.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0 .4rem}
-.etape{background:#12304d;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:.9rem .8rem}
-.heure{font-size:1.5rem;font-weight:300;letter-spacing:.02em;color:#fff}
-.etape b{display:block;font-size:.86rem;margin:.25rem 0 .15rem;font-weight:500}
-.etape span{font-size:.78rem;color:#9db2c6}
-.etape.dep{border-color:rgba(226,58,62,.55)}
-.cas-page .note{font-size:.78rem;color:#8fa5b8;margin:.6rem 0 0}
+.cas-page h1{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;letter-spacing:-.025em;margin:.45rem 0 .35rem}
+.cas-page .chapo{color:var(--gris);max-width:40rem;margin:0 0 1.4rem}
+.cas-page h2{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin:2.2rem 0 .8rem;scroll-margin-top:6rem}
+.cas-page h2 span{color:#8a93ab;margin-left:.6rem;letter-spacing:.06em}
+.et{display:inline-flex;align-items:center;gap:.3rem;font-size:.66rem;font-weight:800;letter-spacing:.05em;border-radius:999px;padding:.15rem .5rem;white-space:nowrap}
+.et.up{background:#e8edff;color:#1c46ff}
+.et.stay{background:#0b1220;color:#fff}
+.et.down{background:#fff;color:#475067;border:1px solid var(--trait)}
+.pav{display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;border-radius:6px;background:#fff;border:1.5px solid var(--encre);font-weight:800;font-size:.74rem;padding:0 .5rem;letter-spacing:-.02em}
+.frise{margin:.6rem 0 0;padding:0;list-style:none}
+.rang{position:relative;display:grid;grid-template-columns:3.6rem 1fr;gap:1.4rem;align-items:start;padding:.55rem 0 .9rem}
+.rang .rail{position:absolute;left:5rem;top:1.9rem;bottom:-.6rem;width:2px;background:#c3cfee}
+.rang:last-child .rail{display:none}
+.min{font-variant-numeric:tabular-nums;font-weight:800;font-size:1rem;text-align:right;color:#8a93ab;padding-top:.35rem}
+.rang.dep .min{color:var(--bleu)}
+.bloc{position:relative;padding-left:1.5rem}
+.dot{position:absolute;left:0;top:.62rem;width:.66rem;height:.66rem;border-radius:50%;background:#fff;border:2px solid #8fa0d8;transform:translateX(-50%) translateX(1px)}
+.rang.dep .dot{background:var(--bleu);border-color:var(--bleu);box-shadow:0 0 0 4px #e8edff}
+.l1{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.l1 .nomet{font-size:.98rem;margin-right:.2rem}
+.l2{color:var(--gris);font-size:.9rem;margin-top:.15rem}
+.l3{color:#8a93ab;font-size:.74rem;margin-top:.1rem}
+.trio{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.cas-page .note{font-size:.78rem;color:#8a93ab;margin:.6rem 0 0}
 .nav-moments{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 0}
-.nav-moments a{background:#12304d;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.3rem .8rem;font-size:.78rem;color:#c3d2e0;text-decoration:none}
-.nav-moments a:hover{border-color:#7ed6d6;color:#fff}
+.nav-moments a{background:#fff;border:1px solid var(--trait);border-radius:999px;padding:.3rem .8rem;font-size:.78rem;color:var(--gris);text-decoration:none}
+.nav-moments a:hover{border-color:var(--bleu);color:var(--bleu)}
 .cas{display:grid;gap:.9rem;margin-top:1rem}
-.carte{background:#0f2740;border:1px solid rgba(255,255,255,.1);border-left:3px solid #e23a3e;border-radius:5px;padding:1rem 1.1rem}
-.carte .titre{font-weight:500;font-size:1rem;margin:0 0 .55rem}
+.carte{background:#fff;border:1px solid var(--trait);border-left:3px solid var(--bleu);border-radius:8px;padding:1rem 1.1rem}
+.carte .titre{font-weight:800;font-size:1rem;margin:0 0 .55rem}
 .ligne{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;font-size:.9rem;padding:.28rem 0}
-.ligne em{font-style:normal;color:#9db2c6;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding-top:.18rem}
-.ref{font-size:.72rem;color:#7f95a8;margin-top:.6rem}
+.ligne em{font-style:normal;color:var(--gris);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding-top:.18rem}
+.ref{font-size:.74rem;color:#8a93ab;margin-top:.6rem}
 .mini{display:inline-flex;gap:.3rem;margin-left:.5rem;vertical-align:middle}
-.mini b{background:#12304d;border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:0 .4rem;font-size:.68rem;font-weight:600;color:#fff;letter-spacing:.04em}
-.pav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-.pav div{background:#12304d;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:.45rem .65rem;font-size:.78rem}
-.pav b{color:#fff;font-weight:600;margin-right:.35rem}
-.pav i{font-style:normal;color:#9db2c6}
-.pied{color:#6f879d;font-size:.75rem;margin-top:3rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem}
-.pied a{color:#9db2c6}
-@media(max-width:44rem){.seq{grid-template-columns:1fr 1fr}.ligne{grid-template-columns:1fr}}
+.mini b{background:#e8edff;color:var(--bleu);border-radius:4px;padding:0 .4rem;font-size:.68rem;font-weight:800;letter-spacing:.04em}
+.preps{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.preps div{background:#fff;border:1px solid var(--trait);border-radius:8px;padding:.45rem .65rem;font-size:.78rem}
+.preps b{font-weight:800;margin-right:.35rem}
+.preps i{font-style:normal;color:var(--gris)}
+.pied{color:#8a93ab;font-size:.75rem;margin-top:3rem;border-top:1px solid var(--trait);padding-top:1rem}
+.pied a{color:var(--bleu)}
+@media(max-width:44rem){.ligne{grid-template-columns:1fr}.rang{gap:.8rem}.rang .rail{left:3.6rem}}
 """
 
 JS = r"""
 (function(){
   var data = JSON.parse(document.getElementById('donnees-cas').textContent);
-  var UI = data.ui, MOM = data.moments, PAV = data.pavillons, CAS = data.cas, ORDRE = data.ordre;
+  var UI = data.ui, MOM = data.moments, PAV = data.pavillons, CAS = data.cas, ORDRE = data.ordre, CE = ['up', 'stay', 'down'];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function choisir(){
     var l = null;
@@ -219,8 +250,13 @@ JS = r"""
     document.getElementById('t-moments').textContent = u.moments;
     document.getElementById('t-pied').textContent = u.pied;
     document.getElementById('t-pdf').textContent = u.pdf;
-    document.getElementById('seq').innerHTML = u.etapes.map(function(e, i){
-      return '<div class="etape' + (i === 3 ? ' dep' : '') + '"><div class="heure">' + esc(e[0]) + '</div><b>' + esc(e[1]) + '</b><span>' + esc(e[2]) + '</span></div>'; }).join('');
+    document.getElementById('seq').innerHTML = data.frise.map(function(r, i){
+      var e = u.etapes[i], c = CAS.filter(function(x){ return x.id === r.cas; })[0];
+      return '<li class="rang' + (i === 3 ? ' dep' : '') + '"><span class="rail"></span><div class="min">' + esc(e[0]) + '</div><div class="bloc"><span class="dot"></span>'
+        + '<div class="l1"><b class="nomet">' + esc(e[1]) + '</b>' + r.pav.map(function(q){
+            return '<span class="pav">' + esc(nomPav(q[0], l)) + '</span><span class="et ' + CE[q[1]] + '">' + esc(u.etats[q[1]]) + '</span>'; }).join('')
+        + '</div><div class="l2">' + esc(e[2]) + '</div><div class="l3">' + esc(u.ref) + ' — ' + esc(reference(c, l)) + '</div></div></li>'; }).join('');
+    document.getElementById('etats').innerHTML = [0, 1, 2].map(function(k){ return '<span class="et ' + CE[k] + '">' + esc(u.etats[k]) + '</span>'; }).join('');
     document.getElementById('pav').innerHTML = u.preps.map(function(p){ return '<div><b>' + esc(p[0]) + '</b><i>' + esc(p[1]) + '</i></div>'; }).join('');
     ORDRE.forEach(function(m){
       var liste = CAS.filter(function(c){ return c.moment === m; });
@@ -266,6 +302,10 @@ def verifier(d: dict) -> list[str]:
             pb.append(f"{c['id']} : sans référence")
         if not c.get("source_url") or not c.get("verifie_le"):
             pb.append(f"{c['id']} : source_url ou verifie_le manquant")
+    ids = {c["id"] for c in d["cas"]}
+    for cid, _ in FRISE:
+        if cid not in ids:
+            pb.append(f"frise : cas {cid} absent du JSON")
     if len(d["cas"]) < 60:
         pb.append(f"{len(d['cas'])} cas : moins de 60")
     return pb
@@ -300,7 +340,8 @@ def page(d: dict) -> str:
     import site_blocks
     e = _html.escape
     u = UI["fr"]
-    donnees = {"ui": UI, "moments": d["moments"], "pavillons": d["pavillons"], "cas": d["cas"], "ordre": MOMENTS}
+    donnees = {"ui": UI, "moments": d["moments"], "pavillons": d["pavillons"], "cas": d["cas"], "ordre": MOMENTS,
+                "frise": [{"cas": cid, "pav": [list(q) for q in pv]} for cid, pv in FRISE]}
     brut = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     # La barre vient de site_blocks ; la page vit dans un sous-dossier : ses liens relatifs deviennent absolus.
     barre = re.sub(r'href="(?![/#]|https?:|mailto:)([^"]+)"', r'href="/\1"',
@@ -315,8 +356,15 @@ def page(d: dict) -> str:
         nav += f'<a href="#m-{m}">{e(nom)}</a>'
         h2 += (f'<h2 id="m-{m}">{e(nom)}<span>{len(liste)} {u["cas"] if len(liste) > 1 else u["cas1"]}</span></h2>'
                '<div class="cas">' + "".join(carte_fr(d, c) for c in liste) + "</div>")
-    etapes = "".join(f'<div class="etape{" dep" if i == 3 else ""}"><div class="heure">{e(a)}</div><b>{e(b)}</b>'
-                     f'<span>{e(c)}</span></div>' for i, (a, b, c) in enumerate(u["etapes"]))
+    par_id = {c["id"]: c for c in d["cas"]}
+    etapes = ""
+    for i, ((a, b, c), (cid, pv)) in enumerate(zip(u["etapes"], FRISE)):
+        puces = "".join(f'<span class="pav">{e(d["pavillons"].get(q, {}).get("fr", q))}</span>'
+                        f'<span class="et {CLASSES_ETAT[k]}">{e(u["etats"][k])}</span>' for q, k in pv)
+        etapes += (f'<li class="rang{" dep" if i == 3 else ""}"><span class="rail"></span><div class="min">{e(a)}</div>'
+                   f'<div class="bloc"><span class="dot"></span><div class="l1"><b class="nomet">{e(b)}</b>{puces}</div>'
+                   f'<div class="l2">{e(c)}</div><div class="l3">{e(u["ref"])} — {e(_ref_fr(par_id[cid]))}</div></div></li>')
+    etats = "".join(f'<span class="et {CLASSES_ETAT[k]}">{e(u["etats"][k])}</span>' for k in range(3))
     preps = "".join(f"<div><b>{e(a)}</b><i>{e(b)}</i></div>" for a, b in u["preps"])
     titre_seo = f"{u['titre']} — pavillons et règles de course | Sailing More"
     article = {"@type": "Article", "headline": u["titre"], "inLanguage": "fr", "description": u["desc"],
@@ -340,11 +388,12 @@ def page(d: dict) -> str:
         f'<h1 id="t-titre">{e(u["titre"])}</h1><p class="chapo" id="t-chapo">{e(u["chapo"])}</p>'
         '<div class="filet"></div>'
         f'<span id="t-ariane" hidden>{e(u["ariane"])}</span>'
-        f'<h2 id="t-proc">{e(u["proc"])}</h2><div class="seq" id="seq">{etapes}</div>'
+        f'<h2 id="t-proc">{e(u["proc"])}</h2><ol class="frise" id="seq">{etapes}</ol>'
+        f'<div class="trio" id="etats">{etats}</div>'
         f'<p class="note" id="t-note">{e(u["note"])}</p>'
         f'<h2 id="t-moments">{e(u["moments"])}</h2><nav class="nav-moments" id="nav-moments">{nav}</nav>'
         f'<div id="liste-cas">{h2}</div>'
-        f'<h2 id="t-prep">{e(u["prep"])}</h2><div class="pav" id="pav">{preps}</div>'
+        f'<h2 id="t-prep">{e(u["prep"])}</h2><div class="preps" id="pav">{preps}</div>'
         f'<p class="pied"><span id="t-pied">{e(u["pied"])}</span> '
         f'<a id="t-pdf" href="{e(d["edition"]["pdf"])}" rel="noopener">{e(u["pdf"])}</a></p>'
         "</main>"
