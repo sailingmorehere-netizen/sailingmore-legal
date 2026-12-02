@@ -40,7 +40,7 @@ POSITIONS = {
     "Malcesine (lac de Garde)": (45.76, 10.81), "Gênes": (44.41, 8.93), "La Spezia": (44.10, 9.82),
     "Barcelone": (41.39, 2.17), "S'Arenal (Majorque)": (39.50, 2.75), "Split": (43.51, 16.44),
     "Split et autres bases": (43.51, 16.44), "Sandhamn": (59.29, 18.91), "Middelfart": (55.51, 9.73),
-    "Gdańsk": (54.35, 18.65),
+    "Gdańsk": (54.35, 18.65), "Vaxholm": (59.40, 18.33),
 }
 
 

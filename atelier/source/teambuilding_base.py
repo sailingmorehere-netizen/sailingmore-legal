@@ -184,6 +184,9 @@ o("seilnorge-company-trips", "SeilNorge", "Company trips à la voile", "Norvège
   "https://seilnorge.no/b2b", 1, 10, 0, note="1 à 4 jours ; page : « 10-120+ participants », sans plafond.")
 o("sandhamn-sailing", "Sandhamn Seglarhotell", "Sailing team building dans l'archipel", "Suède", "Sandhamn",
   "https://www.sandhamn.com/en/aktiviteter/segling", 1, 0, 0, note="12 participants maxi par bateau.")
+o("out-vaxholm", "Out Seglingsevenemang", "Événements à la voile pour entreprises dans l'archipel", "Suède", "Vaxholm",
+  "https://destinationvaxholm.se/en/out-seglingsevenemang", 0, 0, 0,
+  note="Page : voiliers de 50 pieds, 12 invités maxi par bateau, skipper à bord. Ni durée ni prix.")
 o("match-race-denmark", "Match Racing Denmark", "Événements de match racing", "Danemark", "Middelfart",
   "https://www.visitdenmark.com/denmark/plan-your-trip/match-racing-denmark-gdk1110079", 0, 0, 0)
 o("premium-yachting-tricity", "Premium Yachting", "Sorties et intégration d'entreprise à la voile", "Pologne", "Gdańsk",

@@ -202,7 +202,7 @@ def charger():
     d = json.load(open(STAGES, encoding="utf-8"))
     offres = []
     for o in d["offres"]:
-        if o.get("hors_offre"):
+        if o.get("hors_offre") or o.get("info"):  # page d'information : pas une offre
             continue
         deb = o.get("debut")
         if deb:

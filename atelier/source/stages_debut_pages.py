@@ -72,7 +72,7 @@ def plages(t):
     return sorted({(a, b) for a, b in out if a and b and a >= AUJ and 0 <= (b - a).days <= 29})
 
 
-vide = [e for e in L if not e.get('debut') and not e.get('hors_offre')]
+vide = [e for e in L if not e.get('debut') and not e.get('hors_offre') and not e.get('debut_ecarte')]
 partage = collections.Counter(e['lien'] for e in L)
 cible = [e for e in vide if partage[e['lien']] == 1]
 liens = sorted({e['lien'] for e in cible})

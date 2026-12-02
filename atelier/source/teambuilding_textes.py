@@ -119,6 +119,7 @@ _L = [
 ("o:sail-la-vie-challenge", "Challenge de team building", "Team building challenge", "Teambuilding-Challenge", "Sfida di team building", "Reto de team building", "Desafio de team building"),
 ("o:seilnorge-company-trips", "Sorties d'entreprise à la voile", "Company sailing trips", "Firmentörns", "Uscite aziendali a vela", "Salidas de empresa a vela", "Saídas de empresa à vela"),
 ("o:sandhamn-sailing", "Team building à la voile dans l'archipel", "Sailing team building in the archipelago", "Segel-Teambuilding in den Schären", "Team building a vela nell'arcipelago", "Team building a vela en el archipiélago", "Team building à vela no arquipélago"),
+("o:out-vaxholm", "Événements à la voile pour entreprises dans l'archipel", "Company sailing events in the archipelago", "Segel-Events für Firmen in den Schären", "Eventi a vela per aziende nell'arcipelago", "Eventos de vela para empresas en el archipiélago", "Eventos de vela para empresas no arquipélago"),
 ("o:match-race-denmark", "Événements de match racing", "Match racing events", "Match-Race-Events", "Eventi di match race", "Eventos de match racing", "Eventos de match racing"),
 ("o:premium-yachting-tricity", "Sorties et intégration d'entreprise à la voile", "Company sailing trips and team events", "Firmentörns und Teamevents unter Segeln", "Uscite ed eventi aziendali a vela", "Salidas e integración de empresa a vela", "Saídas e integração de empresa à vela"),
 # Pays
