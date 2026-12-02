@@ -411,7 +411,14 @@ def poser(page: str, rel: str) -> str:
                 raise ValueError("chapô introuvable")
             page = page[:k] + '<p data-chapo="1">' + page[k + 3:]
     page = page.replace("</head>", _bloc(hreflang(url) + '<script src="/js/ports-langues.js"></script>') + "</head>", 1)
-    page = re.sub(r"<body[^>]*>", lambda m: m.group(0) + _bloc(selecteur()), page, count=1)
+    # Le bandeau « site en construction » part avec le sélecteur, dans le même bloc marqué : un seul
+    # écrivain pour ces trois familles (ports.html, fiches de ports, stories) — 02/12/2026, tâche 80.
+    # `display:contents` : le <p> reste collant par rapport au corps de la page, pas au conteneur.
+    # Si la page a déjà le sien (ports.html, posé par accueil_site.poser_entete_partout), pas de second.
+    deja = 'class="avis-construction"' in page
+    avis = "" if deja else ('<div data-pl="1" style="display:contents">'
+                            + site_blocks.avis_construction(sans_barre=True) + "</div>")
+    page = re.sub(r"<body[^>]*>", lambda m: m.group(0) + _bloc(avis + selecteur()), page, count=1)
     if ajout:
         page = page.replace("</body>", _bloc(ajout) + "</body>", 1)
     return page

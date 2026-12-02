@@ -951,7 +951,25 @@ _AVIS_JS = """<script>
 </script>"""
 
 
-def avis_construction() -> str:
+_AVIS_JS_SANS_BARRE = """<script>
+(function(){
+  /* Pages sans barre `.entete` (fiches de ports, ports.html, stories) : le bandeau se colle en haut et
+     prend la langue de <html lang>, que ports-langues.js pose avant le DOMContentLoaded (02/12/2026). */
+  function langue(){
+    var p = document.querySelector(".avis-construction");
+    if(!p) return;
+    var l = (document.documentElement.lang || "fr").slice(0, 2).toLowerCase();
+    if(l === "br") l = "bzh";
+    var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
+    for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", langue); else langue();
+  addEventListener("load", langue);
+})();
+</script>"""
+
+
+def avis_construction(sans_barre: bool = False) -> str:
     """Le bandeau, un texte par langue écrite du site. La langue de la page choisit le sien.
 
     **Il part complet** — feuille, texte, script — parce qu'il se pose aussi sur des pages dont la
@@ -967,6 +985,11 @@ def avis_construction() -> str:
         f'<span data-l="{l}"{" hidden" if l != "fr" else ""}>{t}</span>'
         for l, t in AVIS_CONSTRUCTION.items()
     )
+    if sans_barre:
+        # Pages dont la tête n'est pas la barre `.entete` : collé tout en haut, langue lue sur <html lang>.
+        return ("<!--avis-debut-->" + _AVIS_CSS
+                + f'<p class="avis-construction" role="note" style="--avis-top:0">{spans}</p>'
+                + _AVIS_JS_SANS_BARRE + "<!--avis-fin-->")
     return ("<!--avis-debut-->" + _AVIS_CSS + f'<p class="avis-construction" role="note">{spans}</p>'
             + _AVIS_JS + "<!--avis-fin-->")
 

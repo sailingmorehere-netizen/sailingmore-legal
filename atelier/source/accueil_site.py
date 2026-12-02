@@ -1890,6 +1890,11 @@ def poser_entete_partout() -> int:
             html = RE_AVIS.sub("", html)
             if "</header>" in html:
                 html = html.replace("</header>", "</header>" + site_blocks.avis_construction(), 1)
+            else:
+                # Barre écrite en <div class="entete"> (simulateur-examen) : pas de </header> où se
+                # coller ; le bandeau part juste après <body> (02/12/2026, tâche 80).
+                html = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + site_blocks.avis_construction(),
+                              html, count=1)
             if html != avant:
                 page.write_text(html, encoding="utf-8")
             continue
