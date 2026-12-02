@@ -1,33 +1,39 @@
 #!/usr/bin/env python3
-# © 2026 Sailing More — tous droits réservés. All rights reserved.
-"""Usage: verifie_trou_base.py <base.json> <champ> <max_vides> [--avec CHAMP]
-Sort 0 si le nombre d'entrées dont <champ> est vide (parmi celles dont CHAMP est rempli, si --avec)
-est <= max_vides. Base cherchée dans /opt/data/projets/sailingmore/, sinon projets/sailingmore/."""
-import json, os, sys
+"""Sort en 0 quand le trou d'une base est sous le seuil.
 
-def charge(nom):
-    for racine in ('/opt/data/projets/sailingmore', 'projets/sailingmore'):
-        p = os.path.join(racine, nom)
-        if os.path.exists(p):
-            return json.load(open(p, encoding='utf-8'))
-    sys.exit('base introuvable: ' + nom)
+    python3 /opt/data/scripts/verifie_trou_base.py <base> <champ> <max_manque> [racine]
 
-def liste(d):
+<base> : stages | regates | bourses (fichier projets/sailingmore/<base>.json).
+Un champ « manque » s'il est absent, None ou "" (0 compte aussi, sauf pour lat/lon).
+Racine par défaut : /opt/data.
+"""
+import json
+import sys
+from pathlib import Path
+
+
+def lignes(d):
     if isinstance(d, list):
         return d
-    return max((v for v in d.values() if isinstance(v, list)), key=len)
+    for cle in ("offres", "regates", "bourses", "entrees"):
+        if isinstance(d.get(cle), list):
+            return d[cle]
+    return next(v for v in d.values() if isinstance(v, list) and len(v) > 5)
 
-def rempli(e, k):
-    return e.get(k) not in (None, '', [])
 
-a = sys.argv[1:]
-if len(a) < 3:
-    sys.exit(__doc__)
-base, champ, mx = a[0], a[1], int(a[2])
-avec = a[a.index('--avec') + 1] if '--avec' in a else None
-L = liste(charge(base))
-if avec:
-    L = [e for e in L if rempli(e, avec)]
-vides = sum(1 for e in L if not rempli(e, champ))
-print(f'{base} {champ}: {vides} vides sur {len(L)} (max {mx})')
-sys.exit(0 if vides <= mx else 1)
+def main():
+    if len(sys.argv) < 4:
+        print(__doc__)
+        return 2
+    base, champ, seuil = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    racine = Path(sys.argv[4] if len(sys.argv) > 4 else "/opt/data")
+    d = json.loads((racine / "projets/sailingmore" / f"{base}.json").read_text(encoding="utf-8"))
+    L = lignes(d)
+    nombre = champ in ("lat", "lon")
+    manque = sum(1 for o in L if o.get(champ) in (None, "") or (not nombre and o.get(champ) == 0))
+    print(f"{base}.{champ} : manque {manque}/{len(L)} (seuil {seuil})")
+    return 0 if manque <= seuil else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
