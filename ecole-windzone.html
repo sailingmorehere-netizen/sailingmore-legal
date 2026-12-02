@@ -1,5 +1,13 @@
 <!doctype html><!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
-<html lang="fr"><head><!--gsc-debut--><meta name="google-site-verification" content="xcFPdZ1hIR4VNPke2aCCDFQTDn9lF4LiDZCJ7UbJaJU"><!--gsc-fin--><!--langue-debut--><script id="sm-langue-detecteur">
+<html lang="fr"><head><style id="jetons">
+/* Jetons de la charte v2.0. Généré par scripts/jetons_charte.py depuis projets/sailingmore/jetons.json : ne pas éditer ici. */
+@font-face{font-family:"Inter SM";src:url(fonts/inter-light.woff) format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:"Inter SM";src:url(fonts/inter-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter SM";src:url(fonts/inter-semibold.woff) format("woff");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Inter SM";src:url(fonts/inter-black.woff) format("woff");font-weight:800 900;font-display:swap}
+:root{--police:"Inter SM",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;--livre:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--marine:#0b1730;--marine-2:#0f2438;--marine-0:#08162a;--papier:#f4efe4;--papier-2:#e9dfc6;--encre:#10161f;--blanc:#fff;--noir:#000;--rouge:#e23a3e;--texte-fort:#f4f7fa;--texte:#e8eef4;--texte-2:#c3d2e0;--texte-doux:#9db2c6;--texte-faible:#7d92a6;--r-0:0;--r-s:4px;--r-m:12px;--r-l:18px;--r-pilule:999px;--r-rond:50%;--t-min:12px;--t-s:.875rem;--t-base:1rem;--t-m:1.125rem;--t-l:1.5rem;--t-xl:2rem}
+</style>
+<!--gsc-debut--><meta name="google-site-verification" content="xcFPdZ1hIR4VNPke2aCCDFQTDn9lF4LiDZCJ7UbJaJU"><!--gsc-fin--><!--langue-debut--><script id="sm-langue-detecteur">
 (function(){
   var L = ["fr", "en", "de", "it", "es", "pt"], ALIAS = {"nb": "no", "nn": "no", "iw": "he", "in": "id", "ji": "yi", "jw": "jv", "mo": "ro", "sh": "hr", "tl": "fil"};
   function lu(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -16,14 +24,26 @@
     /* 1. l'adresse demandée */
     var q = null; try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
     if(q){ var b = base(q); if(connue(b)){ retenir(b); return b; } }
+    /* 1 bis. la langue de la page physique (/de/, /en/… : attribut posé par tete_page.py), sauf choix
+       explicite fait pendant cette visite dans le sélecteur */
+    var pl = document.documentElement.getAttribute('data-sm-page-langue');
+    var choisi = false; try{ choisi = sessionStorage.getItem('sm-choix') === '1'; }catch(e){}
+    if(pl && !choisi && connue(pl)) return pl;
     /* 2. le choix du visiteur, s'il en a fait un */
     var v = lu('sm-langue');
     if(v && v !== 'auto' && connue(v)) return (v === 'fr' && lu('sm-bzh') === '1') ? 'bzh' : v;
     /* 3. le français, toujours : aucune détection par le navigateur (25/11/2026) */
     return 'fr';
   };
-  window.smChoisirLangue = function(v){ retenir(v); };
+  window.smChoisirLangue = function(v){ try{ sessionStorage.setItem('sm-choix','1'); }catch(e){} retenir(v); };
   window.SM_LANGUES = L;
+  /* Un choix fait dans le sélecteur l'emporte, pour cette visite, sur la langue de la page physique. */
+  document.addEventListener('change', function(e){
+    var c = e.target;
+    if(c && (c.id === 'langue-sel' || (c.matches && c.matches('[data-sm-langue], .sel-langue')))){
+      try{ sessionStorage.setItem('sm-choix', '1'); }catch(x){}
+    }
+  }, true);
   /* Avant le premier pixel : la langue retenue dans l'attribut, pour le CSS et pour les pages. */
   try{
     var retenu = window.smLangue();
@@ -31,18 +51,18 @@
     if(retenu !== 'bzh') document.documentElement.setAttribute('lang', retenu);
   }catch(e){}
 })();
-</script><!--langue-fin--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Windzone — stages de voile, prix et dates | Sailing More</title><link rel="canonical" href="https://sailingmore.fr/ecole-windzone.html"><meta name="description" content="1 stage(s) chez Windzone (Espagne). Prix, dates et durée publiés, lien direct vers l&#x27;école."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://sailingmore.fr/"},{"@type":"ListItem","position":2,"name":"Stages de voile","item":"https://sailingmore.fr/stages.html"}]},{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Course","name":"Campamentos Wind Zone para niños. Escuela de vela Huelva","url":"https://www.windzone.es/inicio/campamentos/","provider":{"@type":"Organization","name":"Windzone"}}}]},{"@type":"WebPage","@id":"https://sailingmore.fr/ecole-windzone.html#page","url":"https://sailingmore.fr/ecole-windzone.html","name":"Windzone — stages de voile, prix et dates | Sailing More","inLanguage":"fr","dateModified":"2026-11-30","isPartOf":{"@id":"https://sailingmore.fr/#site"}}]}</script><style>
+</script><!--langue-fin--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Windzone — stages de voile, prix et dates | Sailing More</title><meta name="description" content="1 stage(s) chez Windzone (Espagne). Prix, dates et durée publiés, lien direct vers l&#x27;école."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://sailingmore.fr/"},{"@type":"ListItem","position":2,"name":"Stages de voile","item":"https://sailingmore.fr/stages.html"}]},{"@type":"ItemList","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Course","name":"Campamentos Wind Zone para niños. Escuela de vela Huelva","url":"https://www.windzone.es/inicio/campamentos/","provider":{"@type":"Organization","name":"Windzone"}}}]},{"@type":"WebPage","@id":"https://sailingmore.fr/ecole-windzone.html#page","url":"https://sailingmore.fr/ecole-windzone.html","name":"Windzone — stages de voile, prix et dates | Sailing More","inLanguage":"fr","dateModified":"2026-11-30","isPartOf":{"@id":"https://sailingmore.fr/#site"}}]}</script><style>
 .entete{display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;
   background:rgba(6,16,32,.96);border-bottom:1px solid rgba(126,214,214,.14);
-  --creme:#eef3f7;--gris:#9db2c6;--rouge:#e23a3e}
+  --creme:#e8eef4;--gris:#9db2c6;--rouge:#e23a3e}
 .entete .nom{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;
   color:var(--gris);text-decoration:none}
 .entete .langues{display:flex;gap:.15rem;align-items:center;margin:0}
 .entete .langues button{background:none;border:0;color:var(--gris);font:inherit;font-size:.72rem;
-  letter-spacing:.06em;text-transform:uppercase;padding:.28rem .45rem;margin:0;border-radius:.35rem;
+  letter-spacing:.06em;text-transform:uppercase;padding:.28rem .45rem;margin:0;border-radius:4px;
   cursor:pointer}
 .entete .langues button:hover{color:#fff}
-.entete .langues button[aria-pressed="true"]{color:#0a1a2b;background:#7ed6d6;font-weight:700}
+.entete .langues button[aria-pressed="true"]{color:#0b1730;background:#7ed6d6;font-weight:700}
 @media(max-width:600px){
   .entete .nom{font-size:.6rem;letter-spacing:.1em}
   .entete .langues{gap:0}
@@ -61,12 +81,12 @@
   .entete .menu-d nav{position:absolute;right:0;top:calc(100% + .4rem);z-index:40;
     display:grid;grid-template-columns:1fr 1fr;gap:.2rem;width:min(86vw,23rem);padding:.55rem;
     max-height:calc(100vh - var(--h-entete) - 1rem);overflow-y:auto;
-    border-radius:.9rem;background:linear-gradient(180deg,rgba(12,27,44,.985),rgba(7,17,29,.985));
+    border-radius:12px;background:linear-gradient(180deg,rgba(12,27,44,.985),rgba(7,17,29,.985));
     border:1px solid rgba(238,243,247,.14);box-shadow:0 24px 48px -18px rgba(0,0,0,.92);
     animation:menu-descend .16s ease both}
   @keyframes menu-descend{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-  .entete .menu-d nav a{padding:.6rem .7rem;border-radius:.55rem;font-size:.82rem;line-height:1.2;
-    color:#e9f1f7;transition:background .14s ease,color .14s ease}
+  .entete .menu-d nav a{padding:.6rem .7rem;border-radius:12px;font-size:.82rem;line-height:1.2;
+    color:#e8eef4;transition:background .14s ease,color .14s ease}
   /* Une sous-page : plus petite et en retrait de couleur, sous sa page mère (le menu se range en
      colonnes, un retrait en pixels ne se verrait pas). */
   .entete .menu-d nav a.sous-page{font-size:.75rem;opacity:.82;padding:.34rem .7rem .28rem}
@@ -83,7 +103,7 @@
     .entete .menu-d{position:static;margin-right:.4rem}
     .entete .menu-d summary{font-size:.78rem;min-height:44px;padding:0 .15rem}
     .entete .menu-d nav{left:.4rem;right:.4rem;top:calc(100% + .3rem);width:auto;
-      grid-template-columns:1fr;gap:.1rem;padding:.45rem;background:#081624}
+      grid-template-columns:1fr;gap:.1rem;padding:.45rem;background:#08162a}
     .entete .menu-d nav a{display:flex;align-items:center;min-height:48px;
       padding:.6rem .8rem;font-size:1rem;line-height:1.25}
     .entete .menu-d nav a.legal{min-height:42px;font-size:.9rem;padding:.5rem .8rem}
@@ -102,7 +122,7 @@ header.entete{position:sticky;top:0;z-index:30;height:var(--h-barre);flex-wrap:n
   header.entete .nom{white-space:nowrap}
 }
 
-:root{--fond:#0a1a2b;--carte:#0f2438;--trait:#1d3549;--encre:#e8eef5;--doux:#9db2c7;--accent:#5fd3c4}
+:root{--fond:#0b1730;--carte:#0f2438;--trait:#1d3549;--encre:#e8eef4;--doux:#9db2c6;--accent:#5fd3c4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}
@@ -113,37 +133,37 @@ h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.2rem 0 .6rem;letter-spacing:-.02em
 .rech{display:flex;align-items:flex-end;gap:.6rem;margin:.2rem 0 .8rem;flex-wrap:wrap}
 .rech .q{flex:1 1 16rem}
 .filtre-b{display:none;align-items:center;gap:.45rem;font:inherit;font-size:.86rem;cursor:pointer;
-  color:#eef3f7;background:var(--carte);border:1px solid var(--trait);border-radius:10px;padding:.7rem 1rem}
+  color:#e8eef4;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:.7rem 1rem}
 .filtre-b b{font-size:.72rem;background:var(--rouge,#e23a3e);color:#fff;border-radius:999px;padding:.05rem .45rem}
 .filtre-b b:empty{display:none}
 .filtre-b[aria-expanded="true"]{border-color:var(--rouge,#e23a3e)}
-.filtres{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:.9rem;margin-bottom:1rem}
+.filtres{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem;background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:.9rem;margin-bottom:1rem}
 @media (max-width:700px){
   .filtres{display:none}
   .filtres.ouvert{display:grid}
   .filtre-b{display:inline-flex}
 }
 label{display:flex;flex-direction:column;gap:.25rem;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--doux)}
-select,input{background:#0b1e30;color:var(--encre);border:1px solid var(--trait);border-radius:9px;padding:.5rem .55rem;font:inherit;font-size:.92rem;min-width:0}
+select,input{background:#0b1730;color:var(--encre);border:1px solid var(--trait);border-radius:12px;padding:.5rem .55rem;font:inherit;font-size:.92rem;min-width:0}
 input[type=search]{grid-column:span 2}
 .compte{color:var(--doux);font-size:.9rem;margin:.2rem 0 1rem}
 .liste{display:grid;gap:.8rem}
-.offre{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:.9rem 1rem;display:grid;grid-template-columns:1fr auto;gap:.5rem .9rem;align-items:start}
-.offre .ph{grid-column:1/-1;width:100%;height:150px;object-fit:cover;border-radius:10px;background:#0b1e30;display:block}
+.offre{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:.9rem 1rem;display:grid;grid-template-columns:1fr auto;gap:.5rem .9rem;align-items:start}
+.offre .ph{grid-column:1/-1;width:100%;height:150px;object-fit:cover;border-radius:12px;background:#0b1730;display:block}
 .offre .tete{display:flex;gap:.65rem;align-items:flex-start}
 /* Le bouton « Enregistrer » des favoris arrive dans l'en-tête de la carte : il se pose à droite,
    pas au milieu du titre (25/11/2026). */
 .offre .tete .fav-btn{margin-left:auto;align-self:flex-start;white-space:nowrap}
 .offre .ecole a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(95,211,196,.28)}
 .offre .ecole a:hover{border-bottom-color:var(--accent)}
-.badge{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:.8rem;letter-spacing:.02em;color:#dff3ef}
+.badge{flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:.8rem;letter-spacing:.02em;color:#dff3ef}
 .offre h2{font-size:1.02rem;margin:0 0 .2rem;line-height:1.3}
 .offre .ecole{color:var(--doux);font-size:.86rem}
 .offre .bas{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding-top:.55rem;border-top:1px solid var(--trait);font-size:.86rem;color:var(--doux)}
 .offre .prix{font-size:1.05rem;font-weight:600;color:var(--encre);white-space:nowrap;text-align:right}
 .offre .ligne{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.84rem;color:var(--doux);grid-column:1/-1}
 .offre a.lien{color:var(--accent);text-decoration:none;font-size:.88rem}
-.marque{font-size:.72rem;border:1px solid var(--trait);border-radius:99px;padding:.06rem .45rem;color:var(--doux)}
+.marque{font-size:.72rem;border:1px solid var(--trait);border-radius:18px;padding:.06rem .45rem;color:var(--doux)}
 .pied{margin-top:2rem;color:var(--doux);font-size:.82rem;border-top:1px solid var(--trait);padding-top:1rem}
 .vide{color:var(--doux);padding:2rem 0}
 .carte-regates h2{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--doux);font-weight:400;margin:0 0 .5rem}
@@ -151,14 +171,14 @@ input[type=search]{grid-column:span 2}
    qui ouvre un panneau. L'onglet ne dépend d'aucun script pour s'afficher ; le panneau se remplit à
    l'ouverture. Sur téléphone l'onglet devient une pastille en bas à droite. */
 .cmp-o{position:fixed;right:0;top:44%;z-index:65;display:flex;align-items:center;gap:.55rem;writing-mode:vertical-rl;
-  background:var(--accent);color:#04202b;border:0;border-radius:11px 0 0 11px;padding:.9rem .55rem;
+  background:var(--accent);color:#04202b;border:0;border-radius:12px 0 0 12px;padding:.9rem .55rem;
   font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
   box-shadow:0 8px 26px rgba(0,0,0,.45)}
 .cmp-o:hover{filter:brightness(1.07)}
-.cmp-o .cmp-n{writing-mode:horizontal-tb;background:#04202b;color:var(--accent);border-radius:99px;padding:.06rem .42rem;font-size:.72rem}
+.cmp-o .cmp-n{writing-mode:horizontal-tb;background:#04202b;color:var(--accent);border-radius:18px;padding:.06rem .42rem;font-size:.72rem}
 .cmp-o .cmp-n:empty{display:none}
 @media (max-width:560px){
-  .cmp-o{top:auto;bottom:1rem;right:1rem;writing-mode:horizontal-tb;border-radius:99px;padding:.62rem .95rem;font-size:.78rem}
+  .cmp-o{top:auto;bottom:1rem;right:1rem;writing-mode:horizontal-tb;border-radius:18px;padding:.62rem .95rem;font-size:.78rem}
 }
 .cmp-v{position:fixed;inset:0;z-index:75;background:rgba(4,12,20,.62)}
 .cmp-v[hidden]{display:none}
@@ -170,7 +190,7 @@ input[type=search]{grid-column:span 2}
 .cmp-h{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.85rem 1rem;
   border-bottom:1px solid var(--trait);background:var(--carte)}
 .cmp-h h2{font-size:1rem;margin:0}
-.cmp-x{background:none;border:1px solid var(--trait);color:var(--encre);border-radius:9px;width:34px;height:34px;
+.cmp-x{background:none;border:1px solid var(--trait);color:var(--encre);border-radius:12px;width:34px;height:34px;
   font:inherit;font-size:.95rem;line-height:1;cursor:pointer;flex:0 0 auto}
 .cmp-c{flex:1;overflow:auto;padding:1rem;-webkit-overflow-scrolling:touch}
 .cmp-aide{color:var(--doux);font-size:.85rem;margin:0 0 .9rem}
@@ -186,18 +206,18 @@ table.cmp-t .cmp-meilleur{color:var(--accent);font-weight:700}
 table.cmp-t tr:last-child th,table.cmp-t tr:last-child td{border-bottom:0}
 .cmp-l{display:grid;gap:.35rem;margin:0;padding:0;list-style:none}
 .cmp-l button{display:flex;gap:.55rem;align-items:flex-start;width:100%;text-align:left;background:var(--carte);
-  border:1px solid var(--trait);color:inherit;border-radius:10px;padding:.5rem .6rem;font:inherit;font-size:.82rem;cursor:pointer}
+  border:1px solid var(--trait);color:inherit;border-radius:12px;padding:.5rem .6rem;font:inherit;font-size:.82rem;cursor:pointer}
 .cmp-l button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .cmp-l button:disabled{opacity:.4;cursor:not-allowed}
 .cmp-l b{display:block;font-weight:600;font-size:.86rem}
 .cmp-l span{color:var(--doux)}
 .cmp-f{border-top:1px solid var(--trait);padding:.7rem 1rem;display:flex;justify-content:flex-end;gap:.6rem;background:var(--carte)}
 .cmp-b{font:inherit;font-size:.8rem;cursor:pointer;background:transparent;color:var(--accent);
-  border:1px solid var(--trait);border-radius:99px;padding:.28rem .65rem}
+  border:1px solid var(--trait);border-radius:18px;padding:.28rem .65rem}
 .cmp-b[aria-pressed="true"]{background:var(--accent);color:#04202b;border-color:var(--accent)}
 .offre .bas-d{display:flex;align-items:center;gap:.55rem}
 /* Offres rangées par école, servies par lots (25/11/2026). */
-.grp{border:1px solid var(--trait);border-radius:14px;background:var(--fond);margin:0 0 1rem;overflow:hidden}
+.grp{border:1px solid var(--trait);border-radius:12px;background:var(--fond);margin:0 0 1rem;overflow:hidden}
 .grp>summary{cursor:pointer;list-style:none}
 .grp>summary::-webkit-details-marker{display:none}
 .grp>summary::after{content:'▾';margin-left:auto;color:var(--doux);font-size:.9rem;transition:transform .18s}
@@ -233,14 +253,14 @@ table.cmp-t tr:last-child th,table.cmp-t tr:last-child td{border-bottom:0}
   margin:.9rem 0 .1rem;display:flex;align-items:baseline;gap:.5rem}
 .grp-l .sous:first-child{margin-top:0}
 .grp-l .sous span{font-size:.7rem;color:var(--doux);opacity:.75;letter-spacing:0}
-.grp-plus,.liste-plus{font:inherit;font-size:.82rem;cursor:pointer;background:transparent;color:var(--accent);border:1px dashed var(--trait);border-radius:10px;padding:.55rem .8rem}
+.grp-plus,.liste-plus{font:inherit;font-size:.82rem;cursor:pointer;background:transparent;color:var(--accent);border:1px dashed var(--trait);border-radius:12px;padding:.55rem .8rem}
 .grp-plus:hover,.liste-plus:hover{border-style:solid}
 .liste-plus{display:block;width:100%;margin:1rem 0 0;padding:.8rem;font-size:.88rem;background:var(--carte);border-style:solid}
 @media (max-width:560px){.grp-t .des{margin-left:0}}
 
 .carte-regates{margin:.8rem 0 .4rem;position:relative}
 .carte-cadre{position:relative}
-.carte-regates svg{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#071c31;
+.carte-regates svg{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#0b1730;
   border:1px solid rgba(255,255,255,.09);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .carte-regates svg.deplace{touch-action:none;cursor:grab}
 .carte-regates .terre{fill:#16405f;stroke:#2f6a93;stroke-width:.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -254,13 +274,13 @@ table.cmp-t tr:last-child th,table.cmp-t tr:last-child td{border-bottom:0}
 .carte-regates .pt text{fill:#fff;text-anchor:middle;pointer-events:none;font-family:inherit}
 .carte-regates .pt:hover .dot,.carte-regates .pt.sel .dot{fill:#fff}
 .carte-regates .pt:focus-visible .hit{stroke:#fff;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
-.carte-regates .pt.sel text{fill:#0a1a2b}
-.carte-regates .carte-g{width:100%;height:min(70vh,26rem);border:1px solid rgba(255,255,255,.09);color:#111}
+.carte-regates .pt.sel text{fill:#0b1730}
+.carte-regates .carte-g{width:100%;height:min(70vh,26rem);border:1px solid rgba(255,255,255,.09);color:#10161f}
 .carte-regates svg[hidden]{display:none}
 .carte-zoom{position:absolute;z-index:2;top:.5rem;right:.5rem;display:flex;gap:.3rem}
 .carte-g~.carte-zoom{right:auto;left:.5rem}
 .carte-zoom button{min-width:44px;min-height:44px;background:#0f2438;color:#fff;border:1px solid rgba(255,255,255,.25);
-  border-radius:3px;font:inherit;font-size:.72rem;cursor:pointer;padding:0 .7rem}
+  border-radius:4px;font:inherit;font-size:.72rem;cursor:pointer;padding:0 .7rem}
 .carte-zoom .carte-z{font-size:1.25rem;padding:0}
 .carte-zoom button:disabled{opacity:.35;cursor:default}
 .carte-zoom button[hidden]{display:none}
@@ -269,7 +289,7 @@ table.cmp-t tr:last-child th,table.cmp-t tr:last-child td{border-bottom:0}
 .carte-info a{text-decoration:underline;text-decoration-color:rgba(226,58,62,.6);display:inline-block;padding:.35rem 0}
 .carte-info ul{margin:.3rem 0 0;padding-left:1.1rem}
 .carte-info li{margin:.15rem 0}
-.carte-note{margin:.2rem 0 0;font-size:.72rem;color:#6f8598}
+.carte-note{margin:.2rem 0 0;font-size:.72rem;color:#7d92a6}
 
 @media(max-width:560px){input[type=search]{grid-column:1/-1}.offre{grid-template-columns:1fr}}
 
@@ -283,7 +303,7 @@ body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-
 body .page h2,body .page h3{color:#0b1220}
 body select,body input{background-color:#fff;color:#0b1220;border-color:#8a93ab}
 body .filtre-b{color:#0b1220;border-color:#8a93ab}
-body .filtres,body .grp,body .offre,body .ref{border-radius:8px}
+body .filtres,body .grp,body .offre,body .ref{border-radius:12px}
 body .grp-l .offre{border-color:#dde2ee}
 body .offre .prix{font-weight:800}
 body .offre .ph{background:#e8edff}
@@ -304,11 +324,11 @@ body .page .une>h2{font-size:1.15rem;font-weight:800;text-transform:none;letter-
 body .une-note{margin:.35rem 0 0;font-size:.8rem;color:#475067}
 body .une-g{display:grid;grid-template-columns:1.15fr 1fr;gap:.8rem;margin-top:.7rem;align-items:stretch}
 body .page a.une-a{display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;background:#1c46ff;color:#fff;
-  border-radius:8px;padding:1.2rem;text-decoration:none}
+  border-radius:12px;padding:1.2rem;text-decoration:none}
 body .une-a .une-d{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 body .une-a .une-t{font-size:1.2rem;font-weight:700;line-height:1.25}
 body .une-a .une-i{font-size:.9rem}
-body .une-l{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #dde2ee;border-radius:8px}
+body .une-l{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #dde2ee;border-radius:12px}
 body .une-l li+li{border-top:1px solid #dde2ee}
 body .page .une-l a{display:grid;grid-template-columns:5.5rem 1fr;gap:.7rem;padding:.65rem .8rem;color:#0b1220;text-decoration:none;min-height:44px}
 body .page .une-l a:hover{background:#f0f3ff}
@@ -320,7 +340,7 @@ body .une-l .une-i{display:block;color:#475067;font-size:.82rem}
   body .une-g{grid-template-columns:1fr}
 }
 </style>  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
-<meta property="og:title" content="Windzone — stages de voile, prix et dates | Sailing More"><meta property="og:description" content="1 stage(s) chez Windzone (Espagne). Prix, dates et durée publiés, lien direct vers l'école."><meta property="og:url" content="https://sailingmore.fr/ecole-windzone.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Sailing More"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://sailingmore.fr/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Windzone — stages de voile, prix et dates | Sailing More"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sailingmore.fr/og-image.jpg"><style id="equilibre">
+<meta property="og:title" content="Windzone — stages de voile, prix et dates | Sailing More"><meta property="og:description" content="1 stage(s) chez Windzone (Espagne). Prix, dates et durée publiés, lien direct vers l'école."><meta property="og:type" content="website"><meta property="og:site_name" content="Sailing More"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Windzone — stages de voile, prix et dates | Sailing More"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sailingmore.fr/og-image.jpg"><style id="equilibre">
 /* Rééquilibrage design — 20/11/2026. Posé en dernier dans chaque page : il l'emporte sur les styles d'origine. */
 
 /* 1. Une police de marque, la même sur tous les appareils (Inter, licence SIL OFL, hébergée sur le site) */
@@ -382,9 +402,9 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 /* 9. Un seul style de titre pour les pages secondaires */
 .page h1{font-weight:300;text-transform:uppercase;letter-spacing:.02em}
 </style>
-</head><body><div class="mer-fond mer-fond-commandes">
+<!--sm-tete--><link rel="canonical" href="https://sailingmore.fr/ecole-windzone.html"><link rel="alternate" hreflang="fr" href="https://sailingmore.fr/ecole-windzone.html"><link rel="alternate" hreflang="de" href="https://sailingmore.fr/ecole-windzone.html?lang=de"><link rel="alternate" hreflang="en" href="https://sailingmore.fr/ecole-windzone.html?lang=en"><link rel="alternate" hreflang="es" href="https://sailingmore.fr/ecole-windzone.html?lang=es"><link rel="alternate" hreflang="it" href="https://sailingmore.fr/ecole-windzone.html?lang=it"><link rel="alternate" hreflang="pt" href="https://sailingmore.fr/ecole-windzone.html?lang=pt"><link rel="alternate" hreflang="x-default" href="https://sailingmore.fr/ecole-windzone.html"><meta property="og:url" content="https://sailingmore.fr/ecole-windzone.html"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://sailingmore.fr/og-image.jpg"><meta property="og:title" content="Windzone — stages de voile, prix et dates | Sailing More"><meta property="og:description" content="1 stage(s) chez Windzone (Espagne). Prix, dates et durée publiés, lien direct vers l&#x27;école."><!--/sm-tete--></head><body><div class="mer-fond mer-fond-commandes">
   <div class="choix" id="choix" role="radiogroup" aria-label="Bateau"></div>
-</div><header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html" aria-current="page">Stages de voile</a><a href="team-building.html">Team building voile</a><a href="comparatif-team-building.html" class="sous-page">Comparatif team building</a><a href="regates.html">Calendrier des régates</a><a href="cours.html">Cours théoriques</a><a href="references.html" class="sous-page">Références</a><a href="permis-bateau-europe.html" class="sous-page">Permis en Europe</a><a href="regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
+</div><header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html" aria-current="page">Stages de voile</a><a href="team-building.html">Team building voile</a><a href="comparatif-team-building.html" class="sous-page">Comparatif team building</a><a href="regates.html">Calendrier des régates</a><a href="cours.html">Cours théoriques</a><a href="references.html" class="sous-page">Références</a><a href="permis-bateau-europe.html" class="sous-page">Permis en Europe</a><a href="cours-regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
 :root{--h-avis:1.6rem}
 .avis-construction{position:sticky;top:var(--avis-top,var(--h-barre,3.2rem));z-index:29;display:flex;
   align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
@@ -533,7 +553,7 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
     if(!h) return;
     e = document.createElement("p");
     e.id = "encart-bzh"; e.setAttribute("role", "note");
-    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#0e2338;color:#e8eef4;font-size:.9rem;" +
+    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#0f2438;color:#e8eef4;font-size:.9rem;" +
       "border-bottom:1px solid rgba(255,255,255,.16)";
     e.appendChild(document.createTextNode("Cette page n’est pas encore traduite en breton. Écrivez-nous à "));
     var a = document.createElement("a");
@@ -592,6 +612,84 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 
 })();
 </script><script defer src="/js/config.js"></script><script defer src="/js/favoris.js"></script><script defer src="/js/favoris-ui.js"></script><main class="page"><a class="retour" href="/stages.html">← Tous les stages</a><h1>Windzone</h1><p class="chapo">1 stage(s) publié(s) · Espagne · prix vérifiés le 22/11/26.</p><table class="tab-ecole"><thead><tr><th>Dates</th><th>Stage</th><th>Durée</th><th>Prix</th></tr></thead><tbody><tr><td>dates chez l&#x27;école</td><td><a href="https://www.windzone.es/inicio/campamentos/" rel="noopener nofollow" target="_blank">Campamentos Wind Zone para niños. Escuela de vela Huelva</a></td><td></td><td class="p">prix non publié</td></tr></tbody></table><p class="pied">La langue du cours et le niveau ne sont pas affichés : nous ne les connaissons pas pour cette école, et nous préférons ne rien dire plutôt que de deviner.</p><p class="pied"><a href="/stages.html">Comparer ces stages avec ceux des autres écoles</a></p></main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

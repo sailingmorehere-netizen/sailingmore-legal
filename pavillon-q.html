@@ -17,14 +17,26 @@
     /* 1. l'adresse demandée */
     var q = null; try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
     if(q){ var b = base(q); if(connue(b)){ retenir(b); return b; } }
+    /* 1 bis. la langue de la page physique (/de/, /en/… : attribut posé par tete_page.py), sauf choix
+       explicite fait pendant cette visite dans le sélecteur */
+    var pl = document.documentElement.getAttribute('data-sm-page-langue');
+    var choisi = false; try{ choisi = sessionStorage.getItem('sm-choix') === '1'; }catch(e){}
+    if(pl && !choisi && connue(pl)) return pl;
     /* 2. le choix du visiteur, s'il en a fait un */
     var v = lu('sm-langue');
     if(v && v !== 'auto' && connue(v)) return (v === 'fr' && lu('sm-bzh') === '1') ? 'bzh' : v;
     /* 3. le français, toujours : aucune détection par le navigateur (25/11/2026) */
     return 'fr';
   };
-  window.smChoisirLangue = function(v){ retenir(v); };
+  window.smChoisirLangue = function(v){ try{ sessionStorage.setItem('sm-choix','1'); }catch(e){} retenir(v); };
   window.SM_LANGUES = L;
+  /* Un choix fait dans le sélecteur l'emporte, pour cette visite, sur la langue de la page physique. */
+  document.addEventListener('change', function(e){
+    var c = e.target;
+    if(c && (c.id === 'langue-sel' || (c.matches && c.matches('[data-sm-langue], .sel-langue')))){
+      try{ sessionStorage.setItem('sm-choix', '1'); }catch(x){}
+    }
+  }, true);
   /* Avant le premier pixel : la langue retenue dans l'attribut, pour le CSS et pour les pages. */
   try{
     var retenu = window.smLangue();
@@ -334,7 +346,7 @@ header.entete{position:sticky;top:0;z-index:30;height:var(--h-barre);flex-wrap:n
 
 
 # Exercice du simulateur (24/11/2026), posé dans le chapitre des priorités. Le dessin vient de la
-# page `simulateur.html` : ici il prend la largeur de la colonne du cours, sur le fond de la page.
+# page `cours-simulateur.html` : ici il prend la largeur de la colonne du cours, sur le fond de la page.
 .exo-sim{margin:1.6rem 0 .4rem;padding:1rem;border:1px solid rgba(226,58,62,.35);border-radius:.5rem;
  background:rgba(10,26,43,.55)}
 .exo-sim .entete-sc{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;
@@ -528,7 +540,7 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 </head><body><div class="mer-fond mer-fond-commandes">
   <div class="choix" id="choix" role="radiogroup" aria-label="Bateau"></div>
 </div>
-<header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html" aria-current="page">Cours théoriques</a><a href="references.html" class="sous-page">Références</a><a href="regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
+<header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l’accueil">Sailing More</a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button></div><details class="menu-d"><summary>Menu</summary><nav aria-label="Toutes les pages du site"><a href="stages.html">Stages de voile</a><a href="regates.html">Calendrier des régates</a><a href="cours.html" aria-current="page">Cours théoriques</a><a href="references.html" class="sous-page">Références</a><a href="cours-regles-de-course.html">Règles de course</a><a href="bourse-equipiers.html">Bourse aux équipiers</a><a href="bateaux.html">Bateaux</a><a href="lexique.html">Lexique</a><a href="ports.html">Ports du monde</a><a href="chants-de-marin.html">Chants de marins</a><a href="annonceurs.html">Annonceurs</a><a href="qui-sommes-nous.html">Qui sommes-nous ?</a></nav></details></header><!--avis-debut--><style>
 :root{--h-avis:1.6rem}
 .avis-construction{position:sticky;top:var(--avis-top,var(--h-barre,3.2rem));z-index:29;display:flex;
   align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
@@ -737,6 +749,87 @@ body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
 })();
 </script><div class="page">
 <h1>Pavillon Quebec (Q)</h1><div class="pav-fiche"><img class="pav-grande" src="pavillons/q.svg" width="240" height="160" alt="Pavillon Quebec"><dl><dt>Code</dt><dd>Q — Quebec</dd><dt>Forme</dt><dd>carré</dd><dt>Dessin (source anglaise)</dt><dd>Or</dd><dt>Sens dans le code</dt><dd>Mon navire est indemne et je demande la libre pratique.</dd></dl></div><p class="pav-en"><b>In English</b> — My vessel is 'healthy' and I request free pratique.</p><p class="pav-nav"><a href="pavillon-p.html">← Papa</a> · <a href="cours.html#ch13-fr">Tous les pavillons</a> · <a href="pavillon-r.html">Romeo →</a></p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
