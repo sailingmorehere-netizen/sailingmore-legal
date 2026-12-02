@@ -284,4 +284,127 @@ S49 = {
              "es": "del skiff 49er", "pt": "do skiff 49er", "de": "des 49er-Skiffs"},
 }
 
+def cotes_reelles() -> dict:
+    """Les cotes retenues (scripts/bateaux_cotes.json) : seule source de la hauteur de mât et du tirant."""
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).resolve().parent / "bateaux_cotes.json").read_text(encoding="utf-8"))
+    return d.get("bateaux", d)
+
+
+def _points_mot(b, mots):
+    out = []
+    for s in b["shapes"]:
+        if s["mot"] not in mots:
+            continue
+        if s["k"] == "p":
+            out += list(s["subs"][0])
+        elif s["k"] == "e":
+            cx, cy, rx, ry = s["ell"]
+            out += [(cx - rx, cy - ry), (cx + rx, cy + ry)]
+        else:
+            for sub in s["subs"]:
+                out += list(sub)
+    return out
+
+
+def _bas_et_haut(b):
+    ys = []
+    for s in b["shapes"]:
+        if s["k"] == "p":
+            ys += [y for _, y in s["subs"][0]]
+        elif s["k"] == "e":
+            ys += [s["ell"][1] - s["ell"][3], s["ell"][1] + s["ell"][3]]
+        else:
+            ys += [y for sub in s["subs"] for _, y in sub]
+    ys += [p["ay"] for p in b["parts"]]
+    return min(ys), max(ys)
+
+
+def mettre_aux_cotes(b) -> None:
+    """Redessine le support à sa vraie proportion, par une seule échelle de longueur (loa_m / longueur dessinée).
+
+    La coque, la planche ou le flotteur ne bougent pas. Au-dessus du pont (yd = point le plus haut de la
+    coque) tout est étiré en hauteur du facteur kA, de sorte que la tête de mât tombe à `mat_m` ; sous la
+    flottaison tout est étiré du facteur kB, de sorte que le point le plus bas tombe à `tirant_m`.
+    Entre le pont et la flottaison, rien ne change : la hauteur de franc-bord reste celle du dessin.
+    Une cote `null` laisse son facteur à 1. Le dessin est ensuite recalé (marge haute 20) et `h` recalculé.
+    """
+    if b.get("cote"):
+        return
+    c = cotes_reelles().get(b["id"]) or {}
+    loa = c.get("loa_m")
+    if not loa:
+        return
+    coque = []
+    for mot in ("coque", "planche", "flotteur"):
+        coque = _points_mot(b, {mot})
+        if coque:
+            break
+    long_d = max(x for x, _ in coque) - min(x for x, _ in coque)
+    eau = b["eau"]
+    yd = min(y for _, y in coque)
+    mat = _points_mot(b, {"mat"})
+    tous_bas = max(y for _, y in _points_mot(b, {s["mot"] for s in b["shapes"]} | {None}))
+    unite = loa / long_d                      # mètres par unité de dessin
+    kA = kB = 1.0
+    if c.get("mat_m") and mat:
+        top = min(y for _, y in mat)
+        kA = (c["mat_m"] / unite - (eau - yd)) / (yd - top)
+    if c.get("tirant_m"):
+        kB = (c["tirant_m"] / unite) / (tous_bas - eau)
+
+    def f(y):
+        if y < yd:
+            return yd - (yd - y) * kA
+        if y > eau:
+            return eau + (y - eau) * kB
+        return y
+
+    def k_local(y):
+        return kA if y < yd else (kB if y > eau else 1.0)
+
+    haut0, bas0 = _bas_et_haut(b)
+    for s in b["shapes"]:
+        if s["k"] == "p":
+            s["subs"] = [[(x, f(y)) for x, y in s["subs"][0]]]
+        elif s["k"] == "e":
+            cx, cy, rx, ry = s["ell"]
+            s["ell"] = (cx, f(cy), rx, ry * min(k_local(cy), 1.6) if k_local(cy) > 1 else ry * k_local(cy))
+        else:
+            s["subs"] = [[(x, f(y)) for x, y in sub] for sub in s["subs"]]
+    for p in b["parts"]:
+        p["ay"] = f(p["ay"])
+    b["eau"] = eau
+    ix, iy, it = b["ins"]
+    b["ins"] = (ix, f(iy), it)
+    vs = list(b["vs"])
+    vs[1] = f(vs[1])
+    b["vs"] = tuple(vs)
+    haut1, bas1 = _bas_et_haut(b)
+    dy = 20 - haut1 if haut1 < 20 else 0
+    if dy:
+        for s in b["shapes"]:
+            if s["k"] == "e":
+                cx, cy, rx, ry = s["ell"]
+                s["ell"] = (cx, cy + dy, rx, ry)
+            else:
+                s["subs"] = [[(x, y + dy) for x, y in sub] for sub in s["subs"]]
+        for p in b["parts"]:
+            p["ay"] += dy
+        b["ins"] = (b["ins"][0], b["ins"][1] + dy, b["ins"][2])
+        vs = list(b["vs"])
+        vs[1] += dy
+        b["vs"] = tuple(vs)
+    b["eau"] = eau + dy
+    b["h"] = int(round(b["h"] + (bas1 - bas0) + dy))
+    b["cote"] = {"loa_m": loa, "mat_m": c.get("mat_m"), "tirant_m": c.get("tirant_m"),
+                 "m_par_unite": unite, "yd": yd + dy, "eau": eau + dy,
+                 "x0": min(x for x, _ in coque), "x1": max(x for x, _ in coque)}
+    if c.get("loa_m"):
+        b["fiche"]["long"] = f'{c["loa_m"]:.2f}'.rstrip("0").rstrip(".").replace(".", ",")
+
+
 BATEAUX_1 = [X35, HOBIE, LASER, S49]
+for _b in BATEAUX_1:
+    mettre_aux_cotes(_b)

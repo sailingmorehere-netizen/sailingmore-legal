@@ -160,8 +160,7 @@ CREW = {
             "en solitario o en tripulación, según la regata", "a solo ou em tripulação, conforme a regata", "solo oder mit Crew, je nach Regatta"],
 }
 MARQUE = "SailingMore.fr"
-MARQUE2 = "École de voile en ligne"
-LEGENDE = f"{MARQUE} — {MARQUE2}"
+LEGENDE = MARQUE   # D5 : la marque seule, plus de signature de promesse (02/12/2026)
 # Titre : la promesse, jamais un slogan (Hermes, 22/11/2026). L'école se dit dans le H1, la description, la fiche.
 # Audit SEO du 24/11/2026, correction 4 : texte de l'audit, marque écrite « Sailing More ».
 TITRE_PROMESSE = "Nomenclature des voiliers, pièce par pièce | Sailing More"
@@ -479,12 +478,31 @@ def _texte_label(mot, mots, lang="fr"):
 def _inscriptions(b):
     x, y, t = b["ins"]
     vx, vy, *rot = b["vs"]
-    coque = (f'<text class="ins" x="{x}" y="{y}" font-size="{t}">{MARQUE}<tspan class="i2"> {MARQUE2}</tspan></text>')
+    coque = f'<text class="ins" x="{x}" y="{y}" font-size="{t}">{MARQUE}</text>'
     if rot and rot[0] == 0:
         voile = f'<text class="vs" x="{vx}" y="{vy}">{MARQUE}</text>'
     else:
         voile = f'<text class="vs" transform="translate({vx} {vy}) rotate(-90)">{MARQUE}</text>'
-    return coque + voile
+    return coque + voile + _barre_echelle(b)
+
+
+def _fmt_m(v: float) -> str:
+    return (f"{v:.2f}".rstrip("0").rstrip(".")).replace(".", ",")
+
+
+def _barre_echelle(b) -> str:
+    """Barre d'échelle : une longueur ronde en mètres, à l'échelle propre de ce dessin (pas d'échelle commune)."""
+    c = b.get("cote")
+    if not c:
+        return ""
+    cible = 110 * c["m_par_unite"]
+    ronde = min([0.25, 0.5, 1, 2, 5, 10], key=lambda v: abs(v - cible))
+    n = ronde / c["m_par_unite"]
+    x0, y = c["x0"], b["h"] - 6
+    return (f'<g class="eche"><line x1="{_n(x0)}" y1="{y}" x2="{_n(x0 + n)}" y2="{y}"/>'
+            f'<line x1="{_n(x0)}" y1="{y - 5}" x2="{_n(x0)}" y2="{y + 5}"/>'
+            f'<line x1="{_n(x0 + n)}" y1="{y - 5}" x2="{_n(x0 + n)}" y2="{y + 5}"/>'
+            f'<text x="{_n(x0 + n + 8)}" y="{y + 5}">{_fmt_m(ronde)} m</text></g>')
 
 
 def _vue_tight(b):
@@ -520,18 +538,19 @@ def svg_bateau(b, m: Mise, mots, interactif=True, seulement_essentiel=False):
 
 
 CSS_SVG = (
-    ".c{fill:#0f2438;stroke:#eef3f7;stroke-width:2;stroke-linejoin:round}"
-    ".s,.sn{fill:rgba(238,243,247,.1);stroke:#eef3f7;stroke-width:1.6;stroke-linejoin:round}"
-    ".m{fill:#eef3f7;stroke:#eef3f7}.o{fill:#0a1a2b;stroke:#eef3f7;stroke-width:1.6;stroke-linejoin:round}"
-    ".h{fill:#9db2c6;stroke:#eef3f7}.n{fill:rgba(157,178,198,.1);stroke:#9db2c6;stroke-width:1.2;stroke-dasharray:5 4}"
-    ".l{fill:none;stroke:#eef3f7;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}"
-    ".f{fill:none;stroke:#9db2c6;stroke-width:1.5}.g{fill:none;stroke:#eef3f7;stroke-width:2.4;opacity:.9}"
-    ".r{fill:none;stroke:#9db2c6;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.8}"
-    ".v{stroke:#e23a3e}"
-    ".lb polyline{fill:none;stroke:#9db2c6;stroke-width:1.2}.lb circle{fill:#eef3f7}"
-    ".lb.v polyline{stroke:#e23a3e}.lb.v circle{fill:#e23a3e}"
-    ".lb text{font-size:16px;fill:#eef3f7}.an{font-size:14px;fill:#9db2c6}"
-    ".ins{fill:#eef3f7;font-weight:600;letter-spacing:.04em}.i2{font-weight:400}.vs{font-size:16px;fill:#9db2c6;letter-spacing:.06em}"
+    ".c{fill:#f4f5f7;stroke:#0b0b0c;stroke-width:2;stroke-linejoin:round}"
+    ".s,.sn{fill:rgba(11,11,12,.05);stroke:#0b0b0c;stroke-width:1.6;stroke-linejoin:round}"
+    ".m{fill:#0b0b0c;stroke:#0b0b0c}.o{fill:#fff;stroke:#0b0b0c;stroke-width:1.6;stroke-linejoin:round}"
+    ".h{fill:#6b7076;stroke:#0b0b0c}.n{fill:rgba(107,112,118,.1);stroke:#6b7076;stroke-width:1.2;stroke-dasharray:5 4}"
+    ".l{fill:none;stroke:#0b0b0c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}"
+    ".f{fill:none;stroke:#6b7076;stroke-width:1.5}.g{fill:none;stroke:#0b0b0c;stroke-width:2.4;opacity:.9}"
+    ".r{fill:none;stroke:#6b7076;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.8}"
+    ".v{stroke:#1c46ff}"
+    ".lb polyline{fill:none;stroke:#6b7076;stroke-width:1.2}.lb circle{fill:#0b0b0c}"
+    ".lb.v polyline{stroke:#1c46ff}.lb.v circle{fill:#1c46ff}"
+    ".lb text{font-size:16px;fill:#0b0b0c}.an{font-size:14px;fill:#6b7076}"
+    ".ins{fill:#0b0b0c;font-weight:700;letter-spacing:.04em}.vs{font-size:16px;fill:#6b7076;letter-spacing:.06em}"
+    ".eche line{stroke:#0b0b0c;stroke-width:2}.eche text{font-size:15px;fill:#41454b;font-variant-numeric:tabular-nums}"
 )
 
 
@@ -644,30 +663,31 @@ def donnees_js(mots, mises) -> dict:
 
 
 CSS = """
-body{margin:0;background:#0a1a2b;color:#eef3f7;font-family:ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-:root{--nuit:#0a1a2b;--nuit2:#0f2438;--creme:#eef3f7;--gris:#9db2c6;--eau:#e23a3e}
+body{margin:0;background:#fff;color:#0b0b0c;font-family:ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+:root{--nuit:#fff;--nuit2:#fff;--creme:#0b0b0c;--gris:#6b7076;--eau:#1c46ff;--filet:#e6e6e8;--bande:#f4f5f7}
 *{box-sizing:border-box}
 .page{max-width:68rem;margin:0 auto;padding:1.6rem 1.2rem 4rem}
-h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.08;margin:.6rem 0 .4rem;font-weight:300;text-transform:uppercase;letter-spacing:-.01em}
-h1::after{content:"";display:block;width:3.4rem;height:3px;background:var(--eau);margin:1rem 0 1.1rem}
-.chapo{color:var(--gris);max-width:40rem;margin:0 0 1.4rem}
-a{color:var(--creme)}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.cmd{position:sticky;top:var(--h-entete,3.2rem);z-index:15;background:var(--nuit);padding:.7rem 0 .8rem;margin:0 0 1rem;border-bottom:1px solid rgba(238,243,247,.12)}
+h1{font-size:clamp(30px,5.6vw,54px);line-height:1.05;margin:.6rem 0 .4rem;font-weight:800;letter-spacing:-.035em;max-width:22em}
+h1::after{content:"";display:block;width:3.4rem;height:3px;background:#0b0b0c;margin:1rem 0 1.1rem}
+.chapo{color:#41454b;font-size:17.5px;max-width:54ch;margin:0 0 1.4rem}
+a{color:var(--eau)}
+:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
+.cmd{position:sticky;top:var(--h-entete,3.2rem);z-index:15;background:var(--nuit);padding:.7rem 0 .8rem;margin:0 0 1rem;border-bottom:1.5px solid var(--filet)}
 .cmd .rang{display:flex;flex-wrap:wrap;gap:.4rem .5rem;align-items:center;margin:0 0 .5rem}
 .cmd .et{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-right:.3rem}
-.puce{font:inherit;font-size:.95rem;color:var(--gris);background:none;border:1px solid rgba(238,243,247,.25);border-radius:2px;padding:.55rem .9rem;min-height:44px;cursor:pointer}
-.puce:hover{color:#fff;border-color:rgba(238,243,247,.55)}
-.puce[aria-pressed="true"]{color:#fff;border-color:var(--eau);background:rgba(226,58,62,.16)}
+.puce{font:inherit;font-size:.95rem;color:#41454b;background:none;border:1.5px solid var(--filet);border-radius:2px;padding:.55rem .9rem;min-height:44px;cursor:pointer}
+.puce:hover{color:#0b0b0c;border-color:#0b0b0c}
+.puce[aria-pressed="true"]{color:var(--eau);border-color:var(--eau);background:#fff}
 .compte{color:var(--gris);font-size:.85rem;margin:.2rem 0 0}
-.bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;background:var(--nuit2);border:1px solid rgba(226,58,62,.55);border-radius:2px;padding:.5rem .8rem;margin:0 0 1rem;font-size:.95rem}
-.bandeau .bt{color:var(--creme);font-weight:600}
-.bandeau button{font:inherit;font-size:.9rem;color:var(--creme);background:none;border:1px solid rgba(238,243,247,.3);border-radius:2px;padding:.4rem .7rem;min-height:44px;cursor:pointer}
-.bandeau button[aria-current="true"]{border-color:var(--eau);background:rgba(226,58,62,.16)}
+.bandeau{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;background:var(--bande);border:1.5px solid var(--filet);border-radius:2px;padding:.5rem .8rem;margin:0 0 1rem;font-size:.95rem}
+.bandeau .bt{color:var(--creme);font-weight:700}
+.bandeau button{font:inherit;font-size:.9rem;color:var(--creme);background:#fff;border:1.5px solid var(--filet);border-radius:2px;padding:.4rem .7rem;min-height:44px;cursor:pointer}
+.bandeau button[aria-current="true"]{border-color:var(--eau);color:var(--eau)}
 .bandeau .x{margin-left:auto;color:var(--gris)}
-.bat{background:var(--nuit2);border-left:3px solid var(--eau);padding:1rem 1.1rem 1.2rem;margin:0 0 1.6rem}
+.bat{background:#fff;border:1.5px solid var(--filet);border-top:3px solid #0b0b0c;padding:1rem 1.1rem 1.2rem;margin:0 0 1.6rem}
 .bat[hidden]{display:none}
-.bat h2{font-size:1.25rem;font-weight:600;margin:0 0 .4rem}
+.bat h2{font-size:21px;font-weight:800;letter-spacing:-.035em;margin:0 0 .4rem}
+.bat h2 .lg{font-size:14px;font-weight:700;letter-spacing:0;color:var(--eau);margin-left:.7rem}
 .sch{margin:0}
 .sch svg{display:block;width:100%;height:auto;font-family:inherit}
 .dsn .lb a{cursor:pointer}
@@ -681,10 +701,10 @@ a{color:var(--creme)}
 .bd.v circle{stroke:var(--eau)}
 .sch:not(.num) .bd:not(.fb){display:none}
 .dsn .ins{font-size:14px}
-.sch.num .ins{font-size:20px}.sch.num .i2{display:none}.sch.num .vs{font-size:20px}
-.dsn [data-mot].on{stroke:#e23a3e!important;stroke-width:4!important;filter:drop-shadow(0 0 6px #e23a3e)}
-.dsn .bd.on circle{stroke:#e23a3e;stroke-width:4;filter:drop-shadow(0 0 6px #e23a3e)}
-.dsn .an-r{fill:none;stroke:#e23a3e;stroke-width:2;filter:drop-shadow(0 0 5px #e23a3e)}
+.sch.num .ins{font-size:20px}.sch.num .vs{font-size:20px}
+.dsn [data-mot].on{stroke:#1c46ff!important;stroke-width:4!important}
+.dsn .bd.on circle{stroke:#1c46ff;stroke-width:4}
+.dsn .an-r{fill:none;stroke:#1c46ff;stroke-width:2}
 .liste{list-style:none;margin:.6rem 0 0;padding:0;columns:2 14rem;column-gap:1.6rem}
 .liste li{break-inside:avoid;display:flex;gap:.6rem;align-items:baseline}
 .liste li[hidden]{display:none}
@@ -699,7 +719,7 @@ a{color:var(--creme)}
 .fiche .cours{margin-top:.6rem}
 .fiche .cours a{text-decoration-color:var(--eau);text-underline-offset:3px}
 .vig{flex:0 0 14rem;margin:0}
-.vig img{display:block;width:100%;height:auto;border:1px solid rgba(238,243,247,.18);background:var(--nuit)}
+.vig img{display:block;width:100%;height:auto;border:1.5px solid var(--filet);background:#fff}
 .vig figcaption{font-size:.78rem;color:var(--gris);margin-top:.3rem;line-height:1.4}
 .pied{color:var(--gris);font-size:.8rem;margin-top:2rem}
 @media(max-width:600px){.page{padding:1rem .8rem 3rem}.bat{padding:.8rem .7rem 1rem}.vig{flex-basis:100%}}
@@ -778,14 +798,15 @@ JS = r"""
     var secs = racine.querySelectorAll('.bat');
     for(var s=0;s<secs.length;s++){
       var id = secs[s].getAttribute('data-id'), b = B[id], n = idx();
-      secs[s].querySelector('h2').textContent = b.nom[n];
+      secs[s].querySelector('h2 .nm').textContent = b.nom[n];
+      var lg = secs[s].querySelector('h2 .lg'); if(lg){ lg.textContent = b.fiche.long[n] || ''; }
       var f = '';
       if(b.fiche.long[n]){ f += '<p><b>'+esc(U.long)+'</b>'+esc(b.fiche.long[n])+'</p>'; }
       f += '<p><b>'+esc(U.crew)+'</b>'+esc(b.fiche.crew[n])+'</p><p><b>'+esc(U.rig)+'</b>'+esc(b.fiche.rig[n])+'</p><p><b>'+esc(U.serie)+'</b>'+esc(b.fiche.serie[n])+'</p>';
       f += '<p class="cours"><a href="cours.html">'+esc(U.cours)+'</a></p>';
       secs[s].querySelector('.fiche').innerHTML = f;
       var im = secs[s].querySelector('.vig img'); if(im){ im.alt = b.alt[n]; }
-      var cap = secs[s].querySelector('.vig figcaption'); if(cap){ cap.textContent = b.alt[n].split(' : ')[0].split(': ')[0] + ' — SailingMore.fr — École de voile en ligne'; }
+      var cap = secs[s].querySelector('.vig figcaption'); if(cap){ cap.textContent = b.alt[n].split(' : ')[0].split(': ')[0] + ' — SailingMore.fr'; }
       secs[s].querySelector('.ls-t').textContent = U.liste;
       var svg = secs[s].querySelector('svg'); svg.setAttribute('aria-label', b.nom[n]);
     }
@@ -964,7 +985,8 @@ def _section(b, m, mots):
     return (
         f'<section class="bat" id="{b["id"]}" data-id="{b["id"]}" data-cat="{b["cat"]}" '
         f'data-vbc="0 0 1000 {h}" data-vbn="{_vue_tight(b)}">'
-        f'<h2>{_html.escape(nom)}</h2>'
+        f'<h2><span class="nm">{_html.escape(nom)}</span>'
+        f'{"<span class=lg>" + _fmt_m(b["cote"]["loa_m"]) + " m</span>" if b.get("cote") else ""}</h2>'
         f'<figure class="sch"><svg class="dsn" viewBox="0 0 1000 {h}" role="img" aria-label="{_html.escape(nom)}">'
         f'<g transform="translate({DX} {DY})"><g class="d">{formes}</g>{ins}<g class="ls">{labels}</g><g class="bds"></g></g></svg></figure>'
         f'<p class="ls-t" hidden></p><ol class="liste" hidden></ol>'
@@ -975,6 +997,13 @@ def _section(b, m, mots):
 
 
 def page(mots, mises) -> str:
+    """La page en peau D5 (CHARTE-D5.md) : l'entête partagé garde ses réglages, mais ses deux anciennes
+    couleurs d'identité passent à l'encre #0b0b0c et au bleu #1c46ff."""
+    return (_page_brut(mots, mises).replace("#e23a3e", "#1c46ff").replace("#0f2438", "#0b0b0c")
+            .replace("École de voile en ligne", "Sailing More"))
+
+
+def _page_brut(mots, mises) -> str:
     import site_blocks
     donnees = donnees_js(mots, mises)
     brut = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -1028,8 +1057,9 @@ def image_svg(b, m, mots) -> str:
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{int(h * 1.2)}" viewBox="0 0 1000 {h}" '
             f'font-family="ui-sans-serif,system-ui,-apple-system,\'Helvetica Neue\',Arial,sans-serif">'
             f'<title>{_html.escape(b["nom"])}</title><style>{CSS_SVG}.ins{{font-size:14px}}</style>'
-            f'<rect width="1000" height="{h}" fill="#0a1a2b"/>'
-            f'<text x="28" y="34" font-size="22" fill="#eef3f7" font-weight="600">{_html.escape(b["nom"])}</text>'
+            f'<rect width="1000" height="{h}" fill="#ffffff"/>'
+            f'<text x="28" y="34" font-size="22" fill="#0b0b0c" font-weight="800">{_html.escape(b["nom"])}'
+            f'<tspan fill="#1c46ff" font-size="15" font-weight="700" dx="12">{_fmt_m((b.get("cote") or {}).get("loa_m") or 0)} m</tspan></text>'
             f'<g transform="translate({DX} {DY})">{formes}{ins}{labels}</g></svg>\n')
 
 
@@ -1052,7 +1082,7 @@ def ecrire_page(dossier: Path = SITE) -> str:
         svg = SRC_IMG / f"{b['slug']}.svg"
         svg.write_text(image_svg(b, m, mots), encoding="utf-8")
         manif.append({"id": b["id"], "svg": svg.relative_to(RACINE).as_posix(),
-                      "webp": f"images/bateaux/{_nom_fichier(b)}", "largeur": 1200, "fond": "#0a1a2b",
+                      "webp": f"images/bateaux/{_nom_fichier(b)}", "largeur": 1200, "fond": "#ffffff",
                       "alt": _alt(b, mots, "fr"), "titre": _alt(b, mots, "fr").split(" : ")[0],
                       "legende": f"{LEGENDE} — {_alt(b, mots, 'fr')}"})
     MANIFESTE.write_text(json.dumps(manif, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

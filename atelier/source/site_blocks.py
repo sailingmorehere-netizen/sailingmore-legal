@@ -1029,6 +1029,29 @@ def barre_autonome(actuelle: str, langues: list[str], auto: bool = True) -> str:
     return _BARRE_CSS + entete_site(actuelle, langues, auto)
 
 
+# Icônes D5 (Nicolas, 02/12/2026) : UN sprite par page, émis ici, jamais recopié, jamais en fichier
+# externe ni en webfont. Usage : `icone("calendrier")` -> <svg class="ic"><use href="#i-calendrier"/></svg>.
+CSS_ICONES = ("<style>svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;"
+              "stroke-linejoin:round;width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}"
+              ".ic-24{width:24px;height:24px}.ic-gris{color:#6b7076}.ic-bleu{color:#1c46ff}"
+              ".ic-carre{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;"
+              "border:1px solid currentColor;border-radius:8px;color:#1c46ff;flex:0 0 auto}</style>")
+
+
+def sprite_icones() -> str:
+    """Le `<svg style="display:none">` des vingt `<symbol id="i-…">`, plus la feuille des icônes."""
+    from icones_site import ICONES
+    symboles = "".join(f'<symbol id="i-{nom}" viewBox="0 0 24 24">{trace}</symbol>'
+                       for nom, trace in ICONES.items())
+    return f'<svg style="display:none" aria-hidden="true">{symboles}</svg>' + CSS_ICONES
+
+
+def icone(nom: str, classe: str = "") -> str:
+    """Une icône du sprite ; décorative (`aria-hidden`), le mot voisin porte le sens."""
+    c = ("ic " + classe).strip()
+    return f'<svg class="{c}" aria-hidden="true" focusable="false"><use href="#i-{nom}"/></svg>'
+
+
 def entete_site(actuelle: str, langues: list[str], auto: bool = True) -> str:
     """La barre du site, la même sur toutes les pages : le nom, le menu des onze pages, les langues.
 
@@ -1039,7 +1062,7 @@ def entete_site(actuelle: str, langues: list[str], auto: bool = True) -> str:
     """
     # Le menu passe en dernier : son panneau ouvert s'ancre sur le bord droit de la barre. Placé
     # avant les langues, il se décalait de la largeur du sélecteur et sortait de l'écran.
-    return ('<header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l\u2019accueil">Sailing More</a>'
+    return (sprite_icones() + '<header class="entete"><a class="nom" href="/" aria-label="Sailing More, retour à l\u2019accueil">Sailing More</a>'
             f'{selecteur_langue(langues, auto)}'
             f'{menu_site(actuelle)}</header>'
             # Le bandeau « en construction » suit la barre partout (28/11/2026) : posé ici, il ne

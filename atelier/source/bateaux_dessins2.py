@@ -9,7 +9,7 @@ Même repère et mêmes classes que `bateaux_dessins.py`. Trois supports à foil
 """
 from __future__ import annotations
 
-from bateaux_dessins import A, E, L, P
+from bateaux_dessins import A, E, L, P, mettre_aux_cotes
 
 
 def _foil(x0, y0, grand=1.0):
@@ -292,3 +292,5 @@ ULTIM = {
 }
 
 BATEAUX_2 = [IQFOIL, KITE, WING, IMOCA, ULTIM]
+for _b in BATEAUX_2:
+    mettre_aux_cotes(_b)

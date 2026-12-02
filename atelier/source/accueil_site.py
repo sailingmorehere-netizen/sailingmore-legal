@@ -111,6 +111,7 @@ TEXTES = {
         "kit_lien": "notre adresse",
         "kit_rappel": "Annonceurs — recevoir la grille des tarifs",
         "hero_cta": "Annoncer sur Sailing More",
+        "porte1": "Je n’ai jamais navigué", "porte2": "Je veux un brevet", "porte3": "Je régate déjà",
         "cookies_texte": "Aucun cookie de mesure ni de publicité. Les vidéos YouTube ne se chargent qu'au clic.",
         "cookies_lien": "En savoir plus",
         "cookies_bouton": "J'ai compris",
@@ -174,6 +175,7 @@ TEXTES = {
         "kit_lien": "our address",
         "kit_rappel": "Advertisers — get the rate card",
         "hero_cta": "Advertise on Sailing More",
+        "porte1": "I have never sailed", "porte2": "I want a sailing licence", "porte3": "I already race",
         "cookies_texte": "No analytics or advertising cookies. YouTube videos only load when you click play.",
         "cookies_lien": "Learn more",
         "cookies_bouton": "Got it",
@@ -237,6 +239,7 @@ TEXTES = {
         "kit_lien": "il nostro indirizzo",
         "kit_rappel": "Inserzionisti — ricevere il listino",
         "hero_cta": "Pubblicizza su Sailing More",
+        "porte1": "Non ho mai navigato", "porte2": "Voglio una patente nautica", "porte3": "Faccio già regate",
         "cookies_texte": "Nessun cookie di analisi né pubblicitario. I video YouTube si caricano solo al clic.",
         "cookies_lien": "Scopri di più",
         "cookies_bouton": "Ho capito",
@@ -300,6 +303,7 @@ TEXTES = {
         "kit_lien": "nuestra dirección",
         "kit_rappel": "Anunciantes — recibir las tarifas",
         "hero_cta": "Anuncie en Sailing More",
+        "porte1": "Nunca he navegado", "porte2": "Quiero un título náutico", "porte3": "Ya compito en regatas",
         "cookies_texte": "Sin cookies de medición ni de publicidad. Los vídeos de YouTube solo se cargan al hacer clic.",
         "cookies_lien": "Saber más",
         "cookies_bouton": "Entendido",
@@ -363,6 +367,7 @@ TEXTES = {
         "kit_lien": "o nosso endereço",
         "kit_rappel": "Anunciantes — receber a tabela de preços",
         "hero_cta": "Anuncie na Sailing More",
+        "porte1": "Nunca naveguei", "porte2": "Quero uma carta de navegador", "porte3": "Já faço regatas",
         "cookies_texte": "Sem cookies de medição nem de publicidade. Os vídeos do YouTube só carregam ao clicar.",
         "cookies_lien": "Saber mais",
         "cookies_bouton": "Entendi",
@@ -426,6 +431,7 @@ TEXTES = {
         "kit_lien": "unsere Adresse",
         "kit_rappel": "Werbekunden — Preisliste erhalten",
         "hero_cta": "Werben auf Sailing More",
+        "porte1": "Ich bin noch nie gesegelt", "porte2": "Ich will einen Segelschein", "porte3": "Ich segle schon Regatten",
         "cookies_texte": "Keine Mess- oder Werbe-Cookies. YouTube-Videos laden erst beim Klick.",
         "cookies_lien": "Mehr erfahren",
         "cookies_bouton": "Verstanden",
@@ -804,6 +810,15 @@ def page(jeu: str, blocs: str = "", carte: str = "", mer: str = "", kit: str = "
 {site_blocks.entete_site("index.html", LANGUES)}
 
 {heros}
+
+<style>.portes{{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin:1.4rem auto;padding:0 1rem;max-width:64rem}}
+.porte{{display:flex;align-items:center;gap:.8rem;flex:1 1 15rem;min-height:56px;padding:.6rem .9rem;border:1px solid rgba(128,140,160,.45);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}}
+.porte:hover{{border-color:#1c46ff}}</style>
+<nav class="portes" aria-label="Par où commencer">
+  <a class="porte" href="stages.html"><span class="ic-carre">{site_blocks.icone("bouee", "ic-24")}</span><span data-t="porte1">Je n’ai jamais navigué</span></a>
+  <a class="porte" href="cours.html"><span class="ic-carre">{site_blocks.icone("livre", "ic-24")}</span><span data-t="porte2">Je veux un brevet</span></a>
+  <a class="porte" href="regates.html"><span class="ic-carre">{site_blocks.icone("fanion", "ic-24")}</span><span data-t="porte3">Je régate déjà</span></a>
+</nav>
 
 <section class="chiffres">
   <h2 data-t="chiffres">Sailing More en chiffres</h2>
