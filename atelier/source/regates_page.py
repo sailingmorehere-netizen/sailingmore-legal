@@ -951,7 +951,9 @@ def epreuves_pour_page(d: dict) -> list[dict]:
         # Les annulées sont retirées (revue du 26/11/2026) ; les « hors-regate » le sont déjà par `affichable`.
         if not affichable(e) or e.get("annulee"):
             continue
-        lien_quoi = "inscription" if "manage2sail" in e.get("lien", "") else "site"
+        # Le repli mène à la page du club, pas à une inscription (« club » se lit dans les six langues).
+        lien_quoi = ("club" if e.get("lien_repli") == "club"
+                     else "inscription" if "manage2sail" in e.get("lien", "") else "site")
         pos = position(e)
         out.append({
             # Position pour « près de moi » : lat/lon arrondis, `ap` = centre du pays faute de ville connue.

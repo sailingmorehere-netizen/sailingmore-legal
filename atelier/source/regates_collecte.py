@@ -53,6 +53,7 @@ from regates_page import REGIONS as PUCES  # noqa: E402
 # Le pays quand aucune source ne le donne (22/11/2026) : sans lui, une épreuve à Lorient reste
 # dans « Monde » et sans drapeau. Table locale + cache OpenStreetMap, voir le module.
 import regates_lieux  # noqa: E402
+import regates_liens_club_repli as repli_club  # noqa: E402
 
 ICI = Path("/opt/data")
 BRUT = ICI / "cache/rhum/regates-brut"
@@ -91,13 +92,15 @@ def cle(t: str) -> str:
 
 def manage2sail(annee: int) -> list[dict]:
     """Relève toutes les pages d'une année. ~15 événements par page."""
-    sortie = []
+    sortie, clubs = [], {}
     premiere = lit(f"https://www.manage2sail.com/en-US/search?filterYear={annee}&page=1")
     m = re.search(r"filterYear=\d+&amp;page=(\d+)\">Last", premiere)
     dernieres = int(m.group(1)) if m else 1
     for pg in range(1, dernieres + 1):
         h = premiere if pg == 1 else lit(
             f"https://www.manage2sail.com/en-US/search?filterYear={annee}&page={pg}")
+        for nom, ids in repli_club.clubs_de_page(h).items():
+            clubs.setdefault(nom, set()).update(ids)
         for tr in re.findall(r"(?s)<tr>(.*?)</tr>", h):
             tds = re.findall(r"(?s)<td[^>]*>(.*?)</td>", tr)
             if len(tds) < 7:
@@ -125,6 +128,7 @@ def manage2sail(annee: int) -> list[dict]:
                 }
             )
         print(f"  manage2sail {annee} : page {pg}/{dernieres}", flush=True)
+    repli_club.noter(clubs)
     return sortie
 
 
@@ -781,6 +785,8 @@ def main() -> int:
         print(f"  doublons réunis : {len(doublons)}")
         for nom, garde, autre, src, r1, r2 in doublons:
             print(f"    {nom} : {garde} gardée ({r1}), {autre} retirée ({src}, {r2})")
+    # Épreuve manage2sail sans page propre : la page de son club (table lue sur manage2sail).
+    print(f"  liens de repli vers la page du club : {repli_club.appliquer(tout)}")
     a_venir = [p for p in tout if p["debut"] >= date.today().isoformat()]
     charge = json.dumps(
         {"maj": datetime.now().isoformat(timespec="seconds"), "total": len(tout),
