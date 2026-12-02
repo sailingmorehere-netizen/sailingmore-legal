@@ -2,21 +2,21 @@
  "page": "bateaux.html",
  "genere_par": "scripts/bateaux_page.py",
  "bateaux": {
-  "x35": "Voilier Habitable X35",
-  "hobie16": "Catamaran Hobie 16 avec spi",
+  "wing": "Wingfoil",
+  "kite": "Kite Formula Kite",
+  "iqfoil": "Planche à voile iQFOiL",
   "laser": "Dériveur Laser",
   "49er": "Skiff 49er",
-  "iqfoil": "Planche à voile iQFOiL",
-  "kite": "Kite Formula Kite",
-  "wing": "Wingfoil",
+  "hobie16": "Catamaran Hobie 16 avec spi",
+  "x35": "Voilier Habitable X35",
   "imoca": "IMOCA",
   "ultim": "Ultim"
  },
  "mots": {
   "aile-avant": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-aile-avant",
+    "bateau": "wing",
+    "ancre": "wing-aile-avant",
     "niveau": "essentiel"
    },
    {
@@ -25,8 +25,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-aile-avant",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-aile-avant",
     "niveau": "essentiel"
    }
   ],
@@ -88,11 +88,6 @@
   ],
   "barre-franche": [
    {
-    "bateau": "hobie16",
-    "ancre": "hobie16-barre-franche",
-    "niveau": "tout"
-   },
-   {
     "bateau": "laser",
     "ancre": "laser-barre-franche",
     "niveau": "essentiel"
@@ -101,6 +96,11 @@
     "bateau": "49er",
     "ancre": "49er-barre-franche",
     "niveau": "essentiel"
+   },
+   {
+    "bateau": "hobie16",
+    "ancre": "hobie16-barre-franche",
+    "niveau": "tout"
    }
   ],
   "bastaque": [
@@ -112,8 +112,13 @@
   ],
   "bome": [
    {
-    "bateau": "x35",
-    "ancre": "x35-bome",
+    "bateau": "laser",
+    "ancre": "laser-bome",
+    "niveau": "essentiel"
+   },
+   {
+    "bateau": "49er",
+    "ancre": "49er-bome",
     "niveau": "essentiel"
    },
    {
@@ -122,13 +127,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "laser",
-    "ancre": "laser-bome",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "49er",
-    "ancre": "49er-bome",
+    "bateau": "x35",
+    "ancre": "x35-bome",
     "niveau": "essentiel"
    },
    {
@@ -144,25 +144,20 @@
   ],
   "bord-d-attaque": [
    {
-    "bateau": "kite",
-    "ancre": "kite-bord-d-attaque",
+    "bateau": "wing",
+    "ancre": "wing-bord-d-attaque",
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-bord-d-attaque",
+    "bateau": "kite",
+    "ancre": "kite-bord-d-attaque",
     "niveau": "essentiel"
    }
   ],
   "bordure": [
    {
-    "bateau": "x35",
-    "ancre": "x35-bordure",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-bordure",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-bordure",
     "niveau": "tout"
    },
    {
@@ -176,8 +171,13 @@
     "niveau": "tout"
    },
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-bordure",
+    "bateau": "hobie16",
+    "ancre": "hobie16-bordure",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-bordure",
     "niveau": "tout"
    },
    {
@@ -193,14 +193,14 @@
   ],
   "bout-dehors": [
    {
-    "bateau": "x35",
-    "ancre": "x35-bout-dehors",
-    "niveau": "tout"
-   },
-   {
     "bateau": "49er",
     "ancre": "49er-bout-dehors",
     "niveau": "essentiel"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-bout-dehors",
+    "niveau": "tout"
    }
   ],
   "bras-de-liaison": [
@@ -219,8 +219,8 @@
   ],
   "cale-pieds": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-cale-pieds",
+    "bateau": "wing",
+    "ancre": "wing-cale-pieds",
     "niveau": "essentiel"
    },
    {
@@ -229,8 +229,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-cale-pieds",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-cale-pieds",
     "niveau": "essentiel"
    }
   ],
@@ -260,13 +260,8 @@
   ],
   "chute": [
    {
-    "bateau": "x35",
-    "ancre": "x35-chute",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-chute",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-chute",
     "niveau": "tout"
    },
    {
@@ -280,8 +275,13 @@
     "niveau": "tout"
    },
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-chute",
+    "bateau": "hobie16",
+    "ancre": "hobie16-chute",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-chute",
     "niveau": "tout"
    },
    {
@@ -314,8 +314,13 @@
   ],
   "coque": [
    {
-    "bateau": "x35",
-    "ancre": "x35-coque",
+    "bateau": "laser",
+    "ancre": "laser-coque",
+    "niveau": "essentiel"
+   },
+   {
+    "bateau": "49er",
+    "ancre": "49er-coque",
     "niveau": "essentiel"
    },
    {
@@ -324,13 +329,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "laser",
-    "ancre": "laser-coque",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "49er",
-    "ancre": "49er-coque",
+    "bateau": "x35",
+    "ancre": "x35-coque",
     "niveau": "essentiel"
    },
    {
@@ -377,27 +377,17 @@
   ],
   "drisse": [
    {
-    "bateau": "hobie16",
-    "ancre": "hobie16-drisse",
+    "bateau": "49er",
+    "ancre": "49er-drisse",
     "niveau": "tout"
    },
    {
-    "bateau": "49er",
-    "ancre": "49er-drisse",
+    "bateau": "hobie16",
+    "ancre": "hobie16-drisse",
     "niveau": "tout"
    }
   ],
   "ecoute": [
-   {
-    "bateau": "x35",
-    "ancre": "x35-ecoute",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-ecoute",
-    "niveau": "tout"
-   },
    {
     "bateau": "laser",
     "ancre": "laser-ecoute",
@@ -407,13 +397,23 @@
     "bateau": "49er",
     "ancre": "49er-ecoute",
     "niveau": "tout"
+   },
+   {
+    "bateau": "hobie16",
+    "ancre": "hobie16-ecoute",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-ecoute",
+    "niveau": "tout"
    }
   ],
   "etai": [
    {
-    "bateau": "x35",
-    "ancre": "x35-etai",
-    "niveau": "essentiel"
+    "bateau": "49er",
+    "ancre": "49er-etai",
+    "niveau": "tout"
    },
    {
     "bateau": "hobie16",
@@ -421,9 +421,9 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "49er",
-    "ancre": "49er-etai",
-    "niveau": "tout"
+    "bateau": "x35",
+    "ancre": "x35-etai",
+    "niveau": "essentiel"
    },
    {
     "bateau": "imoca",
@@ -438,13 +438,13 @@
   ],
   "etambot": [
    {
-    "bateau": "x35",
-    "ancre": "x35-etambot",
+    "bateau": "laser",
+    "ancre": "laser-etambot",
     "niveau": "tout"
    },
    {
-    "bateau": "laser",
-    "ancre": "laser-etambot",
+    "bateau": "x35",
+    "ancre": "x35-etambot",
     "niveau": "tout"
    },
    {
@@ -460,16 +460,6 @@
   ],
   "etrave": [
    {
-    "bateau": "x35",
-    "ancre": "x35-etrave",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-etrave",
-    "niveau": "tout"
-   },
-   {
     "bateau": "laser",
     "ancre": "laser-etrave",
     "niveau": "essentiel"
@@ -478,6 +468,16 @@
     "bateau": "49er",
     "ancre": "49er-etrave",
     "niveau": "essentiel"
+   },
+   {
+    "bateau": "hobie16",
+    "ancre": "hobie16-etrave",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-etrave",
+    "niveau": "tout"
    },
    {
     "bateau": "imoca",
@@ -492,13 +492,13 @@
   ],
   "flotteur": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-flotteur",
+    "bateau": "wing",
+    "ancre": "wing-flotteur",
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-flotteur",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-flotteur",
     "niveau": "essentiel"
    },
    {
@@ -509,8 +509,8 @@
   ],
   "foc": [
    {
-    "bateau": "x35",
-    "ancre": "x35-foc",
+    "bateau": "49er",
+    "ancre": "49er-foc",
     "niveau": "essentiel"
    },
    {
@@ -519,8 +519,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "49er",
-    "ancre": "49er-foc",
+    "bateau": "x35",
+    "ancre": "x35-foc",
     "niveau": "essentiel"
    },
    {
@@ -536,8 +536,8 @@
   ],
   "foil": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-foil",
+    "bateau": "wing",
+    "ancre": "wing-foil",
     "niveau": "essentiel"
    },
    {
@@ -546,8 +546,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-foil",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-foil",
     "niveau": "essentiel"
    },
    {
@@ -563,8 +563,8 @@
   ],
   "fuselage": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-fuselage",
+    "bateau": "wing",
+    "ancre": "wing-fuselage",
     "niveau": "tout"
    },
    {
@@ -573,22 +573,12 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-fuselage",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-fuselage",
     "niveau": "tout"
    }
   ],
   "grand-voile": [
-   {
-    "bateau": "x35",
-    "ancre": "x35-grand-voile",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-grand-voile",
-    "niveau": "essentiel"
-   },
    {
     "bateau": "laser",
     "ancre": "laser-grand-voile",
@@ -597,6 +587,16 @@
    {
     "bateau": "49er",
     "ancre": "49er-grand-voile",
+    "niveau": "essentiel"
+   },
+   {
+    "bateau": "hobie16",
+    "ancre": "hobie16-grand-voile",
+    "niveau": "essentiel"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-grand-voile",
     "niveau": "essentiel"
    },
    {
@@ -612,13 +612,8 @@
   ],
   "guindant": [
    {
-    "bateau": "x35",
-    "ancre": "x35-guindant",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-guindant",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-guindant",
     "niveau": "tout"
    },
    {
@@ -632,8 +627,13 @@
     "niveau": "tout"
    },
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-guindant",
+    "bateau": "hobie16",
+    "ancre": "hobie16-guindant",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-guindant",
     "niveau": "tout"
    },
    {
@@ -656,33 +656,33 @@
   ],
   "hale-bas": [
    {
-    "bateau": "x35",
-    "ancre": "x35-hale-bas",
+    "bateau": "laser",
+    "ancre": "laser-hale-bas",
     "niveau": "tout"
    },
    {
-    "bateau": "laser",
-    "ancre": "laser-hale-bas",
+    "bateau": "x35",
+    "ancre": "x35-hale-bas",
     "niveau": "tout"
    }
   ],
   "harnais": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-harnais",
+    "bateau": "kite",
+    "ancre": "kite-harnais",
     "niveau": "essentiel"
    },
    {
-    "bateau": "kite",
-    "ancre": "kite-harnais",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-harnais",
     "niveau": "essentiel"
    }
   ],
   "hauban": [
    {
-    "bateau": "x35",
-    "ancre": "x35-hauban",
-    "niveau": "essentiel"
+    "bateau": "49er",
+    "ancre": "49er-hauban",
+    "niveau": "tout"
    },
    {
     "bateau": "hobie16",
@@ -690,9 +690,9 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "49er",
-    "ancre": "49er-hauban",
-    "niveau": "tout"
+    "bateau": "x35",
+    "ancre": "x35-hauban",
+    "niveau": "essentiel"
    },
    {
     "bateau": "imoca",
@@ -714,14 +714,9 @@
   ],
   "latte": [
    {
-    "bateau": "x35",
-    "ancre": "x35-latte",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-latte",
-    "niveau": "tout"
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-latte",
+    "niveau": "essentiel"
    },
    {
     "bateau": "laser",
@@ -734,9 +729,14 @@
     "niveau": "tout"
    },
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-latte",
-    "niveau": "essentiel"
+    "bateau": "hobie16",
+    "ancre": "hobie16-latte",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-latte",
+    "niveau": "tout"
    },
    {
     "bateau": "imoca",
@@ -765,14 +765,14 @@
   ],
   "leash-de-planche": [
    {
-    "bateau": "kite",
-    "ancre": "kite-leash-de-planche",
-    "niveau": "tout"
-   },
-   {
     "bateau": "wing",
     "ancre": "wing-leash-de-planche",
     "niveau": "essentiel"
+   },
+   {
+    "bateau": "kite",
+    "ancre": "kite-leash-de-planche",
+    "niveau": "tout"
    }
   ],
   "lest": [
@@ -791,13 +791,8 @@
   ],
   "mat": [
    {
-    "bateau": "x35",
-    "ancre": "x35-mat",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-mat",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-mat",
     "niveau": "essentiel"
    },
    {
@@ -811,8 +806,13 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-mat",
+    "bateau": "hobie16",
+    "ancre": "hobie16-mat",
+    "niveau": "essentiel"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-mat",
     "niveau": "essentiel"
    },
    {
@@ -828,8 +828,8 @@
   ],
   "mat-de-foil": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-mat-de-foil",
+    "bateau": "wing",
+    "ancre": "wing-mat-de-foil",
     "niveau": "essentiel"
    },
    {
@@ -838,8 +838,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-mat-de-foil",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-mat-de-foil",
     "niveau": "essentiel"
    }
   ],
@@ -873,13 +873,13 @@
   ],
   "pont": [
    {
-    "bateau": "x35",
-    "ancre": "x35-pont",
+    "bateau": "laser",
+    "ancre": "laser-pont",
     "niveau": "tout"
    },
    {
-    "bateau": "laser",
-    "ancre": "laser-pont",
+    "bateau": "x35",
+    "ancre": "x35-pont",
     "niveau": "tout"
    },
    {
@@ -926,8 +926,13 @@
   ],
   "safran": [
    {
-    "bateau": "x35",
-    "ancre": "x35-safran",
+    "bateau": "laser",
+    "ancre": "laser-safran",
+    "niveau": "essentiel"
+   },
+   {
+    "bateau": "49er",
+    "ancre": "49er-safran",
     "niveau": "essentiel"
    },
    {
@@ -936,13 +941,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "laser",
-    "ancre": "laser-safran",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "49er",
-    "ancre": "49er-safran",
+    "bateau": "x35",
+    "ancre": "x35-safran",
     "niveau": "essentiel"
    },
    {
@@ -979,8 +979,8 @@
   ],
   "stabilisateur": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-stabilisateur",
+    "bateau": "wing",
+    "ancre": "wing-stabilisateur",
     "niveau": "essentiel"
    },
    {
@@ -989,22 +989,12 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "wing",
-    "ancre": "wing-stabilisateur",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-stabilisateur",
     "niveau": "essentiel"
    }
   ],
   "taquet": [
-   {
-    "bateau": "x35",
-    "ancre": "x35-taquet",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "hobie16",
-    "ancre": "hobie16-taquet",
-    "niveau": "tout"
-   },
    {
     "bateau": "laser",
     "ancre": "laser-taquet",
@@ -1013,6 +1003,16 @@
    {
     "bateau": "49er",
     "ancre": "49er-taquet",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "hobie16",
+    "ancre": "hobie16-taquet",
+    "niveau": "tout"
+   },
+   {
+    "bateau": "x35",
+    "ancre": "x35-taquet",
     "niveau": "tout"
    }
   ],
@@ -1030,13 +1030,13 @@
   ],
   "trapeze": [
    {
-    "bateau": "hobie16",
-    "ancre": "hobie16-trapeze",
+    "bateau": "49er",
+    "ancre": "49er-trapeze",
     "niveau": "essentiel"
    },
    {
-    "bateau": "49er",
-    "ancre": "49er-trapeze",
+    "bateau": "hobie16",
+    "ancre": "hobie16-trapeze",
     "niveau": "essentiel"
    }
   ],

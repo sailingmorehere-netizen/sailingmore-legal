@@ -6,7 +6,7 @@
 },
 "bateaux.html": {
 "date": "2026-12-02",
-"empreinte": "4800de6cddc347f1",
+"empreinte": "3fd0c0bf9f6b4982",
 "v": 2
 },
 "bateaux/11-metre-one-design.html": {
@@ -9414,6 +9414,11 @@
 "empreinte": "bcc11ba9159fdcc7",
 "v": 2
 },
+"comparatif-team-building.html": {
+"date": "2026-12-02",
+"empreinte": "2450f806d51532b9",
+"v": 2
+},
 "confidentialite.html": {
 "date": "2026-12-01",
 "empreinte": "192182bf1e28d80f",
@@ -9987,6 +9992,116 @@
 "cours.html": {
 "date": "2026-12-01",
 "empreinte": "f138bc9fa0385ecd",
+"v": 2
+},
+"de/annonceurs.html": {
+"date": "2026-12-01",
+"empreinte": "b65ed72bd1adfe45",
+"v": 2
+},
+"de/bateaux.html": {
+"date": "2026-12-02",
+"empreinte": "3fd0c0bf9f6b4982",
+"v": 2
+},
+"de/bateaux/index.html": {
+"date": "2026-12-01",
+"empreinte": "b2d4086dc4922910",
+"v": 2
+},
+"de/bourse-equipiers.html": {
+"date": "2026-11-30",
+"empreinte": "8686f4415c89e00c",
+"v": 2
+},
+"de/carte.html": {
+"date": "2026-11-30",
+"empreinte": "9f92184656bd6da9",
+"v": 2
+},
+"de/chants-de-marin.html": {
+"date": "2026-12-01",
+"empreinte": "d6d159f404fd6307",
+"v": 2
+},
+"de/comparatif-stages.html": {
+"date": "2026-12-02",
+"empreinte": "bcc11ba9159fdcc7",
+"v": 2
+},
+"de/comparatif-team-building.html": {
+"date": "2026-12-02",
+"empreinte": "2450f806d51532b9",
+"v": 2
+},
+"de/confidentialite.html": {
+"date": "2026-12-01",
+"empreinte": "192182bf1e28d80f",
+"v": 2
+},
+"de/cours.html": {
+"date": "2026-12-01",
+"empreinte": "f138bc9fa0385ecd",
+"v": 2
+},
+"de/delete.html": {
+"date": "2026-12-01",
+"empreinte": "48a88618e314346e",
+"v": 2
+},
+"de/ecoles.html": {
+"date": "2026-12-02",
+"empreinte": "3612be7d81bc5205",
+"v": 2
+},
+"de/index.html": {
+"date": "2026-12-02",
+"empreinte": "b34bb4d8a6b8bc7e",
+"v": 2
+},
+"de/lexique.html": {
+"date": "2026-12-01",
+"empreinte": "a32da77e15cc6def",
+"v": 2
+},
+"de/mentions-legales.html": {
+"date": "2026-12-01",
+"empreinte": "9cb616af126a9d3d",
+"v": 2
+},
+"de/qui-sommes-nous.html": {
+"date": "2026-11-30",
+"empreinte": "d8352be13ed6a88d",
+"v": 2
+},
+"de/references.html": {
+"date": "2026-12-01",
+"empreinte": "f6c5af7a5df6575e",
+"v": 2
+},
+"de/regates.html": {
+"date": "2026-12-02",
+"empreinte": "e915ac30654ca03f",
+"v": 2
+},
+"de/regles-de-course.html": {
+"date": "2026-11-30",
+"empreinte": "db4969c0ef24d5b7",
+"v": 2
+},
+"de/simulateur.html": {
+"date": "2026-11-30",
+"empreinte": "f90f111810110ace",
+"v": 2
+},
+"de/stages.html": {
+"date": "2026-12-02",
+"empreinte": "9c809a913b1de328",
+"v": 2
+},
+"de/team-building.html": {
+"date": "2026-12-02",
+"empreinte": "b5f00d8006080c4d",
 "v": 2
 },
 "delete.html": {
@@ -10844,9 +10959,339 @@
 "empreinte": "3612be7d81bc5205",
 "v": 2
 },
+"en/annonceurs.html": {
+"date": "2026-12-01",
+"empreinte": "b65ed72bd1adfe45",
+"v": 2
+},
+"en/bateaux.html": {
+"date": "2026-12-02",
+"empreinte": "3fd0c0bf9f6b4982",
+"v": 2
+},
+"en/bateaux/index.html": {
+"date": "2026-12-01",
+"empreinte": "b2d4086dc4922910",
+"v": 2
+},
+"en/bourse-equipiers.html": {
+"date": "2026-11-30",
+"empreinte": "8686f4415c89e00c",
+"v": 2
+},
+"en/carte.html": {
+"date": "2026-11-30",
+"empreinte": "9f92184656bd6da9",
+"v": 2
+},
+"en/chants-de-marin.html": {
+"date": "2026-12-01",
+"empreinte": "d6d159f404fd6307",
+"v": 2
+},
+"en/comparatif-stages.html": {
+"date": "2026-12-02",
+"empreinte": "bcc11ba9159fdcc7",
+"v": 2
+},
+"en/comparatif-team-building.html": {
+"date": "2026-12-02",
+"empreinte": "2450f806d51532b9",
+"v": 2
+},
+"en/confidentialite.html": {
+"date": "2026-12-01",
+"empreinte": "192182bf1e28d80f",
+"v": 2
+},
+"en/cours.html": {
+"date": "2026-12-01",
+"empreinte": "f138bc9fa0385ecd",
+"v": 2
+},
+"en/delete.html": {
+"date": "2026-12-01",
+"empreinte": "48a88618e314346e",
+"v": 2
+},
+"en/ecoles.html": {
+"date": "2026-12-02",
+"empreinte": "3612be7d81bc5205",
+"v": 2
+},
+"en/index.html": {
+"date": "2026-12-02",
+"empreinte": "b34bb4d8a6b8bc7e",
+"v": 2
+},
+"en/lexique.html": {
+"date": "2026-12-01",
+"empreinte": "a32da77e15cc6def",
+"v": 2
+},
+"en/mentions-legales.html": {
+"date": "2026-12-01",
+"empreinte": "9cb616af126a9d3d",
+"v": 2
+},
+"en/qui-sommes-nous.html": {
+"date": "2026-11-30",
+"empreinte": "d8352be13ed6a88d",
+"v": 2
+},
+"en/references.html": {
+"date": "2026-12-01",
+"empreinte": "f6c5af7a5df6575e",
+"v": 2
+},
+"en/regates.html": {
+"date": "2026-12-02",
+"empreinte": "e915ac30654ca03f",
+"v": 2
+},
+"en/regles-de-course.html": {
+"date": "2026-11-30",
+"empreinte": "db4969c0ef24d5b7",
+"v": 2
+},
+"en/simulateur.html": {
+"date": "2026-11-30",
+"empreinte": "f90f111810110ace",
+"v": 2
+},
+"en/stages.html": {
+"date": "2026-12-02",
+"empreinte": "9c809a913b1de328",
+"v": 2
+},
+"en/team-building.html": {
+"date": "2026-12-02",
+"empreinte": "b5f00d8006080c4d",
+"v": 2
+},
+"es/annonceurs.html": {
+"date": "2026-12-01",
+"empreinte": "b65ed72bd1adfe45",
+"v": 2
+},
+"es/bateaux.html": {
+"date": "2026-12-02",
+"empreinte": "3fd0c0bf9f6b4982",
+"v": 2
+},
+"es/bateaux/index.html": {
+"date": "2026-12-01",
+"empreinte": "b2d4086dc4922910",
+"v": 2
+},
+"es/bourse-equipiers.html": {
+"date": "2026-11-30",
+"empreinte": "8686f4415c89e00c",
+"v": 2
+},
+"es/carte.html": {
+"date": "2026-11-30",
+"empreinte": "9f92184656bd6da9",
+"v": 2
+},
+"es/chants-de-marin.html": {
+"date": "2026-12-01",
+"empreinte": "d6d159f404fd6307",
+"v": 2
+},
+"es/comparatif-stages.html": {
+"date": "2026-12-02",
+"empreinte": "bcc11ba9159fdcc7",
+"v": 2
+},
+"es/comparatif-team-building.html": {
+"date": "2026-12-02",
+"empreinte": "2450f806d51532b9",
+"v": 2
+},
+"es/confidentialite.html": {
+"date": "2026-12-01",
+"empreinte": "192182bf1e28d80f",
+"v": 2
+},
+"es/cours.html": {
+"date": "2026-12-01",
+"empreinte": "f138bc9fa0385ecd",
+"v": 2
+},
+"es/delete.html": {
+"date": "2026-12-01",
+"empreinte": "48a88618e314346e",
+"v": 2
+},
+"es/ecoles.html": {
+"date": "2026-12-02",
+"empreinte": "3612be7d81bc5205",
+"v": 2
+},
+"es/index.html": {
+"date": "2026-12-02",
+"empreinte": "b34bb4d8a6b8bc7e",
+"v": 2
+},
+"es/lexique.html": {
+"date": "2026-12-01",
+"empreinte": "a32da77e15cc6def",
+"v": 2
+},
+"es/mentions-legales.html": {
+"date": "2026-12-01",
+"empreinte": "9cb616af126a9d3d",
+"v": 2
+},
+"es/qui-sommes-nous.html": {
+"date": "2026-11-30",
+"empreinte": "d8352be13ed6a88d",
+"v": 2
+},
+"es/references.html": {
+"date": "2026-12-01",
+"empreinte": "f6c5af7a5df6575e",
+"v": 2
+},
+"es/regates.html": {
+"date": "2026-12-02",
+"empreinte": "e915ac30654ca03f",
+"v": 2
+},
+"es/regles-de-course.html": {
+"date": "2026-11-30",
+"empreinte": "db4969c0ef24d5b7",
+"v": 2
+},
+"es/simulateur.html": {
+"date": "2026-11-30",
+"empreinte": "f90f111810110ace",
+"v": 2
+},
+"es/stages.html": {
+"date": "2026-12-02",
+"empreinte": "9c809a913b1de328",
+"v": 2
+},
+"es/team-building.html": {
+"date": "2026-12-02",
+"empreinte": "b5f00d8006080c4d",
+"v": 2
+},
 "index.html": {
 "date": "2026-12-02",
 "empreinte": "b34bb4d8a6b8bc7e",
+"v": 2
+},
+"it/annonceurs.html": {
+"date": "2026-12-01",
+"empreinte": "b65ed72bd1adfe45",
+"v": 2
+},
+"it/bateaux.html": {
+"date": "2026-12-02",
+"empreinte": "3fd0c0bf9f6b4982",
+"v": 2
+},
+"it/bateaux/index.html": {
+"date": "2026-12-01",
+"empreinte": "b2d4086dc4922910",
+"v": 2
+},
+"it/bourse-equipiers.html": {
+"date": "2026-11-30",
+"empreinte": "8686f4415c89e00c",
+"v": 2
+},
+"it/carte.html": {
+"date": "2026-11-30",
+"empreinte": "9f92184656bd6da9",
+"v": 2
+},
+"it/chants-de-marin.html": {
+"date": "2026-12-01",
+"empreinte": "d6d159f404fd6307",
+"v": 2
+},
+"it/comparatif-stages.html": {
+"date": "2026-12-02",
+"empreinte": "bcc11ba9159fdcc7",
+"v": 2
+},
+"it/comparatif-team-building.html": {
+"date": "2026-12-02",
+"empreinte": "2450f806d51532b9",
+"v": 2
+},
+"it/confidentialite.html": {
+"date": "2026-12-01",
+"empreinte": "192182bf1e28d80f",
+"v": 2
+},
+"it/cours.html": {
+"date": "2026-12-01",
+"empreinte": "f138bc9fa0385ecd",
+"v": 2
+},
+"it/delete.html": {
+"date": "2026-12-01",
+"empreinte": "48a88618e314346e",
+"v": 2
+},
+"it/ecoles.html": {
+"date": "2026-12-02",
+"empreinte": "3612be7d81bc5205",
+"v": 2
+},
+"it/index.html": {
+"date": "2026-12-02",
+"empreinte": "b34bb4d8a6b8bc7e",
+"v": 2
+},
+"it/lexique.html": {
+"date": "2026-12-01",
+"empreinte": "a32da77e15cc6def",
+"v": 2
+},
+"it/mentions-legales.html": {
+"date": "2026-12-01",
+"empreinte": "9cb616af126a9d3d",
+"v": 2
+},
+"it/qui-sommes-nous.html": {
+"date": "2026-11-30",
+"empreinte": "d8352be13ed6a88d",
+"v": 2
+},
+"it/references.html": {
+"date": "2026-12-01",
+"empreinte": "f6c5af7a5df6575e",
+"v": 2
+},
+"it/regates.html": {
+"date": "2026-12-02",
+"empreinte": "e915ac30654ca03f",
+"v": 2
+},
+"it/regles-de-course.html": {
+"date": "2026-11-30",
+"empreinte": "db4969c0ef24d5b7",
+"v": 2
+},
+"it/simulateur.html": {
+"date": "2026-11-30",
+"empreinte": "f90f111810110ace",
+"v": 2
+},
+"it/stages.html": {
+"date": "2026-12-02",
+"empreinte": "9c809a913b1de328",
+"v": 2
+},
+"it/team-building.html": {
+"date": "2026-12-02",
+"empreinte": "b5f00d8006080c4d",
 "v": 2
 },
 "jeux.html": {
@@ -16354,6 +16799,116 @@
 "empreinte": "5dea12f1816db7d7",
 "v": 2
 },
+"pt/annonceurs.html": {
+"date": "2026-12-01",
+"empreinte": "b65ed72bd1adfe45",
+"v": 2
+},
+"pt/bateaux.html": {
+"date": "2026-12-02",
+"empreinte": "3fd0c0bf9f6b4982",
+"v": 2
+},
+"pt/bateaux/index.html": {
+"date": "2026-12-01",
+"empreinte": "b2d4086dc4922910",
+"v": 2
+},
+"pt/bourse-equipiers.html": {
+"date": "2026-11-30",
+"empreinte": "8686f4415c89e00c",
+"v": 2
+},
+"pt/carte.html": {
+"date": "2026-11-30",
+"empreinte": "9f92184656bd6da9",
+"v": 2
+},
+"pt/chants-de-marin.html": {
+"date": "2026-12-01",
+"empreinte": "d6d159f404fd6307",
+"v": 2
+},
+"pt/comparatif-stages.html": {
+"date": "2026-12-02",
+"empreinte": "bcc11ba9159fdcc7",
+"v": 2
+},
+"pt/comparatif-team-building.html": {
+"date": "2026-12-02",
+"empreinte": "2450f806d51532b9",
+"v": 2
+},
+"pt/confidentialite.html": {
+"date": "2026-12-01",
+"empreinte": "192182bf1e28d80f",
+"v": 2
+},
+"pt/cours.html": {
+"date": "2026-12-01",
+"empreinte": "f138bc9fa0385ecd",
+"v": 2
+},
+"pt/delete.html": {
+"date": "2026-12-01",
+"empreinte": "48a88618e314346e",
+"v": 2
+},
+"pt/ecoles.html": {
+"date": "2026-12-02",
+"empreinte": "3612be7d81bc5205",
+"v": 2
+},
+"pt/index.html": {
+"date": "2026-12-02",
+"empreinte": "b34bb4d8a6b8bc7e",
+"v": 2
+},
+"pt/lexique.html": {
+"date": "2026-12-01",
+"empreinte": "a32da77e15cc6def",
+"v": 2
+},
+"pt/mentions-legales.html": {
+"date": "2026-12-01",
+"empreinte": "9cb616af126a9d3d",
+"v": 2
+},
+"pt/qui-sommes-nous.html": {
+"date": "2026-11-30",
+"empreinte": "d8352be13ed6a88d",
+"v": 2
+},
+"pt/references.html": {
+"date": "2026-12-01",
+"empreinte": "f6c5af7a5df6575e",
+"v": 2
+},
+"pt/regates.html": {
+"date": "2026-12-02",
+"empreinte": "e915ac30654ca03f",
+"v": 2
+},
+"pt/regles-de-course.html": {
+"date": "2026-11-30",
+"empreinte": "db4969c0ef24d5b7",
+"v": 2
+},
+"pt/simulateur.html": {
+"date": "2026-11-30",
+"empreinte": "f90f111810110ace",
+"v": 2
+},
+"pt/stages.html": {
+"date": "2026-12-02",
+"empreinte": "9c809a913b1de328",
+"v": 2
+},
+"pt/team-building.html": {
+"date": "2026-12-02",
+"empreinte": "b5f00d8006080c4d",
+"v": 2
+},
 "qui-sommes-nous.html": {
 "date": "2026-11-30",
 "empreinte": "d8352be13ed6a88d",
@@ -16422,6 +16977,11 @@
 "stories/2026-11-29.html": {
 "date": "2026-11-30",
 "empreinte": "154b30916289eb47",
+"v": 2
+},
+"team-building.html": {
+"date": "2026-12-02",
+"empreinte": "b5f00d8006080c4d",
 "v": 2
 }
 }
