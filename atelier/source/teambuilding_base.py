@@ -301,6 +301,34 @@ o("sailing-challenge-italie", "Sailing Challenge", "Régates d'entreprise le lon
 o("nuquest-nieuwpoort", "Nuquest Events (fiche eventplanner)", "Incentive et team building à la voile à Nieuport", "Belgique", "Nieuport",
   "https://eventplanner.co.uk/directory/2003_nuquest-events-sail-boat-team-building.html", 0, 0, 0, note="Fiche d'annuaire ; durée non publiée.")
 
+# Quatrième passe du 03/12/2026 (tâche 13)
+o("hirschfeld-greubel-yachtsport", "Greubel Yachtsport (portail Hirschfeld)", "Sorties d'équipe à la voile en mer Baltique", "Allemagne", "Mer Baltique",
+  "https://www.hirschfeld.de/event/0527022-greubel-yachtsport-gmbh/", 0, 0, 0, note="Fiche de prestataire sur portail : ni durée ni taille de groupe publiées.")
+o("hirschfeld-elbe-toerns-exclusifs", "Elbsegelei (portail Hirschfeld)", "Sortie privative à la voile sur l'Elbe", "Allemagne", "Hambourg",
+  "https://www.hirschfeld.de/event/0510695-2-6-std-segeltoerns-auf-der-elbe-in-hamburg/", 1, 0, 12, note="2 à 6 h, jusqu'à 12 personnes ; montants affichés sans durée certaine : non repris.")
+o("hirschfeld-hollande-journee", "Hirschfeld (portail)", "Sortie d'entreprise d'une journée sur l'IJsselmeer", "Pays-Bas", "IJsselmeer",
+  "https://hirschfeld.de/event/0510621-segeln-in-holland-tagestoern/", 1, 0, 0, note="10 h à 17 h, repas à bord.")
+o("noordvaarder-journee-wadden", "Zeilklipper Noordvaarder", "Journée à la voile entre collègues sur la mer des Wadden", "Pays-Bas", "Harlingen",
+  "https://zeilklippernoordvaarder.nl/en/zeilreizen/day-out-sailing-with-colleagues/", 1, 0, 0, note="Programme à la journée ; deux navires.")
+o("tsc-sortie-entreprise", "t-s-c", "Sortie d'entreprise sur voilier traditionnel", "Plusieurs pays", "Baltique et IJsselmeer",
+  "https://www.t-s-c.de/en/groups/company-outing-incentive/", 1, 0, 0, note="Demi-journée, journée de 7 h ou plusieurs jours.")
+o("zeilcharters-umoja", "Zeilcharters (fiche eventplanner)", "Journée en clipper Umoja pour les groupes", "Pays-Bas", "IJsselmeer",
+  "https://eventplanner.co.uk/directory/4240_zeilcharters.html", 1, 35, 175, note="Fiche d'annuaire ; sorties à la journée.")
+o("tegernsee-cotres", "Sailingcenter (fiche Tegernsee)", "Sortie en cotres à deux mâts sur le Tegernsee", "Allemagne", "Tegernsee",
+  "https://www.tegernsee.com/en/a-cutter-tour-incentive", 1, 5, 40, note="Jusqu'à 3 h ou journée complète ; deux bateaux.")
+o("mrcyb-cap-commun", "Monte Real Club de Yates", "Atelier d'entreprise d'une journée lié à la voile", "Espagne", "Baiona",
+  "https://mrcyb.es/en/?p=74526", 1, 0, 0, note="Atelier d'un jour avec activité de navigation.")
+o("flytosea-atelier-3j", "FlytoSea", "Atelier de cohésion de trois jours en voilier", "France", "Toulouse",
+  "https://flytosea-sailing-2023-01-15.odoo.com/en_GB/en-savoir-plus-eventr", 3, 4, 8, note="Toulouse est la base de l'organisateur ; le port d'embarquement n'est pas publié sur la page lue.")
+o("nautic-sport-trimaran-flo", "Nautic Sport", "Séminaire à bord du trimaran Flo", "France", "La Trinité-sur-Mer",
+  "https://morbihan.com/espace-affaires/offres/embarquez-pour-une-aventure-unique-a-bord-du-trimaran-flo-avec-nautic-sport-la-trinite-sur-mer-fr-5273477", 1, 0, 50, note="Journée ou demi-journée ; avril à octobre.")
+o("yumping-valence-voile-8h", "Annonce Yumping (Real Club Náutico)", "Sortie à la voile et atelier biodiversité, 8 h", "Espagne", "Valence",
+  "https://www.yumping.com/ofertas/vela/valencia/paseo-en-vela-y-taller-biodiversidad-valencia-8-h--o65807", 1, 4, 100, 145, "EUR", note="« desde 145 € por persona » ; 9 h à 17 h.")
+o("interlaken-thoune-charter", "Fiche Interlaken Tourisme", "Sortie d'entreprise avec skipper sur le lac de Thoune", "Suisse", "Lac de Thoune",
+  "https://www.interlaken.swiss/en/experiences/lakes-waterfalls/water-activities/sailing", 0, 0, 0, note="Yacht de course de 40 pieds ou voilier centenaire ; prestataire non nommé dans l'extrait lu.")
+o("tallship-company-sortie", "Tallship Company", "Journée d'entreprise sur grand voilier", "Pays-Bas", "Franeker",
+  "https://tallship-company.com/en/events-en-company-outings", 1, 0, 140, note="Jusqu'à 140 personnes ; Franeker est le bureau, le port varie.")
+
 # Lues puis écartées : une ligne à déplacer si le périmètre change.
 COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
 for nom, lien in [
@@ -333,6 +361,7 @@ hors("Freedome lac de Garde", "https://freedome.it/team-building/lago-garda/", "
 # Ce que le montant couvre, lu sur la même page : (unité, taxe, « à partir de »). None = taxe non précisée.
 # Le comparatif ne mélange jamais un prix par personne et un prix par bateau ou par groupe.
 UNITES = {
+    "yumping-valence-voile-8h": ("personne", None, True),
     "saint-tropez-regate-catamaran": ("bateau", None, False),
     "funbooker-normandie-cohesion": ("personne", "HT", False),
     "andrew-simpson-corporate-day": ("groupe", None, False),

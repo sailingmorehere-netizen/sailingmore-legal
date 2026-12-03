@@ -239,6 +239,27 @@ _L = [
 ("l:Rostock", "Rostock", "Rostock", "Rostock", "Rostock", "Rostock", "Rostock"),
 ("l:Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda"),
 ("l:Tivat", "Tivat", "Tivat", "Tivat", "Tivat", "Tivat", "Tivat"),
+# Quatrième passe, tâche 13
+("o:hirschfeld-greubel-yachtsport", "Sorties d'équipe à la voile en mer Baltique", "Team sailing trips on the Baltic Sea", "Team-Segeltörns auf der Ostsee", "Uscite a vela di squadra nel Mar Baltico", "Salidas a vela en equipo en el mar Báltico", "Saídas à vela em equipa no mar Báltico"),
+("o:hirschfeld-elbe-toerns-exclusifs", "Sortie privative à la voile sur l'Elbe", "Private sailing trip on the Elbe", "Exklusiver Segeltörn auf der Elbe", "Uscita a vela privata sull'Elba", "Salida privada a vela por el Elba", "Saída privada à vela no Elba"),
+("o:hirschfeld-hollande-journee", "Sortie d'entreprise d'une journée sur l'IJsselmeer", "One-day company outing on the IJsselmeer", "Betriebsausflug: Tagestörn auf dem IJsselmeer", "Uscita aziendale di un giorno sull'IJsselmeer", "Salida de empresa de un día en el IJsselmeer", "Passeio de empresa de um dia no IJsselmeer"),
+("o:noordvaarder-journee-wadden", "Journée à la voile entre collègues sur la mer des Wadden", "Day out sailing with colleagues on the Wadden Sea", "Segeltag mit Kollegen auf dem Wattenmeer", "Giornata a vela tra colleghi nel Mare dei Wadden", "Jornada de vela entre colegas en el mar de Frisia", "Dia à vela entre colegas no mar de Wadden"),
+("o:tsc-sortie-entreprise", "Sortie d'entreprise sur voilier traditionnel", "Company outing on a traditional sailing ship", "Betriebsausflug auf einem Traditionssegler", "Uscita aziendale su un veliero tradizionale", "Salida de empresa en un velero tradicional", "Passeio de empresa num veleiro tradicional"),
+("o:zeilcharters-umoja", "Journée en clipper Umoja pour les groupes", "Group day sail aboard the clipper Umoja", "Gruppen-Tagestörn auf dem Klipper Umoja", "Giornata di gruppo sul clipper Umoja", "Jornada en grupo a bordo del clíper Umoja", "Dia em grupo a bordo do clíper Umoja"),
+("o:tegernsee-cotres", "Sortie en cotres à deux mâts sur le Tegernsee", "Two-masted cutter tour on Lake Tegernsee", "Segelkuttertour auf dem Tegernsee", "Uscita in cutter a due alberi sul Tegernsee", "Salida en cúteres de dos palos por el Tegernsee", "Passeio em cúteres de dois mastros no Tegernsee"),
+("o:mrcyb-cap-commun", "Atelier d'entreprise d'une journée lié à la voile", "One-day company workshop linked to sailing", "Eintägiger Firmenworkshop rund ums Segeln", "Workshop aziendale di un giorno legato alla vela", "Taller de empresa de un día ligado a la vela", "Workshop de empresa de um dia ligado à vela"),
+("o:flytosea-atelier-3j", "Atelier de cohésion de trois jours en voilier", "Three-day team workshop aboard a sailboat", "Dreitägiger Team-Workshop an Bord eines Segelboots", "Workshop di squadra di tre giorni in barca a vela", "Taller de equipo de tres días en velero", "Workshop de equipa de três dias num veleiro"),
+("o:nautic-sport-trimaran-flo", "Séminaire à bord du trimaran Flo", "Company event aboard the trimaran Flo", "Firmenevent an Bord des Trimarans Flo", "Evento aziendale a bordo del trimarano Flo", "Evento de empresa a bordo del trimarán Flo", "Evento de empresa a bordo do trimarã Flo"),
+("o:yumping-valence-voile-8h", "Sortie à la voile et atelier biodiversité, 8 h", "Sailing trip and biodiversity workshop, 8 hours", "Segelausflug mit Biodiversitäts-Workshop, 8 Stunden", "Uscita a vela e laboratorio sulla biodiversità, 8 ore", "Paseo en vela y taller de biodiversidad, 8 horas", "Passeio à vela e oficina de biodiversidade, 8 horas"),
+("o:interlaken-thoune-charter", "Sortie d'entreprise avec skipper sur le lac de Thoune", "Skippered company outing on Lake Thun", "Firmenausflug mit Skipper auf dem Thunersee", "Uscita aziendale con skipper sul lago di Thun", "Salida de empresa con patrón en el lago de Thun", "Passeio de empresa com skipper no lago de Thun"),
+("o:tallship-company-sortie", "Journée d'entreprise sur grand voilier", "Company day trip aboard a tall ship", "Firmen-Tagesfahrt auf einem Großsegler", "Gita aziendale di un giorno su un grande veliero", "Excursión de empresa de un día en un gran velero", "Passeio de empresa de um dia num grande veleiro"),
+("l:Mer Baltique", "Mer Baltique", "Baltic Sea", "Ostsee", "Mar Baltico", "Mar Báltico", "Mar Báltico"),
+("l:Baltique et IJsselmeer", "Baltique et IJsselmeer", "Baltic and IJsselmeer", "Ostsee und IJsselmeer", "Baltico e IJsselmeer", "Báltico e IJsselmeer", "Báltico e IJsselmeer"),
+("l:Valence", "Valence", "Valencia", "Valencia", "Valencia", "Valencia", "Valência"),
+("l:Lac de Thoune", "Lac de Thoune", "Lake Thun", "Thunersee", "Lago di Thun", "Lago de Thun", "Lago de Thun"),
+("l:Baiona", "Baiona", "Baiona", "Baiona", "Baiona", "Baiona", "Baiona"),
+("l:Toulouse", "Toulouse", "Toulouse", "Toulouse", "Tolosa", "Toulouse", "Toulouse"),
+("l:Franeker", "Franeker", "Franeker", "Franeker", "Franeker", "Franeker", "Franeker"),
 ]
 
 assert all(len(x) == len(LANGUES) + 1 for x in _L), "une ligne n'a pas ses six langues"

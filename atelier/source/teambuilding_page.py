@@ -52,6 +52,9 @@ POSITIONS = {
     "Palma de Majorque": (39.57, 2.65),
     "Klaipėda": (55.71, 21.13),
     "Tivat": (42.43, 18.7),
+    "Baiona": (42.12, -8.85),
+    "Valence": (39.47, -0.38),
+    "Lac de Thoune": (46.69, 7.7),
 }
 
 
