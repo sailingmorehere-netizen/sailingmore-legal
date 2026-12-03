@@ -1618,6 +1618,13 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"sections des cours : liens réécrits sur {sections_cours.passer(SITE)['liens']} fichier(s)")
     except Exception as e:  # noqa: BLE001
         print(f"sections des cours non posées : {e}")
+    # Design D5 de la famille `cours` (tâche 82) : après la dernière écriture de ses pages (sections
+    # comprises), avant le sitemap. Même peau que l'accueil, prise au socle.
+    try:
+        import peau_d5_cours
+        print(f"cours en D5 : {peau_d5_cours.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"cours en D5 non posé : {e}")
     # Le sitemap est reconstruit ici, après le socle SEO dont il lit les dates : c'est le seul écrivain de la liste
     # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
     # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur

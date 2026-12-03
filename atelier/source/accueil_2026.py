@@ -11,8 +11,8 @@ SEUL ÉCRIVAIN de `index.html` (02/12/2026) :
 
   python3 scripts/accueil_2026.py            réécrit projets/sailingmore/site/index.html
 
-Charte : projets/sailingmore-designs/CHARTE-D5.md (sept valeurs, pile système, filets 1,5 px,
-ni dégradé ni ombre). Barre : `peau_d5.NAV`, source unique. Maquette : pub/d5/accueil-V3.html.
+La peau (feuille, icônes, barre, pied) vient de `projets/sailingmore/peau_d5.py`, la tête de page de
+`tete_page.document()` : rien n'en est recopié ici. Maquette : accueil-V3.
 """
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ import re
 import sqlite3
 import sys
 from pathlib import Path
+
+import tete_page
 
 LANGUES = ["fr", "en", "de", "it", "es", "pt"]
 MOIS = {
@@ -220,120 +222,16 @@ def textes(x: dict) -> dict:
 
 
 # --------------------------------------------------------------------------- peau D5
-MARQUE_D5 = '<meta name="sm-peau" content="d5">'
+MARQUE_D5 = tete_page.peau().MARQUE_D5     # lue par les passes d'habillage d'`accueil_site`
 URL = "https://sailingmore.fr/"
 
-# Sept valeurs de CHARTE-D5.md, pas une de plus (contrôle : scripts/verifier_accueil_d5.py).
-CSS = """
-*{box-sizing:border-box}
-body{margin:0;background:#ffffff;color:#0b0b0c;font:400 16px/1.5 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
-  font-variant-numeric:tabular-nums}
-a{color:#1c46ff}
-h1,h2{margin:0;line-height:1.1;letter-spacing:-.035em;font-weight:800}
-h1{font-size:clamp(30px,5.6vw,54px);max-width:22ch;text-wrap:balance}
-p{margin:0 0 .8rem;color:#41454b}
-svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
-a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
-.entete{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap;padding:.8rem 1.3rem;border-bottom:1.5px solid #e6e6e8;
-  background:#ffffff;position:sticky;top:0;z-index:50}
-.marque{font-weight:800;font-size:17px;letter-spacing:-.05em;text-decoration:none;color:#0b0b0c}
-.marque span{color:#1c46ff}
-.lg{margin-left:auto}
-.lg>span{display:none}
-.lg select{font:inherit;font-size:13px;color:#0b0b0c;background:#ffffff;border:1.5px solid #e6e6e8;border-radius:2px;padding:.35rem .4rem;max-width:11rem}
-.nav-cta{display:inline-flex;align-items:center;gap:.38rem;background:#0b0b0c;color:#ffffff;text-decoration:none;font-size:13.5px;
-  font-weight:650;padding:.5rem .9rem}
-.nav{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:14px}
-.nav a{display:inline-flex;align-items:center;gap:.38rem;color:#6b7076;text-decoration:none;white-space:nowrap}
-.nav a:hover{color:#1c46ff}
-.nav a.sous-page{font-size:.86em;margin-left:-.45rem;padding-left:.5rem;border-left:1.5px solid #e6e6e8}
-.avis-construction{position:sticky;top:var(--avis-top,6rem);z-index:29;display:flex;align-items:center;justify-content:center;
-  height:var(--h-avis,1.6rem);margin:0;padding:0 .6rem;overflow:hidden;background:#f4f5f7;color:#0b0b0c;
-  border-bottom:1.5px solid #e6e6e8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.avis-construction span[hidden]{display:none}
-.enveloppe{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
-.chapo{font-size:17.5px;max-width:54ch;margin:1rem 0 1.8rem}
-.etiquette{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8rem}
-.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:0 0 2rem}
-.portes h2{grid-column:1/-1;font-size:20px}
-.porte{display:block;border-top:3px solid #0b0b0c;background:#f4f5f7;padding:1.1rem 1.1rem 1.3rem;text-decoration:none;color:#0b0b0c}
-.porte:hover{border-top-color:#1c46ff}
-.porte .pico{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #e6e6e8;background:#ffffff;margin-bottom:.7rem}
-.porte small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c46ff}
-.porte b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:.4rem 0 .35rem}
-.porte .f{display:block;font-size:13.5px;color:#41454b}
-.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:0 0 .6rem}
-.case{display:grid;grid-template-columns:24px 1fr;gap:.15rem .7rem;align-content:start;border:1.5px solid #e6e6e8;border-radius:2px;
-  padding:.85rem .95rem;text-decoration:none;color:#0b0b0c}
-.case:hover{border-color:#1c46ff;background:#f4f5f7}
-.case svg{color:#6b7076;grid-row:span 3;margin-top:.1rem}
-.case b{font-size:16px;font-weight:700;letter-spacing:-.02em}
-.case .l{font-size:13px;color:#6b7076}
-.case .v{font-size:13px;font-weight:650;color:#0b0b0c;margin-top:.3rem}
-.bloc-chiffres{border-top:3px solid #0b0b0c;padding-top:.9rem;margin-top:2.2rem}
-.bloc-chiffres h2{font-size:20px}
-.date{font-size:12.5px;color:#6b7076;margin:.3rem 0 .8rem}
-.nombres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
-.nombre{border:1.5px solid #e6e6e8;padding:.9rem}
-.nombre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
-.nombre span{display:block;font-size:12.5px;color:#41454b;margin-top:.35rem}
-.nombre small{display:block;font-size:11.5px;color:#6b7076;margin-top:.25rem;line-height:1.35}
-.liens-sobres{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:2rem;font-size:14px}
-.liens-sobres a{padding:.45rem 0}
-#stages-proches{max-width:1100px!important;padding:0 1.3rem!important}
-#stages-proches h2{letter-spacing:-.035em}
-.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:62rem;margin:0 auto;display:flex;gap:1rem;
-  align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff;border:1.5px solid #0b0b0c;padding:.8rem 1rem;font-size:13px}
-.cookies p{margin:0}
-.cookies button{background:#0b0b0c;color:#ffffff;border:0;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
-#cookies[hidden]{display:none}
-body:has(#cookies:not([hidden])) .pied{padding-bottom:7rem}
-.pied{border-top:1.5px solid #e6e6e8;padding:2rem 1.3rem;font-size:13px;color:#6b7076;display:flex;flex-wrap:wrap;gap:.7rem 1.1rem}
-.pied a{color:#6b7076}
-.pied a:hover{color:#1c46ff}
-.pied span{flex:0 0 100%}
-@media (max-width:760px){
-  .entete{padding:.55rem .9rem .5rem;gap:.4rem .5rem}
-  .nav{flex-wrap:nowrap;overflow-x:auto;gap:.95rem;font-size:13px;padding:.2rem 0;scrollbar-width:none}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{flex:0 0 auto;min-height:32px}
-  .lg select{max-width:5.5rem}
-  .nav-cta{font-size:12px;padding:.4rem .55rem}
-  .enveloppe{padding:1.4rem .9rem 2.4rem}
-  h1{font-size:28px}
-  .chapo{font-size:15.5px}
-}
-@media (max-width:520px){.nombres{grid-template-columns:1fr}}
-"""
 
-
-def _peau(racine: Path):
-    """`work/peau_d5.py` : la barre (`NAV`) et les icônes. Une seule source, jamais recopiée."""
-    dossier = str(racine / "projets/sailingmore-designs/work")
-    if dossier not in sys.path:
-        sys.path.insert(0, dossier)
-    import peau_d5  # noqa: PLC0415
-    return peau_d5
-
-
-def barre(x: dict, T: dict, racine: Path) -> str:
-    """La barre D5. Ordre et libellés : `peau_d5.NAV` ; adresses en ligne : `site_blocks.MENU_PAGES`
-    (les maquettes de NAV pointent vers des planches). La sous-page « Les N chants » n'a pas d'adresse
-    propre : elle mène à la page des chants."""
+def barre(x: dict, T: dict) -> str:
+    """La barre D5 de la peau ; ici seulement les adresses en ligne et le bouton chiffré."""
     import site_blocks  # noqa: PLC0415
-    P = _peau(racine)
     adresses = {titre: fichier for fichier, titre, _ in site_blocks.MENU_PAGES}
-    retrait = ' class="sous-page"'
-    liens = "".join(
-        f'<a href="{adresses.get(titre, "chants-de-marin.html")}"{retrait if sous else ""}>'
-        f'{P.ic(P.NAV_IC.get(titre, "fleche"), "", 13 if sous else 17)}<span>{titre}</span></a>'
-        for _, titre, sous in P.NAV)
-    return ('<header class="entete"><a class="marque" href="/" aria-label="Sailing More, retour à l’accueil">'
-            'Sailing<span>More</span></a>'
-            + site_blocks.selecteur_langue(site_blocks.LANGUES)
-            + f'<a class="nav-cta" href="stages.html">{P.ic("sailboat", "", 17)}<span data-t="n_off">{T["fr"]["n_off"]}</span> <span data-t="c_stages">{T["fr"]["c_stages"]}</span></a>'
-            + f'<nav class="nav" aria-label="Toutes les pages du site">{liens}</nav></header>')
+    bouton = ("stages.html", f'<span data-t="n_off">{T["fr"]["n_off"]}</span> <span data-t="c_stages">{T["fr"]["c_stages"]}</span>')
+    return tete_page.peau().entete(adresses, site_blocks.selecteur_langue(site_blocks.LANGUES), bouton)
 
 
 def _scripts_partages() -> str:
@@ -346,10 +244,10 @@ def _scripts_partages() -> str:
     return avis + langue
 
 
-def corps(x: dict, T: dict, racine: Path) -> str:
+def corps(x: dict, T: dict) -> str:
     """Le HTML français ; la page se traduit ensuite par data-t à partir de T (même table, six langues)."""
     import stages_page  # noqa: PLC0415
-    P = _peau(racine)
+    P = tete_page.peau()
     f = T["fr"]
 
     def t(cle, balise="span", classe=""):
@@ -396,8 +294,7 @@ def corps(x: dict, T: dict, racine: Path) -> str:
                       ("YouTube", "https://www.youtube.com/@SailingMore"), ("Telegram", "https://t.me/sailingmorehere"),
                       ("X", "https://x.com/SailingMore")])
     return f"""<!--accueil-2026-->
-{P.SPRITE}
-{barre(x, T, racine)}
+{barre(x, T)}
 {_scripts_partages()}
 <main class="enveloppe">
 {t("h1", "h1")}
@@ -415,17 +312,7 @@ def corps(x: dict, T: dict, racine: Path) -> str:
   <button id="cookies-ok" data-t="cook_b">{f['cook_b']}</button>
 </div>
 
-<footer class="pied">
-  <a href="stages.html">Stages · Courses</a>
-  <a href="regates.html">Régates · Regattas</a>
-  <a href="cours.html">Cours · Lessons</a>
-  <a href="cours-regles-de-course.html">Règles · Rules</a>
-  <a href="lexique.html">Lexique · Glossary</a>
-  <a href="mentions-legales.html">Mentions légales · Legal notice</a>
-  <a href="confidentialite.html">Confidentialité · Privacy</a>
-  <a href="delete.html">Suppression de données · Data deletion</a>
-  <span>© 2026 Sailing More</span>
-</footer>
+{P.pied()}
 
 <script>
 const T = {json.dumps(T, ensure_ascii=False, separators=(",", ":"))};
@@ -457,18 +344,13 @@ document.querySelectorAll("#langues button").forEach(b => b.addEventListener("cl
 }})();
 appliquer(choisir());
 </script>
-{stages_page.BLOC_HTML}
-</body>
-</html>
-"""
+{stages_page.BLOC_HTML}"""
 
 
 # --------------------------------------------------------------------------- assemblage
 def page(racine: Path, verification: str = "") -> str:
     """La page d'accueil entière. `verification` : le bloc Search Console déjà posé, qu'on garde."""
     import jsonld  # noqa: PLC0415
-    import site_blocks  # noqa: PLC0415
-    import tete_page  # noqa: PLC0415
     x = mesures(racine)
     T = textes(x)
     titre = T["fr"]["titre"]
@@ -476,36 +358,10 @@ def page(racine: Path, verification: str = "") -> str:
     # Audit SEO du 24/11/2026, correction 4 : texte de l'audit, les trois nombres viennent des mesures.
     desc = (f"{sp_(x['offres'])} stages de voile à prix publiés dans {x['pays_offres']} pays, {sp_(x['regates'])} "
             "régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.")
-    html = f"""<!doctype html>
-<!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
-<html lang="fr">
-<head>{verification}<!--langue-debut-->{site_blocks.script_langue()}<!--langue-fin-->
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-{MARQUE_D5}
-<title>{titre}</title>
-<meta name="description" content="{desc}">
-<meta property="og:title" content="{titre}">
-<meta property="og:description" content="{desc}">
-{jsonld.bloc(jsonld.site_web(), jsonld.organisation())}
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Sailing More">
-<meta property="og:image" content="{URL}og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sailing More — la voile et la course au large, en images">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{URL}og-image.jpg">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="alternate" type="application/rss+xml" title="Sailing More" href="{URL}feed.xml">
-<style id="accueil-d5">{CSS}</style>
-</head>
-<body>
-""" + corps(x, T, racine)
-    return tete_page.appliquer(html, "index.html")
+    return tete_page.document(
+        "index.html", titre, desc, corps(x, T), verification=verification,
+        donnees=jsonld.bloc(jsonld.site_web(), jsonld.organisation()),
+        image_alt="Sailing More — la voile et la course au large, en images")
 
 
 def ecrire(dossier: Path, racine: Path | None = None) -> Path:

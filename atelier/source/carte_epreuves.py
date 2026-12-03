@@ -61,6 +61,41 @@ CSS = """
 .carte-note{margin:.2rem 0 0;font-size:.72rem;color:#6f8598}
 """
 
+# Variante D5 : la même feuille, seules les couleurs changent (valeurs reçues de la peau, jamais écrites
+# ici). `CSS` reste celle des pages pas encore basculées.
+_D5 = (
+    ("background:#071c31;", "background:{blanc};"),
+    ("border:1px solid rgba(255,255,255,.09);touch-action", "border:1px solid {filet};touch-action"),
+    (".terre{fill:#16405f;stroke:#2f6a93;", ".terre{fill:{bande};stroke:{etiquette};"),
+    (".grille{fill:none;stroke:#fff;", ".grille{fill:none;stroke:{encre};"),
+    (".dot{fill:#e23a3e;fill-opacity:.85;stroke:#fff;", ".dot{fill:{encre};fill-opacity:.85;stroke:{blanc};"),
+    (".champ .dot{fill:#e8c468}", ".champ .dot{fill:{bleu}}"),
+    (".groupe .dot{fill:#0f2438;stroke:#e23a3e;", ".groupe .dot{fill:{blanc};stroke:{encre};"),
+    (".pt text{fill:#fff;", ".pt text{fill:{encre};"),
+    (".pt.sel .dot{fill:#fff}", ".pt.sel .dot{fill:{bande}}"),
+    (".hit{stroke:#fff;", ".hit{stroke:{bleu};"),
+    (".pt.sel text{fill:#0a1a2b}", ".pt.sel text{fill:{encre}}"),
+    ("border:1px solid rgba(255,255,255,.09);color:#111}", "border:1px solid {filet};color:{encre}}"),
+    ("background:#0f2438;color:#fff;border:1px solid rgba(255,255,255,.25);", "background:{blanc};color:{encre};border:1.5px solid {filet};"),
+    ("color:#9db2c6}", "color:{texte}}"),
+    (".carte-info b{color:#fff;font-weight:500}", ".carte-info b{color:{encre};font-weight:700}"),
+    ("text-decoration-color:rgba(226,58,62,.6);", "text-decoration-color:{bleu};"),
+    ("color:#6f8598}", "color:{etiquette}}"),
+)
+
+
+def css_d5(valeurs: dict) -> str:
+    """La feuille de la carte aux couleurs de la peau D5. Lève si `CSS` a changé sans que la table suive."""
+    css = CSS
+    for ancien, neuf in _D5:
+        if ancien not in css:
+            raise ValueError(f"carte_epreuves.css_d5 : motif absent de CSS : {ancien}")
+        for nom, v in valeurs.items():
+            neuf = neuf.replace("{" + nom + "}", v)
+        css = css.replace(ancien, neuf)
+    return css
+
+
 # Textes : fr/de/en/it/es/pt. {n} = nombre sur la carte, {m} = nombre sans position, {t} = total.
 TEXTES = {
     "fr": {"aide": "Touchez une pastille pour voir l'épreuve ; un rond numéroté regroupe plusieurs épreuves.",

@@ -180,225 +180,100 @@ def lieu_ligne(e: dict) -> str:
     return " · ".join(x for x in (ville, club) if x)
 
 
+# Les seules règles propres au parti V3 « le calendrier ». La peau (valeurs, typo, barre, pied) vient du
+# socle par `tete_page.document()` ; les couleurs sont des variables posées depuis `peau().VALEURS`.
 CSS = """
-:root{--nuit:#0a1a2b;--panneau:#0f2438;--ivoire:#eef3f7;--gris:#9db2c6;--rouge:#e23a3e}
-*{box-sizing:border-box}
-body{margin:0;background:#071c31;color:var(--ivoire);
-  font-family:ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased}
-.page{max-width:64rem;margin:0 auto;padding:3.6rem 1.4rem 5rem}
-a.retour{color:var(--gris);text-decoration:none;font-size:.64rem;letter-spacing:.14em;
-  text-transform:uppercase;font-weight:500}
-a.retour:hover{color:#fff}
-h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.04;margin:1.6rem 0 0;letter-spacing:-.01em;
-  color:#fff;font-weight:300;text-transform:uppercase}
-h1::after{content:"";display:block;width:3.4rem;height:3px;background:var(--rouge);margin:1.3rem 0 1.6rem}
-.chapo{color:var(--gris);font-size:.95rem;max-width:34rem;margin:0 0 2.2rem}
-a{color:#fff;text-decoration:none}
-
-/* ── la barre de recherche ─────────────────────────────────────────── */
-.panneau{background:#0a1f33;border:1px solid rgba(255,255,255,.09);border-radius:2px;
-  padding:0 1.2rem 1.4rem;margin:0 0 1rem;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.recherche{position:sticky;top:0;z-index:20;background:#0a1f33;
-  padding:.9rem 1.2rem 1rem;margin:0 -1.2rem .4rem}
-.champ{display:flex;align-items:center;gap:.6rem;background:var(--panneau);
-  border:1px solid rgba(255,255,255,.13);border-radius:3px;padding:.62rem .8rem}
-.champ:focus-within{border-color:rgba(226,58,62,.7)}
-.champ input{flex:1;background:none;border:0;color:var(--ivoire);font-size:.95rem;outline:none;
-  font-family:inherit}
-.champ input::placeholder{color:#6f8598}
-.champ svg{flex:0 0 auto;opacity:.55}
-.filtres{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.15rem;margin-top:.7rem}
-.filtres .groupe{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;min-width:0}
-.filtres .etiq{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:#6f8598;
-  margin-right:.2rem}
-.menu{font:inherit;font-size:.72rem;letter-spacing:.04em;color:#fff;background-color:var(--panneau);
-  border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:.34rem 1.7rem .34rem .55rem;
-  cursor:pointer;appearance:none;-webkit-appearance:none;max-width:19rem;
-  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9d6e2' stroke-width='1.4'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right .6rem center}
-.menu:hover{border-color:rgba(255,255,255,.4);color:#fff}
-.menu:focus{outline:none;border-color:rgba(226,58,62,.7);box-shadow:0 0 0 2px rgba(226,58,62,.18)}
-.menu option,.menu optgroup{background:#0a1f33;color:#fff}
-.menu.actif{border-color:var(--rouge);background-color:rgba(226,58,62,.14)}
-.compte{color:var(--gris);font-size:.72rem;letter-spacing:.06em;margin:.9rem 0 .2rem;
-  display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;flex-wrap:wrap}
-.compte b{color:#fff;font-weight:500}
-#compte{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:baseline}
-.lien-effacer{background:none;border:0;color:var(--gris);font:inherit;font-size:.72rem;
-  cursor:pointer;text-decoration:underline;text-decoration-color:rgba(226,58,62,.6)}
-.lien-effacer:hover{color:#fff}
-
-/* ── la liste ──────────────────────────────────────────────────────── */
-.mois{margin:0 0 2.4rem}
-.mois h2{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);
-  font-weight:500;margin:0 0 .2rem;padding-top:1rem;border-top:1px solid rgba(226,58,62,.22)}
-.mois h2 span{color:#6f8598;letter-spacing:.1em;margin-left:.5rem}
-.epreuve{display:grid;grid-template-columns:7.6rem 1fr auto;gap:.2rem 1.1rem;align-items:baseline;
-  padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
-.epreuve:hover{background:rgba(255,255,255,.025)}
-.quand{color:var(--gris);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
-  white-space:nowrap}
-.quand .j{color:#fff}
-.titre{font-size:.98rem;color:#fff;line-height:1.35}
-.titre .finesse{color:var(--gris);font-weight:400}
-.ou{color:var(--gris);font-size:.78rem;margin-top:.15rem}
-.ou .vil{color:#c9d6e2}
-.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
-.tag{font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:#8ea4b8;
-  border:1px solid rgba(255,255,255,.13);border-radius:2px;padding:.08rem .38rem}
-.tag.rouge{color:#f0a6a8;border-color:rgba(226,58,62,.45)}
-.tag.leman{color:#fff;border-color:rgba(226,58,62,.7);background:rgba(226,58,62,.16)}
-.cles{display:flex;gap:.5rem;align-items:center;justify-content:flex-end}
-.cles a{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);
-  border-bottom:1px solid rgba(226,58,62,.55);padding-bottom:1px}
-.cles a:hover{color:#fff}
-.btn-ics{font:inherit;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);
-  background:none;border:0;border-bottom:1px solid rgba(226,58,62,.55);padding:0 0 1px;cursor:pointer}
-.btn-ics:hover{color:#fff}
-.vide{padding:3rem 0;color:var(--gris);font-size:.9rem}
-.pied{margin-top:3.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.09);
-  color:#6f8598;font-size:.72rem;line-height:1.8}
-.pied a{color:var(--gris);text-decoration:underline;text-decoration-color:rgba(226,58,62,.5)}
-
-/* ── un cadre par type de course (le type est toujours aussi écrit : pictogramme + mot) ── */
-.epreuve{padding-left:.8rem;border-left:2px solid transparent}
-.t-club{border-left-color:rgba(255,255,255,.10)}
-.t-regate{border-left-color:rgba(255,255,255,.26)}
-.t-champ{border-left:3px solid #e8c468;background:rgba(232,196,104,.06);
-  box-shadow:inset 0 0 0 1px rgba(232,196,104,.22)}
-.t-large{border-left-color:rgba(255,255,255,.26);background:rgba(0,0,0,.34)}
-.tag.type{display:inline-flex;align-items:center;gap:.3rem;color:#c9d6e2;border-color:rgba(255,255,255,.22)}
-.tag.type svg{width:.8rem;height:.8rem;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.4;
-  stroke-linecap:round;stroke-linejoin:round}
-.tag.type.champ{color:#e8c468;border-color:rgba(232,196,104,.6)}
-.dr{display:inline-block;width:1.1rem;height:.74rem;vertical-align:-.08rem;margin-right:.45rem;
-  box-shadow:0 0 0 1px rgba(255,255,255,.4)}
-.sans-classe{font-size:.68rem;font-style:italic;color:#8196a9;letter-spacing:.02em}
-
-/* ── alerte par filtre ─────────────────────────────────────────────── */
+h1{max-width:24ch}
+.recherche{border-top:3px solid var(--encre);padding-top:.9rem}
 .ligne-recherche{display:flex;gap:.6rem;align-items:stretch}
-.ligne-recherche .champ{flex:1}
-.btn-alerte{font:inherit;font-size:.72rem;letter-spacing:.04em;color:#fff;background:rgba(226,58,62,.14);
-  border:1px solid var(--rouge);border-radius:3px;padding:0 .9rem;cursor:pointer;white-space:nowrap}
-.btn-alerte:hover{background:rgba(226,58,62,.3)}
-.alerte{margin-top:.8rem;padding:.9rem 1rem;background:var(--panneau);border:1px solid rgba(255,255,255,.13);
-  border-radius:3px;font-size:.78rem;color:var(--gris)}
-.alerte[hidden]{display:none}
-.alerte .resume{color:#fff;margin:0 0 .6rem}
-.alerte input[type=email]{width:100%;font:inherit;font-size:.9rem;color:var(--ivoire);background:#0a1f33;
-  border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:.5rem .6rem;margin:.2rem 0 .6rem}
-.alerte label.case{display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0;line-height:1.4;cursor:pointer}
-.alerte select{font:inherit;font-size:.78rem;color:var(--ivoire);background:#0a1f33;
-  border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:.2rem .4rem}
+.champ{flex:1;display:flex;align-items:center;gap:.6rem;border:1.5px solid var(--filet);border-radius:2px;padding:0 .75rem;min-height:44px}
+.champ:focus-within{border-color:var(--bleu)}
+.champ input{flex:1;min-width:0;background:none;border:0;color:var(--encre);font:inherit;outline:none}
+.champ svg{color:var(--etiquette)}
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;align-items:center;margin-top:.7rem}
+.groupe{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;min-width:0}
+.etiq{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette)}
+.menu,.btn-proche,.btn-alerte,.cal-nav button,.alerte button[type=submit]{font:inherit;font-size:13.5px;color:var(--encre);background:var(--blanc);
+  border:1.5px solid var(--filet);border-radius:2px;padding:.4rem .7rem;min-height:40px;cursor:pointer;max-width:100%}
+.menu{max-width:17rem}
+.menu.actif,.btn-proche.actif{border-color:var(--bleu);color:var(--bleu);font-weight:650}
+.btn-alerte{font-weight:650;border-color:var(--encre);white-space:nowrap}
+.proche-msg{margin:.7rem 0 0;font-size:13.5px}
+.proche-msg b,.compte b{color:var(--encre)}
+[hidden]{display:none!important}
+.alerte{margin-top:.8rem;padding:1rem 1.1rem;background:var(--bande);font-size:13.5px;color:var(--texte)}
+.alerte input[type=email]{display:block;width:100%;font:inherit;padding:.5rem .6rem;margin:.2rem 0 .6rem;border:1.5px solid var(--filet);background:var(--blanc);color:var(--encre)}
+.alerte select{font:inherit;padding:.25rem .4rem;border:1.5px solid var(--filet);background:var(--blanc);color:var(--encre)}
+.alerte label.case{display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0;padding:0;border:0;background:none;cursor:pointer}
 .alerte .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.alerte button[type=submit]{font:inherit;font-size:.78rem;color:#fff;background:var(--rouge);border:0;
-  border-radius:2px;padding:.5rem 1rem;margin-top:.5rem;cursor:pointer}
-.alerte .msg{margin:.6rem 0 0;color:#fff}
-.alerte .note{font-size:.68rem;color:#8196a9;margin:.5rem 0 0;line-height:1.5}
-.alerte .note a{text-decoration:underline;color:var(--gris)}
-
-/* ── près de moi ───────────────────────────────────────────────────── */
-.btn-proche{font:inherit;font-size:.72rem;letter-spacing:.04em;color:#fff;background:var(--panneau);
-  border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:.34rem .7rem;cursor:pointer}
-.btn-proche:hover{border-color:rgba(255,255,255,.4)}
-.btn-proche.actif{border-color:var(--rouge);background:rgba(226,58,62,.14)}
-.proche-msg{margin:.6rem 0 0;font-size:.74rem;color:var(--gris)}
-.proche-msg[hidden]{display:none}
-.proche-msg b{color:#fff;font-weight:500}
-.dist{display:block;color:#fff;font-size:.68rem;letter-spacing:.06em;margin-top:.15rem;white-space:nowrap}
-
-/* ── la carte des épreuves : brique commune, voir carte_epreuves.py ── */
-/* Titre de la carte : mêmes valeurs que stages.html et les fiches école (.74rem/.06em/400),
-   seule la variable de couleur reste celle de la page — Nicolas, 26/11/2026. */
-.carte-regates h2{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);
-  font-weight:400;margin:0 0 .5rem}
-__CARTE_CSS__
+.alerte button[type=submit]{background:var(--encre);color:var(--blanc);border-color:var(--encre);font-weight:650;margin-top:.5rem}
+.alerte .note{font-size:12px;color:var(--etiquette);margin:.5rem 0 0}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin:1.4rem 0 1rem}
+.chiffre{border:1.5px solid var(--filet);padding:.9rem}
+.chiffre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.chiffre span{font-size:12.5px;color:var(--etiquette)}
+.chiffre.cle{border-color:var(--bleu)}
+.chiffre.cle b{color:var(--bleu)}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 .6rem}
+.cal-nav h2{font-size:20px;text-transform:capitalize}
+.cal-nav button{min-width:44px;min-height:44px}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--filet);border:1px solid var(--filet)}
+.cal .jh{background:var(--bande);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette);padding:.4rem .2rem;font-weight:700;text-align:center}
+.cal .jour{background:var(--blanc);min-height:62px;padding:.3rem .35rem;border:0;font:inherit;text-align:left;color:var(--encre);display:block;min-width:0}
+.cal .jour .d{display:block;font-size:12px;font-weight:750}
+.cal .jour .n{display:block;font-size:16px;font-weight:800;letter-spacing:-.045em;margin-top:.15rem}
+.cal button.jour{cursor:pointer}
+.cal button.jour:hover{background:var(--bande)}
+.cal .jour.plein{background:var(--bande)}
+.cal .jour[aria-pressed=true]{background:var(--encre);color:var(--blanc)}
+.cal-aide{font-size:12.5px;color:var(--etiquette);margin:.5rem 0 1rem}
+.compte{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem 1.2rem;flex-wrap:wrap;font-size:13.5px;color:var(--texte);margin:1.2rem 0 .4rem}
+#compte{display:flex;gap:.4rem 1.2rem;flex-wrap:wrap}
+.lien-effacer{background:none;border:0;padding:.4rem 0;color:var(--encre);font:inherit;font-size:13.5px;text-decoration:underline;cursor:pointer}
+.pli-carte summary{cursor:pointer;font-weight:650;font-size:13.5px;padding:.7rem 0;min-height:44px}
+.pli-carte .carte-regates h2{display:none}
+.mois{margin:0 0 1.8rem}
+.mois h2{background:var(--bande);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:750;padding:.55rem .5rem}
+.mois h2 span{color:var(--etiquette);font-weight:500;margin-left:.5rem}
+.epreuve{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;gap:.2rem .9rem;align-items:baseline;padding:.7rem .5rem;
+  border-bottom:1px solid var(--filet);border-left:3px solid transparent}
+.epreuve:hover{background:var(--bande)}
+.t-champ{border-left-color:var(--encre)}
+.t-large{border-left-color:var(--etiquette)}
+.quand{font-size:13px;color:var(--etiquette)}
+.quand .j{display:block;font-size:15px;font-weight:750;color:var(--encre)}
+.dist{display:block;font-size:13px;font-weight:800;color:var(--encre);white-space:nowrap}
+.epreuve>div:nth-child(2){min-width:0}
+.titre{font-size:15px;font-weight:650;line-height:1.35}
+.ou{font-size:12.5px;color:var(--etiquette);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:.3rem;font-size:11px;font-weight:700;color:var(--texte);border:1px solid var(--filet);padding:.05rem .4rem}
+.tag.leman,.tag.type.champ{border-color:var(--encre);color:var(--encre)}
+.sans-classe{font-size:12px;font-style:italic;color:var(--etiquette)}
+.dr{display:inline-block;width:1.1rem;height:.74rem;vertical-align:-.08rem;margin-right:.45rem;box-shadow:0 0 0 1px var(--filet)}
+.cles{display:flex;gap:.8rem;align-items:center;justify-content:flex-end}
+.cles a,.btn-ics{font:inherit;font-size:13px;color:var(--encre);background:none;border:0;padding:.3rem 0;text-decoration:underline;cursor:pointer}
+.cles a:hover,.btn-ics:hover{color:var(--bleu)}
+.vide{padding:2rem 0}
+.source{border-top:3px solid var(--encre);padding-top:.9rem;margin-top:2.4rem;font-size:13px}
 @media (max-width:640px){
   .ligne-recherche{flex-direction:column}
-  .btn-alerte{padding:.5rem .9rem}
-  .page{padding:2.4rem 1rem 4rem}
-  .epreuve{grid-template-columns:1fr;gap:.15rem}
-  .quand{margin-bottom:.1rem}
-  .cles{justify-content:flex-start;margin-top:.3rem}
-  .recherche{padding:.7rem 0 .8rem}
-  .filtres{gap:.3rem}
-  .filtres .etiq{width:100%}
+  .epreuve{grid-template-columns:minmax(0,1fr)}
+  .quand .j{display:inline;margin-right:.5rem}
+  .cles{justify-content:flex-start}
+  .menu{max-width:100%}
+  .chiffres{grid-template-columns:repeat(2,1fr);gap:.5rem}
+  .chiffre b{font-size:25px}
+  .cal .jour{min-height:48px;padding:.25rem .2rem}
 }
 """
 
-CSS = CSS.replace("__CARTE_CSS__", carte_epreuves.CSS)
 
-CSS_D5 = """
-/* ── Peau D5, parti V3 « le calendrier » (tâche 16, 01/12/2026) : la date et le lieu décident.
-   Préfixe `body` : passe devant la feuille d'équilibre. Revenir en arrière : retirer CSS_D5. ── */
-body{--bleu:#1c46ff;--panneau:#fff;--ivoire:#0b1220;--gris:#475067;background:#f5f7fc;color:#0b1220}
-body .mer-fond{display:none}
-body .page{padding-top:1.4rem}
-body a.retour{color:var(--gris)}
-body a.retour:hover,body .page .pied a:hover{color:var(--bleu)}
-body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em;margin:.8rem 0 0}
-body .page h1::after{background:var(--bleu);height:4px;margin:.6rem 0 .7rem}
-body .page .chapo{margin:0 0 1rem}
-body .panneau{background:#fff;border:1px solid #dde2ee;border-radius:8px;box-shadow:none}
-body .recherche{background:#fff;border-bottom:1px solid #dde2ee;border-radius:8px 8px 0 0}
-body .champ{border:1px solid #8a93ab;background:#fff}
-body .champ:focus-within{border:2px solid var(--bleu)}
-body .champ input::placeholder{color:#5f6880}
-body .champ svg *{stroke:#0b1220}
-body .filtres .etiq,body .mois h2 span,body .carte-note,body .sans-classe{color:#5f6880}
-body .menu{color:#0b1220;background-color:#fff;border-color:#8a93ab;
-  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231c46ff' stroke-width='1.6'/%3E%3C/svg%3E")}
-body .menu:hover{color:#0b1220;border-color:var(--bleu)}
-body .menu:focus{border-color:var(--bleu);box-shadow:0 0 0 3px rgba(28,70,255,.25)}
-body .menu option,body .menu optgroup{background:#fff;color:#0b1220}
-body .menu.actif,body .btn-proche.actif{border-color:var(--bleu);background-color:#e8edff}
-body .btn-proche{color:#0b1220;border-color:#8a93ab}
-body .btn-alerte{color:var(--bleu);background:#fff;border-color:var(--bleu)}
-body .btn-alerte:hover{background:#e8edff}
-body .compte b,body .proche-msg b,body .alerte .resume,body .alerte .msg,body .carte-info b{color:#0b1220}
-body .lien-effacer{text-decoration-color:var(--bleu)}
-body .lien-effacer:hover{color:var(--bleu)}
-body .alerte input[type=email],body .alerte select{background:#fff;border-color:#8a93ab}
-body .alerte button[type=submit]{background:var(--bleu)}
-body .alerte .note,body .carte-info{color:var(--gris)}
-body .carte-info a{color:var(--bleu)}
-body .pli-carte{margin:.2rem 0 .4rem}
-body .pli-carte summary{cursor:pointer;color:var(--bleu);font-weight:700;font-size:.85rem;padding:.7rem 0;min-height:44px}
-body .pli-carte .carte-regates{margin-top:0}
-body .pli-carte .carte-regates h2{display:none}
-body .page .mois h2{font-size:1.05rem!important;letter-spacing:0;text-transform:none;font-weight:800;color:#0b1220;
-  border-top:0;border-bottom:3px solid var(--bleu);padding:.8rem 0 .3rem}
-body .mois h2 span{font-size:.75rem;font-weight:400}
-body .epreuve{grid-template-columns:9.5rem minmax(0,1fr) auto;align-items:start;border-bottom:1px solid #dde2ee}
-body .epreuve:hover{background:#f0f3ff}
-body .quand{white-space:normal;text-transform:none;letter-spacing:0;color:var(--gris);font-size:.95rem;line-height:1.3}
-body .quand .j{color:var(--bleu);font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums}
-body .dist{color:#0b1220;font-size:.78rem;font-weight:700}
-body .epreuve>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
-body .titre{color:#0b1220;font-size:1.05rem;font-weight:700;margin:0}
-body .ou{margin:.1rem 0 0;font-size:.8rem;color:#5f6880;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%}
-body .ou .vil{color:#5f6880;font-size:.8rem;font-weight:400}
-body .dr{box-shadow:0 0 0 1px rgba(11,18,32,.3)}
-body .tag,body .tag.type{color:#475067;border-color:#c3cada}
-body .tag.leman{color:#fff;background:var(--bleu);border-color:var(--bleu)}
-body .tag.type.champ{color:#6e4f00;border-color:#a67c00}
-body .tag.rouge{color:#a3151a;border-color:#a3151a}
-body .t-club{border-left-color:#dde2ee}
-body .t-regate{border-left-color:#8a93ab}
-body .t-champ{border-left-color:#a67c00;background:#fdf8e8;box-shadow:none}
-body .t-large{border-left-color:#0b1220;background:#eef0f5}
-body .cles a,body .btn-ics{color:var(--bleu);border-bottom-color:var(--bleu)}
-body .cles a:hover,body .btn-ics:hover{color:#0b1220}
-body .vide{color:var(--gris)}
-body .pied{color:var(--gris);border-top-color:#dde2ee}
-body .pied a{color:var(--gris);text-decoration-color:var(--bleu)}
-body #stages-proches:not([hidden]){background:#0b1220;color:#eef3f7;border-radius:8px;padding-top:1rem!important;padding-bottom:1rem!important}
-@media (max-width:640px){
-  body .epreuve{grid-template-columns:minmax(0,1fr)}
-}
-"""
-CSS += CSS_D5
+def feuille(valeurs: dict) -> str:
+    """La feuille propre à la page : les variables viennent de la peau, la carte de la brique commune."""
+    racine = ":root{" + "".join(f"--{nom}:{v};" for nom, v in valeurs.items()) + "}"
+    return racine + CSS + carte_epreuves.css_d5(valeurs)
 
 JS = r"""
 (function(){
@@ -414,6 +289,8 @@ JS = r"""
   var menus = Array.prototype.slice.call(document.querySelectorAll('select[data-groupe]'));
   var effacer = document.getElementById('effacer');
   var etat = {region:'tout', type:'tout', quand:'venir', texte:'', classe:'tous', pays:'tous', moi:null};
+  etat.jour = '';            // jour choisi dans la grille (AAAA-MM-JJ)
+  var moisCal = '';          // mois affiché par la grille (AAAA-MM)
 
   // Les mots ajoutés par ce chantier existent dans les six langues ; la langue est celle de <html lang>.
   var T = {
@@ -461,7 +338,7 @@ JS = r"""
     return 2 * R * Math.asin(Math.sqrt(h));
   }
   var CADRE = {'régate':'t-regate','championnat':'t-champ','club':'t-club','course au large':'t-large'};
-  var ICONE = {'régate':'i-regate','championnat':'i-champ','club':'i-club','course au large':'i-large'};
+  var ICONE = {'régate':'i-sailboat','championnat':'i-fanion','club':'i-ecole','course au large':'i-vent'};
   var jauges = data.jauges;
   function interSerie(e){
     return (e.classes||[]).some(function(c){ return jauges.indexOf(c.toUpperCase()) > -1; });
@@ -519,9 +396,65 @@ JS = r"""
     return nom + ' ' + a;
   }
 
+  // ── La grille du mois (parti V3) : une case par jour, comptée sur le premier jour de course.
+  var CT = {
+    fr:{n:'épreuves ce mois', d:'dates occupées', w:'le samedi ou le dimanche', m:'la plus chargée : {n}', prec:'Mois précédent', suiv:'Mois suivant', aide:'La case compte les épreuves qui commencent ce jour-là. Touchez un jour pour ne voir que lui.'},
+    de:{n:'Regatten in diesem Monat', d:'belegte Tage', w:'am Samstag oder Sonntag', m:'vollster Tag: {n}', prec:'Vorheriger Monat', suiv:'Nächster Monat', aide:'Jedes Feld zählt die Regatten, die an diesem Tag beginnen. Tippen Sie auf einen Tag, um nur ihn zu sehen.'},
+    en:{n:'races this month', d:'dates with races', w:'on a Saturday or Sunday', m:'busiest day: {n}', prec:'Previous month', suiv:'Next month', aide:'Each box counts the races starting that day. Tap a day to see only that one.'},
+    it:{n:'regate in questo mese', d:'date occupate', w:'di sabato o domenica', m:'il giorno più pieno: {n}', prec:'Mese precedente', suiv:'Mese successivo', aide:'La casella conta le regate che iniziano quel giorno. Tocca un giorno per vedere solo quello.'},
+    es:{n:'regatas este mes', d:'fechas ocupadas', w:'en sábado o domingo', m:'el día más cargado: {n}', prec:'Mes anterior', suiv:'Mes siguiente', aide:'La casilla cuenta las regatas que empiezan ese día. Toca un día para ver solo ese.'},
+    pt:{n:'regatas neste mês', d:'datas ocupadas', w:'ao sábado ou domingo', m:'o dia mais cheio: {n}', prec:'Mês anterior', suiv:'Mês seguinte', aide:'A casa conta as regatas que começam nesse dia. Toca num dia para ver só esse.'}
+  };
+  var C = CT[lang] || CT.fr;
+  function dateUTC(a, m, j){ return new Date(Date.UTC(a, m, j, 12)); }
+  function dit(d, o){ o.timeZone = 'UTC'; try { return new Intl.DateTimeFormat(lang, o).format(d); } catch(x){ return d.toISOString().slice(0,10); } }
+  function dessineGrille(base){
+    var parJour = {}, mois = {};
+    base.forEach(function(e){ parJour[e.debut] = (parJour[e.debut]||0) + 1; mois[moisCle(e.debut)] = 1; });
+    var liste = Object.keys(mois).sort(), zone = document.getElementById('grille');
+    zone.hidden = !liste.length;
+    if(!liste.length) return;
+    if(liste.indexOf(moisCal) < 0){
+      var venir = liste.filter(function(k){ return k >= moisCle(data.aujourdhui); });
+      moisCal = venir[0] || liste[liste.length-1];
+    }
+    var a = +moisCal.slice(0,4), m = +moisCal.slice(5,7) - 1;
+    var nj = dateUTC(a, m+1, 0).getUTCDate(), vide = (dateUTC(a, m, 1).getUTCDay() + 6) % 7;
+    var total = 0, dates = 0, we = 0, max = 0, jmax = '', h = '', i;
+    for(i = 0; i < 7; i++) h += '<div class="jh">' + dit(dateUTC(2024, 0, 1+i), {weekday:'short'}) + '</div>';
+    for(i = 0; i < vide; i++) h += '<div class="jour"></div>';
+    for(var j = 1; j <= nj; j++){
+      var cle = moisCal + '-' + ('0'+j).slice(-2), n = parJour[cle] || 0, s = dateUTC(a, m, j).getUTCDay();
+      if(n){ total += n; dates++; if(s === 0 || s === 6) we += n; if(n > max){ max = n; jmax = j + '/' + (m+1); } }
+      h += n ? '<button type="button" class="jour plein" data-jour="' + cle + '" aria-pressed="' + (etat.jour === cle) + '" aria-label="' + dit(dateUTC(a, m, j), {day:'numeric', month:'long'}) + ' : ' + n + '"><span class="d">' + j + '</span><span class="n">' + n + '</span></button>'
+             : '<div class="jour"><span class="d">' + j + '</span></div>';
+    }
+    for(i = (vide + nj) % 7; i && i < 7; i++) h += '<div class="jour"></div>';
+    document.getElementById('cal').innerHTML = h;
+    document.getElementById('cal-mois').textContent = dit(dateUTC(a, m, 1), {month:'long', year:'numeric'});
+    document.getElementById('chiffres').innerHTML = [[total, C.n, ' cle'], [dates, C.d, ''], [we, C.w, ''], [jmax, C.m.replace('{n}', max), '']]
+      .map(function(c){ return '<div class="chiffre' + c[2] + '"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('');
+    var k = liste.indexOf(moisCal), p = document.getElementById('cal-prec'), q = document.getElementById('cal-suiv');
+    p.disabled = k <= 0; q.disabled = k >= liste.length - 1;
+    p.setAttribute('aria-label', C.prec); q.setAttribute('aria-label', C.suiv);
+    p.onclick = function(){ moisCal = liste[k-1]; etat.jour = ''; dessine(); };
+    q.onclick = function(){ moisCal = liste[k+1]; etat.jour = ''; dessine(); };
+    document.getElementById('cal-aide').textContent = C.aide;
+  }
+  document.getElementById('cal').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-jour]') : null;
+    if(!b) return;
+    var j = b.getAttribute('data-jour');
+    etat.jour = etat.jour === j ? '' : j;
+    dessine();
+    var r = document.querySelector('button[data-jour="' + j + '"]'); if(r) r.focus();
+  });
+
   var TRANCHE_KM = 50;
   function dessine(){
-    var gardes = data.epreuves.filter(passe);
+    var base = data.epreuves.filter(passe);
+    dessineGrille(base);
+    var gardes = etat.jour ? base.filter(function(e){ return e.debut === etat.jour; }) : base;
     // « Près de moi » : la position reste dans le navigateur (jamais envoyée, jamais stockée) ;
     // la liste passe en ordre de distance, les épreuves sans position à la fin.
     if(etat.moi){
@@ -553,7 +486,7 @@ JS = r"""
         var tags = '';
         if(e.region === 'Léman') tags += '<span class="tag leman">Léman</span>';
         else if(e.region) tags += '<span class="tag">' + e.region + '</span>';
-        if(ICONE[e.type]) tags += '<span class="tag type' + (e.type === 'championnat' ? ' champ' : '') + '"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#' + ICONE[e.type] + '"/></svg>' + (L.t[e.type] || e.type) + '</span>';
+        if(ICONE[e.type]) tags += '<span class="tag type' + (e.type === 'championnat' ? ' champ' : '') + '"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + ICONE[e.type] + '"/></svg>' + (L.t[e.type] || e.type) + '</span>';
         if(e.classes && e.classes.length) tags += '<span class="tag">' + e.classes.slice(0,4).map(nomClasse).join(' · ') + '</span>';
         else tags += '<span class="sans-classe">' + L.sans + '</span>';
         if(e.annulee) tags += '<span class="tag rouge">Annulée</span>';
@@ -822,13 +755,22 @@ JS = r"""
   marque();
   champ.addEventListener('input', function(){ etat.texte = champ.value; dessine(); });
   effacer.addEventListener('click', function(){
-    etat = {region:'tout', type:'tout', quand:'venir', texte:'', classe:'tous', pays:'tous', moi:null};
+    etat = {region:'tout', type:'tout', quand:'venir', texte:'', classe:'tous', pays:'tous', moi:null, jour:''};
+    moisCal = '';
     if(btnProche) quitteProche();
     champ.value = '';
     marque();
     dessine();
   });
   dessine();
+  Array.prototype.forEach.call(document.querySelectorAll('#langues button'), function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-lang');
+      if(window.smChoisirLangue) window.smChoisirLangue(v);
+      var u = new URL(location.href); u.searchParams.delete('lang');
+      setTimeout(function(){ location.replace(u.href); }, 60);
+    });
+  });
 
   // ── Alerte par filtre ────────────────────────────────────────────────────────
   // Le bouton n'existe que si le relais est configuré (data.alertes_url). Ne part vers le relais
@@ -923,7 +865,7 @@ def ecrire_page(dossier: Path) -> int:
     écrasée par une reconstruction de l'accueil.
     """
     d = charger()
-    (dossier / "regates.html").write_text(construire(d), encoding="utf-8")
+    ecrire_html(d, dossier)
     epreuves = epreuves_pour_page(d)
     ld = ld_epreuves(epreuves)
     ans = sorted({e["debut"][:4] for e in ld})
@@ -931,6 +873,19 @@ def ecrire_page(dossier: Path) -> int:
           f"(douze mois glissants, plafond {LD_MAX}) · "
           + (f"du {ld[0]['debut']} au {ld[-1]['debut']} · années {', '.join(ans)}" if ld else "aucune"))
     return len(epreuves)
+
+
+def ecrire_html(d: dict, dossier: Path) -> str:
+    """LE seul écrivain de `regates.html` : garde le bloc Search Console déjà posé et pose le lien
+    vers les règles et le simulateur (`sections_cours.regates`, idempotent)."""
+    import sections_cours
+    cible = Path(dossier) / "regates.html"
+    ancien = cible.read_text(encoding="utf-8") if cible.exists() else ""
+    m = re.search(r"<!--gsc-debut-->.*?<!--gsc-fin-->", ancien, re.S)
+    html = sections_cours.regates(construire(d, m.group(0) if m else ""))
+    cible.parent.mkdir(parents=True, exist_ok=True)
+    cible.write_text(html, encoding="utf-8")
+    return html
 
 
 def affichable(e: dict) -> bool:
@@ -1114,7 +1069,12 @@ def _ld_regates(epreuves: list[dict]) -> str:
     return jsonld.bloc(jsonld.fil("regates.html", "Calendrier des régates"), liste)
 
 
-def construire(d: dict) -> str:
+def construire(d: dict, verification: str = "") -> str:
+    import accueil_2026   # bandeau « en construction » et script du sélecteur, tels que l'accueil D5 les pose
+    import site_blocks
+    import stages_page
+    import tete_page
+    P = tete_page.peau()
     epreuves = epreuves_pour_page(d)
     regions = [r for r in REGIONS if any(e["region"] == r for e in epreuves)]
     types = [t for t in TYPES if any(e["type"] == t for e in epreuves)]
@@ -1141,16 +1101,10 @@ def construire(d: dict) -> str:
         "noms": regates_classes.NOMS,
         "pays": {c: regates_drapeaux.NOMS_PAYS[c] for c in sorted(codes_pays)},
     }
-    # Pictogrammes des types : tracés au trait, couleur = celle du texte voisin (jamais seuls : le mot suit).
-    icones = (
-        '<symbol id="i-regate" viewBox="0 0 16 16"><path d="M8 2v10M8 2l5 9H8M3 12h10l-1.5 2h-7z"/></symbol>'
-        '<symbol id="i-champ" viewBox="0 0 16 16"><path d="M5 2h6v4a3 3 0 0 1-6 0zM5 3.5H3v1.2a2 2 0 0 0 2 2M11 3.5h2v1.2a2 2 0 0 1-2 2M8 9v3M5.5 14h5"/></symbol>'
-        '<symbol id="i-club" viewBox="0 0 16 16"><path d="M2 8l6-5 6 5M4 7.5V13h8V7.5M7 13v-3h2v3"/></symbol>'
-        '<symbol id="i-large" viewBox="0 0 16 16"><path d="M1.5 6c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0M1.5 10c1.5-1.6 3-1.6 4.5 0s3 1.6 4.5 0 3-1.6 4.5 0"/></symbol>'
-    )
+    # Les drapeaux seuls : les pictogrammes des types sont ceux du sprite de la peau.
     sprite = (
         '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'
-        + icones + regates_drapeaux.sprite(codes_pays) + "</svg>"
+        + regates_drapeaux.sprite(codes_pays) + "</svg>"
     )
 
     def menu(groupe, etiquette, valeurs, defaut):
@@ -1203,34 +1157,19 @@ def construire(d: dict) -> str:
     seo_titre = "Calendrier des régates : Léman, France, monde | Sailing More"
     seo_desc = (f"{len(epreuves)} régates à venir dans {n_pays} pays : dates, lieux, clubs et classes. "
                 "Filtrez le Léman, la France ou le monde et trouvez votre prochaine course.")
-    return (
-        '<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>{seo_titre}</title>"
-        '<link rel="canonical" href="https://sailingmore.fr/regates.html">'
-        + _ld_regates(epreuves) +
-        f'<meta name="description" content="{seo_desc}">'
-        + __import__("jsonld").social("regates.html", seo_titre, seo_desc) +
-        "<style>" + CSS + "</style></head><body>" + sprite +
-        '<div class="page">'
-        '<a class="retour" href="/">← Sailing More</a>'
-        # Plus de ligne de liens ici : la barre du site porte le menu sur toutes les pages
-        # (Nicolas, 23/11/2026), une seconde liste ne servait qu'à l'alourdir.
-        +
-        "<h1>Calendrier des régates</h1>"
-        f'<p class="chapo">Toutes les régates de voile, du Léman au large : '
+    adresses = {titre: fichier for fichier, titre, _ in site_blocks.MENU_PAGES}
+    barre = P.entete(adresses, site_blocks.selecteur_langue(site_blocks.LANGUES),
+                     ("stages.html", "Stages"), actif="Calendrier des régates")
+    corps = (
+        barre + accueil_2026._scripts_partages() + sprite +
+        '<main class="enveloppe">'
+        f"<h1>Calendrier des régates : {len(epreuves)} épreuves</h1>"
         # Le compteur de la page compte les cartes affichées, y compris les épreuves en cours
-        # (commencées il y a deux jours, qui finissent dimanche). Le chapô doit dire le même
-        # chiffre : deux nombres différents sur la même page donnent l'impression que l'un ment
-        # (corrigé une première fois le 21/11, revenu par le filtre des trois jours).
-        f'{len(epreuves)} épreuves '
+        # (commencées il y a deux jours, qui finissent dimanche). Le chapô dit le même chiffre.
+        f'<p class="chapo">Toutes les régates de voile, du Léman au large : {len(epreuves)} épreuves '
         "à venir, relevées chez les organisateurs et les fédérations.</p>"
-        '<div class="panneau">'
         '<div class="recherche">'
-        '<div class="ligne-recherche"><div class="champ">'
-        '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
-        '<circle cx="7" cy="7" r="5" stroke="#eef3f7" stroke-width="1.4"/>'
-        '<path d="M10.6 10.6 14 14" stroke="#eef3f7" stroke-width="1.4"/></svg>'
+        '<div class="ligne-recherche"><div class="champ">' + P.ic("loupe", "", 18) +
         '<input id="q" type="search" placeholder="Une régate, un port, un club, une classe…" '
         'aria-label="Rechercher une épreuve" autocomplete="off">'
         "</div>"
@@ -1238,28 +1177,33 @@ def construire(d: dict) -> str:
         + filtres +
         '<form class="alerte" id="alerte" hidden></form>'
         "</div>"
+        # Parti V3 : les chiffres du mois, puis la grille, une case par jour (remplis par le script).
+        '<section id="grille" hidden><div class="chiffres" id="chiffres"></div>'
+        '<div class="cal-nav"><button type="button" id="cal-prec">←</button><h2 id="cal-mois"></h2>'
+        '<button type="button" id="cal-suiv">→</button></div>'
+        '<div class="cal" id="cal"></div><p class="cal-aide" id="cal-aide"></p></section>'
         '<div class="compte"><span id="compte" role="status" aria-live="polite"></span>'
         '<span><a class="lien-effacer" id="abo-ics" href="regates.ics"></a> '
         '<button class="lien-effacer" id="btn-ics-tout" type="button" hidden></button> '
         '<button class="lien-effacer" id="effacer" type="button">Tout effacer</button></span></div>'
-        # Calendrier en tête : la carte est repliée, la liste suit les filtres (parti V3).
         '<details class="pli-carte" id="pli-carte"><summary id="pli-titre">Les épreuves sur la carte</summary>'
-        + carte_epreuves.html() + "</details>" +
+        + carte_epreuves.html() + "</details>"
         '<div id="liste">' + html_epreuves(epreuves) + '</div>'
-        "</div>"
-        '<p class="pied">Calendrier relevé le ' + (maj_lisible or "—") + " depuis "
+        '<p class="source">Calendrier relevé le ' + (maj_lisible or "—") + " depuis "
         + ", ".join(noms_source.get(s, s) for s in sources) + ". "
         "Une épreuve peut apparaître plusieurs fois chez les organisateurs : "
         "les doublons sont fusionnés, pas recopiés. "
         '<a href="annonceurs.html">Un événement à signaler&nbsp;?</a> '
         'Positions des villes : données © <a href="https://www.openstreetmap.org/copyright" '
         'target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL).</p>'
-        "</div>"
+        "</main>" + P.pied() +
         '<script type="application/json" id="donnees">'
-        + json.dumps(donnees, ensure_ascii=False, separators=(",", ":"))
-        + "</script><script src=\"/geo-accueil.js\"></script><script>" + carte_epreuves.js() + JS + "</script>"
-        "</body></html>\n"
+        + json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        + '</script><script src="/geo-accueil.js"></script><script>' + carte_epreuves.js() + JS + "</script>"
+        + stages_page.BLOC_HTML
     )
+    return tete_page.document("regates.html", seo_titre, seo_desc, corps, verification=verification,
+                              donnees=_ld_regates(epreuves), css=feuille(P.VALEURS))
 
 
 def verifier(d: dict, avertissements: list[str] | None = None) -> list[str]:
@@ -1414,9 +1358,7 @@ def main() -> int:
         print(f"OK · {len(epreuves_pour_page(d))} épreuves à venir, {n} au total dans le JSON")
         return 0
 
-    html = construire(d)
-    SORTIE.mkdir(parents=True, exist_ok=True)
-    (SORTIE / "regates.html").write_text(html, encoding="utf-8")
+    html = ecrire_html(d, SORTIE)
     print(f"{SORTIE/'regates.html'} · {len(html):,} car".replace(",", " "))
     epreuves = epreuves_pour_page(d)
     print(f"{len(epreuves)} épreuves embarquées · {len(d['regates'])} au total dans le JSON")

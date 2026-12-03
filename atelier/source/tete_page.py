@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # © 2026 Sailing More — tous droits réservés. All rights reserved.
-"""Tête de page unique : langue, canonical, hreflang, image de partage (tâche 70, 02/12/2026).
+"""Tête de page unique : le document D5 entier (`document()`), puis langue, canonical, hreflang,
+image de partage (tâche 70, 02/12/2026 ; socle D5, tâche 49).
+
+Une page D5 ne réécrit jamais `<!doctype html>` … `<body>` : elle appelle `document()`.
 
 Une seule source pour les balises de langue du site. Les générateurs écrivent leur page en français ;
 `passer(site)` — dernière écriture avant le sitemap, appelée par `accueil_site.sortir_le_site` —
@@ -21,6 +24,8 @@ Les fiches de ports et les stories gardent `ports_i18n` (autre source, autre for
 """
 from __future__ import annotations
 
+import importlib.util
+import os
 import re
 import sys
 from html import escape, unescape
@@ -89,6 +94,77 @@ def tete_page(langue: str, chemin: str, indexable: bool, titre: str = "", descri
         b.append(f'<meta property="og:description" content="{escape(description)}">')
     b.append(_MARQUE[1])
     return "".join(b)
+
+
+# ------------------------------------------------------------------ la peau et le document
+
+_PEAU = None
+
+
+def peau():
+    """Le module `projets/sailingmore/peau_d5.py`, chargé par son chemin : un homonyme présent sur
+    `sys.path` ne peut pas prendre sa place."""
+    global _PEAU
+    if _PEAU is None:
+        racines = [os.environ.get("SITE_ROOT"), Path(__file__).resolve().parent.parent, "/opt/data"]
+        chemins = [Path(r) / "projets/sailingmore/peau_d5.py" for r in racines if r]
+        chemin = next((c for c in chemins if c.is_file()), None)
+        if chemin is None:
+            raise FileNotFoundError("peau_d5.py introuvable : " + ", ".join(map(str, chemins)))
+        spec = importlib.util.spec_from_file_location("sailingmore_peau_d5", chemin)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _PEAU = module
+    return _PEAU
+
+
+def document(chemin: str, titre: str, description: str, corps: str, *, donnees: str = "",
+             verification: str = "", css: str = "", image: str = IMAGE_DEFAUT, image_alt: str = "Sailing More",
+             type_og: str = "website", indexable: bool = True) -> str:
+    """LA page D5 entière, de `<!doctype html>` à `</html>`.
+
+    `chemin` : relatif à la racine du site. `corps` : ce qui va dans `<body>`, sans le sprite (posé ici,
+    une fois). `donnees` : le JSON-LD. `verification` : le bloc Search Console. `css` : les seules règles
+    propres au parti de la page, ajoutées à la feuille de la peau (qui est française à la source ; les
+    autres langues sont posées par `appliquer`)."""
+    import site_blocks  # noqa: PLC0415
+    P = peau()
+    haut = "../" * chemin.count("/")
+    t, d = escape(titre), escape(description)
+    html = f"""<!doctype html>
+<!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
+<html lang="fr" {P.REPERE}>
+<head>{verification}<!--langue-debut-->{site_blocks.script_langue()}<!--langue-fin-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{P.MARQUE_D5}
+<title>{t}</title>
+<meta name="description" content="{d}">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+{donnees}
+<meta property="og:type" content="{type_og}">
+<meta property="og:site_name" content="Sailing More">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{escape(image_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{image}">
+<meta name="theme-color" content="{P.VALEURS["blanc"]}">
+<link rel="icon" href="{haut}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{haut}icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="{haut}icon-180.png">
+<link rel="alternate" type="application/rss+xml" title="Sailing More" href="{URL}/feed.xml">
+<style id="peau-d5">{P.CSS}{css}</style>
+</head>
+<body>
+{P.SPRITE}
+{corps}
+</body>
+</html>
+"""
+    return appliquer(html, chemin, indexable=indexable)
 
 
 # ------------------------------------------------------------------ une page

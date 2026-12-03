@@ -592,13 +592,17 @@ NOMS_LANGUES = {"fr": "Français", "en": "English", "it": "Italiano", "es": "Esp
 # (sept entrées partout) mais n'a aucun bloc de texte : tant qu'un brittophone n'a pas relu une page,
 # elle s'affiche en français avec un encart (jamais de breton produit par un modèle). La valeur
 # interne et `?lang=bzh` sont « bzh » ; la balise `lang` et le `hreflang` valent « br » (BCP-47).
-# Les quatorze langues à servir, dans l'ordre voulu par Nicolas (24/11/2026). LANGUES_PRETES = celles dont
-# TOUS les textes existent (règle 7 : jamais de mélange). Pour en ouvrir une, l'ajouter à LANGUES_PRETES
-# une fois ses textes complets ; la liste LANGUES (utilisée partout : sélecteur, détecteur, hreflang,
-# sitemap) en découle, il n'y en a pas d'autre.
-LANGUES_CIBLES = ["fr", "en", "de", "it", "es", "pt", "nl", "el", "hr", "sv", "da", "no", "pl", "tr"]
+# Les langues DU SITE, toutes au même rang (Nicolas, 02/12/2026 : « pl et breton, ajoute-les comme de
+# it es »). Huit codes, dans l'ordre voulu : fr, en, de, it, es, pt, puis pl et bzh — rangés comme les
+# autres et faits plus tard. LANGUES_PRETES = celles dont TOUS les textes existent (jamais de mélange) :
+# elles seules sont servies. Une langue en attente garde sa place, son nom et sa balise, sans texte.
+LANGUES_SITE = ["fr", "en", "de", "it", "es", "pt", "pl", "bzh"]
+# Langues encore à l'étude (recherche du 24/11), pas au rang des langues du site : ni sélecteur, ni
+# sitemap, tant que Nicolas ne les a pas passées dans LANGUES_SITE.
+LANGUES_ETUDE = ["nl", "el", "hr", "sv", "da", "no", "tr"]
+LANGUES_CIBLES = LANGUES_SITE + LANGUES_ETUDE
 LANGUES_PRETES = {"fr", "en", "it", "es", "pt", "de"}
-LANGUES = [l for l in LANGUES_CIBLES if l in LANGUES_PRETES]
+LANGUES = [l for l in LANGUES_SITE if l in LANGUES_PRETES]
 LANGUE_BZH = "bzh"
 LANGUES_INTERFACE = LANGUES + [LANGUE_BZH]
 BALISE_LANG = {"bzh": "br"}
@@ -1075,11 +1079,9 @@ CSS_ICONES = ("<style>svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stro
 
 
 def sprite_icones() -> str:
-    """Le `<svg style="display:none">` des vingt `<symbol id="i-…">`, plus la feuille des icônes."""
-    from icones_site import ICONES
-    symboles = "".join(f'<symbol id="i-{nom}" viewBox="0 0 24 24">{trace}</symbol>'
-                       for nom, trace in ICONES.items())
-    return f'<svg style="display:none" aria-hidden="true">{symboles}</svg>' + CSS_ICONES
+    """Le `<svg style="display:none">` des vingt `<symbol id="i-…">` de la peau, plus la feuille des icônes."""
+    import tete_page  # noqa: PLC0415
+    return tete_page.peau().sprite_historique() + CSS_ICONES
 
 
 def icone(nom: str, classe: str = "") -> str:

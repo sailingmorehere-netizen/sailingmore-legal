@@ -42,6 +42,9 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # Modules importés par regates_page : sans eux dans l'atelier, la reconstruction du site
           # s'arrête sur « No module named regates_classes » et plus rien ne se publie.
           "regates_classes.py", "regates_drapeaux.py",
+          # La carte des épreuves : `regates_page` appelle `carte_epreuves.css_d5` (tâche 81) ; les deux
+          # partent ensemble, sinon la reconstruction s'arrête sur AttributeError.
+          "carte_epreuves.py",
           # Pavillons (24/11/2026) : cours_page importe ce module pour les chapitres pavillons, signaux de
           # course et VHF ; sans lui dans l'atelier, la reconstruction s'arrête sur ImportError.
           "pavillons_cours.py",
@@ -59,8 +62,11 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # et porte le corps de l'accueil ; `securite_page.py` pose la page de sécurité. Sans eux
           # dans l'atelier, une correction faite ici n'atteint jamais le site.
           "accueil_2026.py", "securite_page.py",
-          # Accueil D5 (02/12/2026) : `accueil_2026` lit la barre et les icônes de la peau.
-          "peau_d5.py", "icones.py", "icones_def.py", "chants-menu.json",
+          # Socle D5 (tâche 49) : la peau du dépôt, la tête de page qui la charge, la liste des chants.
+          "peau_d5.py", "tete_page.py", "icones_site.py", "chants-menu.json",
+          # Design D5 de la famille `cours` (tâche 82) : `accueil_site` l'importe ; sans lui dans
+          # l'atelier, la reconstruction remettrait l'ancienne peau sur ces pages.
+          "peau_d5_cours.py",
           # Trois générateurs oubliés dans cette liste : sans eux, une modification faite ici ne
           # pouvait pas entrer dans l'atelier, donc n'était jamais publiée — le 23/11/2026, neuf
           # tâches cochées « faites » n'avaient rien en ligne pour cette seule raison.
@@ -116,8 +122,7 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
 # Les fichiers de données voyagent sous `donnees/projets/sailingmore/`, là où le générateur les lit
 # quand il tourne dans l'atelier. Sans cette carte, `equivalences.json` arriverait à côté du code et
 # la page serait reconstruite vide, squelette à la place du contenu.
-DEST = {**{n: "atelier/donnees/projets/sailingmore-designs/work/" + n
-           for n in ("peau_d5.py", "icones.py", "icones_def.py")},
+DEST = {"peau_d5.py": "atelier/donnees/projets/sailingmore/peau_d5.py",
         "chants-menu.json": "atelier/donnees/projets/sailingmore/chants-menu.json",
         "equivalences.json": "atelier/donnees/projets/sailingmore/equivalences.json",
         "chants-de-marin.json": "atelier/donnees/projets/sailingmore/chants-de-marin.json",
@@ -130,8 +135,7 @@ DEST = {**{n: "atelier/donnees/projets/sailingmore-designs/work/" + n
         "simulateur.html": "atelier/donnees/projets/sailingmore/pages/simulateur.html"}
 # Et sa source locale ne vit pas dans `scripts/` comme les autres données : ce fichier est né dans
 # le projet, pas dans les scripts.
-SRC = {**{n: RACINE / "projets/sailingmore-designs/work" / n
-          for n in ("peau_d5.py", "icones.py", "icones_def.py")},
+SRC = {"peau_d5.py": RACINE / "projets/sailingmore/peau_d5.py",
        "chants-menu.json": RACINE / "projets/sailingmore/chants-menu.json",
        "equivalences.json": RACINE / "projets/sailingmore/equivalences.json",
        "chants-de-marin.json": RACINE / "projets/sailingmore/chants-de-marin.json",
