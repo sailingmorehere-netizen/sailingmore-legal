@@ -5,7 +5,7 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Thu, 03 Dec 2026 20:01:01 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 20:29:27 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
@@ -14,8 +14,15 @@
     <title>Cours théorique de voile gratuit | Sailing More</title>
     <link>https://sailingmore.fr/cours.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Thu, 03 Dec 2026 20:00:59 +0000</pubDate>
+    <pubDate>Thu, 03 Dec 2026 20:28:12 +0000</pubDate>
     <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
+  </item>
+  <item>
+    <title>Nomenclature des voiliers, pièce par pièce | Sailing More</title>
+    <link>https://sailingmore.fr/bateaux.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/bateaux.html</guid>
+    <pubDate>Thu, 03 Dec 2026 20:27:10 +0000</pubDate>
+    <description>Les pièces de 9 bateaux sur un schéma : X35, Hobie 16, Laser, 49er, iQFOiL, kite, wingfoil, IMOCA et Ultim. Chaque mot renvoie au lexique.</description>
   </item>
   <item>
     <title>Stages, régates et cours de voile en Europe | Sailing More</title>
@@ -46,13 +53,6 @@
     <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
   </item>
   <item>
-    <title>Simulateur de priorités — règles de course et RIPAM — Sailing More</title>
-    <link>https://sailingmore.fr/cours-simulateur.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/cours-simulateur.html</guid>
-    <pubDate>Thu, 03 Dec 2026 19:25:06 +0000</pubDate>
-    <description>50 scénarios pour s&#x27;entraîner aux priorités en mer : règles de course, RIPAM de jour et feux de nuit. Schéma, règle applicable et explication en une phrase, en six langues.</description>
-  </item>
-  <item>
     <title>Règles de course à la voile (RCV 2025-2028) | Sailing More</title>
     <link>https://sailingmore.fr/cours-regles-de-course.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/cours-regles-de-course.html</guid>
@@ -67,24 +67,11 @@
     <description>22139 ports, marinas et mouillages (OpenStreetMap et EMODnet) : cherchez par nom ou par pays, voyez la carte et calculez la distance entre deux ports.</description>
   </item>
   <item>
-    <title>Sailing More</title>
-    <link>https://sailingmore.fr/jeux.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/jeux.html</guid>
-    <pubDate>Thu, 03 Dec 2026 19:24:57 +0000</pubDate>
-  </item>
-  <item>
     <title>Chants de marins : paroles et histoire | Sailing More</title>
     <link>https://sailingmore.fr/chants-de-marin.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/chants-de-marin.html</guid>
     <pubDate>Thu, 03 Dec 2026 19:24:57 +0000</pubDate>
     <description>130 chants de marins expliqués : à quoi ils servaient à bord, et les paroles du domaine public dans leur langue d&#x27;origine.</description>
-  </item>
-  <item>
-    <title>Nomenclature des voiliers, pièce par pièce | Sailing More</title>
-    <link>https://sailingmore.fr/bateaux.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/bateaux.html</guid>
-    <pubDate>Thu, 03 Dec 2026 19:24:57 +0000</pubDate>
-    <description>Les pièces de 9 bateaux sur un schéma : X35, Hobie 16, Laser, 49er, iQFOiL, kite, wingfoil, IMOCA et Ultim. Chaque mot renvoie au lexique.</description>
   </item>
   <item>
     <title>Publicité voile : formules annonceurs | Sailing More</title>
