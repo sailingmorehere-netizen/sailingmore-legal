@@ -44,6 +44,8 @@ POSITIONS = {
     "Zadar": (44.12, 15.23), "Izola": (45.54, 13.66), "Tegernsee": (47.71, 11.76), "Gmunden": (47.92, 13.80),
     "Bandol": (43.14, 5.75), "Réservoir Queen Mary": (51.41, -0.46), "Baltimore": (51.48, -9.37),
     "Oslo": (59.91, 10.75), "Tallinn": (59.44, 24.75), "Lisbonne": (38.72, -9.14),
+    "Toulon": (43.12, 5.93), "Alicante": (38.35, -0.48), "Vigo": (42.24, -8.72), "Sada": (43.35, -8.25),
+    "Saint-Sébastien": (43.32, -1.98), "Stintino": (40.94, 8.23), "Göteborg": (57.71, 11.97), "Zurich": (47.37, 8.54),
 }
 
 

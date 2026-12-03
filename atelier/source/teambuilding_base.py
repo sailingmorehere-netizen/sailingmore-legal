@@ -234,6 +234,49 @@ o("tallinn-kopli-hands-on", "Fiche Estonian Convention Bureau (Kopli)", "Prise e
 o("palmayachts-team-building", "Palmayachts", "Régates et team building à la voile", "Portugal", "Lisbonne",
   "https://visitlisboa.com/en/places/palmayachts", 0, 0, 0, note="Fiche Visit Lisboa ; durée non publiée.")
 
+# Seconde passe du 03/12/2026 (tâche 13)
+UT = "https://media.ucpa.com/image/upload/v1727192654/PRODUCTION-GRAPHIQUE/WEB/Brochure-Croisieres-Teambuilding-Toulon.pdf"
+UB = "https://media.ucpa.com/image/upload/v1727192478/PRODUCTION-GRAPHIQUE/WEB/Brochure-Team-Building-Croisieres-bretagne.pdf"
+o("ucpa-toulon-decouverte", "UCPA Croisières", "Croisière d'équipe, navigation découverte", "France", "Toulon", UT, 1, 0, 0, 1145, "EUR",
+  "Brochure, tarifs au 1er octobre 2024 : journée complète 1 145 €, 7 personnes maxi par bateau.")
+o("ucpa-toulon-regate", "UCPA Croisières", "Challenge voile en mode régate", "France", "Toulon", UT, 1, 0, 0, 1145, "EUR",
+  "Brochure, tarifs au 1er octobre 2024 : même tarif journée que la formule découverte.")
+o("ucpa-lorient-decouverte", "UCPA Croisières", "Croisière d'équipe, navigation découverte", "France", "Lorient", UB, 1, 0, 0,
+  note="Brochure 2024 : 945 € la journée, unité (bateau ou groupe) non écrite : prix non repris.")
+o("ucpa-lorient-regate", "UCPA Croisières", "Challenge voile en mode régate", "France", "Lorient", UB, 1, 0, 0,
+  note="Brochure 2024 : 945 € la journée, unité (bateau ou groupe) non écrite : prix non repris.")
+o("sensation-ocean-entreprises", "Sensation Océan", "Séminaires et team building sur voiliers de course", "France", "Lorient",
+  "https://www.sensationocean.com/", 0, 0, 0, note="Durée non publiée sur la page lue.")
+o("active-road-calanques", "Active Road (agence)", "Séminaire à la voile dans les Calanques, à la journée", "France", "Marseille",
+  "https://active-road.com/en/corporate-incentive/relaxation-cohesion/seminary-escape-boat-calanques", 1, 10, 150,
+  note="Journée sur devis ; le montant « à partir de 105 € » accompagne la demi-journée : non repris.")
+o("arthaud-team-building", "Arthaud Yachting", "Team building à bord sur la Côte d'Azur", "France", "Côte d'Azur",
+  "https://www.arthaudyachting.com/?p=24941", 1, 0, 0, note="Les montants de la page sont des locations de yacht : non repris.")
+o("southampton-uni-skippered-day", "University of Southampton", "Journée en voilier avec skipper sur le Solent", "Royaume-Uni", "Southampton",
+  "https://www.southampton.ac.uk/sport/watersports-courses/yachting/charters", 1, 0, 8, 700, "GBP",
+  "700 £ le bateau (tarif public), 9 h 30 à 16 h 30, 8 clients maxi ; amarrage en escale non compris.")
+o("barcelona-life-regatta-day", "Barcelona Life", "Régate d'équipe à Barcelone, journée sur devis", "Espagne", "Barcelone",
+  "https://barcelona-life.com/sailing-regatta", 1, 8, 400, note="Les 118 € HT affichés sont ceux de la demi-journée : non repris.")
+o("business-yachtclub-barcelona", "Business Yacht Club (portail Hirschfeld)", "Régates et événements d'équipe à la voile", "Espagne", "Barcelone",
+  "https://www.hirschfeld.de/event/0527390-business-yachtclub/", 0, 0, 0)
+o("sailteam-altea-regatas", "SailTeam Altea (fiche Yumping)", "Régates sur mesure pour entreprises", "Espagne", "Alicante",
+  "https://www.yumping.com/vela/sailteam-altea--e19730747", 0, 0, 0)
+o("sailway-vigo-team-building", "Sailway (fiche Yumping)", "Team building et apprentissage par la voile", "Espagne", "Vigo",
+  "https://www.yumping.com/deportes-acuaticos/sailway--e16997", 0, 0, 0)
+o("altavela-sada-entreprises", "Altavela (fiche Yumping)", "Team building et incentives, école de voile", "Espagne", "Sada",
+  "https://www.yumping.com/deportes-acuaticos/altavela--e5183", 0, 0, 0)
+o("navegavela-team-building", "Navegavela (fiche Yumping)", "Team building sur voilier entre collègues", "Espagne", "Saint-Sébastien",
+  "https://www.yumping.com/deportes-acuaticos/navegavela--e13564", 0, 0, 0)
+o("coolsailing-bcn-team-building", "Cool Sailing BCN", "Team building à la voile à Barcelone", "Espagne", "Barcelone",
+  "https://coolsailingbcn.com/?p=8343", 0, 0, 0, note="Durée de l'offre d'équipe non publiée : les tarifs de la page ne sont pas repris.")
+o("yumping-stintino-catamaran", "Fiche Yumping (Stintino)", "Team building en catamaran en Sardaigne", "Italie", "Stintino",
+  "https://www.yumping.com/en/deals/boat-rental/sardegna-sassari/team-meeting-on-the-catamaran-in-sardinia--o13048",
+  1, 2, 8, 800, "EUR", "« From 800 € by activity », journée entière ; des frais restent en sus (voir la page).")
+o("gkss-corporate-events", "GKSS", "Événements à la voile pour entreprises", "Suède", "Göteborg",
+  "https://gkss.se/en/corporate", 0, 0, 0, note="Långedrag, Marstrand ou côte ouest.")
+o("zurich-skylla-segel-event", "Upwind-Sailing (fiche Zürich Tourisme)", "Sortie entre collègues sur un voilier ancien", "Suisse", "Zurich",
+  "https://www.zuerich.com/de/node/2598", 0, 0, 0, note="Distinct de la fiche « Regattafeeling » (3 h) écartée.")
+
 # Lues puis écartées : une ligne à déplacer si le périmètre change.
 COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
 for nom, lien in [
@@ -277,6 +320,10 @@ UNITES = {
     "funkey-north-sea": ("personne", "HT", False),
     "queenmary-keelboat-team-day": ("personne", "HT", False),
     "queenmary-keelboat-race-day": ("personne", "HT", False),
+    "ucpa-toulon-decouverte": ("bateau", None, True),
+    "ucpa-toulon-regate": ("bateau", None, True),
+    "southampton-uni-skippered-day": ("bateau", None, False),
+    "yumping-stintino-catamaran": ("groupe", None, True),
 }
 for x in offres:
     if x["prix_publie"]:  # une offre à prix sans unité arrête le script
