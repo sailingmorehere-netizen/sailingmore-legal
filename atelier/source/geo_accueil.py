@@ -163,8 +163,8 @@ function nuage(el,cfg){
       l.forEach(function(p){la+=+p.lat;lo+=+p.lon});
       var m=new g.Marker({map:carte,position:{lat:la/l.length,lng:lo/l.length},title:seul?l[0].label:String(l.length),
         label:seul?null:{text:String(l.length),color:'#fff',fontSize:'11px'},
-        icon:{path:g.SymbolPath.CIRCLE,scale:seul?7:13,fillColor:seul?(l[0].champ?'#e8c468':'#e23a3e'):'#0f2438',
-          fillOpacity:seul&&l[0].ap?0.5:0.95,strokeColor:seul?'#fff':'#e23a3e',strokeWeight:2}});
+        icon:{path:g.SymbolPath.CIRCLE,scale:seul?7:13,fillColor:seul?(l[0].champ?'#0b0b0c':'#1c46ff'):'#0b0b0c',
+          fillOpacity:seul&&l[0].ap?0.5:0.95,strokeColor:'#fff',strokeWeight:2}});
       m.addListener('click',function(){
         if(seul){if(cfg&&cfg.point)cfg.point(l[0]);return}
         var bb=boite(l),ne=bb.getNorthEast(),so=bb.getSouthWest();
