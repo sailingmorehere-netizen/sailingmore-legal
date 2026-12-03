@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tete_page  # noqa: E402
 from peau_d5_cours import _ANCIENNES, _COPY, _SCRIPT, _STYLE, _racine_css  # noqa: E402
 
-FEUILLE = "/ports/fiches.css?v=d5"
+FEUILLE = "/ports/fiches.css?v=d6"
 
 # Ce que les trois mises en page partagent. La barre ne colle pas : c'est le bandeau « en construction »
 # qui reste en haut, comme sur ces pages jusqu'ici.
@@ -70,6 +70,13 @@ li a{font-weight:650}
 .sv::before{content:""}
 .carte-panneau .cp3{font-size:13.5px;margin-top:.8rem}
 .carte-panneau .cp3 a{white-space:nowrap}
+.carte-bloc{position:relative}
+.carte-zoom{position:absolute;top:10px;left:10px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.carte-z{width:44px;height:44px;display:grid;place-items:center;padding:0;cursor:pointer;
+  font:700 22px/1 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;color:var(--encre);
+  background:var(--blanc);border:1.5px solid var(--filet);box-shadow:0 1px 3px rgba(11,11,12,.2)}
+.carte-z:hover{border-color:var(--encre)}
+.carte-z:active{background:var(--bande)}
 .legende{display:flex;flex-wrap:wrap;gap:.25rem .8rem;align-items:center;font-size:11.5px;color:var(--etiquette);margin:.6rem 0 0}
 .legende .pt{margin-right:-.4rem}
 figure.photo-port{margin:1.4rem 0}
@@ -150,6 +157,8 @@ p.pied a{color:var(--etiquette)}
   border:1.5px solid var(--filet);padding:.2rem .5rem;pointer-events:none}
 #carte-aide{bottom:.5rem}
 #carte-inf{top:.5rem}
+#carte-nom{position:absolute;z-index:4;transform:translate(-50%,-150%);background:var(--encre);color:var(--blanc);
+  padding:.22rem .5rem;font-size:12px;line-height:1.25;white-space:nowrap;pointer-events:none}
 #carte-google{width:100%;height:min(70vh,28rem);border:1.5px solid var(--filet);color:var(--encre)}
 #fiche{position:absolute;z-index:3;left:.6rem;bottom:.6rem;max-width:min(21rem,78%);background:var(--blanc);
   border:1.5px solid var(--encre);padding:.7rem .8rem .6rem;font-size:13.5px}
