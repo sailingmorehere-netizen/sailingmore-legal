@@ -188,7 +188,7 @@ ul.liste li{padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.1);display
 #carte-nav{position:absolute;top:.5rem;right:.5rem;display:flex;flex-direction:column;gap:.25rem}
 #carte-nav button{width:2.2rem;height:2.2rem;padding:0;font-size:1.1rem;line-height:1;background:rgba(18,48,77,.92);border:1px solid rgba(255,255,255,.25);border-radius:4px;color:#fff;cursor:pointer}
 #carte-aide{position:absolute;left:.6rem;bottom:.5rem;font-size:.78rem;color:#eef3f7;background:rgba(12,30,47,.6);padding:.25rem .5rem;border-radius:.4rem;pointer-events:none}
-#carte-nom{position:absolute;z-index:4;transform:translate(-50%,-150%);background:rgba(10,26,43,.96);border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:.22rem .5rem;font-size:.78rem;line-height:1.25;color:#fff;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+#carte-nom{position:absolute;z-index:4;transform:translate(-50%%,-150%%);background:rgba(10,26,43,.96);border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:.22rem .5rem;font-size:.78rem;line-height:1.25;color:#fff;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 #carte-inf{position:absolute;left:.6rem;top:.5rem;font-size:.8rem;background:rgba(10,26,43,.86);border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:.2rem .5rem;color:#eef3f7;pointer-events:none}
 .modes{display:flex;gap:.4rem;margin-top:1rem}
 .modes button{background:rgba(18,48,77,.55);border:1px solid rgba(255,255,255,.22);color:#9db2c6;padding:.34rem .85rem;font-size:.82rem;border-radius:999px;cursor:pointer}
