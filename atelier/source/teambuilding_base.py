@@ -17,7 +17,8 @@ SORTIE = R / "projets/sailingmore/teambuilding.json"
 lues = {}
 for f in (R / "tmp_tb/pages").glob("*.txt"):
     with f.open(encoding="utf-8", errors="replace") as h:
-        lues[h.readline().strip()] = dt.date.fromtimestamp(f.stat().st_mtime).isoformat()
+        u, jour = h.readline().strip(), dt.date.fromtimestamp(f.stat().st_mtime).isoformat()
+    lues[u] = min(jour, lues.get(u, jour))  # même adresse gardée deux fois : la première lecture, quel que soit l'ordre
 
 M = "https://morbihan.com/"
 H = "https://hirschfeld.de/event/"
@@ -211,6 +212,28 @@ o("traunsee-abenteuer-segeln", "Segelcharter Traunsee Abenteuer Segeln", "Sortie
 o("seafarer-corporate", "Seafarer", "Journée team building ou régate d'entreprise", "Grèce", "Plusieurs bases",
   "https://www.seafarer.gr/corporate-yacht-charters/", 1, 0, 0, note="Jour, week-end ou semaine ; d'un bateau à 20 en régate.")
 
+# Ajouts de la tâche 13 (03/12/2026)
+o("mistral-evasion-bandol", "Mistral Evasion Events", "Séminaire en mer et régate d'équipe", "France", "Bandol",
+  "https://www.bandoltourisme.fr/en/activities/Mistral-Evasion-Events/", 1, 0, 0, note="Journée ou demi-journée ; équipages de 8 à 10 par voilier.")
+o("queenmary-keelboat-team-day", "Queen Mary Sailing Club", "Journée team building sur quillards", "Royaume-Uni", "Réservoir Queen Mary",
+  "https://www.queenmary.org.uk/keelboat/corporate-keelboat-days/", 1, 0, 24, 120, "GBP", "120 £ par personne la journée, 24 maxi ; prix soumis à la TVA.")
+o("queenmary-keelboat-race-day", "Queen Mary Sailing Club", "Journée régate sur quillards", "Royaume-Uni", "Réservoir Queen Mary",
+  "https://www.queenmary.org.uk/keelboat/corporate-keelboat-days/", 1, 0, 24, 100, "GBP", "100 £ par personne la journée, 24 maxi ; prix soumis à la TVA.")
+o("baltimore-corporate-day", "Baltimore Yacht Charters", "Sortie d'entreprise d'une journée en West Cork", "Irlande", "Baltimore",
+  "https://www.discoverireland.ie/cork/baltimore-yacht-charters", 1, 0, 24, note="Fiche Discover Ireland ; « corporate day cruise for up to 24 people ».")
+o("carpe-diem-sailing", "Carpe Diem Sailing", "Journée team building et régate d'entreprise", "Pays-Bas", "Près d'Amsterdam",
+  "https://1dagzeilen.nl/en/corporate-event-team-building", 1, 0, 100, note="Page : port d'attache à 15 km d'Amsterdam ; plus grand navire 100 passagers.")
+o("secret-adriatic-corporate", "Secret Adriatic", "Voile d'entreprise et team building, 3 ou 7 jours", "Croatie", "Plusieurs bases",
+  "https://secret-adriatic.com/corporate-sailing-and-team-building-in-croatia", 3, 0, 0, note="Programmes de 3 et 7 jours.")
+o("seilnorge-oslofjord-3j", "SeilNorge", "Trois jours en équipe dans l'Oslofjord", "Norvège", "Oslo",
+  "https://seilnorge.no/oslofjorden-b2b/", 3, 0, 0, note="Programme distinct de la page générale seilnorge.no/b2b.")
+o("tallinn-bay-regatta", "Fiche Estonian Convention Bureau", "Régate d'équipe dans la baie de Tallinn", "Estonie", "Tallinn",
+  "https://www.ecb.ee/?p=1167", 0, 0, 0, note="Prestataire non nommé ; durée non chiffrée.")
+o("tallinn-kopli-hands-on", "Fiche Estonian Convention Bureau (Kopli)", "Prise en main de quillards en équipe", "Estonie", "Tallinn",
+  "https://www.ecb.ee/programm/hands-on-sailing-experience", 0, 0, 0, note="Baie de Kopli, BluSail 24 ; durée non publiée.")
+o("palmayachts-team-building", "Palmayachts", "Régates et team building à la voile", "Portugal", "Lisbonne",
+  "https://visitlisboa.com/en/places/palmayachts", 0, 0, 0, note="Fiche Visit Lisboa ; durée non publiée.")
+
 # Lues puis écartées : une ligne à déplacer si le périmètre change.
 COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
 for nom, lien in [
@@ -252,6 +275,8 @@ UNITES = {
     "boat-office-wannsee": ("bateau", "HT", False),
     "b-ceed-ijsselmeer": ("personne", "HT", False),
     "funkey-north-sea": ("personne", "HT", False),
+    "queenmary-keelboat-team-day": ("personne", "HT", False),
+    "queenmary-keelboat-race-day": ("personne", "HT", False),
 }
 for x in offres:
     if x["prix_publie"]:  # une offre à prix sans unité arrête le script

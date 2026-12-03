@@ -45,6 +45,11 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # La carte des épreuves : `regates_page` appelle `carte_epreuves.css_d5` (tâche 81) ; les deux
           # partent ensemble, sinon la reconstruction s'arrête sur AttributeError.
           "carte_epreuves.py",
+          # Cartes du site (03/12/2026) : couleurs des points et nom au survol. `publier_atelier`
+          # exécute `_generer_ports.py` et `accueil_site` importe `peau_d5_ports` / `geo_accueil` :
+          # sans eux dans cette liste, une correction de carte restait dans `scripts/` et la
+          # reconstruction repartait de la version de la branche, à l'ancienne.
+          "_generer_ports.py", "peau_d5_ports.py", "ports_fiches.py", "geo_accueil.py",
           # Pavillons (24/11/2026) : cours_page importe ce module pour les chapitres pavillons, signaux de
           # course et VHF ; sans lui dans l'atelier, la reconstruction s'arrête sur ImportError.
           "pavillons_cours.py",
@@ -121,7 +126,10 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # Menu du 26/11 (tâche 71) : `accueil_site` l'importe ; sans lui les anciens liens reviennent.
           "sections_cours.py",
           # Fiches bateaux en six langues (01/12/2026) : `accueil_site` importe `fiches_bateaux`, qui lit ces textes.
-          "fiches_bateaux.py", "bateaux_i18n.py", "bateaux_i18n_notes.py"}
+          "fiches_bateaux.py", "bateaux_i18n.py", "bateaux_i18n_notes.py",
+          # Cas de régate (03/12/2026) : `accueil_site` et `cours_page` (horloge du départ) importent `cas_page`,
+          # qui lit `cas-de-regate.json` à côté de lui ; sans les deux, /library/race-situations/ répond 404.
+          "cas_page.py", "cas-de-regate.json"}
 
 # Les fichiers de données voyagent sous `donnees/projets/sailingmore/`, là où le générateur les lit
 # quand il tourne dans l'atelier. Sans cette carte, `equivalences.json` arriverait à côté du code et

@@ -141,6 +141,16 @@ def fiche(page):
     genre = "trimaran" if "trimaran" in coques else "catamaran" if ("catamaran" in coques or "proa" in coques) else \
             "monocoque" if "monohull" in coques else ""
 
+    coherence(val, cit, div, loa, genre)
+    if len(val) < 5:
+        return None, "moins de 5 cotes"
+    b = {"slug": slugifier(nom), "nom": nom, "constructeur": constructeurs[0] if constructeurs else "",
+         "origine": "wikipedia-en", "genre": genre}
+    return completer(b, val, cit, div, ib, url, monotype, constructeurs)
+
+
+def coherence(val, cit, div, loa, genre):
+    """Écarte (et signale) une cote hors des proportions du bateau. Partagé avec fiches_bateaux_autres.py."""
     def ecarter(champ, pourquoi):
         v = val.pop(champ)
         v = " / ".join(f"{x:.2f}" for x in v) if isinstance(v, list) else f"{v:.2f}"
@@ -158,15 +168,14 @@ def fiche(page):
         ecarter("lest_kg", "lest trop proche ou au-dessus du déplacement")
     if "tirant_air_m" in val and not .6 * loa <= val["tirant_air_m"] <= 2.5 * loa:
         ecarter("tirant_air_m", "tirant d’air hors des proportions du bateau")
-    for c in ("voilure_m2", "gv_m2", "genoese_m2"):
+    for c in ("voilure_m2", "voilure_pres_m2", "gv_m2", "genoese_m2"):
         if c in val and not .05 <= val[c] / loa ** 2 <= 3.5:
             ecarter(c, "surface hors des proportions du bateau")
     if "gv_m2" in val and "voilure_m2" in val and val["gv_m2"] > val["voilure_m2"] * 1.01:
         ecarter("gv_m2", "grand-voile plus grande que la voilure totale")
-    if len(val) < 5:
-        return None, "moins de 5 cotes"
-    b = {"slug": slugifier(nom), "nom": nom, "constructeur": constructeurs[0] if constructeurs else "",
-         "origine": "wikipedia-en", "genre": genre}
+
+
+def completer(b, val, cit, div, ib, url, monotype, constructeurs):
     if monotype:
         b["monotype"] = True
     if len(constructeurs) > 1:

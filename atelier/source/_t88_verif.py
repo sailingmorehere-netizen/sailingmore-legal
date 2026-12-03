@@ -22,7 +22,8 @@ def verdict(nom, cond, detail=""):
 
 # 1. page bibliothèque
 h = (SITE / "library/race-situations/index.html").read_text(encoding="utf-8")
-verdict("frise : 4 lignes", h.count('class="rang') == 4 + 0 or h.count('<li class="rang') == 4, str(h.count('<li class="rang')))
+lignes = re.sub(r"<script\b.*?</script>", "", h, flags=re.S).count('<li class="rang')  # le gabarit JS ne compte pas
+verdict("frise : 4 lignes", lignes == 4, str(lignes))
 verdict("frise : minutes 5:00 4:00 1:00 0:00", all(f'<div class="min">{m}</div>' in h for m in ("5:00", "4:00", "1:00", "0:00")))
 verdict("badges d'état", all(x in h for x in ("↑ MONTE", "RESTE EN L'AIR", "↓ DESCEND")))
 verdict("références de la frise (Règle 26)", h.count("Référence — Règle 26") >= 4)

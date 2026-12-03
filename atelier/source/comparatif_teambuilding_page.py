@@ -87,7 +87,8 @@ def construire(d: dict | None = None) -> str:
 def ecrire_page(dossier: Path) -> int:
     dossier.mkdir(parents=True, exist_ok=True)
     d = TB.charger()
-    (dossier / PAGE).write_text(construire(d), encoding="utf-8")
+    import tete_page  # noqa: PLC0415  (tâche 31 : la page lancée seule garde canonical et hreflang)
+    (dossier / PAGE).write_text(tete_page.appliquer(construire(d), PAGE), encoding="utf-8")
     return len(lignes(d))
 
 

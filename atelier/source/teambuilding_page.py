@@ -42,6 +42,8 @@ POSITIONS = {
     "Split et autres bases": (43.51, 16.44), "Sandhamn": (59.29, 18.91), "Middelfart": (55.51, 9.73),
     "Gdańsk": (54.35, 18.65), "Vaxholm": (59.40, 18.33),
     "Zadar": (44.12, 15.23), "Izola": (45.54, 13.66), "Tegernsee": (47.71, 11.76), "Gmunden": (47.92, 13.80),
+    "Bandol": (43.14, 5.75), "Réservoir Queen Mary": (51.41, -0.46), "Baltimore": (51.48, -9.37),
+    "Oslo": (59.91, 10.75), "Tallinn": (59.44, 24.75), "Lisbonne": (38.72, -9.14),
 }
 
 
@@ -274,7 +276,8 @@ def construire(d: dict | None = None) -> str:
 def ecrire_page(dossier: Path) -> int:
     dossier.mkdir(parents=True, exist_ok=True)
     d = charger()
-    (dossier / PAGE).write_text(construire(d), encoding="utf-8")
+    import tete_page  # noqa: PLC0415  (tâche 31 : la page lancée seule garde canonical et hreflang)
+    (dossier / PAGE).write_text(tete_page.appliquer(construire(d), PAGE), encoding="utf-8")
     return len(d["offres"])
 
 

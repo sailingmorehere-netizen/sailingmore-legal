@@ -170,6 +170,25 @@ _L = [
 ("l:Split et autres bases", "Split et autres bases", "Split and other bases", "Split und weitere Basen", "Spalato e altre basi", "Split y otras bases", "Split e outras bases"),
 ("l:Adriatique", "Adriatique", "Adriatic", "Adria", "Adriatico", "Adriático", "Adriático"),
 ("l:Plusieurs bases", "Plusieurs bases", "Several bases", "Mehrere Basen", "Diverse basi", "Varias bases", "Várias bases"),
+# Ajouts de la tâche 13
+("c:queenmary-keelboat-team-day", "Journée, 24 personnes au plus ; moniteur sur chaque bateau ; repas sur demande.", "Full day, up to 24 people; instructor on each boat; catering on request.", "Ganzer Tag, höchstens 24 Personen; Segellehrer auf jedem Boot; Verpflegung auf Anfrage.", "Giornata intera, al massimo 24 persone; istruttore su ogni barca; pasti su richiesta.", "Día completo, máximo 24 personas; monitor en cada barco; comidas bajo pedido.", "Dia inteiro, máximo de 24 pessoas; monitor em cada barco; refeições a pedido."),
+("c:queenmary-keelboat-race-day", "Journée de régate, 24 personnes au plus ; organisation de course et prix ; repas sur demande.", "Full racing day, up to 24 people; race management and prizes; catering on request.", "Ganzer Regattatag, höchstens 24 Personen; Wettfahrtleitung und Preise; Verpflegung auf Anfrage.", "Giornata di regata, al massimo 24 persone; direzione di regata e premi; pasti su richiesta.", "Día de regata, máximo 24 personas; organización de regata y premios; comidas bajo pedido.", "Dia de regata, máximo de 24 pessoas; organização da regata e prémios; refeições a pedido."),
+("o:mistral-evasion-bandol", "Séminaire en mer et régate d'équipe", "Seminar at sea with a team race", "Seminar auf See mit Teamregatta", "Seminario in mare con regata di squadra", "Seminario en el mar con regata de equipos", "Seminário no mar com regata de equipas"),
+("o:queenmary-keelboat-team-day", "Journée team building sur quillards", "Keelboat team building day", "Teambuilding-Tag auf Kielbooten", "Giornata di team building su barche a chiglia", "Jornada de team building en veleros de quilla", "Dia de team building em veleiros de quilha"),
+("o:queenmary-keelboat-race-day", "Journée régate sur quillards", "Keelboat racing day", "Regattatag auf Kielbooten", "Giornata di regata su barche a chiglia", "Jornada de regata en veleros de quilla", "Dia de regata em veleiros de quilha"),
+("o:baltimore-corporate-day", "Sortie d'entreprise d'une journée en West Cork", "Corporate day cruise in West Cork", "Firmen-Tagestörn in West Cork", "Uscita aziendale di un giorno nel West Cork", "Salida de empresa de un día en West Cork", "Saída de empresa de um dia em West Cork"),
+("o:carpe-diem-sailing", "Journée team building et régate d'entreprise", "Team building day and company regatta", "Teambuilding-Tag und Firmenregatta", "Giornata di team building e regata aziendale", "Jornada de team building y regata de empresa", "Dia de team building e regata de empresa"),
+("o:secret-adriatic-corporate", "Voile d'entreprise et team building, plusieurs jours", "Corporate sailing and team building, several days", "Firmensegeln und Teambuilding, mehrtägig", "Vela aziendale e team building, più giorni", "Vela de empresa y team building, varios días", "Vela empresarial e team building, vários dias"),
+("o:seilnorge-oslofjord-3j", "Trois jours en équipe dans l'Oslofjord", "Three-day team trip in the Oslofjord", "Dreitägiger Teamtörn im Oslofjord", "Tre giorni in squadra nell'Oslofjord", "Tres días en equipo en el fiordo de Oslo", "Três dias em equipa no fiorde de Oslo"),
+("o:tallinn-bay-regatta", "Régate d'équipe dans la baie de Tallinn", "Team regatta on Tallinn Bay", "Teamregatta in der Bucht von Tallinn", "Regata di squadra nella baia di Tallinn", "Regata de equipos en la bahía de Tallin", "Regata de equipas na baía de Taline"),
+("o:tallinn-kopli-hands-on", "Prise en main de quillards en équipe", "Hands-on keelboat sailing for teams", "Kielbootsegeln zum Mitmachen für Teams", "Prova pratica su barche a chiglia in squadra", "Práctica en veleros de quilla en equipo", "Prática em veleiros de quilha em equipa"),
+("o:palmayachts-team-building", "Régates et team building à la voile", "Regattas and sailing team building", "Regatten und Segel-Teambuilding", "Regate e team building a vela", "Regatas y team building a vela", "Regatas e team building à vela"),
+("l:Irlande", "Irlande", "Ireland", "Irland", "Irlanda", "Irlanda", "Irlanda"),
+("l:Estonie", "Estonie", "Estonia", "Estland", "Estonia", "Estonia", "Estónia"),
+("l:Portugal", "Portugal", "Portugal", "Portugal", "Portogallo", "Portugal", "Portugal"),
+("l:Réservoir Queen Mary", "Réservoir Queen Mary", "Queen Mary Reservoir", "Queen-Mary-Stausee", "Bacino Queen Mary", "Embalse Queen Mary", "Albufeira Queen Mary"),
+("l:Près d'Amsterdam", "Près d'Amsterdam", "Near Amsterdam", "Bei Amsterdam", "Vicino ad Amsterdam", "Cerca de Ámsterdam", "Perto de Amesterdão"),
+("l:Lisbonne", "Lisbonne", "Lisbon", "Lissabon", "Lisbona", "Lisboa", "Lisboa"),
 ]
 
 assert all(len(x) == len(LANGUES) + 1 for x in _L), "une ligne n'a pas ses six langues"

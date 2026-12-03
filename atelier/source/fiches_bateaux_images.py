@@ -6,6 +6,7 @@ Une image sans auteur ou sous une autre licence est écartée. Ne bloque jamais 
 import html, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 import fiches_bateaux_import as I
+import fiches_bateaux_autres as A
 
 SITE = I.SOURCE.parent
 DOSSIER = SITE / "img" / "bateaux"
@@ -44,16 +45,27 @@ def main():
     pages = {}
     for p in json.loads(I.CACHE.read_text(encoding="utf-8")):
         pages["https://en.wikipedia.org/w/index.php?title=" + urllib.parse.quote(p["titre"].replace(" ", "_"))] = p
+    autres = {}
+    for lg in A.GABARIT:
+        for p in json.loads((A.CACHE / f"{lg}.json").read_text(encoding="utf-8")):
+            autres[f"https://{lg}.wikipedia.org/w/index.php?title=" + urllib.parse.quote(p["titre"].replace(" ", "_"))] = p
     vus_f = I.CACHE.parent / "images-vues.json"
     vus = set(json.loads(vus_f.read_text())) if vus_f.exists() else set()
     voulu = {}
-    ordre = lambda b: (not b["constructeur"].startswith(("Bénéteau", "Jeanneau", "Dufour", "Bavaria", "Hanse", "Elan", "X-Yachts", "Dehler")), b["nom"])
+    ordre = lambda b: (b.get("origine") != A.ORIGINE, not b["constructeur"].startswith(("Bénéteau", "Jeanneau", "Dufour", "Bavaria", "Hanse", "Elan", "X-Yachts", "Dehler")), b["nom"])
     for b in sorted(d["bateaux"], key=ordre):
-        if b.get("origine") != "wikipedia-en" or b.get("images") or b["slug"] in vus:
+        if b.get("origine") not in ("wikipedia-en", A.ORIGINE) or b.get("images") or b["slug"] in vus:
             continue
-        p = pages.get(b["sources"][0]["url"].split("&oldid=")[0])
-        v = I.infobox(p["texte"]).get("image", "") if p else ""
-        m = re.search(r"([^\[\]|=:{}]+\.(?:jpe?g|png))", v, re.I)
+        url = b["sources"][0]["url"].split("&oldid=")[0]
+        if b["origine"] == A.ORIGINE:      # photos JPEG seulement : les PNG de ces encadrés sont souvent des plans de voilure
+            lg, p = url[8:10], autres.get(url)
+            ib = A.infobox(p["texte"], lg) if p else {}
+            v = next((ib[k] for k in ("bild", "foto", "immagine", "billede") if k in ib), "")
+            m = re.search(r"([^\[\]|=:{}]+\.jpe?g)", v, re.I)
+        else:
+            p = pages.get(url)
+            v = I.infobox(p["texte"]).get("image", "") if p else ""
+            m = re.search(r"([^\[\]|=:{}]+\.(?:jpe?g|png))", v, re.I)
         if m:
             voulu[b["slug"]] = (b, "File:" + m.group(1).strip().replace("_", " "))
     print(len(voulu), "fiches avec une image d'infobox à examiner", flush=True)

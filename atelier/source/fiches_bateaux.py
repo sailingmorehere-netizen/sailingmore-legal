@@ -18,7 +18,8 @@ Les fiches `origine = classe` (scripts/fiches_bateaux_classes.py) partent dès 3
 SEUIL (ordre de Nicolas, 26/11/2026 au soir) : nom + constructeur + 5 cotes chiffrées, chacune avec son URL
 et sa date. Une valeur sans source ne compte pas. Une divergence ne bloque pas : elle s'écrit.
 Les fiches `origine = wikipedia-en` viennent de scripts/fiches_bateaux_import.py, les fiches
-`origine = chantier` de scripts/fiches_bateaux_chantiers.py.
+`origine = chantier` de scripts/fiches_bateaux_chantiers.py, les fiches
+`origine = wikipedia-autre` (sv, nl, de, da, it, es) de scripts/fiches_bateaux_autres.py.
 IMAGES : 0 à 2 par fiche, jamais bloquant (champ images[] = {fichier, auteur, licence, url_source, date}).
 
     python3 scripts/fiches_bateaux.py           # écrit dans la copie
@@ -44,7 +45,7 @@ LANGUES = site_blocks.LANGUES
 OG = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "it": "it_IT", "es": "es_ES", "pt": "pt_PT"}
 CLASSE_MIN = 3
 URL = "https://sailingmore.fr"
-DATE = "2026-12-01"
+DATE = "2026-12-03"
 COTES = ["loa_m", "hull_length_m", "lwl_m", "beam_m", "draft_min_m", "draft_max_m", "deplacement_kg", "lest_kg",
          "tirant_air_m", "voilure_m2", "gv_m2", "genoese_m2",
          "poids_coque_kg", "voilure_pres_m2", "spi_m2"]
@@ -284,6 +285,9 @@ def texte_releve(b: dict, lg: str) -> str:
         part = T(lg, "p_part", n=round(100 * b["lest_kg"] / b["deplacement_kg"])) if b.get("deplacement_kg") else ""
         q.append(T(lg, "p_lest", l=vers(lg, "lest", T(lg, "l_lest")), v=kg(b["lest_kg"], lg), part=part))
     q.append(T(lg, "p_mots", l=vers(lg, "cours-bateau", T(lg, "l_cours_bateau"))))
+    # une fiche sans genre, tirant, déplacement ni lest n'aurait qu'un lien : le lexique complète (2 au moins)
+    if "".join(p + q).count("<a href=") < 2:
+        q.append(T(lg, "p_lexique", l=vers(lg, "lexique", T(lg, "l_lexique"))))
     p.append("<p>" + " ".join(q) + "</p>")
     return "".join(p)
 
@@ -544,7 +548,7 @@ def corps_fiche(b: dict, tous: list[dict], lg: str) -> tuple[str, str, str]:
     elif classe:
         fiab += T(lg, "fiab_classe")
     elif releve:
-        fiab += T(lg, "fiab_wiki")
+        fiab += T(lg, "fiab_autre" if b.get("origine") == "wikipedia-autre" else "fiab_wiki")
     mentions = "../mentions-legales.html" if lg == "fr" else f"/mentions-legales.html?lang={lg}"
     h = (f'<a class="retour" href="./">{T(lg, "retour")}</a>\n<h1>{e(nom)}</h1>\n{corps}{ims}\n'
          f'<h2>{T(lg, "h_cotes")}</h2><table>{tab}</table>{div}'
@@ -739,9 +743,11 @@ def poser_entree(n: int, site: Path) -> bool:
     css = ".fb-lien [data-l]{display:none}" + ",".join(f'html[lang="{k}"] .fb-lien [data-l="{k}"]' for k in ENTREE) + "{display:inline}"
     spans = "".join(f'<span data-l="{k}">{t.format(n=n)}</span>' for k, t in ENTREE.items())
     marque = f'<!--fiches-bateaux--><style>{css}</style><p class="fb-lien"><a href="bateaux/">{spans}</a></p><!--/fiches-bateaux-->'
-    if '<main id="bateaux"' not in src:
+    # la balise peut porter d'autres attributs avant l'id (passe d'accessibilité)
+    debut = re.search(r'<main\b[^>]*\bid="bateaux"', src)
+    if not debut:
         return False
-    f.write_text(src.replace('<main id="bateaux"', marque + '<main id="bateaux"', 1), encoding="utf-8")
+    f.write_text(src[:debut.start()] + marque + src[debut.start():], encoding="utf-8")
     return True
 
 
