@@ -1805,10 +1805,10 @@
       "niveau": "debutant",
       "debut": "2026-12-07",
       "fin": "2026-12-11",
-      "prix": null,
-      "devise": "EUR",
-      "prix_eur": null,
-      "prix_publie": false,
+      "prix": 799,
+      "devise": "GBP",
+      "prix_eur": 954,
+      "prix_publie": true,
       "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-competent-crew-practical-course",
@@ -1818,8 +1818,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "relevé du 02-03/12"
+      "duree_src": "relevé du 02-03/12",
+      "prix_src": "https://www.bhmarine.co.uk/training/courses/sail-cruising/competent-crew",
+      "info_leve": "tache80"
     },
     {
       "ecole": "BH Marine",
@@ -1836,10 +1837,10 @@
       "niveau": "intermediaire",
       "debut": "2026-12-14",
       "fin": "2026-12-18",
-      "prix": null,
-      "devise": "EUR",
-      "prix_eur": null,
-      "prix_publie": false,
+      "prix": 799,
+      "devise": "GBP",
+      "prix_eur": 954,
+      "prix_publie": true,
       "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-day-skipper-practical-sail",
@@ -1849,8 +1850,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "relevé du 02-03/12"
+      "duree_src": "relevé du 02-03/12",
+      "prix_src": "https://www.bhmarine.co.uk/training/courses/sail-cruising/day-skipper",
+      "info_leve": "tache80"
     },
     {
       "ecole": "BH Marine",
@@ -1867,10 +1869,10 @@
       "niveau": "debutant",
       "debut": "2026-12-05",
       "fin": "2026-12-06",
-      "prix": null,
-      "devise": "EUR",
-      "prix_eur": null,
-      "prix_publie": false,
+      "prix": 430,
+      "devise": "GBP",
+      "prix_eur": 513,
+      "prix_publie": true,
       "duree_jours": 2,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/start-yachting-course-1",
@@ -1880,8 +1882,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "relevé du 02-03/12"
+      "duree_src": "relevé du 02-03/12",
+      "prix_src": "https://www.bhmarine.co.uk/training/courses/sail-cruising/start-yachting",
+      "info_leve": "tache80"
     },
     {
       "ecole": "BH Marine",
@@ -1898,10 +1901,10 @@
       "niveau": "confirme",
       "debut": "2027-01-04",
       "fin": "2027-01-08",
-      "prix": null,
-      "devise": "EUR",
-      "prix_eur": null,
-      "prix_publie": false,
+      "prix": 799,
+      "devise": "GBP",
+      "prix_eur": 954,
+      "prix_publie": true,
       "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-yachtmaster-coastal-preparation-sail",
@@ -1911,8 +1914,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "relevé du 02-03/12"
+      "duree_src": "relevé du 02-03/12",
+      "prix_src": "https://www.bhmarine.co.uk/training/courses/sail-cruising/yachtmaster-coastal-preparation",
+      "info_leve": "tache80"
     },
     {
       "ecole": "BH Marine",
@@ -1929,10 +1933,10 @@
       "niveau": "confirme",
       "debut": "2027-01-25",
       "fin": "2027-01-29",
-      "prix": null,
-      "devise": "EUR",
-      "prix_eur": null,
-      "prix_publie": false,
+      "prix": 799,
+      "devise": "GBP",
+      "prix_eur": 954,
+      "prix_publie": true,
       "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-yachtmaster-offshore-preparation-sail",
@@ -1942,8 +1946,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "relevé du 02-03/12"
+      "duree_src": "relevé du 02-03/12",
+      "prix_src": "https://www.bhmarine.co.uk/training/courses/sail-cruising/yachtmaster-offshore-preparation",
+      "info_leve": "tache80"
     },
     {
       "ecole": "BH Marine",
@@ -1960,10 +1965,10 @@
       "niveau": "confirme",
       "debut": "2027-01-04",
       "fin": "2027-04-09",
-      "prix": null,
-      "devise": "EUR",
-      "prix_eur": null,
-      "prix_publie": false,
+      "prix": 13500,
+      "devise": "GBP",
+      "prix_eur": 16119,
+      "prix_publie": true,
       "duree_jours": 96,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-yachtmaster-fast-track-programme-sail",
@@ -1973,8 +1978,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "relevé du 02-03/12"
+      "duree_src": "relevé du 02-03/12",
+      "prix_src": "https://www.bhmarine.co.uk/training/courses/sail-cruising/-yacht-master-fast-track-program",
+      "info_leve": "tache80"
     },
     {
       "ecole": "BH Marine",
@@ -3581,8 +3587,8 @@
       "lat": 9.08,
       "lon": -79.68,
       "precision": "ville",
-      "info": true,
-      "duree_src": "page : d’une durée d’une semaine"
+      "duree_src": "page : d’une durée d’une semaine",
+      "info_leve": "tache80"
     },
     {
       "ecole": "École de croisière Slowlife",
@@ -5468,7 +5474,7 @@
       "precision": "pays",
       "image": "og-image.jpg",
       "image_src": "site",
-      "info": true
+      "info_leve": "tache80"
     },
     {
       "ecole": "Segelschule Rückenwind",
@@ -9767,8 +9773,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "page : three-day course"
+      "duree_src": "page : three-day course",
+      "info_leve": "tache80"
     },
     {
       "ecole": "UKSA",
@@ -10104,8 +10110,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true,
-      "duree_src": "page : 7 Days"
+      "duree_src": "page : 7 Days",
+      "info_leve": "tache80"
     },
     {
       "ecole": "UKSA",
@@ -26466,7 +26472,7 @@
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/538fff1aef9271e6.jpg",
       "image_src": "site",
-      "info": true
+      "info_leve": "tache80"
     },
     {
       "ecole": "Hetényi Hajósiskola",

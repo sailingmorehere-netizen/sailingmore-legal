@@ -224,8 +224,18 @@ def pages_indexables(site: Path = SITE) -> list[str]:
             continue
         if "smLangue" in f.read_text(encoding="utf-8", errors="ignore"):
             noms.append(r)
-    return [p for p in noms if (site / p).is_file()
+    return [p for p in noms if (site / p).is_file() and not _cours_par_langue(site, p)
             and not _NOINDEX.search((site / p).read_text(encoding="utf-8"))]
+
+
+def _cours_par_langue(site: Path, chemin: str) -> bool:
+    """Les cours découpés ont un fichier par langue (`cours-x.html`, `cours-x-de.html`) et leurs propres
+    canonical et hreflang, posés par `decoupe_cours` : les récrire en `?lang=xx` faisait annoncer à la
+    page allemande qu'elle était la française. Les pages de section (un seul fichier) restent ici."""
+    if not (chemin.startswith("cours") and chemin.endswith(".html")):
+        return False
+    base = re.sub(r"-(?:%s)$" % "|".join(AUTRES), "", chemin[:-len(".html")])
+    return all((site / f"{base}-{l}.html").is_file() for l in AUTRES)
 
 
 def passer(site: Path = SITE) -> dict:
