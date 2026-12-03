@@ -81,6 +81,15 @@ def offres_de_stages() -> list[dict]:
     return offres
 
 
+# Pages d'écoles qui ont changé d'adresse (tâche 56, 03/12/2026) : l'ancien identifiant `go.php`, déjà
+# publié (favoris, moteurs), reste ouvert et renvoie vers la nouvelle page.
+ANCIENNES_ADRESSES = {
+    "https://www.oltremare.it/corso-spinnaker/": "https://www.oltremare.it/corsi-di-vela-in-adriatico/",
+    "https://proyacht.sk/kapitanske-kurzy/vodca-maleho-plavidla/":
+        "https://proyacht.sk/?pagename=kapitanske-kurzy/vodca-maleho-plavidla",
+}
+
+
 def carte() -> dict:
     """Toutes les adresses sortantes connues : offres de stages, puis fiches d'écoles."""
     sortie: dict[str, str] = {}
@@ -103,6 +112,8 @@ def carte() -> dict:
             u = (b.get("lien") or "").strip()
             if u.startswith("http"):
                 sortie[identifiant(u)] = u
+    for ancienne, nouvelle in ANCIENNES_ADRESSES.items():
+        sortie.setdefault(identifiant(ancienne), nouvelle)
     return sortie
 
 
@@ -153,6 +164,9 @@ def lire(par_ecole: bool = True) -> dict:
             u = (o.get("lien") or "").strip()
             if u.startswith("http"):
                 ecole_par_id[identifiant(u)] = o.get("ecole") or o.get("ecole_slug") or "?"
+    for ancienne, nouvelle in ANCIENNES_ADRESSES.items():
+        if identifiant(nouvelle) in ecole_par_id:
+            ecole_par_id.setdefault(identifiant(ancienne), ecole_par_id[identifiant(nouvelle)])
     compte = Counter()
     pages = Counter()
     for l in lignes:

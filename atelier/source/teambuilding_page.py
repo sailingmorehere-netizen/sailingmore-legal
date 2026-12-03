@@ -54,6 +54,9 @@ POSITIONS = {
     "Tivat": (42.43, 18.7),
     "Baiona": (42.12, -8.85),
     "Valence": (39.47, -0.38),
+    "Helsinki": (60.17, 24.94), "Saltsjöbaden": (59.28, 18.31), "Trondheim": (63.43, 10.39),
+    "Kiel": (54.32, 10.14), "Balatonboglár": (46.78, 17.65), "Venise": (45.44, 12.33),
+    "Brouwershaven": (51.73, 3.91), "Muiden": (52.33, 5.07),
     "Lac de Thoune": (46.69, 7.7),
 }
 

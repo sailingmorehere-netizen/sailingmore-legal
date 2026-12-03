@@ -13,7 +13,7 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(RACINE, 'projets/sailingmore/stages.json')
 TOTAL_MIN = 970          # offres dans la base, hors_offre compris
-OFFRES_MIN = 825         # offres hors hors_offre (03/12/2026, tâche 55 : pages de liste retirées)
+OFFRES_MIN = 820         # offres hors hors_offre (03/12/2026, tâches 83 et 84 : pages qui ne sont pas des stages)
 TAUX_MIN = {'lieu': 0.92, 'niveau': 0.62, 'prix_eur': 0.80, 'duree_jours': 0.55, 'debut': 0.40}
 
 

@@ -349,6 +349,64 @@ o("quicksail-valencia-regate", "Quicksail (fiche Valencia Convention Bureau)", "
 o("mrcyb-regata-experience", "Monte Real Club de Yates", "Journée régate d'entreprise à Baiona", "Espagne", "Baiona",
   "https://www.mrcyb.es/en/?p=74528", 1, 0, 0, note="Formule journée complète ; distincte de l'atelier mrcyb-cap-commun.")
 
+# Sixième passe du 03/12/2026 (tâche 13)
+o("ok5-helsinki-journee", "OK5 (Helsinki Sailing)", "Journée d'équipe : voile en course et coaching à Helsinki", "Finlande", "Helsinki",
+  "https://helsinkisailing.com/wp-content/uploads/2024/04/OK5-sailing_eng.pdf", 1, 8, 12, note="Brochure du 22/04/2024 : de 10 h à 17 h ou de 12 h à 19 h, deux voiliers.")
+o("ksss-eventsegling", "KSSS (Royal Swedish Yacht Club)", "Événement à la voile en J70 avec régate finale", "Suède", "Saltsjöbaden",
+  "https://KSSS.se/contentassets/38a6ea5c7da14ac6865be2281882b663/eventsegling.pdf", 1, 8, 48, note="« Från 1595 kr » avec un format dès 2 heures : montant non repris.")
+o("ntnui-seiling-entreprises", "NTNUI Seiling", "Journée de voile pour entreprises sur le fjord", "Norvège", "Trondheim",
+  "https://seiling.ntnui.no/?p=2181", 1, 0, 0)
+o("hirschfeld-yachtcharter-kiel", "Yachtcharter Kiel (portail Hirschfeld)", "Sorties d'équipe à la journée en mer Baltique", "Allemagne", "Kiel",
+  HW + "0527583-yachtcharter-kiel/pdf/druck.pdf", 1, 0, 0, note="Fiche prestataire : sorties d'une journée à la semaine.")
+o("terra-incognita-lisbonne", "Terra Incógnita (fiche Visit Lisboa)", "Team building et compétition à la voile à Lisbonne", "Portugal", "Lisbonne",
+  "https://www.visitlisboa.com/es/sitios/terra-incognita-centro-nautico", 0, 0, 0)
+o("pacifico-cruises-regate", "Pacífico Cruises (fiche Turismo de Lisboa)", "Régate de team building sur le Tage", "Portugal", "Lisbonne",
+  "https://www.visitlisboa.com/pt-pt/sobre-o-turismo-de-lisboa/associados/pacifico-cruises", 0, 0, 0)
+o("itacadventure-regates", "Itacadventure (fiche Yumping)", "Régates d'entreprise en duel ou en flotte", "Espagne", "Barcelone",
+  "https://www.yumping.com/deportes-acuaticos/itacadventure--e12889", 0, 0, 0)
+o("phoenix-balaton-journee", "Voilier Phoenix (fiche Programturizmus)", "Journée de team building à la voile sur le Balaton", "Hongrie", "Balatonboglár",
+  "https://www.programturizmus.hu/ajanlat-egy-napos-csapatepito.html", 1, 0, 0, note="Fiche en hongrois, dates 2027.")
+o("vela-club-venezia-entreprises", "Vela Club Venezia (fiche Emagister)", "Cours, croisières et régates d'entreprise, deux jours ou plus", "Italie", "Venise",
+  "https://www.emagister.it/corsi_vela_club_venezia-ef46503.htm", 2, 0, 0, note="En Italie et à l'étranger.")
+o("team-yachting-saint-raphael", "Team Yachting (fiche Côte d'Azur France)", "Régate d'entreprise et croisière à la journée", "France", "Saint-Raphaël",
+  "https://cotedazurfrance.fr/offres/team-yachting-saint-raphael-fr-2996744/", 1, 0, 150)
+o("company-sailing-brouwershaven", "Company Sailing", "Sorties d'entreprise et team building à la voile en Zélande", "Pays-Bas", "Brouwershaven",
+  "https://www.companysailing.nl/", 0, 5, 150)
+o("sailingevents-muiden", "SailingEvents", "Événements d'entreprise à la voile à Muiden", "Pays-Bas", "Muiden",
+  "https://www.sailingevents.nl/", 0, 0, 0)
+o("challenge-ocean-lorient", "Challenge Océan (fiche Lorient La Base)", "Sortie ou régate d'entreprise sur voiliers avec équipage", "France", "Lorient",
+  "https://lorientlabase.fr/product/evenements-entreprise-challenge-ocean/", 1, 10, 50)
+o("open-eyes-voile-bretagne", "Open Eyes (fiche Séminaire Bretagne Entreprise)", "Défi voile et régate d'entreprise en Bretagne", "France", "Bretagne",
+  "https://www.seminaire-bretagne-entreprise.fr/voile-regates-traversees/c67/pr153.html", 1, 0, 0, note="Journée ou demi-journée.")
+o("skipper4you-team-building", "Skipper4you", "Défi à la voile et régate d'entreprise en Croatie", "Croatie", "Plusieurs bases",
+  "https://skipper4you.com/en/team-building-sailing/", 1, 0, 0, note="D'une journée à plusieurs jours.")
+o("hirschfeld-garde-match-race", "Portail Hirschfeld", "Journée de match racing en équipe sur le lac de Garde", "Italie", "Lac de Garde",
+  HW + "0026636-gardasee-segel-erlebnis-pur/", 1, 0, 0)
+o("hirschfeld-usedom-goelette", "Goélette Weisse Düne (portail Hirschfeld)", "Journée active en équipe sur une goélette à Usedom", "Allemagne", "Usedom",
+  HW + "0027318-aktiv-segeltour-usedom/", 1, 0, 0, note="Durée de la fiche : 6 heures.")
+o("hirschfeld-sail-day", "Portail Hirschfeld", "Journée voile et régate sur un lac bavarois ou souabe", "Allemagne", "Chiemsee ou lac de Constance",
+  HW + "0016722-sail-day-an-bodensee-ostsee-jisselmeer/", 1, 2, 100, note="Les montants de la fiche sont des suppléments ou des estimations : non repris.")
+o("hirschfeld-hambourg-incentive-3j", "Portail Hirschfeld", "Voyage d'équipe de trois jours à Hambourg avec voile", "Allemagne", "Hambourg",
+  HW + "0506736-segel-incentive-in-die-hafenstadt-hamburg/", 3, 0, 0)
+o("hirschfeld-ijsselmeer-2j", "Portail Hirschfeld", "Deux jours en voilier traditionnel sur l'IJsselmeer", "Pays-Bas", "IJsselmeer",
+  HW + "0522003-mitsegeln-historische-staedte-ijsselmeer/", 2, 0, 0)
+o("hirschfeld-garde-yacht-prive", "Portail Hirschfeld", "Journée d'équipe sur un voilier de 31 pieds au lac de Garde", "Italie", "Lac de Garde",
+  HW + "0037190-privat-yachtsegeln/", 1, 2, 0, 80, "EUR", "Tarif par personne dégressif : 195 € à 2, 80 € à 5.")
+o("hirschfeld-conference-sail", "Portail Hirschfeld", "Séminaire d'équipe de deux jours en voilier sur l'IJsselmeer", "Pays-Bas", "IJsselmeer",
+  HW + "0523432-conference-sail-tagung-auf-dem-windjammer/", 2, 0, 40)
+o("hirschfeld-garde-rive-nord", "Portail Hirschfeld", "Team building d'une journée en voilier au nord du lac de Garde", "Italie", "Lac de Garde",
+  HW + "0530055-team-building-auf-einer-segelyacht-gardasee/", 1, 0, 0)
+o("hirschfeld-regate-entrainement", "Portail Hirschfeld", "Entraînement de régate en équipe sur grands voiliers", "Plusieurs pays", "Plusieurs bases",
+  HW + "0014087-segel-regattatraining-auf-bodensee-ostsee/", 1, 0, 0, note="Demi-journée, journée ou plusieurs jours.")
+o("hirschfeld-kiel-voilier-ancien", "Portail Hirschfeld", "Journée sur un voilier ancien au départ de Kiel", "Allemagne", "Kiel",
+  HW + "0002674-segeltoern-auf-der-ostsee/", 1, 0, 0, note="Durée de la fiche : 7 heures.")
+o("flexisailing-team-sailing", "Flexi Sailing", "Voile en équipe avec coach à Nieuport", "Belgique", "Nieuport",
+  "https://www.flexisailing.be/activities/team-sailing/", 1, 4, 150, note="« From 150 € p.p. » avec un format dès la demi-journée : montant non repris.")
+o("flexisailing-regate", "Flexi Sailing", "Journée de régate en équipe à Nieuport", "Belgique", "Nieuport",
+  "https://www.flexisailing.be/activities/regatta-sailing/", 1, 4, 600, note="« From 160 € p.p. » avec un format dès la demi-journée : montant non repris.")
+o("more-sailing-conference", "More Sailing (article Dagens PS)", "Conférence d'entreprise en voilier", "Plusieurs pays", "Plusieurs bases",
+  "https://www.dagensps.se/foretag/sa-kan-ni-segla-er-till-en-starkare-teamkansla/", 0, 0, 0, note="Article sponsorisé : Croatie, Italie, Grèce et côte ouest suédoise.")
+
 # Lues puis écartées : une ligne à déplacer si le périmètre change.
 COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
 for nom, lien in [
@@ -396,6 +454,7 @@ UNITES = {
     "ucpa-toulon-decouverte": ("bateau", None, True),
     "ucpa-toulon-regate": ("bateau", None, True),
     "southampton-uni-skippered-day": ("bateau", None, False),
+    "hirschfeld-garde-yacht-prive": ("personne", None, True),
     "yumping-stintino-catamaran": ("groupe", None, True),
 }
 for x in offres:

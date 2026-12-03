@@ -1271,7 +1271,10 @@ def fichiers_a_publier() -> list[str]:
                          "dates-modif.json",  # mémoire du socle SEO : publiée pour survivre à une reconstruction ailleurs
                          # La clé IndexNow est servie à la racine, sinon Bing ne peut pas vérifier le
                          # site et `indexnow.py` n'a jamais rien envoyé (27/11/2026).
-                         "indexnow-cle.txt")
+                         "indexnow-cle.txt",
+                         # La liste blanche des liens sortants et sa redirection (03/12/2026, tâche 82) : sans
+                         # elles ici, la reconstruction laissait l'ancienne liste dans `cache/rhum/site`.
+                         "go-liens.json", "go.php")
              if (SITE / n).exists()]
     # Une page par pavillon (24/11/2026, chapitre des pavillons du cours) : 42 pages `pavillon-<id>.html`.
     # Elles se publient avec les autres, sinon elles restent locales et les liens du cours mènent à un 404.
