@@ -1743,6 +1743,19 @@ def _slug_fichier(slug: str) -> str:
     return re.sub(r"[^a-z0-9\-]+", "-", (slug or "").lower()).strip("-") or "ecole"
 
 
+def ld_ecole(slug: str, nom: str, triees: list[dict]) -> tuple[dict, dict]:
+    """(ItemList de `Course`, fil d'Ariane) d'une page école. `triees` : les offres dans l'ordre du tableau."""
+    import jsonld
+    import regates_page
+    page = f"{jsonld.SITE}/ecole-{_slug_fichier(slug)}.html"
+    liste = {"@type": "ItemList", "numberOfItems": len(triees), "itemListElement": [
+        {"@type": "ListItem", "position": i,
+         "item": jsonld.cours(o, f"{page}#offre-{i}", nom, regates_page.pays_iso2(o.get("pays") or ""))}
+        for i, o in enumerate(triees, 1)]}
+    ariane = jsonld.fil_de(("Accueil", f"{jsonld.SITE}/"), ("Stages de voile", f"{jsonld.SITE}/stages.html"), (nom, page))
+    return liste, ariane
+
+
 def _page_ecole(slug: str, offres: list[dict]) -> str:
     import site_blocks  # la barre du site : un seul endroit
     nom = offres[0].get("ecole") or slug
@@ -1758,23 +1771,18 @@ def _page_ecole(slug: str, offres: list[dict]) -> str:
             + (f", de {bas:,.0f}".replace(",", " ") + f" à {haut:,.0f}".replace(",", " ") + f" {devise}" if bas is not None else "")
             + ". Prix, dates et durée publiés, lien direct vers l'école.")
     lignes = []
-    for o in sorted(offres, key=lambda x: (x.get("debut") or "9999", x.get("prix") or 0)):
+    triees = sorted(offres, key=lambda x: (x.get("debut") or "9999", x.get("prix") or 0))
+    for rang, o in enumerate(triees, 1):
         quand = (f'{_dt(o["debut"])}' + (f' → {_dt(o["fin"])}' if o.get("fin") and o["fin"] != o.get("debut") else "")
                  if o.get("debut") else "dates chez l'école")
         duree = (f'{o["duree_jours"]} ' + ("jour" if o["duree_jours"] == 1 else "jours")) if o.get("duree_jours") else ""
         p = (f'{o["prix"]:,.0f}'.replace(",", " ") + " " + {"EUR": "€", "GBP": "£"}.get(o.get("devise") or "EUR", o.get("devise") or "")) if o.get("prix") is not None else "prix non publié"
         lignes.append(
-            '<tr>'
+            f'<tr id="offre-{rang}">'
             f'<td>{H.escape(quand)}</td>'
             f'<td><a href="{H.escape(o.get("lien") or "")}" rel="noopener nofollow" target="_blank">{H.escape(o.get("titre") or "")}</a></td>'
             f'<td>{H.escape(duree)}</td><td class="p">{H.escape(p)}</td></tr>')
-    itemlist = {"@type": "ItemList", "numberOfItems": len(offres), "itemListElement": [
-        {"@type": "ListItem", "position": i + 1,
-         "item": {"@type": "Course", "name": o.get("titre") or "", "url": o.get("lien") or "",
-                  "provider": {"@type": "Organization", "name": nom},
-                  **({"offers": {"@type": "Offer", "price": o["prix"], "priceCurrency": o.get("devise") or "EUR"}}
-                     if o.get("prix") is not None else {})}}
-        for i, o in enumerate(offres)]}
+    itemlist, ariane = ld_ecole(slug, nom, triees)
     jsonld = __import__("jsonld")
     return (
         '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
@@ -1782,7 +1790,7 @@ def _page_ecole(slug: str, offres: list[dict]) -> str:
         f"<title>{H.escape(titre)}</title>"
         f'<link rel="canonical" href="https://sailingmore.fr/ecole-{_slug_fichier(slug)}.html">'
         f'<meta name="description" content="{H.escape(desc, quote=True)}">'
-        + jsonld.bloc(jsonld.fil("stages.html", "Stages de voile"), itemlist)
+        + jsonld.bloc(ariane, itemlist)
         + f"<style>{site_blocks.ENTETE_CSS}{CSS}</style></head><body>"
         + site_blocks.entete_site("stages.html", site_blocks.LANGUES)
         + '<main class="page">'

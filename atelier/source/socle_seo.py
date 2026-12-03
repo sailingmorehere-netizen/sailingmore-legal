@@ -305,6 +305,35 @@ def _jsonld_insert(html: str, date_maj: str, canonique: str, titre: str, langue:
     return _pose(html, [f'<script type="application/ld+json">{bloc}</script>'])
 
 
+# Page profonde -> sa page mère (menu du 26/11/2026). Premier préfixe qui convient.
+_MERES = (("ports/", "ports.html", "Ports du monde"), ("ports-", "ports.html", "Ports du monde"),
+          ("lexique/", "lexique.html", "Lexique"), ("lexique-", "lexique.html", "Lexique"),
+          ("stages-", "stages.html", "Stages de voile"), ("comparatif-stages", "stages.html", "Stages de voile"),
+          ("comparatif-team", "stages.html", "Stages de voile"), ("cours-", "cours.html", "Cours théoriques"),
+          ("permis-", "cours.html", "Cours théoriques"), ("references", "cours.html", "Cours théoriques"),
+          ("simulateur", "cours.html", "Cours théoriques"), ("comparatif-bateaux", "bateaux.html", "Bateaux"),
+          ("questionnaire-bateau", "bateaux.html", "Bateaux"), ("boat-diagram", "bateaux.html", "Bateaux"))
+
+
+def _fil_ariane(html: str, page: str, titre: str, langue: str) -> str:
+    """Pose un BreadcrumbList sur toute page profonde qui n'en a pas. L'accueil n'en a pas besoin.
+    La page mère n'est nommée qu'en français ; les autres langues ont « accueil > page »."""
+    import jsonld
+    nom_fichier = page.rsplit("/", 1)[-1]
+    if ("BreadcrumbList" in html or langue not in jsonld.ACCUEIL or nom_fichier.startswith("_")
+            or nom_fichier == "404.html" or re.fullmatch(r"(?:(?:de|en|es|it|pt)/)?index[.]html", page)):
+        return html
+    paires = [(jsonld.ACCUEIL[langue], f"{SITE_URL}/")]
+    if langue == "fr":
+        for prefixe, mere, nom in _MERES:
+            if page.startswith(prefixe) and page != mere:
+                paires.append((nom, f"{SITE_URL}/{mere}"))
+                break
+    dernier = re.split(r" +[|—] +", titre)[0].strip()
+    paires.append((dernier or titre, f"{SITE_URL}/{page}"))
+    return _pose(html, [jsonld.bloc(jsonld.fil_de(*paires))])
+
+
 # --------------------------------------------------------------------------- une page
 
 def reparer(html: str, page: str, date_maj: str) -> tuple[str, list[str]]:
@@ -390,6 +419,10 @@ def reparer(html: str, page: str, date_maj: str) -> tuple[str, list[str]]:
     if "dateModified" not in html:
         corrige.append("date de modification")
     html = _jsonld_insert(html, date_maj, canonique, titre_neuf or NOM, langue)
+    avant = html
+    html = _fil_ariane(html, page, titre_neuf or NOM, langue)
+    if html != avant:
+        corrige.append("fil d'Ariane")
     avant = html
     html = _auteur(html, page)
     if html != avant:

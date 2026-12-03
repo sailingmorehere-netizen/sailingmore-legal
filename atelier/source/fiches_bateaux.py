@@ -38,6 +38,7 @@ SITE = RACINE / "projets" / "sailingmore" / "site"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bateaux_i18n as I18N                      # noqa: E402
 from bateaux_i18n_notes import ALIAS, NOTES      # noqa: E402
+import jsonld
 import site_blocks                               # noqa: E402
 LANGUES = site_blocks.LANGUES
 OG = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "it": "it_IT", "es": "es_ES", "pt": "pt_PT"}
@@ -441,12 +442,15 @@ def barre() -> str:
     return _BARRE
 
 
-def page(titre: str, desc: str, chemin: str, fil: list[tuple[str, str]], corps: str, trad: dict, liste: bool = False) -> str:
+def page(titre: str, desc: str, chemin: str, fil: list[tuple[str, str]], corps: str, trad: dict, liste: bool = False,
+         objet: dict | None = None) -> str:
     url = f"{URL}/{chemin}"
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": titre, "url": url, "inLanguage": "fr",
           "dateModified": DATE,
           "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(fil)]}}
+    if objet:
+        ld["mainEntity"] = objet
     alt = "".join(f'<link rel="alternate" hreflang="{lg}" href="{url}{"" if lg == "fr" else "?lang=" + lg}">'
                   for lg in LANGUES if lg == "fr" or lg in trad)
     alt += f'<link rel="alternate" hreflang="x-default" href="{url}">'
@@ -566,7 +570,7 @@ def fiche(b: dict, tous: list[dict]) -> str:
             SANS_TRADUCTION.append(f"{b['slug']} [{lg}] : {manque}")
     chemin = f"bateaux/{b['slug']}.html"
     return page(titre, desc, chemin, [("SailingMore", f"{URL}/"), ("Fiches bateaux", f"{URL}/bateaux/"), (b["nom"], f"{URL}/{chemin}")],
-                corps, trad)
+                corps, trad, objet=jsonld.bateau(b, f"{URL}/{chemin}", images_valides(b)))
 
 
 # clés de données -> mots du lecteur (« draft » : clé de l'encadré Wikipédia, dans les valeurs écartées)

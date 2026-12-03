@@ -782,6 +782,9 @@ def page_fiche(p, proches, par_pays, textes=None):
         jsonld["telephone"] = champs["Téléphone"]
     if champs.get("Site web"):
         jsonld["sameAs"] = champs["Site web"]
+    ariane_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": nom_n, "item": u} for n, (nom_n, u) in enumerate(
+            (("Accueil", f"{BASE_URL}/"), ("Ports du monde", f"{BASE_URL}/ports.html"), (p["nom"], jsonld["url"])), 1)]}
     return f"""<!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -798,6 +801,7 @@ def page_fiche(p, proches, par_pays, textes=None):
 <link rel="stylesheet" href="/ports/fiches.css?v=2">
 {tete_carte}
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(ariane_ld, ensure_ascii=False).replace("</", chr(60) + chr(92) + "/")}</script>
 </head><body>
 <header><a href="/ports.html">Sailing More · Ports du monde</a></header>
 <main>
