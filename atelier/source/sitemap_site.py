@@ -71,6 +71,10 @@ def fusionner(site: Path) -> int:
     # Une page par école (25/11/2026) : découvertes sur le disque, jamais dans une liste fermée.
     noms = (list(PAGES) + LEGALES + sorted(x.name for x in site.glob("ecole-*.html"))
             if site.is_dir() else list(PAGES) + LEGALES)
+    # Les suites des trois index découpés (tâche 89) : une redirection de reste porte `noindex`, donc exclue.
+    if site.is_dir():
+        import decoupe_index  # noqa: PLC0415
+        noms += decoupe_index.pages_suite(site)
     # Une page par chant de marin (26/11/2026) : découvertes sur le disque, comme les pages d'école.
     if site.is_dir():
         noms += sorted(x.name for x in site.glob("chant-*.html"))

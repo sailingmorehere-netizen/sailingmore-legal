@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import peau_d5_ports  # noqa: E402  (la peau D5 de la famille, tâche 85)
+import accessibilite_site  # noqa: E402  (tâche 90)
 
 RACINE = Path(__file__).resolve().parents[1]
 DB = RACINE / "projets/sailingmore/ports.sqlite"
@@ -944,7 +945,8 @@ def main():
     for i, p in enumerate(lot):
         pays = pays_fr(p["pays"], p["pays_nom"])
         rel = f"{slugifier(p['nom'] + ' ' + pays)}-{p['id']}.html"
-        contenu = peau_d5_ports.habiller(page_fiche(p, v[i], par_pays, textes), f"ports/{rel}")
+        contenu = accessibilite_site.habiller(
+            peau_d5_ports.habiller(page_fiche(p, v[i], par_pays, textes), f"ports/{rel}"))
         dest = cible / rel
         empreinte = hashlib.sha1(contenu.encode("utf-8")).hexdigest()
         if not a.force and neuf.get(str(p["id"])) == empreinte and dest.exists():
@@ -959,8 +961,9 @@ def main():
 
     if not a.essai:
         (cible / "fiches.css").write_text(peau_d5_ports.feuille(), encoding="utf-8")
-        (cible / "index.html").write_text(peau_d5_ports.habiller(page_index(lieux, par_pays), "ports/index.html"),
-                                         encoding="utf-8")
+        (cible / "index.html").write_text(
+            accessibilite_site.habiller(peau_d5_ports.habiller(page_index(lieux, par_pays), "ports/index.html")),
+            encoding="utf-8")
         # Une fiche dont le port a été fusionné ne doit pas rester en ligne : on efface les pages
         # que le manifeste ne connaît plus (une fusion a gardé l'autre nom, la page est morte).
         gardees = {f"{slugifier(p['nom'] + ' ' + pays_fr(p['pays'], p['pays_nom']))}-{p['id']}.html"

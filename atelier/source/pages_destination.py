@@ -36,7 +36,8 @@ CERTIF = {"RYA": "RYA"}
 
 
 def offres() -> list[dict]:
-    s = (SITE / "stages.html").read_text(encoding="utf-8")
+    import decoupe_index  # noqa: PLC0415  (les données sont sorties de la page, tâche 89)
+    s = decoupe_index.entier(SITE / "stages.html")
     m = re.search(r'<script id="donnees" type="application/json">', s)
     return json.loads(s[m.end():s.find("</script>", m.end())])["offres"]
 

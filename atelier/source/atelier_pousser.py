@@ -67,6 +67,10 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           # Design D5 de la famille `cours` (tâche 82) : `accueil_site` l'importe ; sans lui dans
           # l'atelier, la reconstruction remettrait l'ancienne peau sur ces pages.
           "peau_d5_cours.py", "peau_d5_bateaux.py", "peau_d5_langues.py",
+          # Découpage des trois index lourds (tâche 89) : importé par `accueil_site` et `sitemap_site`.
+          "decoupe_index.py",
+          # Passe d'accessibilité (tâche 90) : importée par `accueil_site` et `ports_fiches`.
+          "accessibilite_site.py",
           # Trois générateurs oubliés dans cette liste : sans eux, une modification faite ici ne
           # pouvait pas entrer dans l'atelier, donc n'était jamais publiée — le 23/11/2026, neuf
           # tâches cochées « faites » n'avaient rien en ligne pour cette seule raison.

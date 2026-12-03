@@ -1183,7 +1183,7 @@ def construire(d: dict, verification: str = "") -> str:
         '<button type="button" id="cal-suiv">→</button></div>'
         '<div class="cal" id="cal"></div><p class="cal-aide" id="cal-aide"></p></section>'
         '<div class="compte"><span id="compte" role="status" aria-live="polite"></span>'
-        '<span><a class="lien-effacer" id="abo-ics" href="regates.ics"></a> '
+        '<span><a class="lien-effacer" id="abo-ics" href="regates.ics">S’abonner à tout le calendrier (se met à jour tout seul)</a> '
         '<button class="lien-effacer" id="btn-ics-tout" type="button" hidden></button> '
         '<button class="lien-effacer" id="effacer" type="button">Tout effacer</button></span></div>'
         '<details class="pli-carte" id="pli-carte"><summary id="pli-titre">Les épreuves sur la carte</summary>'

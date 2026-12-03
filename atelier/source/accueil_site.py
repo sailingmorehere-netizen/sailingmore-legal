@@ -1286,6 +1286,9 @@ def fichiers_a_publier() -> list[str]:
     pages += sorted(p.relative_to(SITE).as_posix() for p in (SITE / "lexique").glob("*.html"))
     # Cas de régate (tâche 86) : /library/race-situations/, écrite par cas_page.py.
     pages += [n for n in ("library/race-situations/index.html",) if (SITE / n).exists()]
+    # Les suites des trois index découpés (tâche 89) : `ports-2.html`, `stages-2.html`, `lexique-2.html`…
+    import decoupe_index  # noqa: PLC0415
+    pages += [n for n in decoupe_index.pages_suite(SITE) if n not in pages]
     # Les pages des cinq traductions (tâche 86) : habillées par peau_d5_langues, elles partent avec les autres.
     import peau_d5_langues  # noqa: PLC0415
     pages += peau_d5_langues.pages(SITE)
@@ -1656,6 +1659,28 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"langues en D5 : {peau_d5_langues.passer(SITE)}")
     except Exception as e:  # noqa: BLE001
         print(f"langues en D5 non posé : {e}")
+    # Pages d'index sous 400 Ko (tâche 89) : ports, stages, lexique découpés après leur dernière écriture,
+    # avant la mesure et le sitemap. Sans elle les trois repartent à plusieurs mégaoctets.
+    try:
+        import decoupe_index
+        _di = decoupe_index.passer(SITE)
+        print(f"découpage des index : {len(_di['pages'])} page(s), trop lourdes : {_di['trop_lourdes'] or 'aucune'}")
+    except Exception as e:  # noqa: BLE001
+        print(f"découpage des index non posé : {e}")
+    # Accessibilité (tâche 90) : lien d'évitement, focus visible, cibles de 24 px, rangs de titres.
+    # Après toutes les peaux et le découpage, qui réécrivent les pages.
+    try:
+        import accessibilite_site
+        print(f"accessibilité : {accessibilite_site.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"accessibilité non posée : {e}")
+    # Mesure d'audience (tâche 88, 03/12/2026) : après la dernière écriture des têtes de page.
+    # Réglage unique : projets/sailingmore/mesure.json (vide = aucune balise).
+    try:
+        import mesure_site
+        print(f"mesure d'audience : {mesure_site.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"mesure d'audience non posée : {e}")
     # Le sitemap est reconstruit ici, après le socle SEO dont il lit les dates : c'est le seul écrivain de la liste
     # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
     # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur

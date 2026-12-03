@@ -87,7 +87,8 @@ def main() -> int:
     if taille >= 150 * 1024:
         pb.append("page ≥ 150 Ko")
     lex = Balises()
-    lex.feed((SITE / "lexique.html").read_text(encoding="utf-8"))
+    for f in [SITE / "lexique.html", *sorted(SITE.glob("lexique-[0-9]*.html"))]:   # tâche 89 : liste paginée
+        lex.feed(f.read_text(encoding="utf-8"))
     bat = Balises()
     bat.feed(page)
     # 1. chaque étiquette mène à une ancre du lexique, en nouvel onglet

@@ -730,7 +730,7 @@ def _html(d: dict) -> str:
              '<button type="button" class="cmp-o" id="cmp-o" aria-controls="cmp-p" aria-expanded="false" aria-haspopup="dialog">'
              '<span class="cmp-o-t" data-c="onglet">Comparer</span><b class="cmp-n" id="cmp-n"></b></button>'
              '<div class="cmp-v" id="cmp-v" hidden></div>'
-             '<aside class="cmp-p" id="cmp-p" role="dialog" aria-modal="true" aria-labelledby="cmp-t" aria-hidden="true">'
+             '<aside class="cmp-p" id="cmp-p" role="dialog" aria-modal="true" aria-labelledby="cmp-t" aria-hidden="true" inert>'
              f'<header class="cmp-h"><h2 id="cmp-t" data-c="titre">{H.escape(CMP_TEXTES["fr"]["titre"])}</h2>'
              '<button type="button" class="cmp-x" id="cmp-x" aria-label="Fermer">✕</button></header>'
              '<div class="cmp-c">'
@@ -1384,7 +1384,7 @@ function ouvrirCmp(f,sansFocus){
   var p=document.getElementById('cmp-p'),v=document.getElementById('cmp-v'),o=document.getElementById('cmp-o');
   if(!p)return;
   p.classList.toggle('ouvert',OUVERT);
-  p.setAttribute('aria-hidden',OUVERT?'false':'true');
+  p.setAttribute('aria-hidden',OUVERT?'false':'true');p.inert=!OUVERT;
   if(v)v.hidden=!OUVERT;
   if(o)o.setAttribute('aria-expanded',OUVERT?'true':'false');
   if(OUVERT){dessinerCmp();p.querySelector('.cmp-c').scrollTop=0;
