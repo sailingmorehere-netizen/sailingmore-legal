@@ -46,6 +46,12 @@ POSITIONS = {
     "Oslo": (59.91, 10.75), "Tallinn": (59.44, 24.75), "Lisbonne": (38.72, -9.14),
     "Toulon": (43.12, 5.93), "Alicante": (38.35, -0.48), "Vigo": (42.24, -8.72), "Sada": (43.35, -8.25),
     "Saint-Sébastien": (43.32, -1.98), "Stintino": (40.94, 8.23), "Göteborg": (57.71, 11.97), "Zurich": (47.37, 8.54),
+    "Port Hamble": (50.86, -1.31),
+    "Auray": (47.67, -2.98),
+    "Golfe du Morbihan": (47.58, -2.83),
+    "Palma de Majorque": (39.57, 2.65),
+    "Klaipėda": (55.71, 21.13),
+    "Tivat": (42.43, 18.7),
 }
 
 

@@ -218,6 +218,27 @@ _L = [
 ("l:Côte d'Azur", "Côte d'Azur", "French Riviera", "Côte d'Azur", "Costa Azzurra", "Costa Azul", "Costa Azul"),
 ("l:Saint-Sébastien", "Saint-Sébastien", "San Sebastián", "San Sebastián", "San Sebastián", "San Sebastián", "San Sebastián"),
 ("l:Göteborg", "Göteborg", "Gothenburg", "Göteborg", "Göteborg", "Gotemburgo", "Gotemburgo"),
+# Troisième passe, tâche 13
+("o:britannia-solent-team-day", "Journée de voile en équipe sur le Solent", "Team sailing day on the Solent", "Team-Segeltag auf dem Solent", "Giornata di vela in squadra sul Solent", "Jornada de vela en equipo en el Solent", "Dia de vela em equipa no Solent"),
+("o:happysailing-teambuilding", "Sortie d'équipe et match race sur l'IJsselmeer", "Team outing and match race on the IJsselmeer", "Teamausflug und Match Race auf dem IJsselmeer", "Uscita di squadra e match race sull'IJsselmeer", "Salida de equipo y match race en el IJsselmeer", "Saída de equipa e match race no IJsselmeer"),
+("o:west-avel-remotivation", "Journée de remotivation d'équipe en voilier traditionnel", "Team morale day aboard a traditional sailing boat", "Motivationstag fürs Team auf einem Traditionssegler", "Giornata di rilancio della squadra su un veliero tradizionale", "Jornada de remotivación de equipos en un velero tradicional", "Dia de remotivação de equipas num veleiro tradicional"),
+("o:voiliers-trad-morbihan", "Sorties d'entreprise en voiliers traditionnels", "Company outings on traditional sailing boats", "Firmenausfahrten auf Traditionsseglern", "Uscite aziendali su velieri tradizionali", "Salidas de empresa en veleros tradicionales", "Saídas de empresa em veleiros tradicionais"),
+("o:hirschfeld-admirals-cup-palma", "Admirals Cup : régate d'équipe à Majorque", "Admirals Cup: team regatta in Mallorca", "Admirals Cup: Teamregatta auf Mallorca", "Admirals Cup: regata di squadra a Maiorca", "Admirals Cup: regata de equipos en Mallorca", "Admirals Cup: regata de equipas em Maiorca"),
+("o:hirschfeld-charter-sail-rostock", "Événements d'entreprise en voilier et catamaran sur la Baltique", "Company events by sailing yacht and catamaran on the Baltic", "Firmenevents auf Segelyacht und Katamaran auf der Ostsee", "Eventi aziendali in barca a vela e catamarano nel Baltico", "Eventos de empresa en velero y catamarán en el Báltico", "Eventos de empresa em veleiro e catamarã no Báltico"),
+("o:nautika-regate-klaipeda", "Régate d'entreprise à Klaipėda", "Company regatta in Klaipėda", "Firmenregatta in Klaipėda", "Regata aziendale a Klaipėda", "Regata de empresa en Klaipėda", "Regata de empresa em Klaipėda"),
+("o:bonusevents-regate-klaipeda", "Régate de voiliers en équipe en Lituanie", "Team yacht regatta in Lithuania", "Team-Segelregatta in Litauen", "Regata a vela di squadra in Lituania", "Regata de veleros por equipos en Lituania", "Regata de veleiros por equipas na Lituânia"),
+("o:chartermne-regate-entreprise", "Régate d'entreprise au Monténégro", "Corporate regatta in Montenegro", "Firmenregatta in Montenegro", "Regata aziendale in Montenegro", "Regata de empresa en Montenegro", "Regata de empresa no Montenegro"),
+("o:sailing-challenge-italie", "Régates d'entreprise le long des côtes et des lacs italiens", "Corporate regattas on Italian coasts and lakes", "Firmenregatten an Italiens Küsten und Seen", "Regate aziendali su coste e laghi italiani", "Regatas de empresa en costas y lagos de Italia", "Regatas de empresa em costas e lagos de Itália"),
+("o:nuquest-nieuwpoort", "Incentive et team building à la voile à Nieuport", "Sailing incentive and team building in Nieuwpoort", "Segel-Incentive und Teambuilding in Nieuwpoort", "Incentive e team building a vela a Nieuwpoort", "Incentivo y team building a vela en Nieuwpoort", "Incentivo e team building à vela em Nieuwpoort"),
+("l:Lituanie", "Lituanie", "Lithuania", "Litauen", "Lituania", "Lituania", "Lituânia"),
+("l:Monténégro", "Monténégro", "Montenegro", "Montenegro", "Montenegro", "Montenegro", "Montenegro"),
+("l:Port Hamble", "Port Hamble", "Port Hamble", "Port Hamble", "Port Hamble", "Port Hamble", "Port Hamble"),
+("l:Auray", "Auray", "Auray", "Auray", "Auray", "Auray", "Auray"),
+("l:Golfe du Morbihan", "Golfe du Morbihan", "Gulf of Morbihan", "Golf von Morbihan", "Golfo del Morbihan", "Golfo de Morbihan", "Golfo de Morbihan"),
+("l:Palma de Majorque", "Palma de Majorque", "Palma de Mallorca", "Palma de Mallorca", "Palma di Maiorca", "Palma de Mallorca", "Palma de Maiorca"),
+("l:Rostock", "Rostock", "Rostock", "Rostock", "Rostock", "Rostock", "Rostock"),
+("l:Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda", "Klaipėda"),
+("l:Tivat", "Tivat", "Tivat", "Tivat", "Tivat", "Tivat", "Tivat"),
 ]
 
 assert all(len(x) == len(LANGUES) + 1 for x in _L), "une ligne n'a pas ses six langues"

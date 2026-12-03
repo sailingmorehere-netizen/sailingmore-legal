@@ -277,6 +277,30 @@ o("gkss-corporate-events", "GKSS", "Événements à la voile pour entreprises", 
 o("zurich-skylla-segel-event", "Upwind-Sailing (fiche Zürich Tourisme)", "Sortie entre collègues sur un voilier ancien", "Suisse", "Zurich",
   "https://www.zuerich.com/de/node/2598", 0, 0, 0, note="Distinct de la fiche « Regattafeeling » (3 h) écartée.")
 
+# Troisième passe du 03/12/2026 (tâche 13)
+o("britannia-solent-team-day", "Britannia Sailing Events", "Journée de voile en équipe sur le Solent", "Royaume-Uni", "Port Hamble",
+  "https://www.britanniaevents.co.uk/", 1, 0, 0, note="Base à Port Hamble Marina ; aucun prix repris.")
+o("happysailing-teambuilding", "Happy Sailing", "Sortie d'équipe et match race sur l'IJsselmeer", "Pays-Bas", "IJsselmeer",
+  "https://www.happysailing.nl/bedrijfsuitje", 1, 2, 75, note="Journée ou après-midi ; Enkhuizen, Medemblik, Hoorn.")
+o("west-avel-remotivation", "West Avel", "Journée de remotivation d'équipe en voilier traditionnel", "France", "Auray",
+  "https://morbihan.com/espace-affaires/offres/journee-de-remotivation-dequipes-en-voilier-traditionnel-avec-west-avel-auray-fr-4634547/", 1, 0, 100, note="10 h à 17 h ; capacité selon le navire affrété.")
+o("voiliers-trad-morbihan", "Voiliers Traditionnels du Morbihan", "Sorties d'entreprise en voiliers traditionnels", "France", "Golfe du Morbihan",
+  "https://morbihan.com/espace-affaires/offres/voiliers-traditionnels-du-morbihan-camors-fr-6253016/", 0, 30, 140, note="Durée non publiée.")
+o("hirschfeld-admirals-cup-palma", "Hirschfeld (portail)", "Admirals Cup : régate d'équipe à Majorque", "Espagne", "Palma de Majorque",
+  "https://www.hirschfeld.de/event/0011644-mallorca-admirals-cup/", 1, 0, 0, note="8 h ; prix de la régate non lu (les 549 € sont un supplément de 3 jours) : non repris.")
+o("hirschfeld-charter-sail-rostock", "Charter & Sail (portail Hirschfeld)", "Événements d'entreprise en voilier et catamaran sur la Baltique", "Allemagne", "Rostock",
+  "https://www.hirschfeld.de/event/0527337-charter-sail-ug/", 1, 0, 100, note="Sorties d'un ou plusieurs jours ; jusqu'à 100 personnes.")
+o("nautika-regate-klaipeda", "Nautika", "Régate d'entreprise à Klaipėda", "Lituanie", "Klaipėda",
+  "https://nautika.lt/en/Events/", 0, 0, 0, note="Huit personnes par bateau ; de mai à novembre ; durée non publiée.")
+o("bonusevents-regate-klaipeda", "Bonus Events", "Régate de voiliers en équipe en Lituanie", "Lituanie", "Klaipėda",
+  "https://bonusevents.lt/en/yachts-regatta/", 0, 10, 60, note="Huit personnes par bateau ; de mai à novembre ; durée non publiée.")
+o("chartermne-regate-entreprise", "Charter MNE", "Régate d'entreprise au Monténégro", "Monténégro", "Tivat",
+  "https://chartermne.com/why-regattas-are-the-perfect-outdoor-activity-for-corporate-teams/", 1, 0, 0, note="Article du prestataire : « one-day events and multi-day corporate retreats » ; les tarifs de location ne sont pas repris.")
+o("sailing-challenge-italie", "Sailing Challenge", "Régates d'entreprise le long des côtes et des lacs italiens", "Italie", "Plusieurs bases",
+  "https://www.sailingchallenge.it/en/corporate-events-in-italy/", 1, 0, 0, note="Formats de 2-3 heures à 2 jours ; journée complète citée.")
+o("nuquest-nieuwpoort", "Nuquest Events (fiche eventplanner)", "Incentive et team building à la voile à Nieuport", "Belgique", "Nieuport",
+  "https://eventplanner.co.uk/directory/2003_nuquest-events-sail-boat-team-building.html", 0, 0, 0, note="Fiche d'annuaire ; durée non publiée.")
+
 # Lues puis écartées : une ligne à déplacer si le périmètre change.
 COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
 for nom, lien in [
