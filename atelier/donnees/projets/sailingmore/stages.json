@@ -1323,7 +1323,7 @@
       "devise": "EUR",
       "prix_eur": 525,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://7seassailing.com/all-courses/rya-pwc-jet-ski-courses/rya_pwc_proficiency/",
       "verifie": "2026-12-02",
@@ -1331,7 +1331,8 @@
       "image_src": "stage",
       "lat": 39.0,
       "lon": 22.0,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Duration 1 full day of practical training"
     },
     {
       "ecole": "Seven Seas School of Yachting",
@@ -1801,13 +1802,13 @@
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
       "niveau": "debutant",
-      "debut": null,
-      "fin": null,
+      "debut": "2026-12-07",
+      "fin": "2026-12-11",
       "prix": null,
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-competent-crew-practical-course",
       "verifie": "2026-11-22",
@@ -1816,7 +1817,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "relevé du 02-03/12"
     },
     {
       "ecole": "BH Marine",
@@ -1831,13 +1833,13 @@
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
       "niveau": "intermediaire",
-      "debut": null,
-      "fin": null,
+      "debut": "2026-12-14",
+      "fin": "2026-12-18",
       "prix": null,
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-day-skipper-practical-sail",
       "verifie": "2026-11-22",
@@ -1846,7 +1848,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "relevé du 02-03/12"
     },
     {
       "ecole": "BH Marine",
@@ -1861,13 +1864,13 @@
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
       "niveau": "debutant",
-      "debut": null,
-      "fin": null,
+      "debut": "2026-12-05",
+      "fin": "2026-12-06",
       "prix": null,
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 2,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/start-yachting-course-1",
       "verifie": "2026-11-22",
@@ -1876,7 +1879,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "relevé du 02-03/12"
     },
     {
       "ecole": "BH Marine",
@@ -1891,13 +1895,13 @@
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
       "niveau": "confirme",
-      "debut": null,
-      "fin": null,
+      "debut": "2027-01-04",
+      "fin": "2027-01-08",
       "prix": null,
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-yachtmaster-coastal-preparation-sail",
       "verifie": "2026-11-22",
@@ -1906,7 +1910,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "relevé du 02-03/12"
     },
     {
       "ecole": "BH Marine",
@@ -1921,13 +1926,13 @@
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
       "niveau": "confirme",
-      "debut": null,
-      "fin": null,
+      "debut": "2027-01-25",
+      "fin": "2027-01-29",
       "prix": null,
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-yachtmaster-offshore-preparation-sail",
       "verifie": "2026-11-22",
@@ -1936,7 +1941,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "relevé du 02-03/12"
     },
     {
       "ecole": "BH Marine",
@@ -1951,13 +1957,13 @@
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
       "niveau": "confirme",
-      "debut": null,
-      "fin": null,
+      "debut": "2027-01-04",
+      "fin": "2027-04-09",
       "prix": null,
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 96,
       "type": "apprentissage",
       "lien": "https://www.bhmarine.co.uk/booking-calendar/rya-yachtmaster-fast-track-programme-sail",
       "verifie": "2026-11-22",
@@ -1966,7 +1972,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "relevé du 02-03/12"
     },
     {
       "ecole": "BH Marine",
@@ -2220,7 +2227,7 @@
       "devise": "EUR",
       "prix_eur": 220,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 2,
       "type": "apprentissage",
       "lien": "http://bluespirit.es/habilitacion-vela/",
       "verifie": "2026-11-22",
@@ -2228,7 +2235,8 @@
       "image_src": "stage",
       "lat": 39.47,
       "lon": -0.376,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : se realizan en dos días"
     },
     {
       "ecole": "Blue Spirit",
@@ -2671,7 +2679,7 @@
       "devise": "EUR",
       "prix_eur": 575,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 6,
       "type": "apprentissage",
       "lien": "https://www.debird.nl/zeilschool/zeilen-in-de-herfstvakantie/",
       "verifie": "2026-11-22",
@@ -2679,7 +2687,8 @@
       "lon": 5.3,
       "precision": "pays",
       "image": "og-image.jpg",
-      "image_src": "site"
+      "image_src": "site",
+      "duree_src": "page : week 43 (van zo. 18-10-2026 t/m vr. 23-10-2026)"
     },
     {
       "ecole": "De Bird",
@@ -2719,7 +2728,7 @@
       "ecole_pays_nom": "Pays-Bas",
       "langue": "nl",
       "langue_src": "ecole",
-      "titre": "Exclusief Zeilinstituut De Bird",
+      "titre": "Wat gebeurt er 's avonds?",
       "lieu": "Heeg",
       "region": "Pays-Bas",
       "pays": "NLD",
@@ -2740,7 +2749,9 @@
       "precision": "pays",
       "image": "og-image.jpg",
       "image_src": "site",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page d'activité De Bird (soirées, ski nautique), pas un stage de voile (tâche 84, 03/12/2026)"
     },
     {
       "ecole": "De Bird",
@@ -2810,7 +2821,7 @@
       "ecole_pays_nom": "Pays-Bas",
       "langue": "nl",
       "langue_src": "ecole",
-      "titre": "Exclusief Zeilinstituut De Bird",
+      "titre": "Waterskiën, wakeboarden & banaanvaren",
       "lieu": "Heeg",
       "region": "Pays-Bas",
       "pays": "NLD",
@@ -2831,7 +2842,9 @@
       "precision": "pays",
       "image": "og-image.jpg",
       "image_src": "site",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page d'activité De Bird (soirées, ski nautique), pas un stage de voile (tâche 84, 03/12/2026)"
     },
     {
       "ecole": "De Bird",
@@ -2934,7 +2947,7 @@
       "langue": "nl",
       "langue_src": "ecole",
       "titre": "Zeilschoolvloot",
-      "lieu": "",
+      "lieu": "Heeg",
       "region": "Allemagne",
       "pays": "DEU",
       "pays_nom": "Allemagne",
@@ -2955,7 +2968,8 @@
       "hors_offre": true,
       "image": "og-image.jpg",
       "image_src": "site",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "De Bird",
@@ -3285,7 +3299,7 @@
       "devise": "EUR",
       "prix_eur": 375,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.ezs.nl/cursus-zeilnaaien.html",
       "verifie": "2026-11-22",
@@ -3293,7 +3307,8 @@
       "image_src": "stage",
       "lat": 52.2,
       "lon": 5.3,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Duur: vijf zaterdagen"
     },
     {
       "ecole": "EZS Zeilschool",
@@ -3549,13 +3564,13 @@
       "pays": "PAN",
       "pays_nom": "Panama",
       "niveau": "confirme",
-      "debut": null,
+      "debut": "2027-03-13",
       "fin": null,
       "prix": null,
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://ecoledecroisiereslowlife.com/stage-voile-hauturier",
       "verifie": "2026-11-22",
@@ -3564,7 +3579,8 @@
       "lat": 9.08,
       "lon": -79.68,
       "precision": "ville",
-      "info": true
+      "info": true,
+      "duree_src": "page : d’une durée d’une semaine"
     },
     {
       "ecole": "École de croisière Slowlife",
@@ -3728,7 +3744,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Dinghy sailing holidays",
-      "lieu": "",
+      "lieu": "Paleros, Analipsi, Rhodes, Paklenica, Budoni",
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
@@ -3750,7 +3766,8 @@
       "image_src": "ecole",
       "hors_offre": true,
       "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Neilson",
@@ -3760,7 +3777,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Sailing holidays",
-      "lieu": "",
+      "lieu": "Vounaki, Paleros",
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
@@ -3780,7 +3797,8 @@
       "precision": "pays",
       "hors_offre": true,
       "image": "stages-img/a4d2792ed2c22c90.jpg",
-      "image_src": "ecole"
+      "image_src": "ecole",
+      "lieu_src": "page"
     },
     {
       "ecole": "Neilson",
@@ -3801,7 +3819,7 @@
       "devise": "GBP",
       "prix_eur": 716,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://www.neilson.co.uk/sailing/greece/south-ionian-flotilla-holidays",
       "verifie": "2026-11-22",
@@ -3809,7 +3827,8 @@
       "image_src": "stage",
       "lat": 39.0,
       "lon": 22.0,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : The one week south Ionian flotilla"
     },
     {
       "ecole": "Neilson",
@@ -3830,7 +3849,7 @@
       "devise": "GBP",
       "prix_eur": 1173,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://www.neilson.co.uk/sailing/greece/skippered-flotilla-sailing-holiday",
       "verifie": "2026-11-22",
@@ -3838,7 +3857,8 @@
       "image_src": "stage",
       "lat": 39.0,
       "lon": 22.0,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : your home for the next week"
     },
     {
       "ecole": "Neilson",
@@ -6061,7 +6081,7 @@
       "devise": "EUR",
       "prix_eur": 135,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://sailway.es/producto/excursion-en-velero-a-las-islas-cies-parque-nacional-galicia/",
       "verifie": "2026-12-02",
@@ -6069,7 +6089,8 @@
       "image_src": "stage",
       "lat": 42.24,
       "lon": -8.72,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : jornada completa de 8 horas"
     },
     {
       "ecole": "Sailway",
@@ -6731,7 +6752,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Skippered Flotilla Sailing",
-      "lieu": "",
+      "lieu": "Kiato, Korfos, Kos, Sporades, Céphalonie, Lefkas, Split, Pula, Venise, Palerme, Fethiye, Phuket, Tortola",
       "region": "Italie",
       "pays": "ITA",
       "pays_nom": "Italie",
@@ -6752,7 +6773,8 @@
       "lon": 12.5,
       "precision": "pays",
       "hors_offre": true,
-      "hors_offre_motif": "article de conseil : flottilles de plusieurs destinations (tâche 36, 01/12/2026)"
+      "hors_offre_motif": "article de conseil : flottilles de plusieurs destinations (tâche 36, 01/12/2026)",
+      "lieu_src": "page"
     },
     {
       "ecole": "Seafarer Sailing",
@@ -8217,7 +8239,7 @@
       "langue": "nl",
       "langue_src": "ecole",
       "titre": "Zorgeloze zeilvakanties bij Tip Top Sailing",
-      "lieu": "",
+      "lieu": "Grèce, Croatie, Turquie, Pays-Bas, France, Italie",
       "region": "Grèce",
       "pays": "GRC",
       "pays_nom": "Grèce",
@@ -8239,7 +8261,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "rubrique, index ou archive (tâche 22, 30/11/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Tip Top Sailing",
@@ -8249,7 +8272,7 @@
       "langue": "nl",
       "langue_src": "ecole",
       "titre": "Flottielje zeilen",
-      "lieu": "",
+      "lieu": "Lefkas, Corfou, Croatie, Turquie",
       "region": "Grèce",
       "pays": "GRC",
       "pays_nom": "Grèce",
@@ -8271,7 +8294,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "rubrique, index ou archive (tâche 22, 30/11/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Tip Top Sailing",
@@ -8460,7 +8484,7 @@
       "langue": "nl",
       "langue_src": "ecole",
       "titre": "Meezeilen met Tip Top Sailing ǀ Zeilen voor iedereen!",
-      "lieu": "",
+      "lieu": "Corfou, Grèce, Croatie",
       "region": "Grèce",
       "pays": "GRC",
       "pays_nom": "Grèce",
@@ -8482,7 +8506,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "rubrique, index ou archive (tâche 22, 30/11/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Tip Top Sailing",
@@ -9225,7 +9250,7 @@
       "devise": "EUR",
       "prix_eur": 125,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "theorie",
       "lien": "https://tiptopsailing.nl/zeilschool/theorie/reis-en-routeplanning/",
       "verifie": "2026-12-02",
@@ -9233,7 +9258,8 @@
       "image_src": "stage",
       "lat": 52.2,
       "lon": 5.3,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Cursusduur Een dag"
     },
     {
       "ecole": "Tip Top Sailing",
@@ -9504,7 +9530,7 @@
       "devise": "GBP",
       "prix_eur": 26865,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 154,
       "type": "apprentissage",
       "lien": "https://www.uksa.org/course/superyacht-cadetship-course/",
       "verifie": "2026-11-22",
@@ -9512,7 +9538,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : 154 Days"
     },
     {
       "ecole": "UKSA",
@@ -9725,7 +9752,7 @@
       "devise": "GBP",
       "prix_eur": 197,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 3,
       "type": "apprentissage",
       "lien": "https://www.uksa.org/course/ships-security-officer/",
       "verifie": "2026-12-02",
@@ -9734,7 +9761,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "page : three-day course"
     },
     {
       "ecole": "UKSA",
@@ -9974,7 +10002,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -10004,7 +10034,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -10034,7 +10066,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -10055,7 +10089,7 @@
       "devise": "GBP",
       "prix_eur": 621,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "theorie",
       "lien": "https://www.uksa.org/course/rya-coastal-skipper-and-yachtmaster-offshore-shorebased/",
       "verifie": "2026-12-02",
@@ -10064,7 +10098,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "page : 7 Days"
     },
     {
       "ecole": "UKSA",
@@ -10126,7 +10161,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -10178,7 +10215,7 @@
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 2,
       "type": "apprentissage",
       "lien": "https://www.uksa.org/course/rya-keelboat-endorsement/",
       "verifie": "2026-11-22",
@@ -10187,7 +10224,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "page : 2 Days"
     },
     {
       "ecole": "UKSA",
@@ -10208,7 +10246,7 @@
       "devise": "EUR",
       "prix_eur": null,
       "prix_publie": false,
-      "duree_jours": null,
+      "duree_jours": 2,
       "type": "apprentissage",
       "lien": "https://www.uksa.org/course/rya-multihull-endorsement/",
       "verifie": "2026-11-22",
@@ -10217,7 +10255,8 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "duree_src": "page : delivered over two days"
     },
     {
       "ecole": "Ultra Sailing",
@@ -10421,7 +10460,7 @@
       "devise": "EUR",
       "prix_eur": 1850,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 12,
       "type": "apprentissage",
       "lien": "https://ultra-sailing.hr/course/fast-track-day-skipper/",
       "verifie": "2026-11-22",
@@ -10429,7 +10468,8 @@
       "image_src": "stage",
       "lat": 45.1,
       "lon": 15.2,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Fast Track Day Skipper 12 days"
     },
     {
       "ecole": "Ultra Sailing",
@@ -10450,7 +10490,7 @@
       "devise": "EUR",
       "prix_eur": 1190,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 6,
       "type": "apprentissage",
       "lien": "https://ultra-sailing.hr/course/coastal-navigator-sail/",
       "verifie": "2026-11-22",
@@ -10458,7 +10498,8 @@
       "image_src": "stage",
       "lat": 45.1,
       "lon": 15.2,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : ISPA Coastal Navigator 6 days"
     },
     {
       "ecole": "Ultra Sailing",
@@ -10479,7 +10520,7 @@
       "devise": "EUR",
       "prix_eur": 1190,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 6,
       "type": "apprentissage",
       "lien": "https://ultra-sailing.hr/course/coastal-skipper/",
       "verifie": "2026-11-22",
@@ -10487,7 +10528,8 @@
       "image_src": "stage",
       "lat": 45.1,
       "lon": 15.2,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : ISPA Coastal Skipper 6 days"
     },
     {
       "ecole": "Ultra Sailing",
@@ -10597,7 +10639,7 @@
       "devise": "EUR",
       "prix_eur": 350,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 2,
       "type": "apprentissage",
       "lien": "https://ultra-sailing.hr/course/professional-skipper-training/",
       "verifie": "2026-11-22",
@@ -10605,7 +10647,8 @@
       "image_src": "stage",
       "lat": 45.1,
       "lon": 15.2,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Program Duration: 2 days"
     },
     {
       "ecole": "Ultra Sailing",
@@ -10626,7 +10669,7 @@
       "devise": "EUR",
       "prix_eur": 290,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://ultra-sailing.hr/course/one-day-regatta/",
       "verifie": "2026-11-22",
@@ -10634,7 +10677,8 @@
       "image_src": "stage",
       "lat": 45.1,
       "lon": 15.2,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Experience a One-Day Regatta"
     },
     {
       "ecole": "Ultra Sailing",
@@ -11290,7 +11334,7 @@
       "langue": "fr",
       "langue_src": "ecole",
       "titre": "Séjours éducatifs - Vent du Large - École de voile hors-piste et solidaire",
-      "lieu": "",
+      "lieu": "La Rochelle, Irlande, Bretagne, Canaries, Cap-Vert, Antilles, Corse",
       "region": "France",
       "pays": "FRA",
       "pays_nom": "France",
@@ -11312,7 +11356,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "présentation du programme éducatif, sans date, prix ni inscription (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Vent du Large",
@@ -11353,7 +11398,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Intro to Sailing",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Saint-Martin, Patagonie, Polynésie française",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -11375,7 +11420,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11385,7 +11431,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Beginner Sailing Courses",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Saint-Martin, Patagonie, Polynésie française",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -11407,7 +11453,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11417,7 +11464,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "The Advanced Week: ASA 105 and 106, Twice a Year",
-      "lieu": "",
+      "lieu": "Saint-Martin, Croatie",
       "region": "Croatie",
       "pays": "HRV",
       "pays_nom": "Croatie",
@@ -11437,7 +11484,8 @@
       "lat": 45.1,
       "lon": 15.2,
       "precision": "pays",
-      "duree_src": "page"
+      "duree_src": "page",
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11447,7 +11495,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Monohull Sailing Courses",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Saint-Martin, Patagonie, Croatie, Polynésie française",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -11470,7 +11518,8 @@
       "niveau_src": "page ecole",
       "hors_offre": true,
       "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11512,7 +11561,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Girls Only Sailing Courses",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Croatie, Grèce",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -11534,7 +11583,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11544,7 +11594,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Luxury Sailing Vacations",
-      "lieu": "",
+      "lieu": "Polynésie française",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -11566,7 +11616,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11576,7 +11627,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Performance Sailing Courses",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Grèce, Croatie",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -11598,7 +11649,8 @@
       "precision": "pays",
       "hors_offre": true,
       "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11608,7 +11660,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "exVirgins Week",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Saint-Martin, Patagonie",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -11630,7 +11682,8 @@
       "precision": "pays",
       "duree_src": "page",
       "hors_offre": true,
-      "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
+      "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11702,7 +11755,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "ASA 105 Coastal Navigation",
-      "lieu": "",
+      "lieu": "Saint-Martin, Croatie",
       "region": "Croatie",
       "pays": "HRV",
       "pays_nom": "Croatie",
@@ -11722,7 +11775,8 @@
       "lat": 45.1,
       "lon": 15.2,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -11732,7 +11786,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "ASA 106 Advanced Coastal Cruising",
-      "lieu": "",
+      "lieu": "Saint-Martin, Croatie",
       "region": "Croatie",
       "pays": "HRV",
       "pays_nom": "Croatie",
@@ -11752,7 +11806,8 @@
       "lat": 45.1,
       "lon": 15.2,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "lieu_src": "page"
     },
     {
       "ecole": "Segelschule Weber",
@@ -12974,7 +13029,7 @@
       "devise": "EUR",
       "prix_eur": 75,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "theorie",
       "lien": "https://segelschule-schluchsee.de/segel-kurse-scheine/fachkundenachweis-fkn/",
       "verifie": "2026-11-22",
@@ -12982,7 +13037,8 @@
       "image_src": "stage",
       "lat": 47.817,
       "lon": 8.18,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : Dauer: ein Abend"
     },
     {
       "ecole": "De Bird",
@@ -13032,7 +13088,7 @@
       "devise": "EUR",
       "prix_eur": 80,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "theorie",
       "lien": "https://segelschule-schluchsee.de/segel-kurse-scheine/schnupperkurs/",
       "verifie": "2026-11-22",
@@ -13040,7 +13096,8 @@
       "image_src": "stage",
       "lat": 47.817,
       "lon": 8.18,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : Dauer 10–17 Uhr"
     },
     {
       "ecole": "Segelschule Schluchsee",
@@ -13177,7 +13234,7 @@
       "devise": "EUR",
       "prix_eur": 84,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "theorie",
       "lien": "https://segelschule-schluchsee.de/segel-kurse-scheine/spi-segelkurs/",
       "verifie": "2026-11-22",
@@ -13185,7 +13242,8 @@
       "image_src": "stage",
       "lat": 47.817,
       "lon": 8.18,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : als Tageskurs konzipiert"
     },
     {
       "ecole": "Segelschule Schluchsee",
@@ -13264,7 +13322,7 @@
       "devise": "EUR",
       "prix_eur": 90,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "theorie",
       "lien": "https://segelschule-schluchsee.de/segel-kurse-scheine/traditionssegelschnuppern/",
       "verifie": "2026-11-22",
@@ -13272,7 +13330,8 @@
       "image_src": "stage",
       "lat": 47.817,
       "lon": 8.18,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : Ein ganzer Tag (10–17 Uhr)"
     },
     {
       "ecole": "Urban Truant",
@@ -13417,7 +13476,9 @@
       "image_src": "stage",
       "lat": 52.2,
       "lon": 5.3,
-      "precision": "pays"
+      "precision": "pays",
+      "hors_offre_motif": "page d’information (bateaux / hébergement) d’après son titre et son adresse, pas une offre (tâche 74, page en 403)",
+      "hors_offre": true
     },
     {
       "ecole": "Zeilschool iSail",
@@ -13446,7 +13507,9 @@
       "image_src": "stage",
       "lat": 52.2,
       "lon": 5.3,
-      "precision": "pays"
+      "precision": "pays",
+      "hors_offre_motif": "page d’information (bateaux / hébergement) d’après son titre et son adresse, pas une offre (tâche 74, page en 403)",
+      "hors_offre": true
     },
     {
       "ecole": "Zeilschool iSail",
@@ -13496,7 +13559,7 @@
       "devise": "EUR",
       "prix_eur": 95,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://sailway.es/producto/starlight-en-islas-cies/",
       "verifie": "2026-12-02",
@@ -13504,7 +13567,8 @@
       "image_src": "ecole",
       "lat": 40.0,
       "lon": -3.7,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Aproximadamente 4 horas"
     },
     {
       "ecole": "Solent Boat Training",
@@ -13612,7 +13676,7 @@
       "devise": "EUR",
       "prix_eur": 110,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.rcmarsc.es/escuela-de-vela/cursos-de-verano-vela-infantil",
       "verifie": "2026-11-22",
@@ -13620,7 +13684,8 @@
       "image_src": "ecole",
       "lat": 40.0,
       "lon": -3.7,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Duración: Semanal de 5 días"
     },
     {
       "ecole": "Solent Boat Training",
@@ -13641,7 +13706,7 @@
       "devise": "GBP",
       "prix_eur": 118,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://www.solentboattraining.co.uk/rya-powerboat-courses/powerboat-night-exercises-course",
       "verifie": "2026-12-02",
@@ -13649,7 +13714,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Course Duration: 1 Day Event"
     },
     {
       "ecole": "Solent Boat Training",
@@ -13794,7 +13860,9 @@
       "image_src": "stage",
       "lat": 56.1,
       "lon": -106.3,
-      "precision": "pays"
+      "precision": "pays",
+      "hors_offre_motif": "page guide, pas une offre (lue le 03/12, tâche 74) ; le montant affiché n’y figure pas",
+      "hors_offre": true
     },
     {
       "ecole": "Sailway",
@@ -14036,7 +14104,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Clinig Rholio Caiac – 1 diwrnod Info 16 years+ Hour Glass 6 hours Star Outline Improver",
+      "titre": "Clinig Rholio Caiac – 1 diwrnod",
       "lieu": "Caernarfon",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -14048,7 +14116,7 @@
       "devise": "GBP",
       "prix_eur": 158,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/clinig-rholio-caiac/",
       "verifie": "2026-11-22",
@@ -14056,7 +14124,8 @@
       "lon": -2.5,
       "precision": "pays",
       "image": "stages-img/dfc09f6f892a8d02.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : 1 diwrnod"
     },
     {
       "ecole": "Plas Menai",
@@ -14065,7 +14134,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Paddlesport Safety and Rescue Info 14 years+ Users Up to 6 people Hour Glass 2 days Star Outline Advanced",
+      "titre": "Paddlesport Safety and Rescue",
       "lieu": "Caernarfon",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -14165,7 +14234,7 @@
       "devise": "GBP",
       "prix_eur": 191,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "theorie",
       "lien": "https://www.uksa.org/course/elementary-first-aid/",
       "verifie": "2026-11-22",
@@ -14173,7 +14242,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : 1 Day"
     },
     {
       "ecole": "UKSA",
@@ -14194,7 +14264,7 @@
       "devise": "GBP",
       "prix_eur": 191,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://www.uksa.org/course/personal-survival-techniques/",
       "verifie": "2026-11-22",
@@ -14202,7 +14272,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Duration – 1 day"
     },
     {
       "ecole": "UKSA",
@@ -14385,7 +14456,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Menai Dragons Sailing Squad Info 8 - 16 years Hour Glass 7 hours Star Outline Beginner, Improver, Advanced",
+      "titre": "Menai Dragons Sailing Squad",
       "lieu": "Caernarfon",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -14397,7 +14468,7 @@
       "devise": "GBP",
       "prix_eur": 228,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 6,
       "type": "apprentissage",
       "lien": "https://plasmenai.wales/all-activities/menai-dragons-sailing-squad/",
       "verifie": "2026-11-22",
@@ -14405,7 +14476,8 @@
       "lon": -2.5,
       "precision": "pays",
       "image": "stages-img/89cc884ba449655c.png",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : 6 week programme, on SUNDAY, full day"
     },
     {
       "ecole": "Solent Boat Training",
@@ -14414,7 +14486,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "RYA Powerboat Level 1 Training Course £199",
+      "titre": "RYA Powerboat Level 1 Training Course",
       "lieu": "Southampton",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -14571,7 +14643,7 @@
       "devise": "EUR",
       "prix_eur": 240,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 2,
       "type": "apprentissage",
       "lien": "https://www.soleil-scuola-nautica.it/corsi/corso-gennaker/",
       "verifie": "2026-11-22",
@@ -14579,7 +14651,8 @@
       "image_src": "stage",
       "lat": 42.8,
       "lon": 12.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Durante le due giornate di corso gennaker"
     },
     {
       "ecole": "Oltremare Vela",
@@ -15142,7 +15215,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Alldaith Afon Menai – 2 ddiwrnod Info 18 years+ Hour Glass 2 days Star Outline Advanced",
+      "titre": "Alldaith Afon Menai – 2 ddiwrnod",
       "lieu": "Caernarfon",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -15230,7 +15303,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Rasys Llanwol a Rhaeadrau – 2 ddiwrnod Info 18 years+ Hour Glass 2 days Star Outline Advanced",
+      "titre": "Rasys Llanwol a Rhaeadrau – 2 ddiwrnod",
       "lieu": "Caernarfon",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -15260,7 +15333,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Cyflwyniad i Symud Dŵr- 2 Ddiwrnod Info 16 years+ Hour Glass 2 days Star Outline Advanced",
+      "titre": "Cyflwyniad i Symud Dŵr- 2 Ddiwrnod",
       "lieu": "Caernarfon",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -15302,7 +15375,7 @@
       "devise": "GBP",
       "prix_eur": 342,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/progress-your-sea-kayaking-basic-progression-improver-2-days-cy/",
       "verifie": "2026-11-22",
@@ -15310,7 +15383,8 @@
       "lon": -2.5,
       "precision": "pays",
       "image": "stages-img/f561cd79ed4e40c0.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : 5 diwrnod"
     },
     {
       "ecole": "Plas Menai",
@@ -15558,13 +15632,13 @@
       "pays": "DEU",
       "pays_nom": "Allemagne",
       "niveau": "debutant",
-      "debut": null,
-      "fin": null,
+      "debut": "2027-07-05",
+      "fin": "2027-07-16",
       "prix": 350.0,
       "devise": "EUR",
       "prix_eur": 350,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 12,
       "type": "apprentissage",
       "lien": "https://www.segelschule-weber.de/Jugendsegelkurs",
       "verifie": "2026-11-22",
@@ -15572,7 +15646,8 @@
       "lon": 10.4,
       "precision": "pays",
       "image": "og-image.jpg",
-      "image_src": "site"
+      "image_src": "site",
+      "duree_src": "relevé du 02-03/12"
     },
     {
       "ecole": "Segelschule Schluchsee",
@@ -15767,7 +15842,7 @@
       "devise": "GBP",
       "prix_eur": 418,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://urbantruant.co.uk/courses/sailing/sailing-own-boat-tuition/",
       "verifie": "2026-11-22",
@@ -15775,7 +15850,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Course Details Duration 1 day"
     },
     {
       "ecole": "Urban Truant",
@@ -15796,7 +15872,7 @@
       "devise": "GBP",
       "prix_eur": 418,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://urbantruant.co.uk/courses/motorboat/motorboat-own-boat-tuition/",
       "verifie": "2026-11-22",
@@ -15804,7 +15880,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Course Details Duration 1 day"
     },
     {
       "ecole": "Urban Truant",
@@ -15854,7 +15931,7 @@
       "devise": "GBP",
       "prix_eur": 418,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://urbantruant.co.uk/courses/powerboat/powerboat-own-boat-tuition/",
       "verifie": "2026-11-22",
@@ -15862,7 +15939,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Course Details Duration 1 day"
     },
     {
       "ecole": "Les Glénans",
@@ -16278,7 +16356,7 @@
       "ecole_pays_nom": "Royaume-Uni",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "RYA Day Skipper Course Practical Sailing £399",
+      "titre": "RYA Day Skipper Course Practical Sailing",
       "lieu": "Southampton",
       "region": "Royaume-Uni",
       "pays": "GBR",
@@ -16290,7 +16368,7 @@
       "devise": "GBP",
       "prix_eur": 476,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://www.solentboattraining.co.uk/rya-sailing-courses/rya-day-skipper-practical-sailing",
       "verifie": "2026-12-02",
@@ -16298,7 +16376,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Course Duration: 5 days"
     },
     {
       "ecole": "Segelschule Weber",
@@ -16342,7 +16421,7 @@
       "pays": "DEU",
       "pays_nom": "Allemagne",
       "niveau": "confirme",
-      "debut": null,
+      "debut": "2027-11-02",
       "fin": null,
       "prix": 500.0,
       "devise": "EUR",
@@ -16464,7 +16543,7 @@
       "devise": "EUR",
       "prix_eur": 550,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 4,
       "type": "apprentissage",
       "lien": "https://www.soleil-scuola-nautica.it/corsi/corso-vela-base/",
       "verifie": "2026-11-22",
@@ -16472,7 +16551,8 @@
       "image_src": "stage",
       "lat": 42.8,
       "lon": 12.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Il corso è suddiviso in 4 giornate"
     },
     {
       "ecole": "Soleil Scuola Nautica",
@@ -16522,7 +16602,7 @@
       "devise": "EUR",
       "prix_eur": 550,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 4,
       "type": "apprentissage",
       "lien": "https://www.soleil-scuola-nautica.it/corsi/corso-vela-estivo/",
       "verifie": "2026-11-22",
@@ -16530,7 +16610,8 @@
       "image_src": "stage",
       "lat": 42.8,
       "lon": 12.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : La durata del corso è di 4 giornate"
     },
     {
       "ecole": "Segelschule Grosse Freiheit",
@@ -16935,7 +17016,7 @@
       "devise": "EUR",
       "prix_eur": 620,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 8,
       "type": "theorie",
       "lien": "https://segelschule-grosse-freiheit.de/produkt/kurs-zum-amtlichen-sportseeschifferschein-sss-theorie/",
       "verifie": "2026-11-22",
@@ -16943,7 +17024,8 @@
       "image_src": "stage",
       "lat": 51.2,
       "lon": 10.4,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : 4 Wochenenden jeweils Sa & So"
     },
     {
       "ecole": "UKSA",
@@ -17110,7 +17192,7 @@
       "devise": "EUR",
       "prix_eur": 700,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 4,
       "type": "theorie",
       "lien": "https://www.soleil-scuola-nautica.it/corsi/patentino-nautico-d1/",
       "verifie": "2026-11-22",
@@ -17118,7 +17200,8 @@
       "image_src": "stage",
       "lat": 42.8,
       "lon": 12.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : 4 Giorni"
     },
     {
       "ecole": "UKSA",
@@ -17197,7 +17280,7 @@
       "devise": "GBP",
       "prix_eur": 734,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/gwella-eich-caiacio-mor-dilyniad-cyffredinol-gwella-5-diwrnod/",
       "verifie": "2026-11-22",
@@ -17205,7 +17288,8 @@
       "lon": -2.5,
       "precision": "pays",
       "image": "stages-img/c8eaa90b3fdaa695.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : Hyd: 5 diwrnod"
     },
     {
       "ecole": "Plas Menai",
@@ -17226,7 +17310,7 @@
       "devise": "GBP",
       "prix_eur": 734,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://plasmenai.wales/cy/sea-kayaking-courses-cy/darganfod-caiacio-mor-cyflwyniad-cyffredinol-dechreuwr-5-diwrnod/",
       "verifie": "2026-11-22",
@@ -17234,7 +17318,8 @@
       "lon": -2.5,
       "precision": "pays",
       "image": "stages-img/1fb47716539d823b.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : Hyd: 5 diwrnod"
     },
     {
       "ecole": "Lagoo Segelschule Zürich",
@@ -17400,7 +17485,7 @@
       "devise": "EUR",
       "prix_eur": 900,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://sailway.es/producto/travesia-velero-algarve-ria-formosa/",
       "verifie": "2026-12-02",
@@ -17408,7 +17493,8 @@
       "image_src": "stage",
       "lat": 39.5,
       "lon": -8.0,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : travesía en velero de 7 días"
     },
     {
       "ecole": "Seafarer Sailing",
@@ -17766,7 +17852,7 @@
       "ecole_pays_nom": "Espagne",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Yachtmaster Training UKNewBefore Yachtmaster21-27 March 2027£980",
+      "titre": "Yachtmaster Training UK",
       "lieu": "Royaume-Uni",
       "region": "Espagne",
       "pays": "ESP",
@@ -17795,7 +17881,7 @@
       "ecole_pays_nom": "Espagne",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Monohull TrainingSpring: 10-17 April 2027€950",
+      "titre": "Monohull Training",
       "lieu": "Grèce",
       "region": "Espagne",
       "pays": "ESP",
@@ -17824,7 +17910,7 @@
       "ecole_pays_nom": "Espagne",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Catamaran TrainingSpring: 10-17 April 2027€990",
+      "titre": "Catamaran Training",
       "lieu": "Grèce",
       "region": "Espagne",
       "pays": "ESP",
@@ -18347,7 +18433,7 @@
       "ecole_pays_nom": "Espagne",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Sailing Flotilla SaronicsNew17-24 July 2027€850",
+      "titre": "Sailing Flotilla Saronics",
       "lieu": "Saronique",
       "region": "Espagne",
       "pays": "ESP",
@@ -18388,7 +18474,7 @@
       "devise": "EUR",
       "prix_eur": 1400,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 5,
       "type": "apprentissage",
       "lien": "https://sailway.es/producto/camino-maritimo-a-santiago-de-la-ria-de-muros-noia/",
       "verifie": "2026-11-22",
@@ -18396,7 +18482,8 @@
       "image_src": "ecole",
       "lat": 40.0,
       "lon": -3.7,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Se hace en 5 días – 4 noches"
     },
     {
       "ecole": "Lagoo Segelschule Zürich",
@@ -18417,7 +18504,7 @@
       "devise": "CHF",
       "prix_eur": 1409,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 1,
       "type": "apprentissage",
       "lien": "https://lagoo.ch/products/segelschein-refresher-benutzung-schulboot-praktische-prufung",
       "verifie": "2026-11-22",
@@ -18425,7 +18512,8 @@
       "image_src": "stage",
       "lat": 47.37,
       "lon": 8.541,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : Ein ganzer Tag"
     },
     {
       "ecole": "Sailing Xperience",
@@ -18434,7 +18522,7 @@
       "ecole_pays_nom": "Espagne",
       "langue": "en",
       "langue_src": "ecole",
-      "titre": "Arctic Sailing Xperience7-14 August 2027€1,500",
+      "titre": "Arctic Sailing Xperience",
       "lieu": "Tromsø",
       "region": "Norvège",
       "pays": "NOR",
@@ -18824,7 +18912,7 @@
       "devise": "GBP",
       "prix_eur": 1830,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://urbantruant.co.uk/courses/sailing/sailing-rya-yachtmaster-offshore-prep-exam/",
       "verifie": "2026-11-22",
@@ -18832,7 +18920,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Course Details Duration 7 days"
     },
     {
       "ecole": "UKSA",
@@ -19027,7 +19116,7 @@
       "devise": "EUR",
       "prix_eur": 2650,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 14,
       "type": "apprentissage",
       "lien": "https://ventdularge.org/formation-voilier/stage-voile-transat-france-antilles/",
       "verifie": "2026-11-22",
@@ -19035,7 +19124,8 @@
       "image_src": "stage",
       "lat": 46.6,
       "lon": 2.2,
-      "precision": "pays"
+      "precision": "pays",
+      "duree_src": "page : Mai 2027 | 14 jours Des Açores à la Bretagne"
     },
     {
       "ecole": "UKSA",
@@ -19248,7 +19338,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "Catamaran Sailing Courses 2026/27",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Saint-Martin, Polynésie française, Thaïlande",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -19269,7 +19359,8 @@
       "lon": -98.6,
       "precision": "pays",
       "hors_offre": true,
-      "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)"
+      "hors_offre_motif": "page rubrique : plusieurs cours ou destinations (tâche 36, 01/12/2026)",
+      "lieu_src": "page"
     },
     {
       "ecole": "Sailing Virgins",
@@ -19279,7 +19370,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "ASA 101: Basic Keelboat Sailing",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Croatie, Polynésie française, Grèce, Madère, Thaïlande",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -19290,7 +19381,7 @@
       "devise": "USD",
       "prix_eur": 3479,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://sailingvirgins.com/asa-certifications/asa-101-sailing-course",
       "verifie": "2026-11-22",
@@ -19298,7 +19389,9 @@
       "image_src": "stage",
       "lat": 39.8,
       "lon": -98.6,
-      "precision": "pays"
+      "precision": "pays",
+      "lieu_src": "page",
+      "duree_src": "page : Duration: 7 Days"
     },
     {
       "ecole": "Sailing Virgins",
@@ -19308,7 +19401,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "ASA 103: Basic Coastal Cruising",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Croatie, Polynésie française, Grèce, Madère, Thaïlande",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -19319,7 +19412,7 @@
       "devise": "USD",
       "prix_eur": 3479,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://sailingvirgins.com/asa-certifications/asa-103-sailing-course",
       "verifie": "2026-11-22",
@@ -19327,7 +19420,9 @@
       "image_src": "stage",
       "lat": 39.8,
       "lon": -98.6,
-      "precision": "pays"
+      "precision": "pays",
+      "lieu_src": "page",
+      "duree_src": "page : Duration: 7 Days"
     },
     {
       "ecole": "Sailing Virgins",
@@ -19337,7 +19432,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "ASA 104: Bareboat Cruising",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Croatie, Polynésie française, Grèce, Madère, Thaïlande, Tahiti",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -19348,7 +19443,7 @@
       "devise": "USD",
       "prix_eur": 3479,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://sailingvirgins.com/asa-certifications/asa-104-sailing-course",
       "verifie": "2026-11-22",
@@ -19356,7 +19451,9 @@
       "image_src": "stage",
       "lat": 39.8,
       "lon": -98.6,
-      "precision": "pays"
+      "precision": "pays",
+      "lieu_src": "page",
+      "duree_src": "page : Duration: 7 Days"
     },
     {
       "ecole": "Sailing Virgins",
@@ -19366,7 +19463,7 @@
       "langue": "en",
       "langue_src": "ecole",
       "titre": "ASA 114: Cruising Catamaran",
-      "lieu": "",
+      "lieu": "Îles Vierges britanniques, Croatie, Polynésie française, Grèce, Thaïlande",
       "region": "États-Unis",
       "pays": "USA",
       "pays_nom": "États-Unis",
@@ -19377,7 +19474,7 @@
       "devise": "USD",
       "prix_eur": 3479,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://sailingvirgins.com/asa-certifications/asa-114-sailing-course",
       "verifie": "2026-11-22",
@@ -19385,7 +19482,9 @@
       "image_src": "stage",
       "lat": 39.8,
       "lon": -98.6,
-      "precision": "pays"
+      "precision": "pays",
+      "lieu_src": "page",
+      "duree_src": "page : Duration: 7 Days"
     },
     {
       "ecole": "Vent du Large",
@@ -19406,7 +19505,7 @@
       "devise": "EUR",
       "prix_eur": 3800,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 25,
       "type": "apprentissage",
       "lien": "https://ventdularge.org/formation-voilier/stage-ecole-voile-transat-retour/",
       "verifie": "2026-11-22",
@@ -19414,7 +19513,8 @@
       "image_src": "stage",
       "lat": 14.525,
       "lon": -60.962,
-      "precision": "ville"
+      "precision": "ville",
+      "duree_src": "page : Avril 2027 | 25 jours Transat retour"
     },
     {
       "ecole": "Sailing Virgins",
@@ -19465,7 +19565,7 @@
       "devise": "USD",
       "prix_eur": 4764,
       "prix_publie": true,
-      "duree_jours": null,
+      "duree_jours": 7,
       "type": "apprentissage",
       "lien": "https://sailingvirgins.com/courses/bvi-catamaran-course",
       "verifie": "2026-11-22",
@@ -19473,7 +19573,8 @@
       "image_src": "stage",
       "precision": "ville",
       "lat": 18.4286,
-      "lon": -64.6185
+      "lon": -64.6185,
+      "duree_src": "page : 7 Days sailing"
     },
     {
       "ecole": "UKSA",
@@ -25280,7 +25381,7 @@
       "prix_publie": true,
       "prix_releve": 380.0,
       "prix_releve_eur": 380,
-      "duree_jours": null,
+      "duree_jours": 3,
       "duree_texte": "oktober–april, skupina 4",
       "type": "apprentissage",
       "lien": "https://www.na-sa.eu/osnovni-tecaj-jadranja/",
@@ -25291,7 +25392,8 @@
       "controle": "identique 26/11/2026",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/3933bea826b37418.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : Trajanje tečaja petek, sobota in nedelja"
     },
     {
       "ecole": "North Adriatic Sailing Academy (NA-SA)",
@@ -25314,7 +25416,7 @@
       "prix_publie": true,
       "prix_releve": 420.0,
       "prix_releve_eur": 420,
-      "duree_jours": null,
+      "duree_jours": 3,
       "duree_texte": "maj–september, skupina 4",
       "type": "apprentissage",
       "lien": "https://www.na-sa.eu/osnovni-tecaj-jadranja/",
@@ -25325,7 +25427,8 @@
       "controle": "non controle",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/3933bea826b37418.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : Trajanje tečaja petek, sobota in nedelja"
     },
     {
       "ecole": "North Adriatic Sailing Academy (NA-SA)",
@@ -25348,7 +25451,7 @@
       "prix_publie": true,
       "prix_releve": 420.0,
       "prix_releve_eur": 420,
-      "duree_jours": null,
+      "duree_jours": 3,
       "duree_texte": "oktober–april, skupina 4",
       "type": "apprentissage",
       "lien": "https://www.na-sa.eu/nadaljevalni-tecaj-jadranja/",
@@ -25359,7 +25462,8 @@
       "controle": "non controle",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/e4f149ac9b342e28.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : Trajanje tečaja petek, sobota in nedelja"
     },
     {
       "ecole": "North Adriatic Sailing Academy (NA-SA)",
@@ -25382,7 +25486,7 @@
       "prix_publie": true,
       "prix_releve": 460.0,
       "prix_releve_eur": 460,
-      "duree_jours": null,
+      "duree_jours": 3,
       "duree_texte": "maj–september, skupina 4",
       "type": "apprentissage",
       "lien": "https://www.na-sa.eu/nadaljevalni-tecaj-jadranja/",
@@ -25393,7 +25497,8 @@
       "controle": "non controle",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/e4f149ac9b342e28.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : Trajanje tečaja petek, sobota in nedelja"
     },
     {
       "ecole": "Jadralni klub Ljubljana",
@@ -25450,7 +25555,7 @@
       "prix_publie": true,
       "prix_releve": 150.0,
       "prix_releve_eur": 150,
-      "duree_jours": null,
+      "duree_jours": 1,
       "duree_texte": "2 hodiny",
       "type": "apprentissage",
       "lien": "https://www.skolajachtingu.com/ochutnavka-jachtingu/",
@@ -25459,7 +25564,8 @@
       "lon": 19.55,
       "precision": "ville",
       "controle": "non controle",
-      "source": "europe-vague2 26/11/2026"
+      "source": "europe-vague2 26/11/2026",
+      "duree_src": "titre : sortie de 2 heures"
     },
     {
       "ecole": "NYS – Škola jachtingu",
@@ -25482,7 +25588,7 @@
       "prix_publie": true,
       "prix_releve": 300.0,
       "prix_releve_eur": 300,
-      "duree_jours": null,
+      "duree_jours": 2,
       "duree_texte": "12 hodín na vode počas víkendu",
       "type": "apprentissage",
       "lien": "https://www.skolajachtingu.com/kurz-jachtingu/",
@@ -25491,7 +25597,8 @@
       "lon": 19.55,
       "precision": "ville",
       "controle": "identique 26/11/2026",
-      "source": "europe-vague2 26/11/2026"
+      "source": "europe-vague2 26/11/2026",
+      "duree_src": "page : 12 hodín na vode počas víkendu"
     },
     {
       "ecole": "YACHTER.sk",
@@ -25888,7 +25995,7 @@
       "prix_publie": true,
       "prix_releve": 200000.0,
       "prix_releve_eur": 536,
-      "duree_jours": null,
+      "duree_jours": 6,
       "duree_texte": "2×3 nap (hétvége)",
       "type": "apprentissage",
       "lien": "https://vegayacht.hu/vitorlas-oktatas/",
@@ -25899,7 +26006,8 @@
       "controle": "non controle",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/4f1fda484353da6d.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : 2×3 nap (hétvége)"
     },
     {
       "ecole": "Vega Yacht Vitorlásiskola",
@@ -26258,8 +26366,8 @@
       "pays": "HUN",
       "pays_nom": "Hongrie",
       "niveau": "debutant",
-      "debut": null,
-      "fin": null,
+      "debut": "2027-04-09",
+      "fin": "2027-04-11",
       "prix": 136000.0,
       "devise": "HUF",
       "prix_eur": 364,
@@ -26369,7 +26477,7 @@
       "prix_publie": true,
       "prix_releve": 165000.0,
       "prix_releve_eur": 442,
-      "duree_jours": null,
+      "duree_jours": 2,
       "duree_texte": "hétvége (21 óra)",
       "type": "apprentissage",
       "lien": "https://hetenyihajosiskola.hu/arak/",
@@ -26380,7 +26488,8 @@
       "controle": "non controle",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/538fff1aef9271e6.jpg",
-      "image_src": "site"
+      "image_src": "site",
+      "duree_src": "page : hétvége (21 óra)"
     },
     {
       "ecole": "WindWorks",
@@ -26435,7 +26544,7 @@
       "prix_publie": true,
       "prix_releve": 155000.0,
       "prix_releve_eur": 415,
-      "duree_jours": null,
+      "duree_jours": 2,
       "duree_texte": "1 nap gyakorlat + elmélet",
       "type": "apprentissage",
       "lien": "https://vitorlazas.hu/kezdo-tengeri-vitorlastanfolyam.html",
@@ -26446,7 +26555,8 @@
       "controle": "non controle",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/160e4ab7c05a12e2.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : Időtartam 2 nap képzés"
     },
     {
       "ecole": "Sail4You / Sailing School",
@@ -26572,7 +26682,7 @@
       "prix_publie": true,
       "prix_releve": 3500.0,
       "prix_releve_eur": 655,
-      "duree_jours": null,
+      "duree_jours": 6,
       "duree_texte": "6 zile teorie + practică",
       "type": "apprentissage",
       "lien": "https://redlotus-sailing.ro/cursuri-navigatie/",
@@ -26583,7 +26693,8 @@
       "controle": "identique 26/11/2026",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/85ffd39da57e0d45.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "page : 6 zile teorie + practică"
     },
     {
       "ecole": "Red Lotus Sailing",
@@ -26632,8 +26743,8 @@
       "pays": "ROU",
       "pays_nom": "Roumanie",
       "niveau": "debutant",
-      "debut": null,
-      "fin": null,
+      "debut": "2027-03-27",
+      "fin": "2027-03-28",
       "prix": 1950.0,
       "devise": "RON",
       "prix_eur": 365,
@@ -26666,8 +26777,8 @@
       "pays": "ROU",
       "pays_nom": "Roumanie",
       "niveau": "debutant",
-      "debut": null,
-      "fin": null,
+      "debut": "2027-03-29",
+      "fin": "2027-03-31",
       "prix": 2450,
       "devise": "RON",
       "prix_eur": 459,
@@ -26734,8 +26845,8 @@
       "pays": "ROU",
       "pays_nom": "Roumanie",
       "niveau": null,
-      "debut": null,
-      "fin": null,
+      "debut": "2027-02-27",
+      "fin": "2027-03-01",
       "prix": 1750.0,
       "devise": "RON",
       "prix_eur": 328,
@@ -26845,7 +26956,7 @@
       "prix_publie": true,
       "prix_releve": 129.0,
       "prix_releve_eur": 129,
-      "duree_jours": null,
+      "duree_jours": 1,
       "duree_texte": "2 heures",
       "type": "apprentissage",
       "lien": "https://ggsailing.com/course-catalog/",
@@ -26856,7 +26967,8 @@
       "controle": "non controle",
       "source": "europe-vague2 26/11/2026",
       "image": "stages-img/3e5ddb1b7a6ccf20.png",
-      "image_src": "stage"
+      "image_src": "stage",
+      "duree_src": "titre : sortie de 2 heures"
     },
     {
       "ecole": "Cor Caroli Sailing Academy",
