@@ -301,7 +301,8 @@ for vieux in glob.glob(S + 'cours-*.html'):
 # ---------- 5. sitemap ----------
 sm = open(S + 'sitemap.xml', encoding='utf-8').read()
 sm = re.sub(r'<url><loc>%scours-(?!(?:kite|wingfoil|paddle|planche|pumpfoil)(?:-[a-z]{2})?\.html)[^<]*</loc>[^\n]*\n' % re.escape(BASE), '', sm)
-mm = re.search(r'<url><loc>%scours\.html</loc><lastmod>([^<]*)</lastmod></url>\n' % re.escape(BASE), sm)
+#  La ligne peut porter les <xhtml:link> que sitemap_site ajoute après <lastmod> : on les accepte.
+mm = re.search(r'<url><loc>%scours\.html</loc><lastmod>([^<]*)</lastmod>[^\n]*?</url>\n' % re.escape(BASE), sm)
 assert mm
 marque = mm.group(0)
 lignes = ''.join('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (BASE, p, mm.group(1)) for p in ecrites if p != 'cours.html')
