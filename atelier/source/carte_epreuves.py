@@ -41,7 +41,9 @@ CSS = """
 .carte-regates .pt.ap .dot{fill-opacity:.4}
 .carte-regates .pt.groupe .dot{fill:#0f2438;stroke:#e23a3e;stroke-opacity:1}
 .carte-regates .pt text{fill:#fff;text-anchor:middle;pointer-events:none;font-family:inherit}
-.carte-regates .pt:hover .dot,.carte-regates .pt.sel .dot{fill:#fff}
+.carte-regates .pt:hover .dot{fill:#e23a3e;stroke-width:2.4}
+.carte-regates .pt:hover text{fill:#fff}
+.carte-regates .pt.sel .dot{fill:#fff}
 .carte-regates .pt:focus-visible .hit{stroke:#fff;stroke-width:1.5;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
 .carte-regates .pt.sel text{fill:#0a1a2b}
 .carte-regates .carte-g{width:100%;height:min(70vh,26rem);border:1px solid rgba(255,255,255,.09);color:#111}
@@ -59,6 +61,10 @@ CSS = """
 .carte-info ul{margin:.3rem 0 0;padding-left:1.1rem}
 .carte-info li{margin:.15rem 0}
 .carte-note{margin:.2rem 0 0;font-size:.72rem;color:#6f8598}
+.carte-nom{position:absolute;z-index:4;transform:translate(-50%,-155%);background:#0f2438;color:#fff;border:1px solid rgba(255,255,255,.25);
+  border-radius:3px;padding:.22rem .5rem;font-size:.78rem;line-height:1.2;max-width:16rem;text-align:center;pointer-events:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.carte-nom[hidden]{display:none}
 """
 
 # Variante D5 : la même feuille, seules les couleurs changent (valeurs reçues de la peau, jamais écrites
@@ -68,13 +74,15 @@ _D5 = (
     ("border:1px solid rgba(255,255,255,.09);touch-action", "border:1px solid {filet};touch-action"),
     (".terre{fill:#16405f;stroke:#2f6a93;", ".terre{fill:{bande};stroke:{etiquette};"),
     (".grille{fill:none;stroke:#fff;", ".grille{fill:none;stroke:{encre};"),
-    (".dot{fill:#e23a3e;fill-opacity:.85;stroke:#fff;", ".dot{fill:{encre};fill-opacity:.85;stroke:{blanc};"),
-    (".champ .dot{fill:#e8c468}", ".champ .dot{fill:{bleu}}"),
-    (".groupe .dot{fill:#0f2438;stroke:#e23a3e;", ".groupe .dot{fill:{blanc};stroke:{encre};"),
+    (".dot{fill:#e23a3e;fill-opacity:.85;stroke:#fff;", ".dot{fill:{bleu};fill-opacity:1;stroke:{blanc};"),
+    (".champ .dot{fill:#e8c468}", ".champ .dot{fill:{encre}}"),
+    (".groupe .dot{fill:#0f2438;stroke:#e23a3e;", ".groupe .dot{fill:{blanc};stroke:{bleu};"),
     (".pt text{fill:#fff;", ".pt text{fill:{encre};"),
-    (".pt.sel .dot{fill:#fff}", ".pt.sel .dot{fill:{bande}}"),
+    (".pt:hover .dot{fill:#e23a3e;stroke-width:2.4}", ".pt:hover .dot{fill:{encre};stroke-width:2.4}"),
+    (".pt:hover text{fill:#fff}", ".pt:hover text{fill:{blanc}}"),
+    (".pt.sel .dot{fill:#fff}", ".pt.sel .dot{fill:{encre}}"),
     (".hit{stroke:#fff;", ".hit{stroke:{bleu};"),
-    (".pt.sel text{fill:#0a1a2b}", ".pt.sel text{fill:{encre}}"),
+    (".pt.sel text{fill:#0a1a2b}", ".pt.sel text{fill:{blanc}}"),
     ("border:1px solid rgba(255,255,255,.09);color:#111}", "border:1px solid {filet};color:{encre}}"),
     ("background:#0f2438;color:#fff;border:1px solid rgba(255,255,255,.25);", "background:{blanc};color:{encre};border:1.5px solid {filet};"),
     ("color:#9db2c6}", "color:{texte}}"),
@@ -152,7 +160,8 @@ def html(titre_id: str = "carte-titre") -> str:
             '<svg id="carte-svg" viewBox="0 0 360 180" role="group" aria-label="Carte" tabindex="0"></svg>'
             '<div class="carte-zoom"><button class="carte-z" id="carte-moins" type="button" disabled>−</button>'
             '<button class="carte-z" id="carte-plus" type="button">+</button>'
-            '<button class="carte-reset" id="carte-reset" type="button" hidden></button></div></div>'
+            '<button class="carte-reset" id="carte-reset" type="button" hidden></button></div>'
+            '<div class="carte-nom" hidden></div></div>'
             '<p class="carte-info" id="carte-info" role="status" aria-live="polite"></p>'
             '<p class="carte-note" id="carte-note"></p></div>')
 
@@ -338,6 +347,24 @@ var CarteEpreuves = (function(){
       tape = ev;
       var n = sur(ev); if(n) choisit(n);
     });
+    /* le survol : le nom de la chose sous le curseur, sans cliquer (souris et stylet) */
+    var bulle = null, bulleQ = null;
+    function bulleEl(){ if(!bulle) bulle = svg.parentNode ? svg.parentNode.querySelector('.carte-nom') : null; return bulle; }
+    function survol(ev){
+      var b = bulleEl(); if(!b) return;
+      var n = sur(ev);
+      var tactile = window.matchMedia && !window.matchMedia('(hover: hover)').matches;
+      if(!n || tactile || glisse){ b.hidden = true; bulleQ = null; return; }
+      var t = n.getAttribute('aria-label') || '';
+      if(!t){ b.hidden = true; bulleQ = null; return; }
+      if(t !== bulleQ){ bulleQ = t; b.textContent = t; b.hidden = false; }
+      var r = n.getBoundingClientRect(), p = (b.offsetParent || svg.parentNode).getBoundingClientRect();
+      b.style.left = Math.round(r.left + r.width / 2 - p.left) + 'px';
+      b.style.top = Math.round(r.top - p.top) + 'px';
+    }
+    svg.addEventListener('pointerover', survol);
+    svg.addEventListener('pointermove', survol);
+    svg.addEventListener('pointerleave', function(){ var b = bulleEl(); if(b) b.hidden = true; bulleQ = null; });
     svg.addEventListener('keydown', function(ev){
       if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
       var t = {'+': [0.5, 0], '=': [0.5, 0], '-': [2, 0], '−': [2, 0], ArrowLeft: [1, 0.2], ArrowRight: [1, -0.2]}[ev.key];
