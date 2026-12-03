@@ -244,5 +244,11 @@ NOTES = {
  "La larghezza indicata è con le ali; senza ali la fonte riporta 1,75 m.",
  "La manga indicada es con las alas; sin las alas la fuente da 1,75 m.",
  "A boca indicada é com as asas; sem as asas a fonte indica 1,75 m."),
+"cigale15qr": ("According to the builder, the first boat is under construction, with launching scheduled for spring 2027.",
+ "Laut Werft ist das erste Boot im Bau, der Stapellauf ist für das Frühjahr 2027 geplant.",
+ "Secondo il cantiere, la prima unità è in costruzione, con varo previsto per la primavera 2027.",
+ "Según el astillero, la primera unidad está en construcción, con botadura prevista para la primavera de 2027.",
+ "Segundo o estaleiro, a primeira unidade está em construção, com lançamento à água previsto para a primavera de 2027."),
 }
-ALIAS = {"La largeur affichée est celle avec les ailes ; sans les ailes, la source donne 1,75 m.": "49er"}
+ALIAS = {"La largeur affichée est celle avec les ailes ; sans les ailes, la source donne 1,75 m.": "49er",
+         "Selon le chantier, le premier exemplaire est en construction, mise à l’eau prévue au printemps 2027.": "cigale15qr"}

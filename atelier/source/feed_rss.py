@@ -32,9 +32,9 @@ NB_MAX = 20
 # Les pages qui entrent dans le flux, dans l'ordre de priorité éditoriale du site (stages, régates,
 # cours d'abord). Jamais le juridique, le 404, les aperçus noindex ni les écrans de compte.
 PAGES = [
-    "index.html", "stages.html", "regates.html", "cours.html", "carte.html",
+    "index.html", "stages.html", "regates.html", "cours.html",
     "regles-de-course.html", "lexique.html", "bateaux.html", "ports.html",
-    "simulateur.html", "jeux.html", "chants-de-marin.html", "annonceurs.html",
+    "chants-de-marin.html", "annonceurs.html",
 ]
 
 

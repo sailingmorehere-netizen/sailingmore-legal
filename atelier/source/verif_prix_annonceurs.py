@@ -62,9 +62,8 @@ veut(not re.search(r"(?i)150 à 1 800|605 €|790 €|1 800 €", a), "annonceur
 veut("de 390 à 1 290 €" in a, "annonceurs.html : fourchette")
 debut = a.split("<body", 1)[-1].split("<script>(function(){var T=", 1)
 veut(len(debut) == 2 and '"stories_' not in debut[1].split("</script>", 1)[0], "annonceurs.html : table de langues")
-j = (SITE / "jeux.html").read_text(encoding="utf-8")  # tâche 55 : redirection vers l'accueil
-veut('http-equiv="refresh" content="0; url=/"' in j and 'rel="canonical" href="https://sailingmore.fr/"' in j
-     and '<a href="/">' in j and not CONCOURS.search(j), "jeux.html n'est pas la redirection attendue")
+h = (SITE / ".htaccess").read_text(encoding="utf-8")  # carnet, lot 3 : jeux.html est une 301
+veut("jeux\\.html$ https://sailingmore.fr/ [R=301,L]" in h, ".htaccess : jeux.html sans 301 vers l'accueil")
 veut("/jeux.html<" not in (SITE / "sitemap.xml").read_text(encoding="utf-8"), "sitemap.xml déclare encore jeux.html")
 veut("k_jeux" not in pages["index.html"], "index.html : libellé « Jeux » encore dans la table des langues")
 

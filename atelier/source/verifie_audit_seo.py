@@ -8,7 +8,7 @@ Aucune connexion réseau : tout se juge sur la copie de travail du site.
     python3 scripts/verifie_audit_seo.py liens        # plus de target=_blank interne
     python3 scripts/verifie_audit_seo.py jsonld       # sameAs + codes pays SportsEvent
     python3 scripts/verifie_audit_seo.py contraste    # les trois couleurs AA
-    python3 scripts/verifie_audit_seo.py sitemap      # carte.html dedans, equivalences dehors
+    python3 scripts/verifie_audit_seo.py sitemap      # carte.html et equivalences dehors
 """
 import glob
 import json
@@ -82,15 +82,15 @@ def contraste():
 
 
 def sitemap():
-    """carte.html doit être dans le sitemap, equivalences.html hors index."""
+    """carte.html (301, carnet lot 3) et equivalences.html (noindex) hors du sitemap."""
     s = open(os.path.join(SITE, "sitemap.xml"), encoding="utf-8").read()
     urls = re.findall(r"<loc>(.*?)</loc>", s)
-    carte = any("carte.html" in u for u in urls)
+    carte = any(u.endswith("/carte.html") for u in urls)
     equiv = any("equivalences.html" in u for u in urls)
     noindex = 'name="robots"' in lire("equivalences.html")
-    print(f"sitemap : {len(urls)} adresses, carte.html {'présente' if carte else 'ABSENTE'}, "
+    print(f"sitemap : {len(urls)} adresses, carte.html {'PRÉSENTE' if carte else 'retirée'}, "
           f"equivalences.html {'présente' if equiv else 'retirée'}, noindex {'posé' if noindex else 'absent'}")
-    return 0 if carte and not equiv and noindex else 1
+    return 0 if not carte and not equiv and noindex else 1
 
 
 COMMANDES = {"liens": liens, "jsonld": jsonld, "contraste": contraste, "sitemap": sitemap}

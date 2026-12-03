@@ -6,7 +6,7 @@ même design partout, les réseaux en logos seuls et aux vraies couleurs, les gr
 un bandeau de citations de marins qui défile de droite à gauche, un bloc pour le jeu concours,
 et une langue par pays qui nous suit.
 
-Ce script fabrique `index.html` et `jeux.html` à partir de trois sources vivantes :
+Ce script fabrique `index.html` à partir de trois sources vivantes :
   `cache/rhum/chiffres-stats.json`      les chiffres d'audience (jamais saisis à la main)
   `cache/rhum/citations-marins.json`    les citations, avec leur époque et leur source
   `scripts/jeu_concours.py`             la prochaine date du jeu, calculée
@@ -1017,43 +1017,6 @@ def date_longue(iso: str) -> str:
     return f"{JOURS_FR[d.weekday()]} {d.day} {MOIS_FR[d.month - 1]} {d.year}"
 
 
-def page_redirection(cible: str) -> str:
-    """Une ancienne adresse qui renvoie vers `cible` (nom de fichier du site)."""
-    return f"""<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=/{cible}">
-<meta name="robots" content="noindex">
-<title>Sailing More</title>
-<link rel="canonical" href="https://sailingmore.fr/{cible}">
-</head>
-<body>
-<p><a href="/{cible}">Continuer vers Sailing More</a></p>
-</body>
-</html>
-"""
-
-
-def page_jeu() -> str:
-    """jeux.html ne porte plus de contenu : redirection vers l'accueil (Nicolas, 01/12/2026)."""
-    return """<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0; url=/">
-<title>Sailing More</title>
-<link rel="canonical" href="https://sailingmore.fr/">
-</head>
-<body>
-<p><a href="/">Aller à l'accueil de Sailing More</a></p>
-</body>
-</html>
-"""
-
-
 def publier(fichiers: list[str]) -> None:
     """Envoie les fichiers au dépôt Pages. Rien ne part sans `--publier`."""
     import base64
@@ -1259,13 +1222,14 @@ def fichiers_a_publier() -> list[str]:
     Deux listes pour un même site, c'est ce qui a ramené l'ancien gabarit en ligne le 20/11 : la
     génération et la publication doivent lire la même liste, et elle est ici.
     """
-    # `carte.html` est une page du site comme les autres : elle part avec elles, sinon le fichier
-    # publié reste celui d'hier (23/11/2026, la carte à deux modes).
-    pages = [n for n in ("index.html", "carte.html", "jeux.html", "annonceurs.html", "merci.html",
+    # carte.html, jeux.html et simulateur.html ne partent plus : leurs adresses sont des 301 du
+    # `.htaccess`, qui doit donc partir avec le site (resté hors de cette liste, aucune 301 n'arrivait
+    # en ligne). `simulateur.html` reste construit en local : c'est la source de cours-simulateur.html.
+    pages = [n for n in (".htaccess", "index.html", "annonceurs.html", "merci.html",
                          "regates.html", "regles-de-course.html", "lexique.html", "stages.html", "comparatif-stages.html",
                          "team-building.html", "comparatif-team-building.html",
                          "equivalences.html", "cours.html", "bateaux.html", "bateaux.json", "stages-proches.json", "404.html", "mentions-legales.html",
-                         "bourse-equipiers.html", "ports.html", "simulateur.html", "chants-de-marin.html",
+                         "bourse-equipiers.html", "ports.html", "chants-de-marin.html",
                          "qui-sommes-nous.html",
                          "confidentialite.html", "delete.html", "sitemap.xml", "feed.xml",
                          "dates-modif.json",  # mémoire du socle SEO : publiée pour survivre à une reconstruction ailleurs
@@ -1294,7 +1258,8 @@ def fichiers_a_publier() -> list[str]:
     pages += [n for n in decoupe_index.pages_suite(SITE) if n not in pages]
     # Les pages des cinq traductions (tâche 86) : habillées par peau_d5_langues, elles partent avec les autres.
     import peau_d5_langues  # noqa: PLC0415
-    pages += peau_d5_langues.pages(SITE)
+    pages += [n for n in peau_d5_langues.pages(SITE)
+              if n.split("/")[-1] not in ("carte.html", "simulateur.html", "jeux.html")]
     images =[n for n in ("og-image.jpg", "icon-512.png", "icon-180.png", "favicon-32.png",
                           "carte-monde.png") if (SITE / n).exists()]
     medias = sorted(p.relative_to(SITE).as_posix() for d in ("stories", "reels", "drapeaux")
@@ -1371,14 +1336,6 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         globals().update(depart)
 
     SITE.mkdir(parents=True, exist_ok=True)
-    # La carte du Léman vient de son propre atelier (`carte-leman/build5.py`), pas d'ici : on la
-    # recopie à chaque construction pour qu'il n'y ait jamais deux versions en circulation
-    # (23/11/2026 : la version à deux modes est restée dans le dossier du projet pendant que le
-    # site publiait celle de la veille).
-    # Tâche 77 (Nicolas, 26/11/2026, réponse « 1 ») : la carte du Léman est supprimée. `carte.html`
-    # n'est plus recopiée de son atelier ; l'adresse renvoie vers les ports du monde. Hébergement
-    # statique : pas de 301 possible, donc `meta refresh` + canonical vers la cible (équivalent SEO).
-    (SITE / "carte.html").write_text(page_redirection("ports.html"), encoding="utf-8")
     # Pages entières écrites par Claude, jamais publiées jusqu'au 24/11/2026 : elles vivaient dans
     # sa copie de travail et le générateur ne les connaissait pas. Elles sont recopiées depuis
     # `projets/sailingmore/pages/` (RACINE, donc aussi `donnees/` dans l'atelier), et la barre du
@@ -1391,7 +1348,6 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"pages écrites par Claude : {len(list(pages_src.glob('*.html')))} recopiée(s)")
     # Accueil D5 (02/12/2026) : `accueil_2026.ecrire` est le seul écrivain de index.html.
     accueil_2026.ecrire(SITE, RACINE)
-    (SITE / "jeux.html").write_text(page_jeu(), encoding="utf-8")
     (SITE / "merci.html").write_text(merci)
     (SITE / "annonceurs.html").write_text(annonceurs)
     # Position, consentement et carte Google (30/11/2026) : geo_accueil.py est la source unique de
@@ -2307,8 +2263,7 @@ def main() -> int:
     if "--site" in sys.argv or "--publier" in sys.argv:
         return sortir_le_site(jeu, blocs)
     accueil_2026.ecrire(SORTIE, RACINE)
-    (SORTIE / "jeux.html").write_text(page_jeu(), encoding="utf-8")
-    print(f"écrit {SORTIE / 'index.html'} · {SORTIE / 'jeux.html'}")
+    print(f"écrit {SORTIE / 'index.html'}")
     print(f"chiffres au {chiffres().get('maj')} · prochain jeu {jeu} · {len(citations())} citations")
     poser_equilibre(SORTIE)
     if "--publier" in sys.argv:
@@ -2321,7 +2276,7 @@ def main() -> int:
         pages = [n for n in ("mentions-legales.html", "confidentialite.html", "delete.html")
                  if (SORTIE / n).exists()]
         polices = sorted(str(p.relative_to(SORTIE)) for p in (SORTIE / "fonts").glob("*.woff"))
-        publier_en_un_seul_envoi(["index.html", "jeux.html", *pages, *images, *medias, *polices])
+        publier_en_un_seul_envoi(["index.html", *pages, *images, *medias, *polices])
     return 0
 
 
