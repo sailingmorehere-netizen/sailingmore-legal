@@ -1286,6 +1286,9 @@ def fichiers_a_publier() -> list[str]:
     pages += sorted(p.relative_to(SITE).as_posix() for p in (SITE / "lexique").glob("*.html"))
     # Cas de régate (tâche 86) : /library/race-situations/, écrite par cas_page.py.
     pages += [n for n in ("library/race-situations/index.html",) if (SITE / n).exists()]
+    # Les pages des cinq traductions (tâche 86) : habillées par peau_d5_langues, elles partent avec les autres.
+    import peau_d5_langues  # noqa: PLC0415
+    pages += peau_d5_langues.pages(SITE)
     images =[n for n in ("og-image.jpg", "icon-512.png", "icon-180.png", "favicon-32.png",
                           "carte-monde.png") if (SITE / n).exists()]
     medias = sorted(p.relative_to(SITE).as_posix() for d in ("stories", "reels", "drapeaux")
@@ -1646,6 +1649,13 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"ports en D5 : {peau_d5_ports.passer(SITE)}")
     except Exception as e:  # noqa: BLE001
         print(f"ports en D5 non posé : {e}")
+    # Design D5 de la famille `langues` (tâche 86) : les pages /en/ /de/ /es/ /it/ /pt/ reprennent le parti
+    # de leur page française, donc après toutes les passes des familles françaises.
+    try:
+        import peau_d5_langues
+        print(f"langues en D5 : {peau_d5_langues.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"langues en D5 non posé : {e}")
     # Le sitemap est reconstruit ici, après le socle SEO dont il lit les dates : c'est le seul écrivain de la liste
     # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
     # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur
