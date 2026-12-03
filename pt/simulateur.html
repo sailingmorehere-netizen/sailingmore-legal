@@ -1,0 +1,722 @@
+<!doctype html>
+<!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
+<html lang="pt" data-sm-page-langue="pt" data-peau="d5">
+<head><!--langue-debut--><script id="sm-langue-detecteur">
+(function(){
+  var L = ["fr", "en", "de", "it", "es", "pt"], ALIAS = {"nb": "no", "nn": "no", "iw": "he", "in": "id", "ji": "yi", "jw": "jv", "mo": "ro", "sh": "hr", "tl": "fil"};
+  function lu(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+  function base(c){ c = String(c||'').toLowerCase().replace(/_/g,'-'); var b = c.split('-')[0]; return ALIAS[b]||b; }
+  function connue(b){ return b === 'bzh' || L.indexOf(b) >= 0; }
+  /* Le choix d'une langue, mémorisé pour toutes les pages. Le breton garde le texte français. */
+  function retenir(v){
+    if(v === 'auto'){ ec('sm-bzh', null); ec('sm-langue', 'auto'); }
+    else if(v === 'bzh'){ ec('sm-bzh', '1'); ec('sm-langue', 'fr'); }
+    else { ec('sm-bzh', null); ec('sm-langue', v); }
+  }
+  window.smLangue = function(){
+    /* 1. l'adresse demandée */
+    var q = null; try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
+    if(q){ var b = base(q); if(connue(b)){ retenir(b); return b; } }
+    /* 1 bis. la langue de la page physique (/de/, /en/… : attribut posé par tete_page.py), sauf choix
+       explicite fait pendant cette visite dans le sélecteur */
+    var pl = document.documentElement.getAttribute('data-sm-page-langue');
+    var choisi = false; try{ choisi = sessionStorage.getItem('sm-choix') === '1'; }catch(e){}
+    if(pl && !choisi && connue(pl)) return pl;
+    /* 2. le choix du visiteur, s'il en a fait un */
+    var v = lu('sm-langue');
+    if(v && v !== 'auto' && connue(v)) return (v === 'fr' && lu('sm-bzh') === '1') ? 'bzh' : v;
+    /* 3. le français, toujours : aucune détection par le navigateur (25/11/2026) */
+    return 'fr';
+  };
+  window.smChoisirLangue = function(v){ try{ sessionStorage.setItem('sm-choix','1'); }catch(e){} retenir(v); };
+  window.SM_LANGUES = L;
+  /* Un choix fait dans le sélecteur l'emporte, pour cette visite, sur la langue de la page physique. */
+  document.addEventListener('change', function(e){
+    var c = e.target;
+    if(c && (c.id === 'langue-sel' || (c.matches && c.matches('[data-sm-langue], .sel-langue')))){
+      try{ sessionStorage.setItem('sm-choix', '1'); }catch(x){}
+    }
+  }, true);
+  /* Avant le premier pixel : la langue retenue dans l'attribut, pour le CSS et pour les pages. */
+  try{
+    var retenu = window.smLangue();
+    document.documentElement.setAttribute('data-sm-langue', retenu);
+    if(retenu !== 'bzh') document.documentElement.setAttribute('lang', retenu);
+  }catch(e){}
+})();
+</script><!--langue-fin-->
+<!--gsc-debut--><meta name="google-site-verification" content="xcFPdZ1hIR4VNPke2aCCDFQTDn9lF4LiDZCJ7UbJaJU"><!--gsc-fin-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulateur de priorités — règles de course et RIPAM</title>
+<meta name="description" content="50 scénarios pour s'entraîner aux priorités en mer : règles de course, RIPAM de jour et feux de nuit.">
+<meta property="og:title" content="Simulateur de priorités — Sailing More">
+<meta property="og:description" content="Qui doit s'écarter ? 50 scénarios : règles de course, RIPAM, feux de nuit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sailing More">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://sailingmore.fr/"},{"@type":"ListItem","position":2,"name":"Simulateur de priorités","item":"https://sailingmore.fr/cours-simulateur.html"}]},{"@type":"WebApplication","name":"Simulateur de priorités — règles de course et RIPAM","url":"https://sailingmore.fr/cours-simulateur.html","applicationCategory":"EducationalApplication","inLanguage":["fr","en","de","it","es","pt"],"operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Sailing More","url":"https://sailingmore.fr/"}},{"@type":"WebPage","@id":"https://sailingmore.fr/cours-simulateur.html#page","url":"https://sailingmore.fr/cours-simulateur.html","name":"Simulateur de priorités — règles de course et RIPAM","inLanguage":"pt","dateModified":"2026-12-03","isPartOf":{"@id":"https://sailingmore.fr/#site"}}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
+<meta property="og:image:alt" content="Simulateur de priorités — règles de course et RIPAM"><meta name="twitter:image" content="https://sailingmore.fr/og-image.jpg"><!--sm-tete--><link rel="canonical" href="https://sailingmore.fr/cours-simulateur.html"><link rel="alternate" hreflang="fr" href="https://sailingmore.fr/cours-simulateur.html"><link rel="alternate" hreflang="de" href="https://sailingmore.fr/cours-simulateur.html"><link rel="alternate" hreflang="en" href="https://sailingmore.fr/cours-simulateur.html"><link rel="alternate" hreflang="es" href="https://sailingmore.fr/cours-simulateur.html"><link rel="alternate" hreflang="it" href="https://sailingmore.fr/cours-simulateur.html"><link rel="alternate" hreflang="pt" href="https://sailingmore.fr/cours-simulateur.html"><link rel="alternate" hreflang="x-default" href="https://sailingmore.fr/cours-simulateur.html"><meta property="og:url" content="https://sailingmore.fr/cours-simulateur.html"><meta property="og:locale" content="pt_PT"><meta property="og:image" content="https://sailingmore.fr/og-image.jpg"><meta property="og:title" content="Simulateur de priorités — Sailing More"><meta property="og:description" content="Qui doit s&#x27;écarter ? 50 scénarios : règles de course, RIPAM, feux de nuit."><!--/sm-tete-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<meta name="sm-peau" content="d5"><meta name="theme-color" content="#ffffff">
+<style id="peau-d5">:root{--encre:#0b0b0c;--texte:#41454b;--etiquette:#6b7076;--bleu:#1c46ff;--filet:#e6e6e8;--bande:#f4f5f7;--blanc:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#0b0b0c;font:400 16px/1.5 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:#1c46ff}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(30px,5.6vw,54px);max-width:22ch;text-wrap:balance}
+p{margin:0 0 .8rem;color:#41454b}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
+.entete{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap;padding:.8rem 1.3rem;border-bottom:1.5px solid #e6e6e8;
+  background:#ffffff;position:sticky;top:0;z-index:50}
+.marque{font-weight:800;font-size:17px;letter-spacing:-.05em;text-decoration:none;color:#0b0b0c}
+.marque span{color:#1c46ff}
+.lg{margin-left:auto}
+.lg>span{display:none}
+.lg select{font:inherit;font-size:13px;color:#0b0b0c;background:#ffffff;border:1.5px solid #e6e6e8;border-radius:2px;padding:.35rem .4rem;max-width:11rem}
+.nav-cta{display:inline-flex;align-items:center;gap:.38rem;background:#0b0b0c;color:#ffffff;text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.5rem .9rem}
+.nav{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:14px}
+.nav a{display:inline-flex;align-items:center;gap:.38rem;color:#6b7076;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#1c46ff}
+.nav a.sous-page{font-size:.86em;margin-left:-.45rem;padding-left:.5rem;border-left:1.5px solid #e6e6e8}
+.avis-construction{position:sticky;top:var(--avis-top,6rem);z-index:29;display:flex;align-items:center;justify-content:center;
+  height:var(--h-avis,1.6rem);margin:0;padding:0 .6rem;overflow:hidden;background:#f4f5f7;color:#0b0b0c;
+  border-bottom:1.5px solid #e6e6e8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+.enveloppe{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.chapo{font-size:17.5px;max-width:54ch;margin:1rem 0 1.8rem}
+.etiquette{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8rem}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:0 0 2rem}
+.portes h2{grid-column:1/-1;font-size:20px}
+.porte{display:block;border-top:3px solid #0b0b0c;background:#f4f5f7;padding:1.1rem 1.1rem 1.3rem;text-decoration:none;color:#0b0b0c}
+.porte:hover{border-top-color:#1c46ff}
+.porte .pico{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #e6e6e8;background:#ffffff;margin-bottom:.7rem}
+.porte small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c46ff}
+.porte b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:.4rem 0 .35rem}
+.porte .f{display:block;font-size:13.5px;color:#41454b}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:0 0 .6rem}
+.case{display:grid;grid-template-columns:24px 1fr;gap:.15rem .7rem;align-content:start;border:1.5px solid #e6e6e8;border-radius:2px;
+  padding:.85rem .95rem;text-decoration:none;color:#0b0b0c}
+.case:hover{border-color:#1c46ff;background:#f4f5f7}
+.case svg{color:#6b7076;grid-row:span 3;margin-top:.1rem}
+.case b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.case .l{font-size:13px;color:#6b7076}
+.case .v{font-size:13px;font-weight:650;color:#0b0b0c;margin-top:.3rem}
+.bloc-chiffres{border-top:3px solid #0b0b0c;padding-top:.9rem;margin-top:2.2rem}
+.bloc-chiffres h2{font-size:20px}
+.date{font-size:12.5px;color:#6b7076;margin:.3rem 0 .8rem}
+.nombres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.nombre{border:1.5px solid #e6e6e8;padding:.9rem}
+.nombre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nombre span{display:block;font-size:12.5px;color:#41454b;margin-top:.35rem}
+.nombre small{display:block;font-size:11.5px;color:#6b7076;margin-top:.25rem;line-height:1.35}
+.liens-sobres{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:2rem;font-size:14px}
+.liens-sobres a{padding:.45rem 0}
+#stages-proches{max-width:1100px!important;padding:0 1.3rem!important}
+#stages-proches h2{letter-spacing:-.035em}
+.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:62rem;margin:0 auto;display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff;border:1.5px solid #0b0b0c;padding:.8rem 1rem;font-size:13px}
+.cookies p{margin:0}
+.cookies button{background:#0b0b0c;color:#ffffff;border:0;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+#cookies[hidden]{display:none}
+body:has(#cookies:not([hidden])) .pied{padding-bottom:7rem}
+.pied{border-top:1.5px solid #e6e6e8;padding:2rem 1.3rem;font-size:13px;color:#6b7076;display:flex;flex-wrap:wrap;gap:.7rem 1.1rem}
+.pied a{color:#6b7076}
+.pied a:hover{color:#1c46ff}
+.pied span{flex:0 0 100%}
+@media (max-width:760px){
+  .entete{padding:.55rem .9rem .5rem;gap:.4rem .5rem}
+  .nav{flex-wrap:nowrap;overflow-x:auto;gap:.95rem;font-size:13px;padding:.2rem 0;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;min-height:32px}
+  .lg select{max-width:5.5rem}
+  .nav-cta{font-size:12px;padding:.4rem .55rem}
+  .enveloppe{padding:1.4rem .9rem 2.4rem}
+  h1{font-size:28px}
+  .chapo{font-size:15.5px}
+}
+@media (max-width:520px){.nombres{grid-template-columns:1fr}}
+
+:root{--gris:var(--etiquette);--ivoire:var(--encre);--rouge:var(--bleu);--panneau:var(--blanc);
+  --teal:var(--bleu);--creme:var(--encre);--trait:var(--filet);--h-entete:calc(var(--avis-top,6rem) + 1.6rem)}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:calc(var(--h-entete) + .8rem)}
+.page,main{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.page main{padding:0}
+.page h1,main h1{margin:.4rem 0 1rem}
+.page h2,main h2{font-size:22px;margin:2rem 0 .8rem}
+.page h3,main h3{font-size:16px;letter-spacing:-.02em;margin:1.2rem 0 .4rem;line-height:1.25}
+.page p,.page li,main p,main li{max-width:68ch}
+.page a,main a{text-underline-offset:3px}
+.intro,.chapo{font-size:17.5px;max-width:62ch}
+.note,.rev-intro,.src,.avert{font-size:13.5px;color:var(--etiquette)}
+summary{cursor:pointer;color:var(--encre);font-weight:650}
+details{margin:.6rem 0}
+img{max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:1rem 0}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette);
+  border-bottom:2px solid var(--encre);padding:.6rem .5rem}
+td{border-bottom:1px solid var(--filet);padding:.65rem .5rem;vertical-align:top;text-align:left}
+button,select,input{font:inherit}
+
+/* La progression : les familles se suivent, les leçons sont numérotées dans l'ordre où on les apprend. */
+.entree{counter-reset:etape lecon;margin:1.8rem 0}
+.entree .famille{counter-increment:etape;border-top:3px solid var(--encre);padding-top:.9rem;margin:0 0 2rem}
+.entree .famille h3{font-size:22px;margin:0}
+.entree .famille h3::before{content:counter(etape);color:var(--bleu);font-size:14px;font-weight:800;margin-right:.7rem}
+.entree .sous-fam{font-size:14.5px;margin:.3rem 0 .8rem}
+.case:not(:has(svg)){grid-template-columns:1fr}
+.entree .case{counter-increment:lecon;grid-template-columns:24px 1fr}
+.entree .case>svg{display:none}
+.entree .case>*{grid-column:2}
+.entree .case::before{content:counter(lecon,decimal-leading-zero);grid-column:1;grid-row:1/span 3;font-size:11px;
+  font-weight:800;color:var(--bleu);padding-top:.2rem}
+.entree .case .v{color:var(--etiquette);font-size:12px}
+.cases{margin:0 0 .6rem}
+.sommaire{border-top:3px solid var(--encre);background:var(--bande);padding:.9rem 1.1rem;margin:1.4rem 0}
+.sommaire ol{margin:.4rem 0 0;padding-left:1.5rem}
+.sommaire li{margin:.25rem 0}
+
+/* Une leçon. */
+.chap{border-top:3px solid var(--encre);padding-top:.9rem;margin:2rem 0}
+.chap h1{font-size:clamp(26px,4.4vw,40px)}
+.chap .no{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--bleu);margin-bottom:.4rem}
+.chap h2 .no{display:inline-block;min-width:2rem;margin:0}
+.regles ul{list-style:none;padding:0}
+a.regle,span.regle{display:inline-block;font-size:12px;color:var(--encre);border:1px solid var(--filet);padding:0 .4rem;
+  margin-right:.3rem;text-decoration:none;white-space:nowrap}
+.exo{background:var(--bande);padding:.2rem 1.1rem .8rem;margin:1.4rem 0}
+.encart-stage{border:1.5px solid var(--filet);padding:.2rem 1.1rem .6rem;margin:1.6rem 0}
+a.cta-stage{display:inline-block;background:var(--encre);color:var(--blanc);text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.55rem 1rem}
+a.haut-lien{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette);text-decoration:none}
+.cours-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:center;border-top:1px solid var(--filet);
+  border-bottom:1px solid var(--filet);padding:.8rem 0;margin:1.6rem 0;font-size:14px}
+.cours-nav a[rel="next"]{text-align:right;font-weight:750}
+
+/* Les schémas des bateaux et les scènes dessinées : tracés clairs, sur un panneau à l'encre. */
+.schemas{margin-top:.6rem}
+.schema{margin:.7rem 0 0;max-width:44rem;padding:0;list-style:none}
+ol.schema{display:flex;flex-wrap:wrap;gap:1.3rem}
+ol.schema>li{flex:1 1 11rem;max-width:15rem;margin:0}
+figure.schema{max-width:16rem}
+.schema figure{margin:0}
+.schema figcaption{margin:.35rem 0 0;font-size:12.5px;color:var(--texte);line-height:1.45}
+.schema .n{display:inline-block;min-width:1.15rem;text-align:center;margin-right:.25rem;background:var(--encre);
+  color:var(--blanc);border-radius:50%;font-size:11px;font-weight:700}
+svg.sc{display:block;width:100%;height:auto;background:var(--encre);--gris:var(--filet);--ivoire:var(--blanc)}
+.sc .sc-t{fill:none;stroke:var(--blanc);stroke-width:1.6}
+.sc .sc-td{fill:none;stroke:var(--filet);stroke-width:1.6;stroke-dasharray:4 3}
+.sc .sc-f{opacity:.4}
+.sc .sc-lien{fill:none;stroke:var(--filet);stroke-width:1;stroke-dasharray:1 3}
+.sc .sc-z{fill:none;stroke:var(--filet);stroke-width:1;stroke-dasharray:2 4;opacity:.6}
+.sc .sc-m{fill:var(--encre);stroke:var(--bleu);stroke-width:2.4}
+.sc .sc-x{fill:none;stroke:var(--bleu);stroke-width:2.4;stroke-linecap:round}
+.sc-v{fill:none;stroke:var(--filet);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sc .sc-pri{color:var(--blanc)}
+.sc .sc-ev{color:var(--filet)}
+.sc .sc-fant{color:var(--filet);opacity:.35}
+.schemas-bateaux{border:1.5px solid var(--filet);padding:.9rem 1.1rem;margin:1.4rem 0}
+.schemas-bateaux h2{margin:0 0 .3rem;font-size:18px}
+.schemas-bateaux summary{display:flex;justify-content:space-between;gap:.8rem;padding:.6rem 0;border-top:1px solid var(--filet);list-style:none}
+.schemas-bateaux summary small{display:block;font-weight:400;font-size:12px;color:var(--etiquette)}
+.schemas-bateaux .sb-intro,.schemas-bateaux .sb-note,.schemas-bateaux figcaption{font-size:12.5px;color:var(--etiquette)}
+.schemas-bateaux details[open] .bs-fleche{display:inline-block;transform:rotate(90deg)}
+.schemas-bateaux figure{margin:.1rem 0 .9rem}
+.schemas-bateaux img{display:block;width:100%;height:auto;background:var(--encre)}
+
+/* La procédure de départ. */
+.hcours{border:1.5px solid var(--filet);padding:1.2rem;margin:1.4rem 0}
+.hcours h3{margin:0 0 1.6rem}
+.hcours .hwrap{display:flex;flex-wrap:wrap;gap:3rem;align-items:center;padding:0 2.5rem}
+@property --a{syntax:'<angle>';inherits:true;initial-value:0deg}
+.hcours .cadran{--a:0deg;position:relative;flex:none;width:min(17rem,60vw);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(var(--bleu) 0 var(--a),var(--bande) var(--a) 288deg,var(--filet) 288deg 360deg);transition:--a .9s ease-in-out}
+.hcours .rep{position:absolute;inset:-2.2rem;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
+.hcours .rep>span{font-size:12px;font-weight:800;white-space:nowrap}
+.hcours .marque{position:absolute;inset:0;transform:rotate(var(--a))}
+.hcours .marque::before{content:"";position:absolute;left:50%;top:0;width:5px;height:3rem;background:var(--blanc);transform:translateX(-50%)}
+.hcours .centre{position:absolute;inset:3rem;background:var(--blanc);border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.25rem;text-align:center}
+.hcours .grand{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.hcours .petit,.hcours .petit2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--etiquette)}
+.hcours .droite{flex:1 1 15rem;min-width:0}
+.hcours .reperes{list-style:none;margin:0;padding:0}
+.hcours .reperes li{display:grid;grid-template-columns:3rem 1fr;gap:.7rem;padding:.5rem 0;border-bottom:1px solid var(--filet);font-size:14px}
+.hcours .reperes i{font-style:normal;font-weight:800}
+.hcours .legende,.hcours .demo{font-size:12.5px;color:var(--etiquette);margin:.8rem 0 0}
+.hcours .rejouer{margin-top:.9rem;background:var(--encre);color:var(--blanc);border:0;padding:.55rem 1.1rem;font-weight:650;cursor:pointer}
+@media(max-width:34rem){.hcours .hwrap{padding:0 1.6rem;gap:2.4rem}}
+
+/* Exercices et simulateur. */
+.exo-sim{border:1.5px solid var(--filet);padding:1rem;margin:1.6rem 0}
+.entete-sc{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:11.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--etiquette);margin:.4rem 0}
+.badge{font-weight:800;color:var(--encre)}
+#scene,[id$="-scene"]{max-width:44rem}
+svg.sc.nuit,svg.pan{background:var(--encre)}
+svg.pan{display:block;width:150px;height:52px;margin:.5rem 0 0}
+.q{font-size:18px;font-weight:650;color:var(--encre);margin:1rem 0 .6rem}
+.page .rep[id],.exo-sim .rep,.page .nav,.exo-sim .nav,.page .filtres{display:flex;flex-wrap:wrap;gap:.5rem;
+  align-items:center;order:0;flex:none;overflow:visible;font-size:14px}
+.page .nav,.exo-sim .nav{margin-top:.9rem}
+.rep button,.exo-sim .nav button,.page .nav button,.page .filtres button,.page .filtres select,.puce,.actifs button,.video-lire,.lecture{
+  background:var(--blanc);color:var(--texte);border:1.5px solid var(--filet);border-radius:2px;padding:.45rem .8rem;font-size:13.5px;cursor:pointer}
+.rep button:hover,.nav button:hover,.puce:hover{border-color:var(--bleu)}
+.page .filtres button[aria-pressed="true"],.puce[aria-pressed="true"],.puce[aria-expanded="true"]{border-color:var(--encre);color:var(--encre);font-weight:750}
+.rep button.bon{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
+.rep button.bon::before{content:"\2713\00a0"}
+.rep button.mal{border-style:dashed;text-decoration:line-through;color:var(--etiquette)}
+.corr{margin:1rem 0;padding:.9rem 1rem;border-left:3px solid var(--encre);background:var(--bande)}
+.corr b{display:block;margin-bottom:.2rem}
+.score{margin-left:auto;font-size:13px;color:var(--etiquette)}
+.page .pied,.exo-sim .pied{display:block;border:0;padding:0;margin-top:1.4rem;font-size:12.5px;color:var(--etiquette)}
+.entete-claude{display:none}
+.filet{border-top:3px solid var(--encre);width:3.4rem;margin:.8rem 0 1.2rem}
+
+/* Les règles de course. */
+.panneau{margin:0}
+.recherche{position:sticky;top:var(--h-entete);z-index:20;background:var(--blanc);padding:.8rem 0;border-bottom:1px solid var(--filet)}
+.champ{display:flex;align-items:center;gap:.6rem;border:1.5px solid var(--filet);padding:.6rem .8rem}
+.champ:focus-within{border-color:var(--bleu)}
+.champ input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--encre)}
+.champ svg{flex:0 0 auto;width:18px;height:18px}
+.page .filtres{position:relative;margin-top:.6rem}
+.etiq{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette)}
+.som-p{position:absolute;left:0;top:calc(100% + .3rem);z-index:45;width:min(52rem,100%);max-height:60vh;overflow-y:auto;
+  background:var(--blanc);border:1.5px solid var(--encre);padding:.6rem}
+.actifs{display:none;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.6rem;font-size:13px}
+.actifs.on{display:flex}
+.actifs button::after{content:"\00a0\00d7"}
+.actifs button.tout::after{content:""}
+.compte{font-size:13px;color:var(--etiquette);margin:.9rem 0 .2rem}
+.groupe h2{border-top:3px solid var(--encre);padding-top:.9rem}
+.groupe h2 span{color:var(--etiquette);margin-left:.5rem;font-weight:600}
+article.regle{padding:.9rem 0 .9rem .8rem;border-bottom:1px solid var(--filet);border-left:3px solid transparent}
+article.regle:target{border-left-color:var(--bleu);background:var(--bande)}
+article.regle h3{margin:0}
+article.regle h3 a{color:var(--encre);text-decoration:none}
+.regle .num{display:inline-block;min-width:4.6rem;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette)}
+.regle .resume{margin:.3rem 0 0;font-size:14.5px}
+.regle details{border-left:2px solid var(--filet);padding-left:.8rem;max-width:44rem}
+.regle .renvois,.regle .sanction,.regle .credit,.video-tiers{font-size:12.5px;color:var(--etiquette);margin:.5rem 0 0}
+.regle .renvois a{margin-right:.6rem}
+.regle .seq{display:grid;gap:.1rem;margin:.9rem 0 .2rem}
+.regle .seq-etape{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:.6rem;align-items:center}
+.regle .seq-etape span,.regle .seq-fleche{font-size:11px;color:var(--etiquette)}
+.regle .seq-seul .seq-etape{grid-template-columns:1fr}
+.regle .seq-seul .seq-etape span{display:none}
+.regle .seq-svg{display:block;width:100%;max-width:320px;height:auto;background:var(--encre)}
+.regle .cadre{position:relative;padding-top:56.25%;margin-top:.6rem;background:var(--encre)}
+.regle .cadre iframe,.video iframe{border:0}
+.regle .cadre iframe{position:absolute;inset:0;width:100%;height:100%}
+.video iframe{display:block;width:100%;max-width:32rem;aspect-ratio:16/9}
+.vide{padding:3rem 0;color:var(--etiquette)}
+
+/* Pavillons et VHF. */
+.pav-inline{height:1em;width:auto;vertical-align:-2px;margin:0 .12em;border:1px solid var(--filet)}
+.pav-mot{text-decoration:none;white-space:nowrap}
+.pav-mot img{border:1px solid var(--filet);vertical-align:-6px;margin-right:.25em}
+.pav-groupe h3{text-transform:uppercase;letter-spacing:.06em;color:var(--etiquette);font-size:12px}
+.pav-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:.5rem}
+.pav-carte{display:flex;flex-direction:column;align-items:center;gap:.15rem;border:1.5px solid var(--filet);padding:.5rem .25rem;
+  text-decoration:none;color:var(--encre)}
+.pav-carte:hover{border-color:var(--bleu)}
+.pav-carte img{width:100%;height:auto;max-height:56px;object-fit:contain}
+.pav-carte span{font-size:11.5px;color:var(--etiquette);text-align:center;line-height:1.15}
+.pav-signaux ul{list-style:none;padding:0}
+.pav-signaux li{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0}
+.pav-signaux img{flex:0 0 40px;border:1px solid var(--filet)}
+.canal,.appel-mot,.alpha-l{font-weight:750;white-space:nowrap}
+.pav-alpha,.vhf-canaux,.vhf-appels{overflow-x:auto}
+.pav-alpha .alpha-n{white-space:nowrap}
+.pav-alpha .alpha-img{width:56px}
+.pav-alpha .alpha-img img{height:1.6em;width:auto;border:1px solid var(--filet)}
+.pav-fiche{display:flex;flex-wrap:wrap;gap:1.6rem;align-items:flex-start;margin:1.2rem 0;border-top:3px solid var(--encre);padding-top:1.2rem}
+.pav-fiche dl{margin:0;flex:1 1 20rem;min-width:0;max-width:34rem}
+dt{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette);margin-top:.8rem}
+dd{margin:.15rem 0 0}
+.pav-grande{max-width:100%;height:auto;border:1.5px solid var(--filet)}
+.pav-en{border-top:1px solid var(--filet);padding-top:.8rem;margin-top:1.6rem;font-size:14px}
+.pav-nav{margin:1.8rem 0;font-size:14px}
+
+/* Les permis. */
+.langues-p{display:flex;flex-wrap:wrap;gap:.3rem .9rem;list-style:none;padding:0;font-size:14px}
+.langues-p a{display:inline-block;padding:.4rem 0}
+.langues-p a[aria-current]{font-weight:750;color:var(--encre)}
+main .sommaire{display:flex;flex-wrap:wrap;gap:.3rem .9rem;list-style:none}
+.statut{display:inline-block;border:1.5px solid var(--encre);padding:.1rem .55rem;font-size:13px;font-weight:700}
+.fiche{border-top:3px solid var(--encre);padding-top:.8rem;margin:1.8rem 0}
+.src a{overflow-wrap:anywhere}
+#stages-proches{margin:2rem auto!important}
+
+@media (max-width:640px){
+  .page,main{padding:1.4rem .9rem 2.4rem}
+  .cours-nav{grid-template-columns:1fr}
+  .cours-nav a[rel="next"]{text-align:left}
+  .recherche{position:static}
+  .regle .num{display:block}
+  table{font-size:13px}
+  th,td{padding:.5rem .35rem}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--etiquette)}
+  table:has(td[data-l]) thead{display:none}
+  table:has(td[data-l]) tbody,table:has(td[data-l]) tr,td[data-l]{display:block}
+  table:has(td[data-l]) tr{border-top:3px solid var(--encre);background:var(--bande);margin-bottom:.7rem}
+}
+</style>
+<!--a11y-css--><style>.evitement{position:absolute;left:-999em;top:0;z-index:1000;background:#0b0b0c;color:#ffffff;padding:.7rem 1rem;font:650 14px/1.4 ui-sans-serif,system-ui,Arial,sans-serif;text-decoration:none}html .evitement:focus{left:.5rem;top:.5rem;color:#ffffff}html :focus-visible{outline:2px solid currentColor;outline-offset:2px}html[data-peau] :focus-visible{outline-color:#1c46ff}#sm-contenu:focus{outline:none}html .nav a:where(:not([hidden])),html .pied a:where(:not([hidden])),html .liens-sobres a:where(:not([hidden])){display:inline-flex;align-items:center;min-height:24px;min-width:24px}html select,html summary,html .pl-langues button,html .cookies button{min-height:24px}html .avis-construction{background:#f4f5f7;color:#0b0b0c}</style></head>
+<body><!--a11y-lien--><a class="evitement" href="#sm-contenu">Saltar para o conteúdo</a><script>(function(){var T={fr:"Aller au contenu",en:"Skip to content",de:"Zum Inhalt springen",it:"Vai al contenuto",es:"Saltar al contenido",pt:"Saltar para o conteúdo"},a=document.querySelector("a.evitement"),r=document.documentElement;new MutationObserver(function(){var t=T[r.lang.slice(0,2)];if(t)a.textContent=t}).observe(r,{attributes:true,attributeFilter:["lang"]})})()</script><!--a11y-fin--><svg style="display:none" aria-hidden="true"><symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M13 6.5 18.5 15H13z"/><path d="M11 8 6 15h5z"/><path d="M3.5 15.5h17l-2.2 3.5H5.7z"/></symbol><symbol id="i-ancre" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.9"/><path d="M12 6.5V19"/><path d="M8.2 9.4h7.6"/><path d="M4.2 14.2a8 8 0 0 0 15.6 0"/><path d="M4.2 14.2 2.5 12.6M4.2 14.2l2.4-.4M19.8 14.2l1.7-1.6M19.8 14.2l-2.4-.4"/></symbol><symbol id="i-barre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 4.8v3.4M12 15.8v3.4M4.8 12h3.4M15.8 12h3.4M6.9 6.9l2.4 2.4M14.7 14.7l2.4 2.4M17.1 6.9l-2.4 2.4M9.3 14.7l-2.4 2.4"/></symbol><symbol id="i-bouee" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M7.6 7.6l2.4 2.4M14 14l2.4 2.4M16.4 7.6 14 10M10 14l-2.4 2.4"/></symbol><symbol id="i-fanion" viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-3.6 4.6 3.6 4.6H5z"/></symbol><symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.8" y="5.8" width="16.4" height="14.4" rx="1.6"/><path d="M3.8 10.4h16.4"/><path d="M8.2 3.4v4M15.8 3.4v4"/><path d="M8.2 14.6h2.6M13.2 14.6h2.6"/></symbol><symbol id="i-carte" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></symbol><symbol id="i-livre" viewBox="0 0 24 24"><path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v15.2H7a2.8 2.8 0 0 0-2.8 2.8z"/><path d="M4.2 5.6v15.4"/><path d="M8.4 7.6h6.8M8.4 11h4.8"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><circle cx="8.6" cy="17.4" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/><path d="M11 17.4V7.2l8-1.6v10"/></symbol><symbol id="i-lexique" viewBox="0 0 24 24"><path d="M4.4 19.6 9.6 4.4h2.2l5.2 15.2"/><path d="M6.6 14.6h8.2"/><path d="M17.4 8.4h3.2M19 6.8v3.2"/></symbol><symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.7 15.7 20.4 20.4"/></symbol><symbol id="i-prix" viewBox="0 0 24 24"><path d="M3.4 12.2 12 3.6h7.2a1.2 1.2 0 0 1 1.2 1.2V12l-8.6 8.6z"/><circle cx="16.2" cy="7.8" r="1.5"/></symbol><symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></symbol><symbol id="i-niveau" viewBox="0 0 24 24"><path d="M4.6 19.4v-4M9.5 19.4v-7.4M14.4 19.4V8M19.3 19.4V4.6"/></symbol><symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4.6 12h14.2M13.4 6.6 19.4 12l-6 5.4"/></symbol><symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4.6 21 19.4H3L12 4.6Z"/><path d="M12 10v4.1"/><path d="M12 16.9h.01"/></symbol><symbol id="i-regle" viewBox="0 0 24 24"><rect x="4" y="9.4" width="16" height="5.2" rx=".8"/><path d="M8 9.4v2.2M11 9.4v2.2M14 9.4v2.2M17 9.4v2.2"/></symbol><symbol id="i-ecole" viewBox="0 0 24 24"><path d="M3.8 20.4V10.6L12 4.4l8.2 6.2v9.8"/><path d="M9.4 20.4v-5.6h5.2v5.6"/><path d="M12 4.4V1.6"/></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M3.6 8.6h9.8a2.6 2.6 0 1 0-2.6-2.6"/><path d="M3.6 13.2h13a2.6 2.6 0 1 1-2.6 2.6"/><path d="M3.6 17.8h6.2"/></symbol><symbol id="i-gilet" viewBox="0 0 24 24"><path d="M8.4 3.6h7.2l2.6 4.6v11.6h-3.4v-5.4h-5.6v5.4H5.8V8.2z"/><path d="M10.4 3.6v5.2M13.6 3.6v5.2"/></symbol><symbol id="i-partager" viewBox="0 0 24 24"><circle cx="17.6" cy="5.6" r="2.6"/><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="18.4" r="2.6"/><path d="M8.8 10.7 15.3 6.9M8.8 13.3l6.5 3.8"/></symbol></svg><!--entete-debut--><header class="entete"><a class="marque" href="/" aria-label="Sailing More, retour à l’accueil">Sailing<span>More</span></a><a class="nav-cta" href="/stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><nav class="nav" aria-label="Toutes les pages du site"><a href="/stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><a href="/team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Team building à la voile</span></a><a href="/comparatif-team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Comparatif team building</span></a><a href="/regates.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fanion"/></svg><span>Calendrier des régates</span></a><a href="/cours.html" aria-current="page"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livre"/></svg><span>Cours théoriques</span></a><a href="/references.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Références</span></a><a href="/permis-bateau-europe.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Permis en Europe</span></a><a href="/bourse-equipiers.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bouee"/></svg><span>Bourse aux équipiers</span></a><a href="/boat-diagram.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-barre"/></svg><span>Bateaux</span></a><a href="/lexique.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lexique"/></svg><span>Lexique</span></a><a href="/ports.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-carte"/></svg><span>Ports du monde</span></a><a href="/chants-de-marin.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><span>Chants de marins</span></a><a href="/chants-de-marin.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Les 130 chants</span></a><a href="/annonceurs.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-partager"/></svg><span>Annonceurs</span></a><a href="/qui-sommes-nous.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ecole"/></svg><span>Qui sommes-nous ?</span></a></nav></header><!--avis-debut--><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu, à ne pas partager</span><span data-l="en" hidden>Site under construction — preview, do not share</span><span data-l="de" hidden>Website im Aufbau — Vorschau, nicht weitergeben</span><span data-l="it" hidden>Sito in costruzione — anteprima da non condividere</span><span data-l="es" hidden>Sitio en construcción — vista previa, no compartir</span><span data-l="pt" hidden>Site em construção — pré-visualização, não partilhar</span><span data-l="bzh" hidden>Lec'hienn war sevel — n'eo ket publik</span><span data-l="pl" hidden>Strona w budowie — podgląd, nie udostępniać</span></p><script>
+(function(){
+  var p = document.querySelector(".avis-construction"), b = document.querySelector(".entete");
+  if(!p || !b) return;
+  /* La barre n'a plus une hauteur fixe : le bandeau s'y ajoute et se colle sous elle. On mesure la
+     barre (`--h-barre-px`, position du bandeau) et la somme (`--h-entete` : ancres, barres collantes
+     des pages, carte plein écran qui retranche sa hauteur de 100dvh).
+     La hauteur est remesurée à chaque changement de la barre (police qui arrive, menu qui passe sur
+     deux lignes) : une hauteur mesurée une fois pour toutes laissait le bandeau à cheval sur la
+     barre des fiches de pavillon (28/11/2026). */
+  function caler(){
+    var h = b.offsetHeight, r = document.documentElement.style;
+    /* Une seule variable, et qui n'appartient qu'au bandeau. Écrire `--h-entete` ici bouclait : sur
+       les fiches de pavillon la feuille de la page fait `header.entete{height:var(--h-entete)}`, donc
+       chaque mesure ajoutait la hauteur du bandeau à la barre — 133, 160, 187, 214 px de suite
+       (28/11/2026). La barre garde ses variables, le bandeau a la sienne. */
+    r.setProperty("--avis-top", h + "px", "important");
+  }
+  /* La barre change de hauteur en défilant : on remesure à chaque défilement, une image sur deux au
+     plus, parce qu'un observateur de taille ne voit pas un changement venu d'une règle `:hover` ou
+     d'une classe posée par un autre script. */
+  var occupe = false, retard = 0;
+  function auDefilement(){
+    if(occupe) return;
+    occupe = true;
+    (window.requestAnimationFrame || function(f){ return setTimeout(f, 16); })(function(){
+      occupe = false; caler();
+    });
+    /* La barre ne prend pas sa nouvelle hauteur d'un coup : elle y va par une transition, donc la
+       mesure prise pendant le défilement lit encore l'ancienne (27 px de retard sur les fiches de
+       pavillon) et plus rien ne la relance une fois le doigt levé (28/11/2026). */
+    clearTimeout(retard);
+    retard = setTimeout(caler, 260);
+  }
+  /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
+     change de langue), la langue détectée ensuite, le français en dernier recours. */
+  function langue(){
+    var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
+            || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    if(l === "br") l = "bzh";  /* le breton se déclare `br` (code IANA), le site le nomme `bzh` */
+    var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
+    if(!el) return;
+    for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
+  }
+  function tout(){ langue(); caler(); }
+  tout(); addEventListener("load", tout); addEventListener("resize", caler);
+  addEventListener("scroll", auDefilement, {passive: true});
+  b.addEventListener("transitionend", caler);
+  b.addEventListener("webkitTransitionEnd", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700); setTimeout(caler, 1500); setTimeout(caler, 3000);
+  /* Les observateurs sont gardés dans une variable : non référencés, le ramasse-miettes peut les
+     emporter et la barre grandit alors sans que personne ne remesure (28/11/2026). */
+  if(window.ResizeObserver){
+    var ro1 = new ResizeObserver(caler), ro2 = new ResizeObserver(caler);
+    ro1.observe(b); ro2.observe(p);
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  /* Le changement de langue est un vrai `change` sur le sélecteur : on l'écoute directement, en
+     capture, plutôt que de compter sur un observateur — non référencé, il peut être ramassé et le
+     bandeau reste alors en français quoi qu'on choisisse (28/11/2026). */
+  document.addEventListener("change", function(e){
+    var c = e.target;
+    if(c && (c.id === "langue-sel" || c.matches && c.matches("[data-sm-langue], .sel-langue"))){
+      setTimeout(langue, 30); setTimeout(langue, 200);
+    }
+  }, true);
+  if(window.MutationObserver){
+    new MutationObserver(langue)
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
+  }
+})();
+</script><!--avis-fin--><script>
+(function(){
+  /* La carte plein écran se cale sous la barre du site : elle en mesure la hauteur réelle.
+     Avant tout le reste — une page sans menu de langues a quand même une carte à caler.
+     Ce qui compte ici, c'est la barre seule ; la hauteur du bandeau « en construction » et la
+     somme des deux sont posées par `avis_construction()`, qui voyage avec le bandeau. */
+  function caler(){
+    var b = document.querySelector(".entete");
+    if(b) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
+  }
+  caler(); addEventListener("load", caler); addEventListener("resize", caler); setTimeout(caler, 300);
+  var sel = document.getElementById("langue-sel"), zone = document.getElementById("langues");
+  if(!sel || !zone) return;
+  /* Le breton (valeur « bzh ») n'a pas de bloc de texte dans les pages : choisi, il laisse la page en
+     français (clé `sm-langue` = fr, que les pages savent lire) et pose un drapeau `sm-bzh`. Ce script
+     ajoute alors l'encart, garde `lang="br"` (le code IANA ; « bzh » n'y est pas) et la pastille BZH.
+     `?lang=xx` choisit la langue avant que les scripts des pages ne la lisent. */
+  var SIX = ["fr", "en", "de", "it", "es", "pt"];
+  function st(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k, v){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  /* Plus aucune détection ici : le socle l'a faite dans le <head>, avant le premier pixel
+     (24/11/2026, une seule règle pour tout le site). `?lang=` et le choix du visiteur y sont déjà
+     rangeés sous `sm-langue`. */
+  var LANGUES = (typeof window !== "undefined" && window.SM_LANGUES) || SIX;
+  function bzh(){
+    var l = (typeof window.smLangue === "function") ? window.smLangue() : null;
+    if(l === "bzh") return true;
+    if(l) return false;                       /* une langue choisie l'emporte sur le drapeau */
+    return st("sm-bzh") === "1";
+  }
+  function encart(){
+    var e = document.getElementById("encart-bzh"), actif = bzh();
+    if(document.querySelector('meta[name="sm-bzh"]')) actif = false;      /* page dont le breton existe */
+    if(!actif){ if(e) e.remove(); return; }
+    if(e) return;
+    var h = document.querySelector(".entete");
+    if(!h) return;
+    e = document.createElement("p");
+    e.id = "encart-bzh"; e.setAttribute("role", "note");
+    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#f4f5f7;color:#0b0b0c;font-size:.9rem;" +
+      "border-bottom:1px solid #e6e6e8";
+    e.appendChild(document.createTextNode("Cette page n’est pas encore traduite en breton. Écrivez-nous à "));
+    var a = document.createElement("a");
+    a.className = "courriel"; a.style.color = "inherit";
+    a.setAttribute("data-a", "hello.sailingmore"); a.setAttribute("data-b", "gmail.com");
+    var ad = "hello.sailingmore" + "@" + "gmail.com";
+    a.href = "mailto:" + ad; a.textContent = ad;
+    e.appendChild(a);
+    e.appendChild(document.createTextNode(" pour proposer la traduction."));
+    /* sous le bandeau « site en construction », qui reste collé à la barre */
+    var av = document.querySelector(".avis-construction");
+    h.parentNode.insertBefore(e, av ? av.nextSibling : h.nextSibling);
+  }
+  function balise(){
+    if(bzh() && document.documentElement.lang !== "br") document.documentElement.lang = "br";
+  }
+  /* Le code affiché sur la pastille : la langue choisie, ou celle que la page affiche en mode auto. */
+  var code = document.querySelector(".lg .code");
+  function etiq(v){
+    if(!code) return;
+    if(bzh()){ code.textContent = "BZH"; return; }
+    if(v && v !== "auto" && v !== "bzh"){ code.textContent = v.toUpperCase(); return; }
+    var l = (document.documentElement.lang || "fr").slice(0, 2).toUpperCase();
+    code.textContent = l || "FR";
+  }
+  function lire(){
+    if(st("sm-bzh") === "1" && st("sm-langue") !== "auto" && st("sm-langue")) return "bzh";
+    return st("sm-langue") || "auto";
+  }
+  function poser(){
+    balise(); encart(); avis();
+    var v = lire(), o = sel.options;
+    for(var i = 0; i < o.length; i++){ if(o[i].value === v){ sel.value = v; etiq(v); return; } }
+    sel.value = "auto"; etiq("auto");
+  }
+  sel.addEventListener("change", function(){
+    var v = sel.value, bs = zone.querySelectorAll("button[data-lang]");
+    var cible = (v === "bzh") ? "fr" : v;             /* le breton s'affiche sur le texte français */
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    for(var i = 0; i < bs.length; i++){
+      if(bs[i].getAttribute("data-lang") === cible){ bs[i].click(); break; }
+    }
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    balise(); encart(); etiq(v);
+    /* la langue de la page peut changer sans que `lang` bouge tout de suite */
+    avis(); setTimeout(avis, 150);
+  });
+  /* la page change de langue sans passer par le menu (auto, bouton, retour arrière) */
+  if(window.MutationObserver){
+    new MutationObserver(function(){ balise(); encart(); etiq(sel.value); })
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+  }
+  poser();
+  addEventListener("load", poser);
+  setTimeout(poser, 400);
+
+})();
+</script><!--entete-fin-->
+<div class="entete-claude" hidden><a id="retour" href="/">← Sailing More</a><div class="langues" id="langues"></div></div>
+<main data-a11y="cible" id="sm-contenu" tabindex="-1" class="page">
+<h1 id="titre"></h1><div class="filet"></div>
+<p class="intro" id="intro"></p>
+<div class="filtres" id="filtres"></div>
+<div class="entete-sc"><span id="num"></span><span class="badge" id="badge"></span></div>
+<div id="scene"></div>
+<div id="panneau"></div>
+<p class="q" id="question"></p>
+<div class="rep" id="rep"></div>
+<div class="corr" id="corr" hidden></div>
+<div class="nav"><button id="prec"></button><button id="suiv"></button><button id="alea"></button><button id="lien"></button><span class="score" id="score"></span></div>
+<p class="pied" id="avert"></p>
+</main>
+<script>
+(function(){
+var D={"ui":{"fr":{"titre":"Simulateur de priorités","intro":"50 situations en mer : qui doit s'écarter ? Règles de course, RIPAM de jour et feux de nuit. Vent du haut de l'écran.","retour":"← Sailing More","tous":"Tous","f_rrs":"Règles de course","f_col":"RIPAM de jour","f_luc":"Feux de nuit","col":"RIPAM","question":"Quel bateau doit s'écarter ?","nuit":"Tu es A. Voici les feux de B vus depuis A.","repA":"A s'écarte","repB":"B s'écarte","repAB":"Les deux","ok":"Bonne réponse.","ko":"Pas tout à fait.","reponse":"Réponse :","rA":"A s'écarte","rB":"B s'écarte","rAB":"les deux s'écartent","regle":"Voir la règle dans les 113 règles","prec":"← Précédent","suiv":"Suivant →","alea":"Au hasard","lien":"Copier le lien","copie":"Lien copié","score":"Score","vent":"vent","zone":"zone 3L","t_tk":"vire de bord","t_ctk":"vient de virer","t_gy":"empanne","t_alt":"change de route","t_late":"ne réagit pas","t_cap":"chaviré","t_hail":"« Place pour virer ! »","avert":"Outil pédagogique : le texte officiel des règles fait foi. Les schémas montrent une situation figée, avec le même gabarit de bateau.","scn":"Scénario"},"en":{"titre":"Right-of-way simulator","intro":"50 situations at sea: who must keep clear? Racing rules, COLREG by day and night lights. Wind comes from the top of the screen.","retour":"← Sailing More","tous":"All","f_rrs":"Racing rules","f_col":"COLREG by day","f_luc":"Night lights","col":"COLREG","question":"Which boat must keep clear?","nuit":"You are A. These are B's lights as seen from A.","repA":"A keeps clear","repB":"B keeps clear","repAB":"Both","ok":"Correct.","ko":"Not quite.","reponse":"Answer:","rA":"A keeps clear","rB":"B keeps clear","rAB":"both keep clear","regle":"See the rule among the 113 rules","prec":"← Previous","suiv":"Next →","alea":"Random","lien":"Copy link","copie":"Link copied","score":"Score","vent":"wind","zone":"3L zone","t_tk":"tacking","t_ctk":"has just tacked","t_gy":"gybing","t_alt":"alters course","t_late":"does not react","t_cap":"capsized","t_hail":"\"Room to tack!\"","avert":"Teaching tool: the official text of the rules prevails. Diagrams show a frozen situation with same-size boats.","scn":"Scenario"},"de":{"titre":"Vorfahrts-Simulator","intro":"50 Situationen auf See: Wer muss ausweichen? Wettsegelregeln, KVR am Tag und Lichterführung bei Nacht. Der Wind kommt von oben.","retour":"← Sailing More","tous":"Alle","f_rrs":"Wettsegelregeln","f_col":"KVR am Tag","f_luc":"Lichter bei Nacht","col":"KVR","question":"Welches Boot muss ausweichen?","nuit":"Du bist A. Das sind die Lichter von B, von A aus gesehen.","repA":"A weicht aus","repB":"B weicht aus","repAB":"Beide","ok":"Richtig.","ko":"Nicht ganz.","reponse":"Antwort:","rA":"A weicht aus","rB":"B weicht aus","rAB":"beide weichen aus","regle":"Regel in den 113 Regeln ansehen","prec":"← Zurück","suiv":"Weiter →","alea":"Zufällig","lien":"Link kopieren","copie":"Link kopiert","score":"Punkte","vent":"Wind","zone":"3L-Zone","t_tk":"wendet","t_ctk":"hat gerade gewendet","t_gy":"halst","t_alt":"ändert den Kurs","t_late":"reagiert nicht","t_cap":"gekentert","t_hail":"„Raum zum Wenden!“","avert":"Lernhilfe: Maßgeblich ist der amtliche Regeltext. Die Skizzen zeigen eine eingefrorene Situation mit gleich großen Booten.","scn":"Szenario"},"it":{"titre":"Simulatore di precedenze","intro":"50 situazioni in mare: chi deve scostarsi? Regole di regata, RIPAM di giorno e fanali di notte. Il vento arriva dall'alto dello schermo.","retour":"← Sailing More","tous":"Tutti","f_rrs":"Regole di regata","f_col":"RIPAM di giorno","f_luc":"Fanali di notte","col":"RIPAM","question":"Quale barca deve scostarsi?","nuit":"Tu sei A. Questi sono i fanali di B visti da A.","repA":"A si scosta","repB":"B si scosta","repAB":"Entrambe","ok":"Risposta esatta.","ko":"Non proprio.","reponse":"Risposta:","rA":"A si scosta","rB":"B si scosta","rAB":"entrambe si scostano","regle":"Vedi la regola tra le 113 regole","prec":"← Precedente","suiv":"Successivo →","alea":"A caso","lien":"Copia il link","copie":"Link copiato","score":"Punteggio","vent":"vento","zone":"zona 3L","t_tk":"vira","t_ctk":"ha appena virato","t_gy":"strambando","t_alt":"cambia rotta","t_late":"non reagisce","t_cap":"scuffiata","t_hail":"«Spazio per virare!»","avert":"Strumento didattico: fa fede il testo ufficiale delle regole. Gli schemi mostrano una situazione ferma con barche della stessa taglia.","scn":"Scenario"},"es":{"titre":"Simulador de preferencias","intro":"50 situaciones en el mar: ¿quién debe apartarse? Reglas de regata, RIPA de día y luces de noche. El viento viene de la parte superior de la pantalla.","retour":"← Sailing More","tous":"Todos","f_rrs":"Reglas de regata","f_col":"RIPA de día","f_luc":"Luces de noche","col":"RIPA","question":"¿Qué barco debe apartarse?","nuit":"Tú eres A. Estas son las luces de B vistas desde A.","repA":"A se aparta","repB":"B se aparta","repAB":"Los dos","ok":"Correcto.","ko":"No exactamente.","reponse":"Respuesta:","rA":"A se aparta","rB":"B se aparta","rAB":"los dos se apartan","regle":"Ver la regla entre las 113 reglas","prec":"← Anterior","suiv":"Siguiente →","alea":"Al azar","lien":"Copiar enlace","copie":"Enlace copiado","score":"Puntuación","vent":"viento","zone":"zona 3L","t_tk":"vira","t_ctk":"acaba de virar","t_gy":"trasluchando","t_alt":"cambia de rumbo","t_late":"no reacciona","t_cap":"volcado","t_hail":"«¡Espacio para virar!»","avert":"Herramienta didáctica: manda el texto oficial de las reglas. Los esquemas muestran una situación congelada con barcos del mismo tamaño.","scn":"Escenario"},"pt":{"titre":"Simulador de prioridades","intro":"50 situações no mar: quem deve afastar-se? Regras de regata, RIPEAM de dia e luzes de noite. O vento vem do topo do ecrã.","retour":"← Sailing More","tous":"Todos","f_rrs":"Regras de regata","f_col":"RIPEAM de dia","f_luc":"Luzes de noite","col":"RIPEAM","question":"Qual barco deve afastar-se?","nuit":"Tu és A. Estas são as luzes de B vistas de A.","repA":"A afasta-se","repB":"B afasta-se","repAB":"Os dois","ok":"Certo.","ko":"Não exatamente.","reponse":"Resposta:","rA":"A afasta-se","rB":"B afasta-se","rAB":"ambos se afastam","regle":"Ver a regra entre as 113 regras","prec":"← Anterior","suiv":"Seguinte →","alea":"Ao acaso","lien":"Copiar ligação","copie":"Ligação copiada","score":"Pontuação","vent":"vento","zone":"zona 3L","t_tk":"vira","t_ctk":"acabou de virar","t_gy":"jibando","t_alt":"muda de rumo","t_late":"não reage","t_cap":"virado","t_hail":"«Espaço para virar!»","avert":"Ferramenta didática: vale o texto oficial das regras. Os esquemas mostram uma situação congelada com barcos do mesmo tamanho.","scn":"Cenário"}},"reasons":{"fr":{"r10":"Sur des bords opposés, le bateau bâbord amures s'écarte du bateau tribord amures (règle 10).","r10b":"À la bouée au vent, la règle 18 ne s'applique pas entre bords opposés : la règle 10 décide, bâbord s'écarte.","r11":"Sur le même bord et en recouvrement, le bateau au vent s'écarte du bateau sous le vent (règle 11).","r12":"Sur le même bord sans recouvrement, le bateau derrière s'écarte du bateau devant (règle 12).","r13":"Après avoir passé le vent debout, un bateau qui vire s'écarte des autres jusqu'à ce qu'il soit au près sur son nouveau bord (règle 13).","r14":"Même prioritaire, un bateau doit éviter le contact dès qu'il est clair que l'autre ne s'écarte pas (règle 14).","r15":"Un bateau qui devient prioritaire en virant ou en empannant doit d'abord laisser à l'autre la place de s'écarter (règle 15).","r16a":"Un bateau prioritaire qui change de route doit laisser à l'autre la place de s'écarter (règle 16.1).","r16b":"Le bateau tribord ne doit pas changer de route si le bateau bâbord qui passe derrière devrait alors manœuvrer à nouveau (règle 16.2).","r23":"Si possible, un bateau doit éviter un bateau chaviré, mouillé ou échoué, même s'il est prioritaire (règle 23.1).","r18o":"Si les bateaux sont en recouvrement quand le premier entre dans la zone des trois longueurs, le bateau extérieur donne la place à la bouée au bateau intérieur (règle 18.2).","r18b":"Sans recouvrement à l'entrée de la zone, le bateau derrière laisse la place à la bouée au bateau devant (règle 18.2).","r19":"En recouvrement près d'un obstacle, le bateau extérieur laisse au bateau intérieur la place de passer entre lui et l'obstacle (règle 19.2).","r20":"Un bateau qui doit virer pour éviter un obstacle peut héler « Place pour virer » ; l'autre doit virer ou répondre « Vire » (règle 20).","c12a":"Deux voiliers avec le vent de côtés différents : celui qui reçoit le vent par bâbord s'écarte (RIPAM règle 12).","c12b":"Deux voiliers avec le vent du même côté : celui qui est au vent s'écarte de celui qui est sous le vent (RIPAM règle 12).","c13":"Le bateau qui en rattrape un autre s'écarte, qu'il soit à voile ou à moteur (RIPAM règle 13).","c14":"Deux bateaux à moteur qui se rencontrent cap à cap changent tous deux de cap sur tribord (RIPAM règle 14).","c15":"Deux bateaux à moteur qui se croisent : celui qui voit l'autre par sa droite (tribord) s'écarte (RIPAM règle 15).","c18a":"Un bateau à moteur s'écarte d'un voilier, quel que soit le bord du voilier ou le côté d'où il arrive (RIPAM règle 18).","c18f":"Un voilier s'écarte d'un bateau qui pêche (RIPAM règle 18).","c9":"Dans un chenal étroit ou à l'entrée d'un port, un voilier ne doit pas gêner un bateau qui ne peut naviguer qu'à l'intérieur du chenal (RIPAM règle 9).","c9d":"Dans un chenal étroit, chacun garde sa droite (tribord) et passe bâbord contre bâbord (RIPAM règle 9).","c25":"Un voilier qui avance au moteur est un bateau à moteur : il s'écarte du voilier qui avance à la voile (RIPAM règles 3 et 18).","lred":"Tu vois son feu de bâbord (rouge) : il te croise par ta droite, tu dois t'écarter (RIPAM règles 15 et 21).","lgreen":"Tu vois son feu vert : il vient de ta gauche, c'est lui qui s'écarte et tu maintiens ta route (RIPAM règles 15 et 17).","lhead":"Rouge, vert et feu de tête de mât en même temps : vous êtes cap à cap, changez tous deux de cap sur tribord (RIPAM règle 14).","lstern":"Tu ne vois que son feu de poupe blanc : tu le rattrapes, c'est à toi de t'écarter (RIPAM règles 13 et 21).","lsailpow":"Des feux de côté sans feu de tête de mât montrent un voilier : toi, à moteur, tu t'écartes quelle que soit la couleur vue (RIPAM règles 18 et 25).","lfish":"Rouge au-dessus de blanc = bateau qui pêche : le voilier s'écarte (RIPAM règles 18 et 26).","lnuc":"Deux feux rouges superposés = bateau qui n'est pas maître de sa manœuvre : tu t'écartes (RIPAM règles 18 et 27)."},"en":{"r10":"On opposite tacks, the port-tack boat keeps clear of the starboard-tack boat (rule 10).","r10b":"At the windward mark, rule 18 does not apply between boats on opposite tacks: rule 10 decides, port keeps clear.","r11":"On the same tack and overlapped, the windward boat keeps clear of the leeward boat (rule 11).","r12":"On the same tack and not overlapped, the boat clear astern keeps clear of the boat clear ahead (rule 12).","r13":"After passing head to wind, a tacking boat keeps clear of the others until she is on a close-hauled course (rule 13).","r14":"Even with right of way, a boat must avoid contact once it is clear the other is not keeping clear (rule 14).","r15":"A boat that gains right of way by tacking or gybing must first give the other boat room to keep clear (rule 15).","r16a":"A right-of-way boat that changes course must give the other boat room to keep clear (rule 16.1).","r16b":"The starboard boat must not change course if the port-tack boat passing astern would then have to alter course again (rule 16.2).","r23":"If possible, a boat must avoid a capsized, anchored or aground boat, even with right of way (rule 23.1).","r18o":"If boats are overlapped when the first reaches the three-length zone, the outside boat gives the inside boat room at the mark (rule 18.2).","r18b":"If not overlapped when the first reaches the zone, the boat astern gives the boat ahead room at the mark (rule 18.2).","r19":"When overlapped at an obstacle, the outside boat gives the inside boat room to pass between her and the obstacle (rule 19.2).","r20":"A boat that must tack to avoid an obstacle may hail \"Room to tack\"; the other boat must tack or reply \"You tack\" (rule 20).","c12a":"Two sailing vessels with the wind on different sides: the one with the wind on the port side keeps out of the way (COLREG rule 12).","c12b":"Two sailing vessels with the wind on the same side: the windward vessel keeps out of the way of the leeward one (COLREG rule 12).","c13":"The vessel overtaking another keeps out of the way, whether under sail or power (COLREG rule 13).","c14":"Two power-driven vessels meeting head-on both alter course to starboard (COLREG rule 14).","c15":"Two power-driven vessels crossing: the one that has the other on her starboard side keeps out of the way (COLREG rule 15).","c18a":"A power-driven vessel keeps out of the way of a sailing vessel, whatever the tack or side it comes from (COLREG rule 18).","c18f":"A sailing vessel keeps out of the way of a vessel engaged in fishing (COLREG rule 18).","c9":"In a narrow channel or harbour entrance, a sailing vessel must not impede a vessel that can navigate safely only within the channel (COLREG rule 9).","c9d":"In a narrow channel each vessel keeps to the starboard side and passes port to port (COLREG rule 9).","c25":"A sailboat under engine is a power-driven vessel: it keeps out of the way of one that is under sail (COLREG rules 3 and 18).","lred":"You see its red port light: it is crossing from your starboard side, so you give way (COLREG rules 15 and 21).","lgreen":"You see its green starboard light: it is crossing from your port side, so it gives way and you hold your course (COLREG rules 15 and 17).","lhead":"Red, green and masthead light together: you are head-on, both alter course to starboard (COLREG rule 14).","lstern":"You see only its white stern light: you are overtaking it, so you keep out of the way (COLREG rules 13 and 21).","lsailpow":"Sidelights without a masthead light show a sailing vessel: you, under power, keep out of the way whichever colour you see (COLREG rules 18 and 25).","lfish":"Red over white means a vessel fishing: the sailing vessel keeps out of the way (COLREG rules 18 and 26).","lnuc":"Two red lights one above the other mean a vessel not under command: you keep out of the way (COLREG rules 18 and 27)."},"de":{"r10":"Auf verschiedenen Bugs hält das Boot auf Backbordbug Abstand vom Boot auf Steuerbordbug (Regel 10).","r10b":"An der Luvtonne gilt Regel 18 nicht zwischen Booten auf verschiedenen Bugs: Regel 10 entscheidet, Backbord weicht aus.","r11":"Auf gleichem Bug und überlappend hält das Luvboot Abstand vom Leeboot (Regel 11).","r12":"Auf gleichem Bug ohne Überlappung hält das hintere Boot Abstand vom vorderen (Regel 12).","r13":"Nach dem Durchgang durch den Wind hält das wendende Boot Abstand von allen anderen, bis es am Wind segelt (Regel 13).","r14":"Auch mit Wegerecht muss ein Boot einen Zusammenstoß vermeiden, sobald klar ist, dass das andere nicht ausweicht (Regel 14).","r15":"Ein Boot, das durch Wende oder Halse Wegerecht erlangt, muss dem anderen zunächst Raum zum Ausweichen geben (Regel 15).","r16a":"Ein Boot mit Wegerecht, das den Kurs ändert, muss dem anderen Raum zum Ausweichen lassen (Regel 16.1).","r16b":"Das Steuerbordboot darf den Kurs nicht ändern, wenn das hinter ihm durchgehende Backbordboot dann erneut ausweichen müsste (Regel 16.2).","r23":"Wenn möglich muss ein Boot ein gekentertes, geankertes oder aufgelaufenes Boot meiden, auch mit Wegerecht (Regel 23.1).","r18o":"Sind die Boote überlappt, wenn das erste die Drei-Längen-Zone erreicht, gibt das äußere Boot dem inneren Raum an der Marke (Regel 18.2).","r18b":"Ohne Überlappung beim Erreichen der Zone gibt das hintere Boot dem vorderen Raum an der Marke (Regel 18.2).","r19":"Überlappt an einem Hindernis gibt das äußere Boot dem inneren Raum zwischen sich und dem Hindernis (Regel 19.2).","r20":"Ein Boot, das wegen eines Hindernisses wenden muss, darf „Raum zum Wenden“ rufen; das andere muss wenden oder „Du wendest“ antworten (Regel 20).","c12a":"Zwei Segelfahrzeuge mit Wind von verschiedenen Seiten: das mit Wind von Backbord weicht aus (KVR Regel 12).","c12b":"Zwei Segelfahrzeuge mit Wind von derselben Seite: das Luvfahrzeug weicht dem Leefahrzeug aus (KVR Regel 12).","c13":"Das überholende Fahrzeug weicht aus, ob unter Segel oder Motor (KVR Regel 13).","c14":"Zwei Maschinenfahrzeuge auf entgegengesetzten Kursen weichen beide nach Steuerbord aus (KVR Regel 14).","c15":"Zwei kreuzende Maschinenfahrzeuge: das, das das andere an Steuerbord hat, weicht aus (KVR Regel 15).","c18a":"Ein Maschinenfahrzeug weicht einem Segelfahrzeug aus, egal auf welchem Bug oder von welcher Seite (KVR Regel 18).","c18f":"Ein Segelfahrzeug weicht einem fischenden Fahrzeug aus (KVR Regel 18).","c9":"In einem engen Fahrwasser oder einer Hafeneinfahrt darf ein Segelfahrzeug ein Fahrzeug nicht behindern, das nur innerhalb des Fahrwassers sicher fahren kann (KVR Regel 9).","c9d":"In einem engen Fahrwasser hält jedes Fahrzeug sich an der Steuerbordseite und passiert Backbord an Backbord (KVR Regel 9).","c25":"Eine Segelyacht unter Motor ist ein Maschinenfahrzeug: Sie weicht dem Segler unter Segeln aus (KVR Regeln 3 und 18).","lred":"Du siehst sein rotes Backbordlicht: Es kreuzt von deiner Steuerbordseite, also weichst du aus (KVR Regeln 15 und 21).","lgreen":"Du siehst sein grünes Steuerbordlicht: Es kreuzt von deiner Backbordseite, es weicht aus und du behältst den Kurs (KVR Regeln 15 und 17).","lhead":"Rot, Grün und Topplicht zugleich: ihr seid auf Gegenkurs, beide weichen nach Steuerbord aus (KVR Regel 14).","lstern":"Du siehst nur sein weißes Hecklicht: Du überholst, also weichst du aus (KVR Regeln 13 und 21).","lsailpow":"Seitenlichter ohne Topplicht zeigen ein Segelfahrzeug: Du als Maschinenfahrzeug weichst aus, egal welche Farbe du siehst (KVR Regeln 18 und 25).","lfish":"Rot über Weiß bedeutet ein fischendes Fahrzeug: Das Segelfahrzeug weicht aus (KVR Regeln 18 und 26).","lnuc":"Zwei rote Lichter übereinander bedeuten ein manövrierunfähiges Fahrzeug: Du weichst aus (KVR Regeln 18 und 27)."},"it":{"r10":"Su mure opposte, la barca mure a sinistra lascia strada a quella mure a dritta (regola 10).","r10b":"Alla boa di bolina la regola 18 non vale tra barche su mure opposte: decide la regola 10, la mure a sinistra lascia strada.","r11":"Sulla stessa mura e in sovrapposizione, la barca sopravento lascia strada a quella sottovento (regola 11).","r12":"Sulla stessa mura e senza sovrapposizione, la barca dietro lascia strada a quella davanti (regola 12).","r13":"Dopo aver passato la prua al vento, la barca che vira lascia strada alle altre finché non è di bolina (regola 13).","r14":"Anche con la precedenza, una barca deve evitare il contatto appena è chiaro che l'altra non si scosta (regola 14).","r15":"Una barca che ottiene la precedenza virando o strambando deve prima lasciare all'altra lo spazio per scostarsi (regola 15).","r16a":"Una barca con la precedenza che cambia rotta deve lasciare all'altra lo spazio per scostarsi (regola 16.1).","r16b":"La barca mure a dritta non deve cambiare rotta se quella mure a sinistra che passa a poppa dovesse allora manovrare di nuovo (regola 16.2).","r23":"Se possibile, una barca deve evitare una barca scuffiata, all'ancora o incagliata, anche se ha la precedenza (regola 23.1).","r18o":"Se le barche sono sovrapposte quando la prima entra nella zona delle tre lunghezze, quella esterna dà spazio alla boa a quella interna (regola 18.2).","r18b":"Senza sovrapposizione all'ingresso nella zona, la barca dietro dà spazio alla boa a quella davanti (regola 18.2).","r19":"In sovrapposizione a un ostacolo, la barca esterna lascia alla interna lo spazio per passare tra sé e l'ostacolo (regola 19.2).","r20":"Una barca che deve virare per evitare un ostacolo può chiamare «Spazio per virare»; l'altra deve virare o rispondere «Vira tu» (regola 20).","c12a":"Due barche a vela con il vento da lati diversi: quella con il vento a sinistra si tiene fuori rotta (RIPAM regola 12).","c12b":"Due barche a vela con il vento dallo stesso lato: quella sopravento si tiene fuori rotta da quella sottovento (RIPAM regola 12).","c13":"La barca che raggiunge un'altra si tiene fuori rotta, a vela o a motore (RIPAM regola 13).","c14":"Due unità a motore che si incontrano prua contro prua accostano entrambe a dritta (RIPAM regola 14).","c15":"Due unità a motore che si incrociano: quella che ha l'altra sulla propria dritta si tiene fuori rotta (RIPAM regola 15).","c18a":"Un'unità a motore si tiene fuori rotta da una barca a vela, qualunque sia la mura o il lato da cui arriva (RIPAM regola 18).","c18f":"Una barca a vela si tiene fuori rotta da un'unità che sta pescando (RIPAM regola 18).","c9":"In un canale stretto o all'imboccatura di un porto, una barca a vela non deve ostacolare un'unità che può navigare solo all'interno del canale (RIPAM regola 9).","c9d":"In un canale stretto ognuno tiene la propria dritta e si incrocia sinistra con sinistra (RIPAM regola 9).","c25":"Una barca a vela che va a motore è un'unità a motore: si tiene fuori rotta da quella che naviga a vela (RIPAM regole 3 e 18).","lred":"Vedi il suo fanale rosso di sinistra: ti incrocia da dritta, quindi devi scostarti tu (RIPAM regole 15 e 21).","lgreen":"Vedi il suo fanale verde: ti incrocia da sinistra, deve scostarsi lui e tu mantieni la rotta (RIPAM regole 15 e 17).","lhead":"Rosso, verde e fanale di testa d'albero insieme: siete prua contro prua, accostate entrambi a dritta (RIPAM regola 14).","lstern":"Vedi solo il suo fanale bianco di poppa: lo stai raggiungendo, quindi ti scosti tu (RIPAM regole 13 e 21).","lsailpow":"Fanali di via senza luce di testa d'albero indicano una barca a vela: tu, a motore, ti scosti qualunque colore tu veda (RIPAM regole 18 e 25).","lfish":"Rosso sopra bianco indica un'unità che pesca: la barca a vela si scosta (RIPAM regole 18 e 26).","lnuc":"Due fanali rossi in verticale indicano una nave non governata: ti scosti tu (RIPAM regole 18 e 27)."},"es":{"r10":"En amuras opuestas, el barco amurado a babor se aparta del amurado a estribor (regla 10).","r10b":"En la baliza de barlovento la regla 18 no se aplica entre amuras opuestas: decide la regla 10, babor se aparta.","r11":"En la misma amura y con overlap, el barco de barlovento se aparta del de sotavento (regla 11).","r12":"En la misma amura y sin overlap, el barco de atrás se aparta del de delante (regla 12).","r13":"Tras pasar por la proa al viento, el barco que vira se aparta de los demás hasta que navega de ceñida (regla 13).","r14":"Incluso con derecho de paso, un barco debe evitar el contacto en cuanto está claro que el otro no se aparta (regla 14).","r15":"Un barco que adquiere derecho de paso virando o trasluchando debe dar primero al otro espacio para apartarse (regla 15).","r16a":"Un barco con derecho de paso que cambia de rumbo debe dar al otro espacio para apartarse (regla 16.1).","r16b":"El barco de estribor no debe cambiar de rumbo si el de babor que pasa por su popa tuviera que maniobrar de nuevo (regla 16.2).","r23":"Si es posible, un barco debe evitar a otro volcado, fondeado o varado, aunque tenga derecho de paso (regla 23.1).","r18o":"Si los barcos están con overlap cuando el primero entra en la zona de tres esloras, el exterior da espacio en la baliza al interior (regla 18.2).","r18b":"Sin overlap a la entrada de la zona, el barco de atrás da espacio en la baliza al de delante (regla 18.2).","r19":"Con overlap en un obstáculo, el barco exterior da al interior espacio para pasar entre él y el obstáculo (regla 19.2).","r20":"Un barco que debe virar para evitar un obstáculo puede gritar «Espacio para virar»; el otro debe virar o responder «Vira tú» (regla 20).","c12a":"Dos veleros con el viento por bandas distintas: el que lo recibe por babor se aparta (RIPA regla 12).","c12b":"Dos veleros con el viento por la misma banda: el de barlovento se aparta del de sotavento (RIPA regla 12).","c13":"El buque que alcanza a otro se aparta, vaya a vela o a motor (RIPA regla 13).","c14":"Dos buques de propulsión mecánica que se encuentran de vuelta encontrada caen ambos a estribor (RIPA regla 14).","c15":"Dos buques de propulsión mecánica que se cruzan: el que ve al otro por su estribor se aparta (RIPA regla 15).","c18a":"Un buque de propulsión mecánica se aparta de un velero, sea cual sea la amura o el lado por el que llegue (RIPA regla 18).","c18f":"Un velero se aparta de un buque dedicado a la pesca (RIPA regla 18).","c9":"En un canal estrecho o a la entrada de un puerto, un velero no debe estorbar a un buque que solo puede navegar por dentro del canal (RIPA regla 9).","c9d":"En un canal estrecho cada buque navega por su estribor y se cruza babor con babor (RIPA regla 9).","c25":"Un velero que navega a motor es un buque de propulsión mecánica: se aparta del que navega a vela (RIPA reglas 3 y 18).","lred":"Ves su luz roja de babor: te cruza por tu estribor, así que te apartas tú (RIPA reglas 15 y 21).","lgreen":"Ves su luz verde de estribor: te cruza por tu babor, se aparta él y tú mantienes el rumbo (RIPA reglas 15 y 17).","lhead":"Rojo, verde y luz de tope a la vez: estáis de vuelta encontrada, caed ambos a estribor (RIPA regla 14).","lstern":"Solo ves su luz blanca de alcance: lo estás alcanzando, así que te apartas tú (RIPA reglas 13 y 21).","lsailpow":"Luces de costado sin luz de tope indican un velero: tú, a motor, te apartas veas el color que veas (RIPA reglas 18 y 25).","lfish":"Rojo sobre blanco indica un buque pescando: el velero se aparta (RIPA reglas 18 y 26).","lnuc":"Dos luces rojas en vertical indican un buque sin gobierno: te apartas tú (RIPA reglas 18 y 27)."},"pt":{"r10":"Em amuras opostas, o barco amurado a bombordo afasta-se do amurado a estibordo (regra 10).","r10b":"Na bóia de barlavento a regra 18 não se aplica entre amuras opostas: decide a regra 10, bombordo afasta-se.","r11":"Na mesma amura e com sobreposição, o barco de barlavento afasta-se do de sotavento (regra 11).","r12":"Na mesma amura e sem sobreposição, o barco de trás afasta-se do da frente (regra 12).","r13":"Depois de passar com a proa ao vento, o barco que vira afasta-se dos outros até estar de bolina (regra 13).","r14":"Mesmo com prioridade, um barco deve evitar o contacto assim que é claro que o outro não se afasta (regra 14).","r15":"Um barco que ganha prioridade ao virar ou ao jibar deve primeiro dar ao outro espaço para se afastar (regra 15).","r16a":"Um barco com prioridade que muda de rumo deve dar ao outro espaço para se afastar (regra 16.1).","r16b":"O barco de estibordo não deve mudar de rumo se o de bombordo que passa por sua popa tivesse de manobrar outra vez (regra 16.2).","r23":"Se possível, um barco deve evitar outro virado, fundeado ou encalhado, mesmo com prioridade (regra 23.1).","r18o":"Se os barcos estão sobrepostos quando o primeiro entra na zona dos três comprimentos, o exterior dá espaço na bóia ao interior (regra 18.2).","r18b":"Sem sobreposição à entrada da zona, o barco de trás dá espaço na bóia ao da frente (regra 18.2).","r19":"Com sobreposição num obstáculo, o barco exterior dá ao interior espaço para passar entre ele e o obstáculo (regra 19.2).","r20":"Um barco que tem de virar para evitar um obstáculo pode gritar «Espaço para virar»; o outro deve virar ou responder «Vira tu» (regra 20).","c12a":"Dois veleiros com o vento de bordos diferentes: o que o recebe por bombordo afasta-se (RIPEAM regra 12).","c12b":"Dois veleiros com o vento do mesmo bordo: o de barlavento afasta-se do de sotavento (RIPEAM regra 12).","c13":"O barco que ultrapassa outro afasta-se, seja à vela ou a motor (RIPEAM regra 13).","c14":"Dois barcos a motor que se cruzam de roda a roda guinam ambos para estibordo (RIPEAM regra 14).","c15":"Dois barcos a motor que se cruzam: o que tem o outro por estibordo afasta-se (RIPEAM regra 15).","c18a":"Um barco a motor afasta-se de um veleiro, qualquer que seja a amura ou o lado de onde venha (RIPEAM regra 18).","c18f":"Um veleiro afasta-se de um barco que está a pescar (RIPEAM regra 18).","c9":"Num canal estreito ou à entrada de um porto, um veleiro não deve estorvar um barco que só pode navegar dentro do canal (RIPEAM regra 9).","c9d":"Num canal estreito cada barco mantém-se a estibordo e cruza-se bombordo com bombordo (RIPEAM regra 9).","c25":"Um veleiro a motor é um barco a motor: afasta-se do que navega à vela (RIPEAM regras 3 e 18).","lred":"Vês a sua luz vermelha de bombordo: cruza-te por estibordo, por isso afastas-te tu (RIPEAM regras 15 e 21).","lgreen":"Vês a sua luz verde de estibordo: cruza-te por bombordo, ele afasta-se e tu manténs o rumo (RIPEAM regras 15 e 17).","lhead":"Vermelho, verde e luz de topo ao mesmo tempo: estão de roda a roda, guinem ambos para estibordo (RIPEAM regra 14).","lstern":"Só vês a sua luz branca de popa: estás a ultrapassá-lo, por isso afastas-te tu (RIPEAM regras 13 e 21).","lsailpow":"Luzes de bordo sem luz de topo indicam um veleiro: tu, a motor, afastas-te seja qual for a cor que vês (RIPEAM regras 18 e 25).","lfish":"Vermelho sobre branco indica um barco a pescar: o veleiro afasta-se (RIPEAM regras 18 e 26).","lnuc":"Duas luzes vermelhas na vertical indicam um barco sem governo: afastas-te tu (RIPEAM regras 18 e 27)."}},"sc":[{"id":1,"fam":"rrs","reason":"r10","boats":[{"id":"A","k":"s","x":74.0,"y":69.0,"h":315},{"id":"B","k":"s","x":26.0,"y":69.0,"h":45}],"ans":"B","ref":"10","rule":10,"wind":true,"night":false},{"id":2,"fam":"rrs","reason":"r10","boats":[{"id":"A","k":"s","x":26.0,"y":69.0,"h":45},{"id":"B","k":"s","x":74.0,"y":69.0,"h":315}],"ans":"A","ref":"10","rule":10,"wind":true,"night":false},{"id":3,"fam":"rrs","reason":"r10","boats":[{"id":"A","k":"s","x":71.2,"y":38.8,"h":225},{"id":"B","k":"s","x":28.8,"y":38.8,"h":135}],"ans":"B","ref":"10","rule":10,"wind":true,"night":false},{"id":4,"fam":"rrs","reason":"r10","boats":[{"id":"A","k":"s","x":20,"y":50,"h":90},{"id":"B","k":"s","x":80,"y":52,"h":270}],"ans":"A","ref":"10","rule":10,"wind":true,"night":false},{"id":5,"fam":"rrs","reason":"r10","boats":[{"id":"A","k":"s","x":29.0,"y":65.0,"h":60},{"id":"B","k":"s","x":84.5,"y":55.2,"h":280}],"ans":"A","ref":"10","rule":10,"wind":true,"night":false},{"id":6,"fam":"rrs","reason":"r10","boats":[{"id":"A","k":"s","x":83.0,"y":45.0,"h":270},{"id":"B","k":"s","x":24.7,"y":62.5,"h":60}],"ans":"B","ref":"10","rule":10,"wind":true,"night":false},{"id":7,"fam":"rrs","reason":"r11","boats":[{"id":"A","k":"s","x":35,"y":38,"h":90},{"id":"B","k":"s","x":38,"y":49,"h":90}],"ans":"A","ref":"11","rule":11,"wind":true,"night":false},{"id":8,"fam":"rrs","reason":"r11","boats":[{"id":"A","k":"s","x":60,"y":52,"h":270},{"id":"B","k":"s","x":57,"y":41,"h":270}],"ans":"B","ref":"11","rule":11,"wind":true,"night":false},{"id":9,"fam":"rrs","reason":"r11","boats":[{"id":"A","k":"s","x":45,"y":38,"h":120},{"id":"B","k":"s","x":40.0,"y":46.7,"h":120}],"ans":"A","ref":"11","rule":11,"wind":true,"night":false},{"id":10,"fam":"rrs","reason":"r11","boats":[{"id":"A","k":"s","x":40,"y":40,"h":45},{"id":"B","k":"s","x":47,"y":47,"h":45}],"ans":"A","ref":"11","rule":11,"wind":true,"night":false},{"id":11,"fam":"rrs","reason":"r11","boats":[{"id":"A","k":"s","x":50,"y":50,"h":315},{"id":"B","k":"s","x":57,"y":43,"h":315}],"ans":"B","ref":"11","rule":11,"wind":true,"night":false},{"id":12,"fam":"rrs","reason":"r12","boats":[{"id":"A","k":"s","x":25,"y":50,"h":90},{"id":"B","k":"s","x":58,"y":52,"h":90}],"ans":"A","ref":"12","rule":12,"wind":true,"night":false},{"id":13,"fam":"rrs","reason":"r12","boats":[{"id":"A","k":"s","x":30,"y":50,"h":270},{"id":"B","k":"s","x":66,"y":48,"h":270}],"ans":"B","ref":"12","rule":12,"wind":true,"night":false},{"id":14,"fam":"rrs","reason":"r12","boats":[{"id":"A","k":"s","x":36,"y":40,"h":90},{"id":"B","k":"s","x":50,"y":52,"h":90}],"ans":"A","ref":"12","rule":12,"wind":true,"night":false,"paths":{"A":[[40,40],[58,40],[70,42]]}},{"id":15,"fam":"rrs","reason":"r13","boats":[{"id":"A","k":"s","x":72,"y":50,"h":270},{"id":"B","k":"s","x":40,"y":52,"h":0,"tag":"tk"}],"ans":"B","ref":"13","rule":13,"wind":true,"night":false,"paths":{"B":[[40,52],[40,44],[34,38]]}},{"id":16,"fam":"rrs","reason":"r13","boats":[{"id":"A","k":"s","x":20,"y":45,"h":90},{"id":"B","k":"s","x":58,"y":47,"h":0,"tag":"tk"}],"ans":"B","ref":"13","rule":13,"wind":true,"night":false,"paths":{"B":[[58,47],[58,39],[52,33]]}},{"id":17,"fam":"rrs","reason":"r15","boats":[{"id":"A","k":"s","x":28,"y":52,"h":90},{"id":"B","k":"s","x":55,"y":57,"h":315,"tag":"ctk"}],"ans":"B","ref":"15","rule":15,"wind":true,"night":false},{"id":18,"fam":"rrs","reason":"r15","boats":[{"id":"A","k":"s","x":67.7,"y":42.3,"h":225,"tag":"gy"},{"id":"B","k":"s","x":32.3,"y":42.3,"h":135}],"ans":"A","ref":"15","rule":15,"wind":true,"night":false},{"id":19,"fam":"rrs","reason":"r16a","boats":[{"id":"A","k":"s","x":70,"y":45,"h":270,"tag":"alt"},{"id":"B","k":"s","x":28,"y":62,"h":75}],"ans":"A","ref":"16.1","rule":16,"wind":true,"night":false,"paths":{"A":[[70,45],[56,45],[44,58]]}},{"id":20,"fam":"rrs","reason":"r16b","boats":[{"id":"A","k":"s","x":60,"y":50,"h":270},{"id":"B","k":"s","x":38,"y":72,"h":45}],"ans":"A","ref":"16.2","rule":16,"wind":true,"night":false},{"id":21,"fam":"rrs","reason":"r14","boats":[{"id":"A","k":"s","x":60,"y":50,"h":270},{"id":"B","k":"s","x":36,"y":50,"h":90,"tag":"late"}],"ans":"A","ref":"14","rule":14,"wind":true,"night":false},{"id":22,"fam":"rrs","reason":"r23","boats":[{"id":"A","k":"s","x":72,"y":50,"h":270},{"id":"B","k":"c","x":38,"y":50,"h":90,"tag":"cap"}],"ans":"A","ref":"23.1","rule":23,"wind":true,"night":false},{"id":23,"fam":"rrs","reason":"r18o","boats":[{"id":"A","k":"s","x":45,"y":56,"h":170},{"id":"B","k":"s","x":37,"y":56,"h":170}],"ans":"B","ref":"18.2","rule":18,"wind":true,"night":false,"marks":[[50,80]],"zone":[[50,80,24]]},{"id":24,"fam":"rrs","reason":"r18b","boats":[{"id":"A","k":"s","x":46,"y":38,"h":170},{"id":"B","k":"s","x":42,"y":56,"h":170}],"ans":"A","ref":"18.2","rule":18,"wind":true,"night":false,"marks":[[50,80]],"zone":[[50,80,24]]},{"id":25,"fam":"rrs","reason":"r18o","boats":[{"id":"A","k":"s","x":30,"y":58,"h":90},{"id":"B","k":"s","x":30,"y":49,"h":90}],"ans":"B","ref":"18.2","rule":18,"wind":true,"night":false,"marks":[[62,62]],"zone":[[62,62,24]]},{"id":26,"fam":"rrs","reason":"r10b","boats":[{"id":"A","k":"s","x":68.4,"y":48.4,"h":315},{"id":"B","k":"s","x":31.6,"y":48.4,"h":45}],"ans":"B","ref":"10","rule":18,"wind":true,"night":false,"marks":[[50,20]],"zone":[[50,20,24]]},{"id":27,"fam":"rrs","reason":"r19","boats":[{"id":"A","k":"s","x":28,"y":46,"h":90},{"id":"B","k":"s","x":28,"y":38,"h":90}],"ans":"B","ref":"19.2","rule":19,"wind":true,"night":false,"obst":[[[58,56],[80,56],[80,72],[58,72]]]},{"id":28,"fam":"rrs","reason":"r20","boats":[{"id":"A","k":"s","x":40,"y":48,"h":45,"tag":"hail"},{"id":"B","k":"s","x":33.6,"y":41.6,"h":45}],"ans":"B","ref":"20","rule":20,"wind":true,"night":false,"obst":[[[58,14],[78,14],[78,30],[58,30]]]},{"id":29,"fam":"rrs","reason":"r10","boats":[{"id":"A","k":"s","x":68.4,"y":76.4,"h":315},{"id":"B","k":"s","x":31.6,"y":76.4,"h":45}],"ans":"B","ref":"10","rule":10,"wind":true,"night":false,"line":[[20,58],[80,58]]},{"id":30,"fam":"rrs","reason":"r11","boats":[{"id":"A","k":"s","x":40,"y":70,"h":45},{"id":"B","k":"s","x":47,"y":77,"h":45}],"ans":"A","ref":"11","rule":11,"wind":true,"night":false,"line":[[20,58],[80,58]]},{"id":31,"fam":"col","reason":"c12a","boats":[{"id":"A","k":"s","x":74.2,"y":64.0,"h":300},{"id":"B","k":"s","x":25.8,"y":64.0,"h":60}],"ans":"B","ref":"12","rule":null,"wind":true,"night":false},{"id":32,"fam":"col","reason":"c12b","boats":[{"id":"A","k":"s","x":58,"y":50,"h":270},{"id":"B","k":"s","x":60,"y":40,"h":270}],"ans":"B","ref":"12","rule":null,"wind":true,"night":false},{"id":33,"fam":"col","reason":"c13","boats":[{"id":"A","k":"s","x":60,"y":50,"h":90},{"id":"B","k":"m","x":25,"y":53,"h":90}],"ans":"B","ref":"13","rule":null,"wind":true,"night":false},{"id":34,"fam":"col","reason":"c13","boats":[{"id":"A","k":"s","x":68,"y":47,"h":270},{"id":"B","k":"m","x":35,"y":50,"h":270}],"ans":"A","ref":"13","rule":null,"wind":true,"night":false},{"id":35,"fam":"col","reason":"c14","boats":[{"id":"A","k":"m","x":45,"y":80,"h":0},{"id":"B","k":"m","x":55,"y":15,"h":180}],"ans":"AB","ref":"14","rule":null,"wind":false,"night":false},{"id":36,"fam":"col","reason":"c15","boats":[{"id":"A","k":"m","x":50.0,"y":76.0,"h":0},{"id":"B","k":"m","x":76.0,"y":50.0,"h":270}],"ans":"A","ref":"15","rule":null,"wind":false,"night":false},{"id":37,"fam":"col","reason":"c18a","boats":[{"id":"A","k":"s","x":30.0,"y":50.0,"h":90},{"id":"B","k":"m","x":60.0,"y":78.0,"h":0}],"ans":"B","ref":"18","rule":null,"wind":true,"night":false},{"id":38,"fam":"col","reason":"c18f","boats":[{"id":"A","k":"s","x":75.0,"y":48.0,"h":270},{"id":"B","k":"f","x":45.0,"y":66.0,"h":0}],"ans":"A","ref":"18","rule":null,"wind":true,"night":false},{"id":39,"fam":"col","reason":"c9","boats":[{"id":"A","k":"s","x":72,"y":62,"h":270},{"id":"B","k":"g","x":50,"y":30,"h":180}],"ans":"A","ref":"9","rule":null,"wind":true,"night":false,"walls":[[[35,0],[35,100]],[[65,0],[65,100]]]},{"id":40,"fam":"col","reason":"c9","boats":[{"id":"A","k":"s","x":47,"y":20,"h":170},{"id":"B","k":"g","x":50,"y":85,"h":0}],"ans":"A","ref":"9","rule":null,"wind":true,"night":false,"walls":[[[38,100],[38,62],[20,62]],[[62,100],[62,62],[80,62]]]},{"id":41,"fam":"col","reason":"c9d","boats":[{"id":"A","k":"m","x":42,"y":20,"h":180},{"id":"B","k":"m","x":58,"y":80,"h":0}],"ans":"AB","ref":"9","rule":null,"wind":false,"night":false,"walls":[[[30,0],[30,100]],[[70,0],[70,100]]]},{"id":42,"fam":"col","reason":"c13","boats":[{"id":"A","k":"m","x":50,"y":20,"h":180},{"id":"B","k":"s","x":50,"y":50,"h":170}],"ans":"A","ref":"13","rule":null,"wind":true,"night":false,"walls":[[[34,0],[34,100]],[[66,0],[66,100]]]},{"id":43,"fam":"col","reason":"c25","boats":[{"id":"A","k":"u","x":50,"y":76,"h":0},{"id":"B","k":"s","x":24,"y":50,"h":90}],"ans":"A","ref":"3, 18","rule":null,"wind":true,"night":false},{"id":44,"fam":"luc","reason":"lred","boats":[{"id":"A","k":"m","x":50,"y":76,"h":0},{"id":"B","k":"m","x":76,"y":50,"h":270}],"ans":"A","ref":"15, 21","rule":null,"wind":false,"night":true},{"id":45,"fam":"luc","reason":"lgreen","boats":[{"id":"A","k":"m","x":50,"y":76,"h":0},{"id":"B","k":"m","x":24,"y":50,"h":90}],"ans":"B","ref":"15, 17","rule":null,"wind":false,"night":true},{"id":46,"fam":"luc","reason":"lhead","boats":[{"id":"A","k":"m","x":50,"y":80,"h":0},{"id":"B","k":"m","x":52,"y":20,"h":180}],"ans":"AB","ref":"14","rule":null,"wind":false,"night":true},{"id":47,"fam":"luc","reason":"lstern","boats":[{"id":"A","k":"m","x":50,"y":80,"h":0},{"id":"B","k":"m","x":50,"y":40,"h":0}],"ans":"A","ref":"13, 21","rule":null,"wind":false,"night":true},{"id":48,"fam":"luc","reason":"lsailpow","boats":[{"id":"A","k":"m","x":50,"y":78,"h":0},{"id":"B","k":"s","x":22,"y":50,"h":90}],"ans":"A","ref":"18, 25","rule":null,"wind":false,"night":true},{"id":49,"fam":"luc","reason":"lfish","boats":[{"id":"A","k":"s","x":25,"y":50,"h":90},{"id":"B","k":"f","x":60,"y":70,"h":0}],"ans":"A","ref":"18, 26","rule":null,"wind":true,"night":true},{"id":50,"fam":"luc","reason":"lnuc","boats":[{"id":"A","k":"m","x":50,"y":78,"h":0},{"id":"B","k":"n","x":50,"y":45,"h":0}],"ans":"A","ref":"18, 27","rule":null,"wind":false,"night":true}]};
+var LANGS=['fr','en','de','it','es','pt'];
+var L='fr',filtre='all',ordre=[],pos=0,repondu=false,ok=0,tot=0;
+var SC=D.sc;
+function $(i){return document.getElementById(i);}
+function t(k){var u=D.ui[L];return (u&&u[k])||D.ui.fr[k]||k;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function liste(){ordre=[];for(var i=0;i<SC.length;i++){if(filtre==='all'||SC[i].fam===filtre)ordre.push(i);}if(pos>=ordre.length)pos=0;}
+function cur(){return SC[ordre[pos]];}
+function rad(d){return d*Math.PI/180;}
+function rel(o,v){var r=Math.atan2(v.x-o.x,-(v.y-o.y))*180/Math.PI-o.h;while(r>180)r-=360;while(r<=-180)r+=360;return r;}
+function vus(o,v){var r=rel(o,v),a=Math.abs(r),out=[];
+ if(o.k==='n')return ['R2'];
+ if(o.k==='f')out.push('RW');
+ if((o.k==='m'||o.k==='g'||o.k==='u')&&a<=112.5)out.push('M');
+ if(a<=112.5){if(a<=5){out.push('R');out.push('G');}else out.push(r>0?'G':'R');}else out.push('S');
+ return out;}
+var COUL={A:'#7ed6d6',B:'#f2b84b'};
+function bateau(b,nuit,fautif){
+ var big=b.k==='g',sc=big?0.8:0.5,s='';
+ var st=Math.sin(rad(b.h))>0?1:-1;
+ s+='<g transform="translate('+b.x+','+b.y+') rotate('+b.h+') scale('+sc+')">';
+ var hull='M0,-8 C3.4,-3 3.4,4 2.4,8 L-2.4,8 C-3.4,4 -3.4,-3 0,-8Z';
+ var col=nuit?'#2a3b4d':COUL[b.id];
+ if(big)s+='<path d="M0,-9 C5,-4 5,5 4,9 L-4,9 C-5,5 -5,-4 0,-9Z" fill="#c9d3dc" stroke="#fff" stroke-width=".6"/><rect x="-2.6" y="0" width="5.2" height="5" fill="#8a97a3"/>';
+ else s+='<path d="'+hull+'" fill="'+col+'" stroke="#fff" stroke-width=".7"/>';
+ if(b.k==='s'){
+  if(b.tag==='tk')s+='<path d="M0,-2 L0,8" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="1.5 1"/>';
+  else s+='<path d="M0,-2 Q'+(st*6.5)+',2 '+(st*5)+',9" stroke="#fff" stroke-width="2.2" fill="none"/>';
+  s+='<circle cx="0" cy="-2" r="1" fill="#fff"/>';
+ }else if(b.k==='m'||b.k==='u'){s+='<rect x="-1.8" y="-1" width="3.6" height="4.5" fill="#fff" opacity=".85"/>';}
+ else if(b.k==='f'){s+='<path d="M-2,8 L-7,14 M2,8 L7,14 M-7,14 L7,14" stroke="#fff" stroke-width=".7" fill="none"/><rect x="-1.8" y="-1" width="3.6" height="4" fill="#fff" opacity=".85"/>';}
+ else if(b.k==='c'){s+='<path d="M-9,0 L9,0" stroke="#fff" stroke-width="1.6"/><path d="M-3,-3 L3,3 M3,-3 L-3,3" stroke="#1c46ff" stroke-width="1.4"/>';}
+ s+='</g>';
+ if(fautif)s+='<circle cx="'+b.x+'" cy="'+b.y+'" r="9" fill="none" stroke="#1c46ff" stroke-width="1.2" stroke-dasharray="3 2"/>';
+ s+='<text x="'+(b.x+7)+'" y="'+(b.y-6)+'" fill="'+(nuit?'#cfd8e0':COUL[b.id])+'" font-size="6.5" font-weight="700" font-family="system-ui,sans-serif">'+b.id+'</text>';
+ if(b.tag)s+='<text x="'+b.x+'" y="'+(b.y+(b.y>82?-12:15))+'" fill="#fff" font-size="4.2" text-anchor="middle" font-family="system-ui,sans-serif" opacity=".9">'+esc(t('t_'+b.tag))+'</text>';
+ return s;}
+function scene(s,rev){
+ var n=s.night,o='<svg class="sc'+(n?' nuit':'')+'" viewBox="0 0 100 100" role="img" aria-label="'+esc(t('scn')+' '+s.id)+'">';
+ o+='<defs><marker id="fl" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#cfe3f1"/></marker></defs>';
+ (s.zone||[]).forEach(function(z){o+='<circle cx="'+z[0]+'" cy="'+z[1]+'" r="'+z[2]+'" fill="none" stroke="#9db2c6" stroke-width=".5" stroke-dasharray="2 2"/><text x="'+(z[0]+z[2]*0.72)+'" y="'+(z[1]-z[2]*0.72)+'" fill="#9db2c6" font-size="3.6" font-family="system-ui,sans-serif">'+esc(t('zone'))+'</text>';});
+ (s.obst||[]).forEach(function(p){o+='<polygon points="'+p.map(function(q){return q.join(',');}).join(' ')+'" fill="#4a5a3c" stroke="#8aa070" stroke-width=".6"/>';});
+ (s.walls||[]).forEach(function(w){o+='<polyline points="'+w.map(function(q){return q.join(',');}).join(' ')+'" fill="none" stroke="#c9d3dc" stroke-width="1.6"/>';});
+ if(s.line)o+='<line x1="'+s.line[0][0]+'" y1="'+s.line[0][1]+'" x2="'+s.line[1][0]+'" y2="'+s.line[1][1]+'" stroke="#1c46ff" stroke-width=".8" stroke-dasharray="3 2"/>';
+ (s.marks||[]).forEach(function(m){o+='<circle cx="'+m[0]+'" cy="'+m[1]+'" r="2.2" fill="#ff8a3d" stroke="#fff" stroke-width=".6"/>';});
+ s.boats.forEach(function(b){
+  if(b.k==='c'||b.k==='n')return;
+  var p=s.paths&&s.paths[b.id];
+  if(n&&b.id==='B')return;
+  if(p){o+='<polyline points="'+p.map(function(q){return q.join(',');}).join(' ')+'" fill="none" stroke="#cfe3f1" stroke-width=".7" stroke-dasharray="2 1.6" marker-end="url(#fl)"/>';}
+  else{var r=rad(b.h),x1=b.x+5*Math.sin(r),y1=b.y-5*Math.cos(r),x2=b.x+24*Math.sin(r),y2=b.y-24*Math.cos(r);
+   o+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#cfe3f1" stroke-width=".6" stroke-dasharray="2 1.6" marker-end="url(#fl)"/>';}
+ });
+ var A=s.boats[0];
+ s.boats.forEach(function(b){
+  var f=rev&&(s.ans.indexOf(b.id)>=0);
+  if(n){
+   o+=bateau(b,true,f);
+   if(b.id==='B'){var L2=vus(b,A),cs={R:'#ff3b3b',G:'#2dff7a',M:'#fff',S:'#fff',RW:'#ff3b3b',R2:'#ff3b3b'};
+    L2.forEach(function(c,i){o+='<circle cx="'+(b.x-6+i*4)+'" cy="'+(b.y+4)+'" r="1.6" fill="'+cs[c]+'" opacity=".95"/>';});}
+  }else o+=bateau(b,false,f);
+ });
+ if(s.wind){o+='<g fill="none" stroke="#cfe3f1" stroke-width="1"><path d="M92,5 L92,19 M88.5,15 L92,20 L95.5,15"/></g><text x="92" y="27" fill="#cfe3f1" font-size="4" text-anchor="middle" font-family="system-ui,sans-serif">'+esc(t('vent'))+'</text>';}
+ return o+'</svg>';}
+function panneau(s){
+ if(!s.night){return '';}
+ var l=vus(s.boats[1],s.boats[0]),o='<svg class="pan" viewBox="0 0 150 52" role="img" aria-label="'+esc(t('nuit'))+'">',c={R:'#ff3b3b',G:'#2dff7a',W:'#fff'};
+ function d(x,y,k){return '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c[k]+'"/>';}
+ l.forEach(function(k){
+  if(k==='M')o+=d(75,12,'W');
+  if(k==='R')o+=d(55,38,'R');
+  if(k==='G')o+=d(95,38,'G');
+  if(k==='S')o+=d(75,38,'W');
+  if(k==='RW'){o+=d(75,8,'R')+d(75,22,'W');}
+  if(k==='R2'){o+=d(75,12,'R')+d(75,34,'R');}
+ });
+ return '<p style="color:#9db2c6;font-size:.8rem;margin:.6rem 0 0">'+esc(t('nuit'))+'</p>'+o+'</svg>';}
+function rendre(){
+ var s=cur();repondu=false;
+ $('num').textContent=t('scn')+' '+s.id+' / '+SC.length;
+ $('badge').textContent=(s.fam==='rrs'?'RRS ':t('col')+' ')+s.ref;
+ $('scene').innerHTML=scene(s,false);
+ $('panneau').innerHTML=panneau(s);
+ $('question').textContent=t('question');
+ $('rep').innerHTML='<button data-r="A">'+esc(t('repA'))+'</button><button data-r="B">'+esc(t('repB'))+'</button><button data-r="AB">'+esc(t('repAB'))+'</button>';
+ $('corr').hidden=true;
+ maj();histo();}
+function repondre(r){
+ if(repondu)return;repondu=true;var s=cur();tot++;if(r===s.ans)ok++;
+ var bs=$('rep').getElementsByTagName('button');
+ for(var i=0;i<bs.length;i++){var v=bs[i].getAttribute('data-r');bs[i].disabled=true;if(v===s.ans)bs[i].className='bon';else if(v===r)bs[i].className='mal';}
+ $('scene').innerHTML=scene(s,true);
+ var rr=D.reasons[L][s.reason]||D.reasons.fr[s.reason];
+ var lien=s.rule?' <a href="cours-regles-de-course.html#r'+s.rule+'">'+esc(t('regle'))+' →</a>':'';
+ $('corr').innerHTML='<b>'+esc(r===s.ans?t('ok'):t('ko'))+' '+esc(t('reponse'))+' '+esc(t('r'+s.ans))+'.</b> '+esc(rr)+lien;
+ $('corr').hidden=false;maj();}
+function maj(){
+ $('titre').textContent=t('titre');document.title=t('titre')+' — Sailing More';
+ $('intro').textContent=t('intro');$('retour').textContent=t('retour');
+ $('prec').textContent=t('prec');$('suiv').textContent=t('suiv');$('alea').textContent=t('alea');$('lien').textContent=t('lien');
+ $('avert').textContent=t('avert');$('score').textContent=tot?t('score')+' : '+ok+' / '+tot:'';
+ document.documentElement.lang=L;
+ var f=[['all','tous'],['rrs','f_rrs'],['col','f_col'],['luc','f_luc']],h='';
+ f.forEach(function(x){h+='<button data-f="'+x[0]+'" aria-pressed="'+(filtre===x[0])+'">'+esc(t(x[1]))+'</button>';});
+ $('filtres').innerHTML=h;
+ var g='';LANGS.forEach(function(l){g+='<button data-l="'+l+'" aria-pressed="'+(L===l)+'">'+l+'</button>';});
+ $('langues').innerHTML=g;}
+function histo(){try{history.replaceState(null,'','#s='+cur().id+'&l='+L);}catch(e){}}
+function depuisHash(){
+ var m=/s=(\d+)/.exec(location.hash),l=/l=([a-z]{2})/.exec(location.hash);
+ if(l&&LANGS.indexOf(l[1])>=0)L=l[1];else{var n=(window.smLangue?window.smLangue():(navigator.language||'en')).slice(0,2);if(n==='bz')n='fr';if(LANGS.indexOf(n)>=0)L=n;}
+ liste();
+ if(m){var id=parseInt(m[1],10);for(var i=0;i<ordre.length;i++){if(SC[ordre[i]].id===id)pos=i;}}}
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+ if(b.hasAttribute('data-r'))return repondre(b.getAttribute('data-r'));
+ if(b.hasAttribute('data-l')){L=b.getAttribute('data-l');maj();rendre2();return;}
+ if(b.hasAttribute('data-f')){filtre=b.getAttribute('data-f');pos=0;liste();rendre();return;}
+ if(b.id==='prec'){pos=(pos-1+ordre.length)%ordre.length;rendre();}
+ else if(b.id==='suiv'){pos=(pos+1)%ordre.length;rendre();}
+ else if(b.id==='alea'){pos=Math.floor(Math.random()*ordre.length);rendre();}
+ else if(b.id==='lien'){var u=location.origin+location.pathname+'#s='+cur().id+'&l='+L;
+  if(navigator.share){navigator.share({title:t('titre'),url:u}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent=t('copie');});}
+  else{window.prompt(t('lien'),u);}}
+});
+function rendre2(){ // changement de langue : on garde le scénario et l'état de réponse
+ var s=cur(),was=repondu,r=$('rep').querySelector('.mal');
+ $('num').textContent=t('scn')+' '+s.id+' / '+SC.length;
+ $('badge').textContent=(s.fam==='rrs'?'RRS ':t('col')+' ')+s.ref;
+ $('panneau').innerHTML=panneau(s);$('question').textContent=t('question');
+ var m=$('rep').querySelector('.bon'),pris=m?(r?r.getAttribute('data-r'):s.ans):null;
+ $('rep').innerHTML='<button data-r="A">'+esc(t('repA'))+'</button><button data-r="B">'+esc(t('repB'))+'</button><button data-r="AB">'+esc(t('repAB'))+'</button>';
+ if(was){repondu=false;tot--;if(pris===s.ans)ok--;repondre(pris);}
+ histo();}
+depuisHash();rendre();
+})();
+</script>
+<footer class="pied">
+  <a href="/stages.html">Stages · Courses</a>
+  <a href="/regates.html">Régates · Regattas</a>
+  <a href="/cours.html">Cours · Lessons</a>
+  <a href="/cours-regles-de-course.html">Règles · Rules</a>
+  <a href="/lexique.html">Lexique · Glossary</a>
+  <a href="/mentions-legales.html">Mentions légales · Legal notice</a>
+  <a href="/confidentialite.html">Confidentialité · Privacy</a>
+  <a href="/delete.html">Suppression de données · Data deletion</a>
+  <span>© 2026 Sailing More</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!doctype html>
+<!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
+<html lang="it" data-sm-page-langue="it" data-peau="d5">
+<head><!--langue-debut--><script id="sm-langue-detecteur">
+(function(){
+  var L = ["fr", "en", "de", "it", "es", "pt"], ALIAS = {"nb": "no", "nn": "no", "iw": "he", "in": "id", "ji": "yi", "jw": "jv", "mo": "ro", "sh": "hr", "tl": "fil"};
+  function lu(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+  function base(c){ c = String(c||'').toLowerCase().replace(/_/g,'-'); var b = c.split('-')[0]; return ALIAS[b]||b; }
+  function connue(b){ return b === 'bzh' || L.indexOf(b) >= 0; }
+  /* Le choix d'une langue, mémorisé pour toutes les pages. Le breton garde le texte français. */
+  function retenir(v){
+    if(v === 'auto'){ ec('sm-bzh', null); ec('sm-langue', 'auto'); }
+    else if(v === 'bzh'){ ec('sm-bzh', '1'); ec('sm-langue', 'fr'); }
+    else { ec('sm-bzh', null); ec('sm-langue', v); }
+  }
+  window.smLangue = function(){
+    /* 1. l'adresse demandée */
+    var q = null; try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
+    if(q){ var b = base(q); if(connue(b)){ retenir(b); return b; } }
+    /* 1 bis. la langue de la page physique (/de/, /en/… : attribut posé par tete_page.py), sauf choix
+       explicite fait pendant cette visite dans le sélecteur */
+    var pl = document.documentElement.getAttribute('data-sm-page-langue');
+    var choisi = false; try{ choisi = sessionStorage.getItem('sm-choix') === '1'; }catch(e){}
+    if(pl && !choisi && connue(pl)) return pl;
+    /* 2. le choix du visiteur, s'il en a fait un */
+    var v = lu('sm-langue');
+    if(v && v !== 'auto' && connue(v)) return (v === 'fr' && lu('sm-bzh') === '1') ? 'bzh' : v;
+    /* 3. le français, toujours : aucune détection par le navigateur (25/11/2026) */
+    return 'fr';
+  };
+  window.smChoisirLangue = function(v){ try{ sessionStorage.setItem('sm-choix','1'); }catch(e){} retenir(v); };
+  window.SM_LANGUES = L;
+  /* Un choix fait dans le sélecteur l'emporte, pour cette visite, sur la langue de la page physique. */
+  document.addEventListener('change', function(e){
+    var c = e.target;
+    if(c && (c.id === 'langue-sel' || (c.matches && c.matches('[data-sm-langue], .sel-langue')))){
+      try{ sessionStorage.setItem('sm-choix', '1'); }catch(x){}
+    }
+  }, true);
+  /* Avant le premier pixel : la langue retenue dans l'attribut, pour le CSS et pour les pages. */
+  try{
+    var retenu = window.smLangue();
+    document.documentElement.setAttribute('data-sm-langue', retenu);
+    if(retenu !== 'bzh') document.documentElement.setAttribute('lang', retenu);
+  }catch(e){}
+})();
+</script><!--langue-fin-->
+<!--gsc-debut--><meta name="google-site-verification" content="xcFPdZ1hIR4VNPke2aCCDFQTDn9lF4LiDZCJ7UbJaJU"><!--gsc-fin-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sailing More — Mentions légales</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
+<meta name="description" content="Éditeur, hébergeur et conditions d'utilisation du site Sailing More."><meta property="og:title" content="Sailing More — Mentions légales"><meta property="og:description" content="Éditeur, hébergeur et conditions d&#x27;utilisation du site Sailing More."><meta property="og:type" content="website"><meta property="og:site_name" content="Sailing More"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sailing More — Mentions légales"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sailingmore.fr/og-image.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://sailingmore.fr/mentions-legales.html#page","url":"https://sailingmore.fr/mentions-legales.html","name":"Sailing More — Mentions légales","inLanguage":"it","dateModified":"2026-12-03","isPartOf":{"@id":"https://sailingmore.fr/#site"}}</script><!--sm-tete--><link rel="canonical" href="https://sailingmore.fr/it/mentions-legales.html"><link rel="alternate" hreflang="fr" href="https://sailingmore.fr/mentions-legales.html"><link rel="alternate" hreflang="de" href="https://sailingmore.fr/de/mentions-legales.html"><link rel="alternate" hreflang="en" href="https://sailingmore.fr/en/mentions-legales.html"><link rel="alternate" hreflang="es" href="https://sailingmore.fr/es/mentions-legales.html"><link rel="alternate" hreflang="it" href="https://sailingmore.fr/it/mentions-legales.html"><link rel="alternate" hreflang="pt" href="https://sailingmore.fr/pt/mentions-legales.html"><link rel="alternate" hreflang="x-default" href="https://sailingmore.fr/mentions-legales.html"><meta property="og:url" content="https://sailingmore.fr/it/mentions-legales.html"><meta property="og:locale" content="it_IT"><meta property="og:image" content="https://sailingmore.fr/og-image.jpg"><meta property="og:title" content="Sailing More — Mentions légales"><meta property="og:description" content="Éditeur, hébergeur et conditions d&#x27;utilisation du site Sailing More."><!--/sm-tete-->
+<!--a11y-css-->
+<!--a11y-css--><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sailingmore.fr/"},{"@type":"ListItem","position":2,"name":"Sailing More","item":"https://sailingmore.fr/it/mentions-legales.html"}]}]}</script>
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<!--a11y-css-->
+<meta name="sm-peau" content="d5"><meta name="theme-color" content="#ffffff">
+<style id="peau-d5">:root{--encre:#0b0b0c;--texte:#41454b;--etiquette:#6b7076;--bleu:#1c46ff;--filet:#e6e6e8;--bande:#f4f5f7;--blanc:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#0b0b0c;font:400 16px/1.5 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:#1c46ff}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(30px,5.6vw,54px);max-width:22ch;text-wrap:balance}
+p{margin:0 0 .8rem;color:#41454b}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
+.entete{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap;padding:.8rem 1.3rem;border-bottom:1.5px solid #e6e6e8;
+  background:#ffffff;position:sticky;top:0;z-index:50}
+.marque{font-weight:800;font-size:17px;letter-spacing:-.05em;text-decoration:none;color:#0b0b0c}
+.marque span{color:#1c46ff}
+.lg{margin-left:auto}
+.lg>span{display:none}
+.lg select{font:inherit;font-size:13px;color:#0b0b0c;background:#ffffff;border:1.5px solid #e6e6e8;border-radius:2px;padding:.35rem .4rem;max-width:11rem}
+.nav-cta{display:inline-flex;align-items:center;gap:.38rem;background:#0b0b0c;color:#ffffff;text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.5rem .9rem}
+.nav{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:14px}
+.nav a{display:inline-flex;align-items:center;gap:.38rem;color:#6b7076;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#1c46ff}
+.nav a.sous-page{font-size:.86em;margin-left:-.45rem;padding-left:.5rem;border-left:1.5px solid #e6e6e8}
+.avis-construction{position:sticky;top:var(--avis-top,6rem);z-index:29;display:flex;align-items:center;justify-content:center;
+  height:var(--h-avis,1.6rem);margin:0;padding:0 .6rem;overflow:hidden;background:#f4f5f7;color:#0b0b0c;
+  border-bottom:1.5px solid #e6e6e8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+.enveloppe{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.chapo{font-size:17.5px;max-width:54ch;margin:1rem 0 1.8rem}
+.etiquette{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8rem}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:0 0 2rem}
+.portes h2{grid-column:1/-1;font-size:20px}
+.porte{display:block;border-top:3px solid #0b0b0c;background:#f4f5f7;padding:1.1rem 1.1rem 1.3rem;text-decoration:none;color:#0b0b0c}
+.porte:hover{border-top-color:#1c46ff}
+.porte .pico{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #e6e6e8;background:#ffffff;margin-bottom:.7rem}
+.porte small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c46ff}
+.porte b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:.4rem 0 .35rem}
+.porte .f{display:block;font-size:13.5px;color:#41454b}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:0 0 .6rem}
+.case{display:grid;grid-template-columns:24px 1fr;gap:.15rem .7rem;align-content:start;border:1.5px solid #e6e6e8;border-radius:2px;
+  padding:.85rem .95rem;text-decoration:none;color:#0b0b0c}
+.case:hover{border-color:#1c46ff;background:#f4f5f7}
+.case svg{color:#6b7076;grid-row:span 3;margin-top:.1rem}
+.case b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.case .l{font-size:13px;color:#6b7076}
+.case .v{font-size:13px;font-weight:650;color:#0b0b0c;margin-top:.3rem}
+.bloc-chiffres{border-top:3px solid #0b0b0c;padding-top:.9rem;margin-top:2.2rem}
+.bloc-chiffres h2{font-size:20px}
+.date{font-size:12.5px;color:#6b7076;margin:.3rem 0 .8rem}
+.nombres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.nombre{border:1.5px solid #e6e6e8;padding:.9rem}
+.nombre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nombre span{display:block;font-size:12.5px;color:#41454b;margin-top:.35rem}
+.nombre small{display:block;font-size:11.5px;color:#6b7076;margin-top:.25rem;line-height:1.35}
+.liens-sobres{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:2rem;font-size:14px}
+.liens-sobres a{padding:.45rem 0}
+#stages-proches{max-width:1100px!important;padding:0 1.3rem!important}
+#stages-proches h2{letter-spacing:-.035em}
+.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:62rem;margin:0 auto;display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff;border:1.5px solid #0b0b0c;padding:.8rem 1rem;font-size:13px}
+.cookies p{margin:0}
+.cookies button{background:#0b0b0c;color:#ffffff;border:0;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+#cookies[hidden]{display:none}
+body:has(#cookies:not([hidden])) .pied{padding-bottom:7rem}
+.pied{border-top:1.5px solid #e6e6e8;padding:2rem 1.3rem;font-size:13px;color:#6b7076;display:flex;flex-wrap:wrap;gap:.7rem 1.1rem}
+.pied a{color:#6b7076}
+.pied a:hover{color:#1c46ff}
+.pied span{flex:0 0 100%}
+@media (max-width:760px){
+  .entete{padding:.55rem .9rem .5rem;gap:.4rem .5rem}
+  .nav{flex-wrap:nowrap;overflow-x:auto;gap:.95rem;font-size:13px;padding:.2rem 0;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;min-height:32px}
+  .lg select{max-width:5.5rem}
+  .nav-cta{font-size:12px;padding:.4rem .55rem}
+  .enveloppe{padding:1.4rem .9rem 2.4rem}
+  h1{font-size:28px}
+  .chapo{font-size:15.5px}
+}
+@media (max-width:520px){.nombres{grid-template-columns:1fr}}
+
+[hidden]{display:none!important}
+.page,.boite{max-width:760px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.page h1,.boite h1{margin:.8rem 0 1.4rem;border-bottom:3px solid var(--encre);padding-bottom:1.1rem;max-width:none;
+  overflow-wrap:break-word}
+.page h2{font-size:20px;margin:2.2rem 0 .7rem;padding-top:1rem;border-top:1.5px solid var(--filet)}
+.page h3{font-size:16px;letter-spacing:-.02em;margin:1.3rem 0 .4rem}
+.page p,.page li{max-width:68ch;overflow-wrap:break-word}
+.page li{margin:.3rem 0;color:var(--texte)}
+.page ul,.page ol{padding-left:1.2rem}
+.page a{text-underline-offset:3px}
+.page small,.note{font-size:13px;color:var(--etiquette)}
+.page table{border-collapse:collapse;width:100%;font-size:14.5px;margin:1rem 0}
+.page th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette);
+  border-bottom:2px solid var(--encre);padding:.6rem .5rem}
+.page td{border-bottom:1px solid var(--filet);padding:.65rem .5rem;vertical-align:top}
+.page hr{border:0;border-top:1.5px solid var(--filet);margin:2rem 0}
+a.retour{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--etiquette);text-decoration:none;padding:.3rem 0}
+.page .filet{display:none}
+.intro{font-size:17.5px;max-width:54ch}
+
+/* Nous écrire. */
+.contact{margin-top:2.4rem;background:var(--bande);border-top:3px solid var(--encre);padding:1rem 1.1rem 1.2rem}
+.page .contact h2{border:0;padding:0;margin:0 0 .6rem}
+.kit-form{display:grid;gap:.8rem;margin-top:.8rem}
+.kit-form label{display:grid;gap:.3rem;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette)}
+.kit-form input,.kit-form textarea{font:inherit;font-size:16px;color:var(--encre);background:var(--blanc);
+  border:1.5px solid var(--filet);border-radius:2px;padding:.6rem .7rem;width:100%}
+.kit-form input:focus,.kit-form textarea:focus{outline:2px solid var(--bleu);outline-offset:1px}
+.kit-form textarea{min-height:8rem;resize:vertical}
+.kit-form .miel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.kit-form button{justify-self:start;font:inherit;font-size:13.5px;font-weight:650;background:var(--encre);color:var(--blanc);
+  border:0;border-radius:2px;min-height:40px;padding:.55rem 1.1rem;cursor:pointer}
+.page .pied{padding:1.2rem 0 0;margin-top:2.4rem}
+
+/* Compte et favoris. */
+html[data-peau] .cpt-page .cpt-verite,html[data-peau] .fav-page .fav-verite{color:var(--texte);background:var(--bande);
+  border:0;border-top:3px solid var(--encre);padding:.9rem 1.1rem}
+html[data-peau] .cpt-page label{font-size:11px;font-weight:800;color:var(--etiquette)}
+html[data-peau] .cpt-page input{color:var(--encre);background:var(--blanc);border:1.5px solid var(--filet);border-radius:2px;
+  padding:.5rem .7rem;min-height:40px}
+html[data-peau] .cpt-page input:focus{outline:2px solid var(--bleu);outline-offset:1px}
+html[data-peau] .cpt-page small{color:var(--etiquette)}
+html[data-peau] .cpt-btn,html[data-peau] .page .fav-btn{font-size:13.5px;font-weight:650;letter-spacing:0;text-transform:none;
+  color:var(--encre);background:var(--blanc);border:1.5px solid var(--filet);border-radius:2px;padding:.45rem .9rem;min-height:40px}
+html[data-peau] .cpt-page form .cpt-btn{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
+html[data-peau] .cpt-btn:hover,html[data-peau] .page .fav-btn:hover{border-color:var(--bleu)}
+html[data-peau] .cpt-msg,html[data-peau] .fav-msg{color:var(--texte)}
+html[data-peau] .cpt-msg.err{color:var(--encre);font-weight:750;border-left:3px solid var(--encre);padding-left:.7rem}
+html[data-peau] .cpt-bloc,html[data-peau] .fav-page li{border-color:var(--filet)}
+
+/* La page introuvable. */
+.boite .code{font-size:clamp(64px,16vw,128px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--encre);margin:0}
+.boite .code span{color:var(--bleu)}
+.boite .filet{display:none}
+.boite>a{display:inline-block;background:var(--encre);color:var(--blanc);text-decoration:none;font-size:13.5px;font-weight:650;
+  padding:.65rem 1.1rem;margin-top:.8rem}
+
+/* Une story : la date, la première image, puis les feuilles numérotées. */
+.page:has(.grille){max-width:1100px}
+figure.ouverture{margin:1.6rem 0 2rem}
+figure.ouverture img{display:block;width:100%;max-width:26rem;height:auto;border:1.5px solid var(--filet)}
+figure.ouverture figcaption{font-size:12.5px;color:var(--etiquette);margin-top:.5rem}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem;border-top:3px solid var(--encre);padding-top:1rem}
+.feuille{position:relative;display:block;border:1.5px solid var(--filet);background:var(--bande)}
+.feuille:hover{border-color:var(--bleu)}
+.feuille img{display:block;width:100%;height:auto}
+.feuille .num{position:absolute;top:0;left:0;background:var(--encre);color:var(--blanc);font-size:12px;font-weight:800;padding:.2rem .55rem}
+.retour-bas{margin-top:2rem}
+
+/* L'aperçu des schémas. */
+article.regle{max-width:760px;margin:0 auto;padding:1rem 1.3rem;border-bottom:1px solid var(--filet)}
+article.regle h3{margin:0 0 .4rem}
+.regle .num{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette);margin-right:.6rem}
+.regle .seq{display:grid;gap:.1rem;margin:.9rem 0 .2rem}
+.regle .seq-etape{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:.6rem;align-items:center}
+.regle .seq-etape span,.regle .seq-fleche{font-size:11px;color:var(--etiquette)}
+.regle .seq-seul .seq-etape{grid-template-columns:1fr}
+.regle .seq-seul .seq-etape span{display:none}
+.regle .seq-svg{display:block;width:100%;max-width:320px;height:auto;background:var(--encre)}
+.regle .lecture{font:inherit;font-size:13.5px;background:var(--blanc);color:var(--encre);border:1.5px solid var(--filet);
+  padding:.45rem .8rem;cursor:pointer}
+.regle .cadre{position:relative;padding-top:56.25%;margin-top:.6rem;background:var(--encre)}
+.regle .cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.regle .credit{font-size:12px;color:var(--etiquette)}
+
+@media (max-width:640px){
+  .page,.boite{padding:1.4rem .9rem 2.4rem}
+  .page table{font-size:13px}
+  .grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style><style>.evitement{position:absolute;left:-999em;top:0;z-index:1000;background:#0b0b0c;color:#ffffff;padding:.7rem 1rem;font:650 14px/1.4 ui-sans-serif,system-ui,Arial,sans-serif;text-decoration:none}html .evitement:focus{left:.5rem;top:.5rem;color:#ffffff}html :focus-visible{outline:2px solid currentColor;outline-offset:2px}html[data-peau] :focus-visible{outline-color:#1c46ff}#sm-contenu:focus{outline:none}html .nav a:where(:not([hidden])),html .pied a:where(:not([hidden])),html .liens-sobres a:where(:not([hidden])){display:inline-flex;align-items:center;min-height:24px;min-width:24px}html select,html summary,html .pl-langues button,html .cookies button{min-height:24px}html .avis-construction{background:#f4f5f7;color:#0b0b0c}</style>
+<!--a11y-css--><style>.evitement{position:absolute;left:-999em;top:0;z-index:1000;background:#0b0b0c;color:#ffffff;padding:.7rem 1rem;font:650 14px/1.4 ui-sans-serif,system-ui,Arial,sans-serif;text-decoration:none}html .evitement:focus{left:.5rem;top:.5rem;color:#ffffff}html :focus-visible{outline:2px solid currentColor;outline-offset:2px}html[data-peau] :focus-visible{outline-color:#1c46ff}#sm-contenu:focus{outline:none}html .nav a:where(:not([hidden])),html .pied a:where(:not([hidden])),html .liens-sobres a:where(:not([hidden])){display:inline-flex;align-items:center;min-height:24px;min-width:24px}html select,html summary,html .pl-langues button,html .cookies button{min-height:24px}html .avis-construction{background:#f4f5f7;color:#0b0b0c}</style></head>
+<body><!--a11y-lien--><a class="evitement" href="#sm-contenu">Vai al contenuto</a><script>(function(){var T={fr:"Aller au contenu",en:"Skip to content",de:"Zum Inhalt springen",it:"Vai al contenuto",es:"Saltar al contenido",pt:"Saltar para o conteúdo"},a=document.querySelector("a.evitement"),r=document.documentElement;new MutationObserver(function(){var t=T[r.lang.slice(0,2)];if(t)a.textContent=t}).observe(r,{attributes:true,attributeFilter:["lang"]})})()</script><!--a11y-fin--><svg style="display:none" aria-hidden="true"><symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M13 6.5 18.5 15H13z"/><path d="M11 8 6 15h5z"/><path d="M3.5 15.5h17l-2.2 3.5H5.7z"/></symbol><symbol id="i-ancre" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.9"/><path d="M12 6.5V19"/><path d="M8.2 9.4h7.6"/><path d="M4.2 14.2a8 8 0 0 0 15.6 0"/><path d="M4.2 14.2 2.5 12.6M4.2 14.2l2.4-.4M19.8 14.2l1.7-1.6M19.8 14.2l-2.4-.4"/></symbol><symbol id="i-barre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 4.8v3.4M12 15.8v3.4M4.8 12h3.4M15.8 12h3.4M6.9 6.9l2.4 2.4M14.7 14.7l2.4 2.4M17.1 6.9l-2.4 2.4M9.3 14.7l-2.4 2.4"/></symbol><symbol id="i-bouee" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M7.6 7.6l2.4 2.4M14 14l2.4 2.4M16.4 7.6 14 10M10 14l-2.4 2.4"/></symbol><symbol id="i-fanion" viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-3.6 4.6 3.6 4.6H5z"/></symbol><symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.8" y="5.8" width="16.4" height="14.4" rx="1.6"/><path d="M3.8 10.4h16.4"/><path d="M8.2 3.4v4M15.8 3.4v4"/><path d="M8.2 14.6h2.6M13.2 14.6h2.6"/></symbol><symbol id="i-carte" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></symbol><symbol id="i-livre" viewBox="0 0 24 24"><path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v15.2H7a2.8 2.8 0 0 0-2.8 2.8z"/><path d="M4.2 5.6v15.4"/><path d="M8.4 7.6h6.8M8.4 11h4.8"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><circle cx="8.6" cy="17.4" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/><path d="M11 17.4V7.2l8-1.6v10"/></symbol><symbol id="i-lexique" viewBox="0 0 24 24"><path d="M4.4 19.6 9.6 4.4h2.2l5.2 15.2"/><path d="M6.6 14.6h8.2"/><path d="M17.4 8.4h3.2M19 6.8v3.2"/></symbol><symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.7 15.7 20.4 20.4"/></symbol><symbol id="i-prix" viewBox="0 0 24 24"><path d="M3.4 12.2 12 3.6h7.2a1.2 1.2 0 0 1 1.2 1.2V12l-8.6 8.6z"/><circle cx="16.2" cy="7.8" r="1.5"/></symbol><symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></symbol><symbol id="i-niveau" viewBox="0 0 24 24"><path d="M4.6 19.4v-4M9.5 19.4v-7.4M14.4 19.4V8M19.3 19.4V4.6"/></symbol><symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4.6 12h14.2M13.4 6.6 19.4 12l-6 5.4"/></symbol><symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4.6 21 19.4H3L12 4.6Z"/><path d="M12 10v4.1"/><path d="M12 16.9h.01"/></symbol><symbol id="i-regle" viewBox="0 0 24 24"><rect x="4" y="9.4" width="16" height="5.2" rx=".8"/><path d="M8 9.4v2.2M11 9.4v2.2M14 9.4v2.2M17 9.4v2.2"/></symbol><symbol id="i-ecole" viewBox="0 0 24 24"><path d="M3.8 20.4V10.6L12 4.4l8.2 6.2v9.8"/><path d="M9.4 20.4v-5.6h5.2v5.6"/><path d="M12 4.4V1.6"/></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M3.6 8.6h9.8a2.6 2.6 0 1 0-2.6-2.6"/><path d="M3.6 13.2h13a2.6 2.6 0 1 1-2.6 2.6"/><path d="M3.6 17.8h6.2"/></symbol><symbol id="i-gilet" viewBox="0 0 24 24"><path d="M8.4 3.6h7.2l2.6 4.6v11.6h-3.4v-5.4h-5.6v5.4H5.8V8.2z"/><path d="M10.4 3.6v5.2M13.6 3.6v5.2"/></symbol><symbol id="i-partager" viewBox="0 0 24 24"><circle cx="17.6" cy="5.6" r="2.6"/><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="18.4" r="2.6"/><path d="M8.8 10.7 15.3 6.9M8.8 13.3l6.5 3.8"/></symbol></svg><!--entete-debut--><header class="entete"><a class="marque" href="/" aria-label="Sailing More, retour à l’accueil">Sailing<span>More</span></a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><a class="nav-cta" href="/stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><nav class="nav" aria-label="Toutes les pages du site"><a href="/stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><a href="/team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Team building à la voile</span></a><a href="/comparatif-team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Comparatif team building</span></a><a href="/regates.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fanion"/></svg><span>Calendrier des régates</span></a><a href="/cours.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livre"/></svg><span>Cours théoriques</span></a><a href="/references.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Références</span></a><a href="/permis-bateau-europe.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Permis en Europe</span></a><a href="/bourse-equipiers.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bouee"/></svg><span>Bourse aux équipiers</span></a><a href="/boat-diagram.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-barre"/></svg><span>Bateaux</span></a><a href="/lexique.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lexique"/></svg><span>Lexique</span></a><a href="/ports.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-carte"/></svg><span>Ports du monde</span></a><a href="/chants-de-marin.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><span>Chants de marins</span></a><a href="/chants-de-marin.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Les 130 chants</span></a><a href="/annonceurs.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-partager"/></svg><span>Annonceurs</span></a><a href="/qui-sommes-nous.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ecole"/></svg><span>Qui sommes-nous ?</span></a></nav></header><!--avis-debut--><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu, à ne pas partager</span><span data-l="en" hidden>Site under construction — preview, do not share</span><span data-l="de" hidden>Website im Aufbau — Vorschau, nicht weitergeben</span><span data-l="it" hidden>Sito in costruzione — anteprima da non condividere</span><span data-l="es" hidden>Sitio en construcción — vista previa, no compartir</span><span data-l="pt" hidden>Site em construção — pré-visualização, não partilhar</span><span data-l="bzh" hidden>Lec'hienn war sevel — n'eo ket publik</span><span data-l="pl" hidden>Strona w budowie — podgląd, nie udostępniać</span></p><script>
+(function(){
+  var p = document.querySelector(".avis-construction"), b = document.querySelector(".entete");
+  if(!p || !b) return;
+  /* La barre n'a plus une hauteur fixe : le bandeau s'y ajoute et se colle sous elle. On mesure la
+     barre (`--h-barre-px`, position du bandeau) et la somme (`--h-entete` : ancres, barres collantes
+     des pages, carte plein écran qui retranche sa hauteur de 100dvh).
+     La hauteur est remesurée à chaque changement de la barre (police qui arrive, menu qui passe sur
+     deux lignes) : une hauteur mesurée une fois pour toutes laissait le bandeau à cheval sur la
+     barre des fiches de pavillon (28/11/2026). */
+  function caler(){
+    var h = b.offsetHeight, r = document.documentElement.style;
+    /* Une seule variable, et qui n'appartient qu'au bandeau. Écrire `--h-entete` ici bouclait : sur
+       les fiches de pavillon la feuille de la page fait `header.entete{height:var(--h-entete)}`, donc
+       chaque mesure ajoutait la hauteur du bandeau à la barre — 133, 160, 187, 214 px de suite
+       (28/11/2026). La barre garde ses variables, le bandeau a la sienne. */
+    r.setProperty("--avis-top", h + "px", "important");
+  }
+  /* La barre change de hauteur en défilant : on remesure à chaque défilement, une image sur deux au
+     plus, parce qu'un observateur de taille ne voit pas un changement venu d'une règle `:hover` ou
+     d'une classe posée par un autre script. */
+  var occupe = false, retard = 0;
+  function auDefilement(){
+    if(occupe) return;
+    occupe = true;
+    (window.requestAnimationFrame || function(f){ return setTimeout(f, 16); })(function(){
+      occupe = false; caler();
+    });
+    /* La barre ne prend pas sa nouvelle hauteur d'un coup : elle y va par une transition, donc la
+       mesure prise pendant le défilement lit encore l'ancienne (27 px de retard sur les fiches de
+       pavillon) et plus rien ne la relance une fois le doigt levé (28/11/2026). */
+    clearTimeout(retard);
+    retard = setTimeout(caler, 260);
+  }
+  /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
+     change de langue), la langue détectée ensuite, le français en dernier recours. */
+  function langue(){
+    var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
+            || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    if(l === "br") l = "bzh";  /* le breton se déclare `br` (code IANA), le site le nomme `bzh` */
+    var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
+    if(!el) return;
+    for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
+  }
+  function tout(){ langue(); caler(); }
+  tout(); addEventListener("load", tout); addEventListener("resize", caler);
+  addEventListener("scroll", auDefilement, {passive: true});
+  b.addEventListener("transitionend", caler);
+  b.addEventListener("webkitTransitionEnd", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700); setTimeout(caler, 1500); setTimeout(caler, 3000);
+  /* Les observateurs sont gardés dans une variable : non référencés, le ramasse-miettes peut les
+     emporter et la barre grandit alors sans que personne ne remesure (28/11/2026). */
+  if(window.ResizeObserver){
+    var ro1 = new ResizeObserver(caler), ro2 = new ResizeObserver(caler);
+    ro1.observe(b); ro2.observe(p);
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  /* Le changement de langue est un vrai `change` sur le sélecteur : on l'écoute directement, en
+     capture, plutôt que de compter sur un observateur — non référencé, il peut être ramassé et le
+     bandeau reste alors en français quoi qu'on choisisse (28/11/2026). */
+  document.addEventListener("change", function(e){
+    var c = e.target;
+    if(c && (c.id === "langue-sel" || c.matches && c.matches("[data-sm-langue], .sel-langue"))){
+      setTimeout(langue, 30); setTimeout(langue, 200);
+    }
+  }, true);
+  if(window.MutationObserver){
+    new MutationObserver(langue)
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
+  }
+})();
+</script><!--avis-fin--><script>
+(function(){
+  /* La carte plein écran se cale sous la barre du site : elle en mesure la hauteur réelle.
+     Avant tout le reste — une page sans menu de langues a quand même une carte à caler.
+     Ce qui compte ici, c'est la barre seule ; la hauteur du bandeau « en construction » et la
+     somme des deux sont posées par `avis_construction()`, qui voyage avec le bandeau. */
+  function caler(){
+    var b = document.querySelector(".entete");
+    if(b) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
+  }
+  caler(); addEventListener("load", caler); addEventListener("resize", caler); setTimeout(caler, 300);
+  var sel = document.getElementById("langue-sel"), zone = document.getElementById("langues");
+  if(!sel || !zone) return;
+  /* Le breton (valeur « bzh ») n'a pas de bloc de texte dans les pages : choisi, il laisse la page en
+     français (clé `sm-langue` = fr, que les pages savent lire) et pose un drapeau `sm-bzh`. Ce script
+     ajoute alors l'encart, garde `lang="br"` (le code IANA ; « bzh » n'y est pas) et la pastille BZH.
+     `?lang=xx` choisit la langue avant que les scripts des pages ne la lisent. */
+  var SIX = ["fr", "en", "de", "it", "es", "pt"];
+  function st(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k, v){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  /* Plus aucune détection ici : le socle l'a faite dans le <head>, avant le premier pixel
+     (24/11/2026, une seule règle pour tout le site). `?lang=` et le choix du visiteur y sont déjà
+     rangeés sous `sm-langue`. */
+  var LANGUES = (typeof window !== "undefined" && window.SM_LANGUES) || SIX;
+  function bzh(){
+    var l = (typeof window.smLangue === "function") ? window.smLangue() : null;
+    if(l === "bzh") return true;
+    if(l) return false;                       /* une langue choisie l'emporte sur le drapeau */
+    return st("sm-bzh") === "1";
+  }
+  function encart(){
+    var e = document.getElementById("encart-bzh"), actif = bzh();
+    if(document.querySelector('meta[name="sm-bzh"]')) actif = false;      /* page dont le breton existe */
+    if(!actif){ if(e) e.remove(); return; }
+    if(e) return;
+    var h = document.querySelector(".entete");
+    if(!h) return;
+    e = document.createElement("p");
+    e.id = "encart-bzh"; e.setAttribute("role", "note");
+    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#f4f5f7;color:#0b0b0c;font-size:.9rem;" +
+      "border-bottom:1px solid #e6e6e8";
+    e.appendChild(document.createTextNode("Cette page n’est pas encore traduite en breton. Écrivez-nous à "));
+    var a = document.createElement("a");
+    a.className = "courriel"; a.style.color = "inherit";
+    a.setAttribute("data-a", "hello.sailingmore"); a.setAttribute("data-b", "gmail.com");
+    var ad = "hello.sailingmore" + "@" + "gmail.com";
+    a.href = "mailto:" + ad; a.textContent = ad;
+    e.appendChild(a);
+    e.appendChild(document.createTextNode(" pour proposer la traduction."));
+    /* sous le bandeau « site en construction », qui reste collé à la barre */
+    var av = document.querySelector(".avis-construction");
+    h.parentNode.insertBefore(e, av ? av.nextSibling : h.nextSibling);
+  }
+  function balise(){
+    if(bzh() && document.documentElement.lang !== "br") document.documentElement.lang = "br";
+  }
+  /* Le code affiché sur la pastille : la langue choisie, ou celle que la page affiche en mode auto. */
+  var code = document.querySelector(".lg .code");
+  function etiq(v){
+    if(!code) return;
+    if(bzh()){ code.textContent = "BZH"; return; }
+    if(v && v !== "auto" && v !== "bzh"){ code.textContent = v.toUpperCase(); return; }
+    var l = (document.documentElement.lang || "fr").slice(0, 2).toUpperCase();
+    code.textContent = l || "FR";
+  }
+  function lire(){
+    if(st("sm-bzh") === "1" && st("sm-langue") !== "auto" && st("sm-langue")) return "bzh";
+    return st("sm-langue") || "auto";
+  }
+  function poser(){
+    balise(); encart(); avis();
+    var v = lire(), o = sel.options;
+    for(var i = 0; i < o.length; i++){ if(o[i].value === v){ sel.value = v; etiq(v); return; } }
+    sel.value = "auto"; etiq("auto");
+  }
+  sel.addEventListener("change", function(){
+    var v = sel.value, bs = zone.querySelectorAll("button[data-lang]");
+    var cible = (v === "bzh") ? "fr" : v;             /* le breton s'affiche sur le texte français */
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    for(var i = 0; i < bs.length; i++){
+      if(bs[i].getAttribute("data-lang") === cible){ bs[i].click(); break; }
+    }
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    balise(); encart(); etiq(v);
+    /* la langue de la page peut changer sans que `lang` bouge tout de suite */
+    avis(); setTimeout(avis, 150);
+  });
+  /* la page change de langue sans passer par le menu (auto, bouton, retour arrière) */
+  if(window.MutationObserver){
+    new MutationObserver(function(){ balise(); encart(); etiq(sel.value); })
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+  }
+  poser();
+  addEventListener("load", poser);
+  setTimeout(poser, 400);
+
+})();
+</script><!--entete-fin-->
+<div data-a11y="cible" id="sm-contenu" tabindex="-1" class="page">
+<a class="retour" href="/">← Sailing More</a>
+
+<h1>Sailing More — Mentions légales</h1>
+<p><small>Dernière mise à jour : 25 novembre 2026</small></p>
+
+<h2>Éditeur du site</h2>
+<p><strong>Sailing More</strong> — média indépendant consacré à la voile et à la course au large.<br>
+Éditeur : <strong>Nicolas Baudu</strong>, entrepreneur individuel, <strong>74500 Lugrin</strong>, France.<br>
+SIREN 133 272 302 — immatriculé au registre du commerce et des sociétés de Thonon-les-Bains le 24 novembre 2026.<br>
+Adresse postale complète : communiquée sur simple demande écrite, à l'adresse de contact ci-dessous.<br>
+Activités déclarées : publicité et communication ; enseignement de la voile à titre accessoire.<br>
+TVA : franchise en base, article 293 B du code général des impôts — aucun numéro de TVA intracommunautaire.<br>
+Directeur de la publication : Nicolas Baudu.<br>
+Contact : <a class="courriel" href="#" data-a="hello.sailingmore" data-b="gmail.com">l'adresse de contact</a>.</p>
+
+<h2>Hébergement</h2>
+<p>Le site est hébergé par <strong>GitHub, Inc.</strong>, 88 Colin P. Kelly Jr. Street,
+San Francisco, CA 94107, États-Unis — téléphone : +1 415 735 4488 — github.com.<br>
+Nom de domaine : sailingmore.fr, enregistré chez Hostinger International Ltd.</p>
+
+<h2>Contenus et propriété intellectuelle</h2>
+<ul>
+<li>Les textes, les visuels de synthèse et les pages de ce site sont produits par Sailing More.</li>
+<li>Les vidéos et photographies signées d'un tiers restent la propriété de leur auteur : elles sont
+publiées avec le crédit demandé. Un auteur qui souhaite un retrait écrit à <a class="courriel" href="#" data-a="hello.sailingmore" data-b="gmail.com">l'adresse de contact</a> et obtient
+le retrait dans les meilleurs délais.</li>
+<li>Les marques et noms de courses cités appartiennent à leurs titulaires.</li>
+</ul>
+
+<h2>Publicité et indépendance</h2>
+<p>Sailing More ne publie pas de contenu sponsorisé sans le signaler. Aucune donnée de lecteur
+n'est vendue ni transmise à un annonceur.</p>
+
+<h2>Liens vers d'autres sites</h2>
+<p>Le site renvoie vers Facebook, Instagram, YouTube, Telegram et X. Ces plateformes appliquent
+leurs propres conditions et politiques de confidentialité, sur lesquelles Sailing More n'a pas
+de prise.</p>
+
+<h2>Cookies</h2>
+<p>Ce site ne dépose aucun cookie de mesure d'audience ni de publicité. Voir la page
+<a href="/confidentialite.html">Confidentialité</a>.</p>
+
+<h2>Droit applicable</h2>
+<p>Le présent site est soumis au droit français. En cas de litige, les tribunaux français sont
+compétents ; une solution amiable sera toujours recherchée d'abord, par écrit à <a class="courriel" href="#" data-a="hello.sailingmore" data-b="gmail.com">l'adresse de contact</a>.</p>
+
+<hr>
+<h1 id="en">Sailing More — Legal notice</h1>
+<p><small>Last updated: 25 November 2026</small></p>
+
+<h2>Publisher</h2>
+<p><strong>Sailing More</strong> — an independent outlet covering sailing and offshore racing.<br>
+Publisher: <strong>Nicolas Baudu</strong>, sole trader, <strong>74500 Lugrin</strong>, France.<br>
+SIREN 133 272 302 — registered with the trade and companies register of Thonon-les-Bains on 24 November 2026.<br>
+Full postal address: available on simple written request, at the contact address below.<br>
+Declared activities: advertising and communication; sailing instruction as a secondary activity.<br>
+VAT: flat-rate exemption, article 293 B of the French tax code — no intra-community VAT number.<br>
+Publication director: Nicolas Baudu. Contact: <a class="courriel" href="#" data-a="hello.sailingmore" data-b="gmail.com">l'adresse de contact</a>.</p>
+
+<h2>Hosting</h2>
+<p>Hosted by <strong>GitHub, Inc.</strong>, 88 Colin P. Kelly Jr. Street, San Francisco,
+CA 94107, United States. Domain name: sailingmore.fr, registered with Hostinger International Ltd.</p>
+
+<h2>Content and intellectual property</h2>
+<p>Texts and graphics on this site are produced by Sailing More. Videos and photographs credited to
+a third party remain that party's property and are published with the requested credit; a rights
+holder asking for removal gets it promptly, by writing to <a class="courriel" href="#" data-a="hello.sailingmore" data-b="gmail.com">l'adresse de contact</a>.</p>
+
+<h2>Advertising and independence</h2>
+<p>No sponsored content is published without being labelled. No reader data is sold or passed to an
+advertiser. This site sets no analytics or advertising cookies.</p>
+
+<h2>Governing law</h2>
+<p>This site is governed by French law.</p>
+
+<p><small><a href="/">← Sailing More</a> · <a href="/confidentialite.html">Confidentialité</a> · <a href="/delete.html">Suppression de données</a></small></p>
+<script>
+document.querySelectorAll('a.courriel').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  let lien = 'mailto:' + a.dataset.a + '@' + a.dataset.b;
+  if (a.dataset.sujet) lien += '?subject=' + encodeURIComponent(a.dataset.sujet);
+  window.location.href = lien;
+}));
+</script>
+</div>
+
+<footer class="pied">
+  <a href="/stages.html">Stages · Courses</a>
+  <a href="/regates.html">Régates · Regattas</a>
+  <a href="/cours.html">Cours · Lessons</a>
+  <a href="/cours-regles-de-course.html">Règles · Rules</a>
+  <a href="/lexique.html">Lexique · Glossary</a>
+  <a href="/mentions-legales.html">Mentions légales · Legal notice</a>
+  <a href="/confidentialite.html">Confidentialité · Privacy</a>
+  <a href="/delete.html">Suppression de données · Data deletion</a>
+  <span>© 2026 Sailing More</span>
+</footer>
+</body>
+</html>

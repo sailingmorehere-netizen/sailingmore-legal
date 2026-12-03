@@ -1,0 +1,480 @@
+<!doctype html>
+<!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
+<html lang="de" data-sm-page-langue="de" data-peau="d5"><head><!--gsc-debut--><meta name="google-site-verification" content="xcFPdZ1hIR4VNPke2aCCDFQTDn9lF4LiDZCJ7UbJaJU"><!--gsc-fin--><!--langue-debut--><script id="sm-langue-detecteur">
+(function(){
+  var L = ["fr", "en", "de", "it", "es", "pt"], ALIAS = {"nb": "no", "nn": "no", "iw": "he", "in": "id", "ji": "yi", "jw": "jv", "mo": "ro", "sh": "hr", "tl": "fil"};
+  function lu(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+  function base(c){ c = String(c||'').toLowerCase().replace(/_/g,'-'); var b = c.split('-')[0]; return ALIAS[b]||b; }
+  function connue(b){ return b === 'bzh' || L.indexOf(b) >= 0; }
+  /* Le choix d'une langue, mémorisé pour toutes les pages. Le breton garde le texte français. */
+  function retenir(v){
+    if(v === 'auto'){ ec('sm-bzh', null); ec('sm-langue', 'auto'); }
+    else if(v === 'bzh'){ ec('sm-bzh', '1'); ec('sm-langue', 'fr'); }
+    else { ec('sm-bzh', null); ec('sm-langue', v); }
+  }
+  window.smLangue = function(){
+    /* 1. l'adresse demandée */
+    var q = null; try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
+    if(q){ var b = base(q); if(connue(b)){ retenir(b); return b; } }
+    /* 1 bis. la langue de la page physique (/de/, /en/… : attribut posé par tete_page.py), sauf choix
+       explicite fait pendant cette visite dans le sélecteur */
+    var pl = document.documentElement.getAttribute('data-sm-page-langue');
+    var choisi = false; try{ choisi = sessionStorage.getItem('sm-choix') === '1'; }catch(e){}
+    if(pl && !choisi && connue(pl)) return pl;
+    /* 2. le choix du visiteur, s'il en a fait un */
+    var v = lu('sm-langue');
+    if(v && v !== 'auto' && connue(v)) return (v === 'fr' && lu('sm-bzh') === '1') ? 'bzh' : v;
+    /* 3. le français, toujours : aucune détection par le navigateur (25/11/2026) */
+    return 'fr';
+  };
+  window.smChoisirLangue = function(v){ try{ sessionStorage.setItem('sm-choix','1'); }catch(e){} retenir(v); };
+  window.SM_LANGUES = L;
+  /* Un choix fait dans le sélecteur l'emporte, pour cette visite, sur la langue de la page physique. */
+  document.addEventListener('change', function(e){
+    var c = e.target;
+    if(c && (c.id === 'langue-sel' || (c.matches && c.matches('[data-sm-langue], .sel-langue')))){
+      try{ sessionStorage.setItem('sm-choix', '1'); }catch(x){}
+    }
+  }, true);
+  /* Avant le premier pixel : la langue retenue dans l'attribut, pour le CSS et pour les pages. */
+  try{
+    var retenu = window.smLangue();
+    document.documentElement.setAttribute('data-sm-langue', retenu);
+    if(retenu !== 'bzh') document.documentElement.setAttribute('lang', retenu);
+  }catch(e){}
+})();
+</script><!--langue-fin--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les références — Sailing More</title><meta name="description" content="Toutes les références de Sailing More : les cours, les 42 pavillons du code international, la VHF, les règles de course, le lexique, les ports."><meta name="sm-peau" content="d5"><meta name="theme-color" content="#ffffff"><style id="peau-d5">:root{--encre:#0b0b0c;--texte:#41454b;--etiquette:#6b7076;--bleu:#1c46ff;--filet:#e6e6e8;--bande:#f4f5f7;--blanc:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#0b0b0c;font:400 16px/1.5 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:#1c46ff}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(30px,5.6vw,54px);max-width:22ch;text-wrap:balance}
+p{margin:0 0 .8rem;color:#41454b}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
+.entete{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap;padding:.8rem 1.3rem;border-bottom:1.5px solid #e6e6e8;
+  background:#ffffff;position:sticky;top:0;z-index:50}
+.marque{font-weight:800;font-size:17px;letter-spacing:-.05em;text-decoration:none;color:#0b0b0c}
+.marque span{color:#1c46ff}
+.lg{margin-left:auto}
+.lg>span{display:none}
+.lg select{font:inherit;font-size:13px;color:#0b0b0c;background:#ffffff;border:1.5px solid #e6e6e8;border-radius:2px;padding:.35rem .4rem;max-width:11rem}
+.nav-cta{display:inline-flex;align-items:center;gap:.38rem;background:#0b0b0c;color:#ffffff;text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.5rem .9rem}
+.nav{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:14px}
+.nav a{display:inline-flex;align-items:center;gap:.38rem;color:#6b7076;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#1c46ff}
+.nav a.sous-page{font-size:.86em;margin-left:-.45rem;padding-left:.5rem;border-left:1.5px solid #e6e6e8}
+.avis-construction{position:sticky;top:var(--avis-top,6rem);z-index:29;display:flex;align-items:center;justify-content:center;
+  height:var(--h-avis,1.6rem);margin:0;padding:0 .6rem;overflow:hidden;background:#f4f5f7;color:#0b0b0c;
+  border-bottom:1.5px solid #e6e6e8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+.enveloppe{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.chapo{font-size:17.5px;max-width:54ch;margin:1rem 0 1.8rem}
+.etiquette{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8rem}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:0 0 2rem}
+.portes h2{grid-column:1/-1;font-size:20px}
+.porte{display:block;border-top:3px solid #0b0b0c;background:#f4f5f7;padding:1.1rem 1.1rem 1.3rem;text-decoration:none;color:#0b0b0c}
+.porte:hover{border-top-color:#1c46ff}
+.porte .pico{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #e6e6e8;background:#ffffff;margin-bottom:.7rem}
+.porte small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c46ff}
+.porte b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:.4rem 0 .35rem}
+.porte .f{display:block;font-size:13.5px;color:#41454b}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:0 0 .6rem}
+.case{display:grid;grid-template-columns:24px 1fr;gap:.15rem .7rem;align-content:start;border:1.5px solid #e6e6e8;border-radius:2px;
+  padding:.85rem .95rem;text-decoration:none;color:#0b0b0c}
+.case:hover{border-color:#1c46ff;background:#f4f5f7}
+.case svg{color:#6b7076;grid-row:span 3;margin-top:.1rem}
+.case b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.case .l{font-size:13px;color:#6b7076}
+.case .v{font-size:13px;font-weight:650;color:#0b0b0c;margin-top:.3rem}
+.bloc-chiffres{border-top:3px solid #0b0b0c;padding-top:.9rem;margin-top:2.2rem}
+.bloc-chiffres h2{font-size:20px}
+.date{font-size:12.5px;color:#6b7076;margin:.3rem 0 .8rem}
+.nombres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.nombre{border:1.5px solid #e6e6e8;padding:.9rem}
+.nombre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nombre span{display:block;font-size:12.5px;color:#41454b;margin-top:.35rem}
+.nombre small{display:block;font-size:11.5px;color:#6b7076;margin-top:.25rem;line-height:1.35}
+.liens-sobres{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:2rem;font-size:14px}
+.liens-sobres a{padding:.45rem 0}
+#stages-proches{max-width:1100px!important;padding:0 1.3rem!important}
+#stages-proches h2{letter-spacing:-.035em}
+.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:62rem;margin:0 auto;display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff;border:1.5px solid #0b0b0c;padding:.8rem 1rem;font-size:13px}
+.cookies p{margin:0}
+.cookies button{background:#0b0b0c;color:#ffffff;border:0;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+#cookies[hidden]{display:none}
+body:has(#cookies:not([hidden])) .pied{padding-bottom:7rem}
+.pied{border-top:1.5px solid #e6e6e8;padding:2rem 1.3rem;font-size:13px;color:#6b7076;display:flex;flex-wrap:wrap;gap:.7rem 1.1rem}
+.pied a{color:#6b7076}
+.pied a:hover{color:#1c46ff}
+.pied span{flex:0 0 100%}
+@media (max-width:760px){
+  .entete{padding:.55rem .9rem .5rem;gap:.4rem .5rem}
+  .nav{flex-wrap:nowrap;overflow-x:auto;gap:.95rem;font-size:13px;padding:.2rem 0;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;min-height:32px}
+  .lg select{max-width:5.5rem}
+  .nav-cta{font-size:12px;padding:.4rem .55rem}
+  .enveloppe{padding:1.4rem .9rem 2.4rem}
+  h1{font-size:28px}
+  .chapo{font-size:15.5px}
+}
+@media (max-width:520px){.nombres{grid-template-columns:1fr}}
+[hidden]{display:none!important}</style><style>
+@media(max-width:600px){
+}
+  @keyframes menu-descend{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  
+  @media(max-width:600px){
+  }
+
+:root{--h-barre:3.2rem;--h-entete:calc(var(--h-barre) + var(--h-avis,1.6rem))}
+html{scroll-padding-top:calc(var(--h-entete) + .6rem)}
+[id]{scroll-margin-top:calc(var(--h-entete) + .6rem)}
+@media(max-width:600px){
+  :root{--h-barre:48px}
+}
+
+
+# Exercice du simulateur (24/11/2026), posé dans le chapitre des priorités. Le dessin vient de la
+# page `cours-simulateur.html` : ici il prend la largeur de la colonne du cours, sur le fond de la page.
+.exo-sim{margin:1.6rem 0 .4rem;padding:1rem;border:1px solid #e6e6e8;border-radius:.5rem;
+ background:#f4f5f7}
+.exo-sim .badge{padding:.1rem .5rem;border:1px solid #e6e6e8;border-radius:1rem}
+.exo-sim #sim-scene,.exo-sim [id$="-scene"]{width:100%;max-width:34rem;margin:0 auto}
+.exo-sim svg{width:100%;height:auto;display:block}
+.exo-sim #sim-panneau,.exo-sim [id$="-panneau"]{max-width:34rem;margin:.6rem auto 0}
+.exo-sim .q{font-weight:600;margin:.9rem 0 .5rem}
+.exo-sim .rep{display:flex;gap:.5rem;flex-wrap:wrap}
+.exo-sim .rep button,.exo-sim .nav button{font:inherit;padding:.5rem .9rem;border-radius:.35rem;
+ border:1px solid #e6e6e8;background:transparent;color:inherit;cursor:pointer}
+.exo-sim .rep button:hover,.exo-sim .nav button:hover{border-color:#0b0b0c}
+.exo-sim .corr{margin-top:.7rem;padding:.6rem .8rem;border-left:3px solid #e6e6e8;background:#f4f5f7}
+.exo-sim .nav{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+.exo-sim .score{margin-left:auto;font-size:.9rem;color:#6b7076}
+.exo-sim .pied{font-size:.78rem;color:#6b7076;margin-top:.8rem}
+body{margin:0;background:#f4f5f7;color:#0b0b0c;line-height:1.6;-webkit-font-smoothing:antialiased}
+:root{--panneau:#ffffff;--ivoire:#0b0b0c;--gris:#6b7076;--rouge:#0b0b0c}
+.page{max-width:48rem;margin:0 auto;padding:2rem 1.4rem 5rem}
+h1{font-size:2rem;margin:1rem 0 .4rem}
+h2{font-size:1.2rem;margin:0 0 .6rem}
+h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);margin:1.1rem 0 .4rem;font-weight:600}
+.intro,.note,.rev-intro{color:var(--gris)}
+.sommaire{background:var(--panneau);border-left:3px solid var(--rouge);padding:1rem 1.2rem;margin:1.4rem 0;border-radius:3px}
+.sommaire ol{margin:.4rem 0 0;padding-left:1.4rem}
+.sommaire li{margin:.15rem 0}
+.chap{background:var(--panneau);border-left:3px solid var(--rouge);padding:1rem 1.2rem;margin:1.6rem 0;border-radius:3px;scroll-margin-top:4.5rem}
+.chap .no{display:inline-block;min-width:1.8rem;color:var(--rouge);font-weight:700}
+.chap p{margin:.5rem 0}
+.regles ul{list-style:none;margin:0;padding:0}
+.regles li{margin:.45rem 0}
+a.regle,span.regle{display:inline-block;font-size:.74rem;letter-spacing:.05em;color:var(--ivoire);border:1px solid #e6e6e8;border-radius:3px;padding:0 .4rem;margin-right:.3rem;white-space:nowrap;text-decoration:none}
+a.regle:hover{border-color:var(--rouge)}
+.exo{border-top:1px dashed #e6e6e8;margin-top:1rem}
+.encart-stage{border-left:3px solid var(--rouge);background:#f4f5f7;padding:.8rem 1rem;margin:1.4rem 0}
+.encart-stage h3{margin:.1rem 0 .4rem;font-size:1rem}
+.encart-stage p{margin:.3rem 0}
+a.cta-stage{display:inline-block;border:1px solid var(--rouge);border-radius:4px;padding:.35rem .8rem;
+ text-decoration:none;font-size:.9rem}
+details{margin:.4rem 0}
+summary{cursor:pointer;color:var(--gris)}
+a.haut-lien{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);text-decoration:none}
+.chap a:not(.regle):not(.haut-lien),.sommaire a{color:var(--ivoire);text-decoration:underline;text-decoration-color:#41454b;text-underline-offset:3px}
+.note{font-size:.85rem;margin-top:2rem}
+.note a{color:var(--ivoire)}
+.schemas{margin-top:.6rem}
+
+.ref-fil{font-size:.82em;color:#6b7076;margin:0 0 .5em;letter-spacing:.02em}
+.ref-fil a{color:#6b7076}
+.ref-sous{color:#6b7076;font-size:.95em;margin:.2em 0 0;max-width:62ch}
+.ref-g{margin:2.4em 0 0}
+.ref-g h2{font-size:.95em;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8em;
+  padding-bottom:.45em;border-bottom:1px solid #e6e6e8;font-weight:600}
+.ref-g table{border-collapse:collapse;width:100%}
+.ref-g th,.ref-g td{border-bottom:1px solid #e6e6e8;padding:.62em .9em .62em 0;text-align:left;vertical-align:top}
+.ref-g th{font-size:.72em;letter-spacing:.08em;text-transform:uppercase;color:#6b7076;font-weight:600}
+.ref-g a{font-weight:600;color:#0b0b0c;text-decoration:underline;text-decoration-color:#6b7076;
+  text-underline-offset:3px;border:0}
+.ref-g a:hover{text-decoration-color:#0b0b0c;background:transparent}
+.ref-g .ref-d{color:#0b0b0c;font-size:.94em}
+.ref-g .ref-a{white-space:nowrap;font-size:.8em;color:#6b7076}
+.ref-tout{display:flex;flex-wrap:wrap;gap:.45em .5em;margin:.9em 0 0;font-size:.86em}
+.ref-tout a{border:1px solid #e6e6e8;border-radius:3px;padding:.2em .55em;text-decoration:none;color:#0b0b0c;
+  white-space:nowrap;font-weight:500}
+.ref-tout a:hover{border-color:#0b0b0c;color:#0b0b0c;background:#f4f5f7}
+.ref-retour{margin:2.6em 0 1em;font-size:.92em}
+</style>  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
+<meta property="og:title" content="Les références — Sailing More"><meta property="og:description" content="Toutes les références de Sailing More : les cours, les 42 pavillons du code international, la VHF, les règles de course, le lexique, les ports."><meta property="og:type" content="website"><meta property="og:site_name" content="Sailing More"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Les références — Sailing More"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sailingmore.fr/og-image.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://sailingmore.fr/references.html#page","url":"https://sailingmore.fr/references.html","name":"Les références — Sailing More","inLanguage":"de","dateModified":"2026-12-03","isPartOf":{"@id":"https://sailingmore.fr/#site"}}</script><style id="equilibre">
+
+
+
+
+
+
+
+body,button,input,textarea,select{}
+
+
+:root{--eau:#f4f5f7;--ambre:#f4f5f7}
+.grand b{color:#0b0b0c !important}
+
+
+.accroche .rouge{color:inherit !important;text-decoration:underline;text-decoration-color:#0b0b0c;
+  text-decoration-thickness:2px;text-underline-offset:.24em}
+.bulle i,.bulle i span{color:#0b0b0c !important}
+.bulle{border-left:2px solid #0b0b0c !important}
+
+
+.cadre,.carte-kit,.planisphere,.bulle,.carte-jeu,.cookies,.cookies button,.langues button,
+.anneau,.anneau img,.vignette img{border-radius:0 !important}
+.cadre,.carte-kit,.carte-jeu{background-image:none !important;background-color:#f4f5f7 !important;
+  border:1px solid #e6e6e8 !important;box-shadow:none !important}
+.anneau{background:#f4f5f7 !important}
+
+
+.grand span,.tarif-ce,.tarif-notes,.kit-note,label span,.bulle b,.bulle i,.bulle i span,
+figcaption strong,figcaption span:not(.siecle),.retour,.ann-carte,.page h2,.date,.geste,.bouton span{font-size:12px !important}
+.siecle{font-size:11px !important;color:#0b0b0c !important}
+
+
+.reseau svg{filter:grayscale(1) brightness(2.4);transition:filter .2s}
+.reseau:hover svg,.reseau:focus-visible svg{filter:none}
+
+
+.cookies{top:3.4rem !important;bottom:auto !important;left:50% !important;right:auto !important;transform:translateX(-50%);
+  width:max-content;max-width:calc(100% - 1.2rem) !important;margin:0 !important;display:flex !important;align-items:center;gap:.9rem;
+  padding:.45rem .55rem .45rem .9rem !important;font-size:12px !important;line-height:1.35;background:#f4f5f7 !important;
+  border:1px solid #e6e6e8 !important;border-left:2px solid #0b0b0c !important;box-shadow:none !important;animation:none !important}
+.cookies[hidden]{display:none !important}
+.cookies p{margin:0 !important}
+.cookies button{flex:none;background:transparent !important;color:#0b0b0c !important;border:1px solid #0b0b0c !important;
+  padding:.35rem .8rem !important;font-size:12px !important;margin:0 !important}
+.cookies a{text-decoration:underline;text-decoration-color:#0b0b0c}
+body:has(#cookies:not([hidden])) footer{padding-bottom:inherit}
+@media (max-width:480px){
+  .langues button{padding-left:.3rem !important;padding-right:.3rem !important}
+  .accroche{padding:0 1.2rem}
+  .cookies{top:auto !important;bottom:.6rem !important;left:.6rem !important;right:.6rem !important;transform:none;width:auto;
+    max-width:none !important;gap:.6rem;padding:.4rem .45rem .4rem .7rem !important;font-size:11.5px !important}
+  .cookies button{padding:.3rem .6rem !important}
+}
+
+
+.page h1{font-weight:300;text-transform:uppercase;letter-spacing:.02em}
+</style>
+<!--sm-tete--><link rel="canonical" href="https://sailingmore.fr/de/references.html"><link rel="alternate" hreflang="fr" href="https://sailingmore.fr/references.html"><link rel="alternate" hreflang="de" href="https://sailingmore.fr/de/references.html"><link rel="alternate" hreflang="en" href="https://sailingmore.fr/en/references.html"><link rel="alternate" hreflang="es" href="https://sailingmore.fr/es/references.html"><link rel="alternate" hreflang="it" href="https://sailingmore.fr/it/references.html"><link rel="alternate" hreflang="pt" href="https://sailingmore.fr/pt/references.html"><link rel="alternate" hreflang="x-default" href="https://sailingmore.fr/references.html"><meta property="og:url" content="https://sailingmore.fr/de/references.html"><meta property="og:locale" content="de_DE"><meta property="og:image" content="https://sailingmore.fr/og-image.jpg"><meta property="og:title" content="Les références — Sailing More"><meta property="og:description" content="Toutes les références de Sailing More : les cours, les 42 pavillons du code international, la VHF, les règles de course, le lexique, les ports."><!--/sm-tete--><style id="peau-d5-fin">body{background:#ffffff;color:#0b0b0c}.entete .nav{order:5;flex:0 0 100%}header.entete{height:auto;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}.entete .marque{font-size:17px;font-weight:800;letter-spacing:-.05em;border:0;border-radius:0;padding:0;color:#0b0b0c}h1,h2{letter-spacing:-.035em}</style><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sailingmore.fr/"},{"@type":"ListItem","position":2,"name":"Les références","item":"https://sailingmore.fr/de/references.html"}]}]}</script><!--a11y-css--><style>.evitement{position:absolute;left:-999em;top:0;z-index:1000;background:#0b0b0c;color:#ffffff;padding:.7rem 1rem;font:650 14px/1.4 ui-sans-serif,system-ui,Arial,sans-serif;text-decoration:none}html .evitement:focus{left:.5rem;top:.5rem;color:#ffffff}html :focus-visible{outline:2px solid currentColor;outline-offset:2px}html[data-peau] :focus-visible{outline-color:#1c46ff}#sm-contenu:focus{outline:none}html .nav a:where(:not([hidden])),html .pied a:where(:not([hidden])),html .liens-sobres a:where(:not([hidden])){display:inline-flex;align-items:center;min-height:24px;min-width:24px}html select,html summary,html .pl-langues button,html .cookies button{min-height:24px}html .avis-construction{background:#f4f5f7;color:#0b0b0c}</style></head><body><!--a11y-lien--><a class="evitement" href="#sm-contenu">Zum Inhalt springen</a><script>(function(){var T={fr:"Aller au contenu",en:"Skip to content",de:"Zum Inhalt springen",it:"Vai al contenuto",es:"Saltar al contenido",pt:"Saltar para o conteúdo"},a=document.querySelector("a.evitement"),r=document.documentElement;new MutationObserver(function(){var t=T[r.lang.slice(0,2)];if(t)a.textContent=t}).observe(r,{attributes:true,attributeFilter:["lang"]})})()</script><!--a11y-fin--><svg style="display:none" aria-hidden="true"><symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M13 6.5 18.5 15H13z"/><path d="M11 8 6 15h5z"/><path d="M3.5 15.5h17l-2.2 3.5H5.7z"/></symbol><symbol id="i-ancre" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.9"/><path d="M12 6.5V19"/><path d="M8.2 9.4h7.6"/><path d="M4.2 14.2a8 8 0 0 0 15.6 0"/><path d="M4.2 14.2 2.5 12.6M4.2 14.2l2.4-.4M19.8 14.2l1.7-1.6M19.8 14.2l-2.4-.4"/></symbol><symbol id="i-barre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 4.8v3.4M12 15.8v3.4M4.8 12h3.4M15.8 12h3.4M6.9 6.9l2.4 2.4M14.7 14.7l2.4 2.4M17.1 6.9l-2.4 2.4M9.3 14.7l-2.4 2.4"/></symbol><symbol id="i-bouee" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M7.6 7.6l2.4 2.4M14 14l2.4 2.4M16.4 7.6 14 10M10 14l-2.4 2.4"/></symbol><symbol id="i-fanion" viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-3.6 4.6 3.6 4.6H5z"/></symbol><symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.8" y="5.8" width="16.4" height="14.4" rx="1.6"/><path d="M3.8 10.4h16.4"/><path d="M8.2 3.4v4M15.8 3.4v4"/><path d="M8.2 14.6h2.6M13.2 14.6h2.6"/></symbol><symbol id="i-carte" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></symbol><symbol id="i-livre" viewBox="0 0 24 24"><path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v15.2H7a2.8 2.8 0 0 0-2.8 2.8z"/><path d="M4.2 5.6v15.4"/><path d="M8.4 7.6h6.8M8.4 11h4.8"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><circle cx="8.6" cy="17.4" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/><path d="M11 17.4V7.2l8-1.6v10"/></symbol><symbol id="i-lexique" viewBox="0 0 24 24"><path d="M4.4 19.6 9.6 4.4h2.2l5.2 15.2"/><path d="M6.6 14.6h8.2"/><path d="M17.4 8.4h3.2M19 6.8v3.2"/></symbol><symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.7 15.7 20.4 20.4"/></symbol><symbol id="i-prix" viewBox="0 0 24 24"><path d="M3.4 12.2 12 3.6h7.2a1.2 1.2 0 0 1 1.2 1.2V12l-8.6 8.6z"/><circle cx="16.2" cy="7.8" r="1.5"/></symbol><symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></symbol><symbol id="i-niveau" viewBox="0 0 24 24"><path d="M4.6 19.4v-4M9.5 19.4v-7.4M14.4 19.4V8M19.3 19.4V4.6"/></symbol><symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4.6 12h14.2M13.4 6.6 19.4 12l-6 5.4"/></symbol><symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4.6 21 19.4H3L12 4.6Z"/><path d="M12 10v4.1"/><path d="M12 16.9h.01"/></symbol><symbol id="i-regle" viewBox="0 0 24 24"><rect x="4" y="9.4" width="16" height="5.2" rx=".8"/><path d="M8 9.4v2.2M11 9.4v2.2M14 9.4v2.2M17 9.4v2.2"/></symbol><symbol id="i-ecole" viewBox="0 0 24 24"><path d="M3.8 20.4V10.6L12 4.4l8.2 6.2v9.8"/><path d="M9.4 20.4v-5.6h5.2v5.6"/><path d="M12 4.4V1.6"/></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M3.6 8.6h9.8a2.6 2.6 0 1 0-2.6-2.6"/><path d="M3.6 13.2h13a2.6 2.6 0 1 1-2.6 2.6"/><path d="M3.6 17.8h6.2"/></symbol><symbol id="i-gilet" viewBox="0 0 24 24"><path d="M8.4 3.6h7.2l2.6 4.6v11.6h-3.4v-5.4h-5.6v5.4H5.8V8.2z"/><path d="M10.4 3.6v5.2M13.6 3.6v5.2"/></symbol><symbol id="i-partager" viewBox="0 0 24 24"><circle cx="17.6" cy="5.6" r="2.6"/><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="18.4" r="2.6"/><path d="M8.8 10.7 15.3 6.9M8.8 13.3l6.5 3.8"/></symbol></svg>
+<header class="entete"><a class="marque" href="/" aria-label="Sailing More, retour à l’accueil">Sailing<span>More</span></a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button></div><a class="nav-cta" href="/stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><nav class="nav" aria-label="Toutes les pages du site"><a href="/stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><a href="/team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Team building à la voile</span></a><a href="/comparatif-team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Comparatif team building</span></a><a href="/regates.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fanion"/></svg><span>Calendrier des régates</span></a><a href="/cours.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livre"/></svg><span>Cours théoriques</span></a><a href="/references.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Références</span></a><a href="/permis-bateau-europe.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Permis en Europe</span></a><a href="/bourse-equipiers.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bouee"/></svg><span>Bourse aux équipiers</span></a><a href="/boat-diagram.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-barre"/></svg><span>Bateaux</span></a><a href="/lexique.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lexique"/></svg><span>Lexique</span></a><a href="/ports.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-carte"/></svg><span>Ports du monde</span></a><a href="/chants-de-marin.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><span>Chants de marins</span></a><a href="/chants-de-marin.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Les 130 chants</span></a><a href="/annonceurs.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-partager"/></svg><span>Annonceurs</span></a><a href="/qui-sommes-nous.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ecole"/></svg><span>Qui sommes-nous ?</span></a></nav></header><!--avis-debut--><style>
+:root{--h-avis:1.6rem}
+.avis-construction{position:sticky;top:var(--avis-top,var(--h-barre,3.2rem));z-index:29;display:flex;
+  align-items:center;justify-content:center;height:var(--h-avis);margin:0;padding:0 .6rem;
+  box-sizing:border-box;background:#0b0b0c;color:#ffffff;overflow:hidden;
+  font:700 .68rem/1 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  letter-spacing:.12em;text-transform:uppercase;text-align:center;box-shadow:none}.avis-construction *{color:inherit}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+@media (max-width:600px){:root{--h-avis:1.5rem}
+  .avis-construction{font-size:.59rem;letter-spacing:.06em;padding:0 .35rem}}
+@media (prefers-contrast:more){.avis-construction{background:#ffffff;color:#0b0b0c}}
+</style><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu, à ne pas partager</span><span data-l="en" hidden>Site under construction — preview, do not share</span><span data-l="de" hidden>Website im Aufbau — Vorschau, nicht weitergeben</span><span data-l="it" hidden>Sito in costruzione — anteprima da non condividere</span><span data-l="es" hidden>Sitio en construcción — vista previa, no compartir</span><span data-l="pt" hidden>Site em construção — pré-visualização, não partilhar</span><span data-l="bzh" hidden>Lec'hienn war sevel — n'eo ket publik</span><span data-l="pl" hidden>Strona w budowie — podgląd, nie udostępniać</span></p><script>
+(function(){
+  var p = document.querySelector(".avis-construction"), b = document.querySelector(".entete");
+  if(!p || !b) return;
+  /* La barre n'a plus une hauteur fixe : le bandeau s'y ajoute et se colle sous elle. On mesure la
+     barre (`--h-barre-px`, position du bandeau) et la somme (`--h-entete` : ancres, barres collantes
+     des pages, carte plein écran qui retranche sa hauteur de 100dvh).
+     La hauteur est remesurée à chaque changement de la barre (police qui arrive, menu qui passe sur
+     deux lignes) : une hauteur mesurée une fois pour toutes laissait le bandeau à cheval sur la
+     barre des fiches de pavillon (28/11/2026). */
+  function caler(){
+    var h = b.offsetHeight, r = document.documentElement.style;
+    /* Une seule variable, et qui n'appartient qu'au bandeau. Écrire `--h-entete` ici bouclait : sur
+       les fiches de pavillon la feuille de la page fait `header.entete{height:var(--h-entete)}`, donc
+       chaque mesure ajoutait la hauteur du bandeau à la barre — 133, 160, 187, 214 px de suite
+       (28/11/2026). La barre garde ses variables, le bandeau a la sienne. */
+    r.setProperty("--avis-top", h + "px", "important");
+  }
+  /* La barre change de hauteur en défilant : on remesure à chaque défilement, une image sur deux au
+     plus, parce qu'un observateur de taille ne voit pas un changement venu d'une règle `:hover` ou
+     d'une classe posée par un autre script. */
+  var occupe = false, retard = 0;
+  function auDefilement(){
+    if(occupe) return;
+    occupe = true;
+    (window.requestAnimationFrame || function(f){ return setTimeout(f, 16); })(function(){
+      occupe = false; caler();
+    });
+    /* La barre ne prend pas sa nouvelle hauteur d'un coup : elle y va par une transition, donc la
+       mesure prise pendant le défilement lit encore l'ancienne (27 px de retard sur les fiches de
+       pavillon) et plus rien ne la relance une fois le doigt levé (28/11/2026). */
+    clearTimeout(retard);
+    retard = setTimeout(caler, 260);
+  }
+  /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
+     change de langue), la langue détectée ensuite, le français en dernier recours. */
+  function langue(){
+    var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
+            || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    if(l === "br") l = "bzh";  /* le breton se déclare `br` (code IANA), le site le nomme `bzh` */
+    var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
+    if(!el) return;
+    for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
+  }
+  function tout(){ langue(); caler(); }
+  tout(); addEventListener("load", tout); addEventListener("resize", caler);
+  addEventListener("scroll", auDefilement, {passive: true});
+  b.addEventListener("transitionend", caler);
+  b.addEventListener("webkitTransitionEnd", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700); setTimeout(caler, 1500); setTimeout(caler, 3000);
+  /* Les observateurs sont gardés dans une variable : non référencés, le ramasse-miettes peut les
+     emporter et la barre grandit alors sans que personne ne remesure (28/11/2026). */
+  if(window.ResizeObserver){
+    var ro1 = new ResizeObserver(caler), ro2 = new ResizeObserver(caler);
+    ro1.observe(b); ro2.observe(p);
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  /* Le changement de langue est un vrai `change` sur le sélecteur : on l'écoute directement, en
+     capture, plutôt que de compter sur un observateur — non référencé, il peut être ramassé et le
+     bandeau reste alors en français quoi qu'on choisisse (28/11/2026). */
+  document.addEventListener("change", function(e){
+    var c = e.target;
+    if(c && (c.id === "langue-sel" || c.matches && c.matches("[data-sm-langue], .sel-langue"))){
+      setTimeout(langue, 30); setTimeout(langue, 200);
+    }
+  }, true);
+  if(window.MutationObserver){
+    new MutationObserver(langue)
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
+  }
+})();
+</script><!--avis-fin--><style>
+
+.lg{position:relative;display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .1rem;margin-left:.25rem;
+  border-bottom:1px solid #0b0b0c;cursor:pointer;line-height:1}
+.lg:hover{border-bottom-color:#e6e6e8}
+.lg:focus-within{outline:1px solid #0b0b0c;outline-offset:4px}
+.lg .globe{width:.86rem;height:.86rem;flex:0 0 auto;opacity:.85;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8eef4' stroke-width='1.7'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cellipse cx='12' cy='12' rx='4' ry='9'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E") center/contain no-repeat}
+.lg .code{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#0b0b0c}
+.lg .chev{width:.36rem;height:.36rem;margin:-.14rem .1rem 0 .18rem;opacity:.7;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.lg select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:1rem;
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;color:transparent}
+.lg select:focus{outline:none}
+.lg option{color:#0b0b0c;background:#ffffff}
+@media (max-width:520px){.lg{padding:.3rem .1rem}}
+@media (pointer:coarse){.lg{min-height:44px;min-width:3.4rem;justify-content:center;gap:.34rem}}
+</style><script>
+(function(){
+  /* La carte plein écran se cale sous la barre du site : elle en mesure la hauteur réelle.
+     Avant tout le reste — une page sans menu de langues a quand même une carte à caler.
+     Ce qui compte ici, c'est la barre seule ; la hauteur du bandeau « en construction » et la
+     somme des deux sont posées par `avis_construction()`, qui voyage avec le bandeau. */
+  function caler(){
+    var b = document.querySelector(".entete");
+    if(b) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
+  }
+  caler(); addEventListener("load", caler); addEventListener("resize", caler); setTimeout(caler, 300);
+  var sel = document.getElementById("langue-sel"), zone = document.getElementById("langues");
+  if(!sel || !zone) return;
+  /* Le breton (valeur « bzh ») n'a pas de bloc de texte dans les pages : choisi, il laisse la page en
+     français (clé `sm-langue` = fr, que les pages savent lire) et pose un drapeau `sm-bzh`. Ce script
+     ajoute alors l'encart, garde `lang="br"` (le code IANA ; « bzh » n'y est pas) et la pastille BZH.
+     `?lang=xx` choisit la langue avant que les scripts des pages ne la lisent. */
+  var SIX = ["fr", "en", "de", "it", "es", "pt"];
+  function st(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k, v){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  /* Plus aucune détection ici : le socle l'a faite dans le <head>, avant le premier pixel
+     (24/11/2026, une seule règle pour tout le site). `?lang=` et le choix du visiteur y sont déjà
+     rangeés sous `sm-langue`. */
+  var LANGUES = (typeof window !== "undefined" && window.SM_LANGUES) || SIX;
+  function bzh(){
+    var l = (typeof window.smLangue === "function") ? window.smLangue() : null;
+    if(l === "bzh") return true;
+    if(l) return false;                       /* une langue choisie l'emporte sur le drapeau */
+    return st("sm-bzh") === "1";
+  }
+  function encart(){
+    var e = document.getElementById("encart-bzh"), actif = bzh();
+    if(document.querySelector('meta[name="sm-bzh"]')) actif = false;      /* page dont le breton existe */
+    if(!actif){ if(e) e.remove(); return; }
+    if(e) return;
+    var h = document.querySelector(".entete");
+    if(!h) return;
+    e = document.createElement("p");
+    e.id = "encart-bzh"; e.setAttribute("role", "note");
+    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#f4f5f7;color:#0b0b0c;font-size:.9rem;" +
+      "border-bottom:1px solid #e6e6e8";
+    e.appendChild(document.createTextNode("Cette page n’est pas encore traduite en breton. Écrivez-nous à "));
+    var a = document.createElement("a");
+    a.className = "courriel"; a.style.color = "inherit";
+    a.setAttribute("data-a", "hello.sailingmore"); a.setAttribute("data-b", "gmail.com");
+    var ad = "hello.sailingmore" + "@" + "gmail.com";
+    a.href = "mailto:" + ad; a.textContent = ad;
+    e.appendChild(a);
+    e.appendChild(document.createTextNode(" pour proposer la traduction."));
+    /* sous le bandeau « site en construction », qui reste collé à la barre */
+    var av = document.querySelector(".avis-construction");
+    h.parentNode.insertBefore(e, av ? av.nextSibling : h.nextSibling);
+  }
+  function balise(){
+    if(bzh() && document.documentElement.lang !== "br") document.documentElement.lang = "br";
+  }
+  /* Le code affiché sur la pastille : la langue choisie, ou celle que la page affiche en mode auto. */
+  var code = document.querySelector(".lg .code");
+  function etiq(v){
+    if(!code) return;
+    if(bzh()){ code.textContent = "BZH"; return; }
+    if(v && v !== "auto" && v !== "bzh"){ code.textContent = v.toUpperCase(); return; }
+    var l = (document.documentElement.lang || "fr").slice(0, 2).toUpperCase();
+    code.textContent = l || "FR";
+  }
+  function lire(){
+    if(st("sm-bzh") === "1" && st("sm-langue") !== "auto" && st("sm-langue")) return "bzh";
+    return st("sm-langue") || "auto";
+  }
+  function poser(){
+    balise(); encart(); avis();
+    var v = lire(), o = sel.options;
+    for(var i = 0; i < o.length; i++){ if(o[i].value === v){ sel.value = v; etiq(v); return; } }
+    sel.value = "auto"; etiq("auto");
+  }
+  sel.addEventListener("change", function(){
+    var v = sel.value, bs = zone.querySelectorAll("button[data-lang]");
+    var cible = (v === "bzh") ? "fr" : v;             /* le breton s'affiche sur le texte français */
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    for(var i = 0; i < bs.length; i++){
+      if(bs[i].getAttribute("data-lang") === cible){ bs[i].click(); break; }
+    }
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    balise(); encart(); etiq(v);
+    /* la langue de la page peut changer sans que `lang` bouge tout de suite */
+    avis(); setTimeout(avis, 150);
+  });
+  /* la page change de langue sans passer par le menu (auto, bouton, retour arrière) */
+  if(window.MutationObserver){
+    new MutationObserver(function(){ balise(); encart(); etiq(sel.value); })
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+  }
+  poser();
+  addEventListener("load", poser);
+  setTimeout(poser, 400);
+
+})();
+</script><div data-a11y="cible" id="sm-contenu" tabindex="-1" class="page ref"><p class="ref-fil"><a href="/cours.html">Cours théoriques</a> › Références</p><h1>Les références</h1><p class="ref-sous">Tout ce que le site sait, rangé comme on s'en sert. Un cours se lit d'un bout à l'autre ; une référence se consulte — le soir avant de partir, ou au large quand il faut le mot juste.</p><div class="ref-g"><h2>Commencer</h2><table><tr><th>Chapitre</th><th>Ce qu'on y trouve</th></tr><tr><td><a href="/cours.html#ch1-fr">Le bateau et son vocabulaire</a></td><td class="ref-d">Les parties du bateau, de la proue à la poupe, et le mot juste pour chacune.</td></tr><tr><td><a href="/cours.html#ch2-fr">Le vent et les allures</a></td><td class="ref-d">Près, bon plein, largue, vent arrière : ce que le vent fait à la voile.</td></tr><tr><td><a href="/cours.html#ch3-fr">Régler les voiles et manœuvrer</a></td><td class="ref-d">Virements, empannages, prendre un ris : ce que font les mains, dans l&#x27;ordre.</td></tr><tr><td><a href="/cours.html#ch16-fr">S&#x27;équiper : gilet, harnais, vêtements</a></td><td class="ref-d">Le gilet, le harnais, la veste : ce qu&#x27;on porte et ce qu&#x27;il faut y vérifier.</td></tr><tr><td><a href="/cours.html#ch17-fr">Embarquer et quitter le ponton</a></td><td class="ref-d">Monter à bord, larguer, quitter le ponton sans abîmer ni l&#x27;un ni l&#x27;autre.</td></tr></table></div><div class="ref-g"><h2>Naviguer</h2><table><tr><th>Chapitre</th><th>Ce qu'on y trouve</th></tr><tr><td><a href="/cours.html#ch4-fr">Cap, distance et carte</a></td><td class="ref-d">Lire une carte, tracer une route, estimer une distance en milles.</td></tr><tr><td><a href="/cours.html#ch5-fr">Marées et courants</a></td><td class="ref-d">Le flot, le jusant, la courbe : l&#x27;heure d&#x27;eau et la hauteur sous quille.</td></tr><tr><td><a href="/cours.html#ch6-fr">La météo</a></td><td class="ref-d">Lire un bulletin : la force du vent, la mer, le grain qui arrive.</td></tr><tr><td><a href="/cours.html#ch7-fr">Balisage et feux</a></td><td class="ref-d">Les bouées, les marques, les feux : ce que dit la nuit.</td></tr><tr><td><a href="/cours.html#ch8-fr">Éviter l&#x27;abordage en mer (RIPAM / COLREG)</a></td><td class="ref-d">Les règles de barre et de route, la veille, la priorité entre deux bateaux.</td></tr><tr><td><a href="/cours.html#ch12-fr">Sécurité en mer</a></td><td class="ref-d">Homme à la mer, avarie, incendie : la procédure, minute par minute.</td></tr></table></div><div class="ref-g"><h2>En régate</h2><table><tr><th>Chapitre</th><th>Ce qu'on y trouve</th></tr><tr><td><a href="/cours.html#ch9-fr">Régate : le départ et le parcours</a></td><td class="ref-d">Le compte à rebours, la ligne, la place qu&#x27;on choisit au départ.</td></tr><tr><td><a href="/cours.html#ch10-fr">Régate : les priorités</a></td><td class="ref-d">Qui s&#x27;écarte de qui, même en régate : la règle avant la tactique.</td></tr><tr><td><a href="/cours.html#ch11-fr">Régate : marques, obstacles et pénalités</a></td><td class="ref-d">Les marques de parcours, les obstacles, les pénalités et leur tour.</td></tr></table></div><div class="ref-g"><h2>Les pavillons</h2><table><tr><th>Chapitre</th><th>Ce qu'on y trouve</th></tr><tr><td><a href="/cours.html#ch13-fr">Les pavillons de la navigation</a></td><td class="ref-d">Les 42 pavillons de la navigation, lettre par lettre, et ce que dit chacun hissé seul.</td></tr><tr><td><a href="/cours.html#ch14-fr">Les pavillons de course</a></td><td class="ref-d">Les pavillons du comité de course : la séquence de départ, les sanctions, les rappels.</td></tr></table></div><div class="ref-g"><h2>À la radio</h2><table><tr><th>Chapitre</th><th>Ce qu'on y trouve</th></tr><tr><td><a href="/cours.html#ch15-fr">La VHF : usage et canaux</a></td><td class="ref-d">La VHF : les canaux et leur usage, Mayday, Pan pan, Sécurité, l&#x27;appel qui passe.</td></tr></table></div><div class="ref-g"><h2>Réviser</h2><table><tr><th>Chapitre</th><th>Ce qu'on y trouve</th></tr><tr><td><a href="/cours.html#revision-fr">Révision du cours</a></td><td class="ref-d">Les questions de l&#x27;examen, chapitre par chapitre, avec les réponses.</td></tr></table></div><div class="ref-g"><h2>Les 42 pavillons, fiche par fiche</h2><p class="ref-sous">Chaque pavillon a sa page : sa forme, ses couleurs, son sens dans le code, et son usage en course — en français, avec le texte anglais.<div class="ref-tout"><a href="/pavillon-a.html">Alfa</a><a href="/pavillon-b.html">Bravo</a><a href="/pavillon-c.html">Charlie</a><a href="/pavillon-d.html">Delta</a><a href="/pavillon-e.html">Echo</a><a href="/pavillon-f.html">Foxtrot</a><a href="/pavillon-g.html">Golf</a><a href="/pavillon-h.html">Hotel</a><a href="/pavillon-i.html">India</a><a href="/pavillon-j.html">Juliett</a><a href="/pavillon-k.html">Kilo</a><a href="/pavillon-l.html">Lima</a><a href="/pavillon-m.html">Mike</a><a href="/pavillon-n.html">November</a><a href="/pavillon-o.html">Oscar</a><a href="/pavillon-p.html">Papa</a><a href="/pavillon-q.html">Quebec</a><a href="/pavillon-r.html">Romeo</a><a href="/pavillon-s.html">Sierra</a><a href="/pavillon-t.html">Tango</a><a href="/pavillon-u.html">Uniform</a><a href="/pavillon-v.html">Victor</a><a href="/pavillon-w.html">Whiskey</a><a href="/pavillon-x.html">X-ray</a><a href="/pavillon-y.html">Yankee</a><a href="/pavillon-z.html">Zulu</a><a href="/pavillon-0.html">Zero</a><a href="/pavillon-1.html">One</a><a href="/pavillon-2.html">Two</a><a href="/pavillon-3.html">Three</a><a href="/pavillon-4.html">Four</a><a href="/pavillon-5.html">Five</a><a href="/pavillon-6.html">Six</a><a href="/pavillon-7.html">Seven</a><a href="/pavillon-8.html">Eight</a><a href="/pavillon-9.html">Niner</a><a href="/pavillon-substitut-1.html">Premier substitut</a><a href="/pavillon-substitut-2.html">Deuxième substitut</a><a href="/pavillon-substitut-3.html">Troisième substitut</a><a href="/pavillon-reponse.html">Fanion de réponse</a><a href="/pavillon-noir.html">Noir</a><a href="/pavillon-rouge.html">Rouge</a></div></div><div class="ref-g"><h2>Les règles de course, par numéro</h2><p class="ref-sous">De la règle 1 (fair play) aux appels : cliquez un numéro pour lire son texte et les situations qui vont avec.</p><div class="ref-tout"><a href="/cours-regles-de-course.html#r1" title="{&#x27;fr&#x27;: &#x27;Sécurité&#x27;, &#x27;en&#x27;: &#x27;Safety&#x27;, &#x27;it&#x27;: &#x27;Sicurezza&#x27;, &#x27;es&#x27;: &#x27;Seguridad&#x27;, &#x27;pt&#x27;: &#x27;Segurança&#x27;, &#x27;de&#x27;: &#x27;Sicherheit&#x27;}">Règle 1</a><a href="/cours-regles-de-course.html#r2" title="{&#x27;fr&#x27;: &#x27;Esprit sportif et fair-play&#x27;, &#x27;en&#x27;: &#x27;Fair Sailing&#x27;, &#x27;it&#x27;: &#x27;Correttezza sportiva&#x27;, &#x27;es&#x27;: &#x27;Navegación leal&#x27;, &#x27;pt&#x27;: &#x27;Navegação leal&#x27;, &#x27;de&#x27;: &#x27;Faires Segeln&#x27;}">Règle 2</a><a href="/cours-regles-de-course.html#r3" title="{&#x27;fr&#x27;: &#x27;Décision de courir&#x27;, &#x27;en&#x27;: &#x27;Decision to Race&#x27;, &#x27;it&#x27;: &#x27;Decisione di regatare&#x27;, &#x27;es&#x27;: &#x27;Decisión de regatear&#x27;, &#x27;pt&#x27;: &#x27;Decisão de regatar&#x27;, &#x27;de&#x27;: &#x27;Entscheidung zur Teilnahme&#x27;}">Règle 3</a><a href="/cours-regles-de-course.html#r4" title="{&#x27;fr&#x27;: &#x27;Acceptation des règles&#x27;, &#x27;en&#x27;: &#x27;Acceptance of the Rules&#x27;, &#x27;it&#x27;: &#x27;Accettazione delle regole&#x27;, &#x27;es&#x27;: &#x27;Aceptación de las reglas&#x27;, &#x27;pt&#x27;: &#x27;Aceitação das regras&#x27;, &#x27;de&#x27;: &#x27;Anerkennung der Regeln&#x27;}">Règle 4</a><a href="/cours-regles-de-course.html#r5" title="{&#x27;fr&#x27;: &quot;Règles qui s&#x27;appliquent aux autorités organisatrices et aux officiels&quot;, &#x27;en&#x27;: &#x27;Rules Governing Organizing Authorities and Officials&#x27;, &#x27;it&#x27;: &#x27;Regole che governano gli organizzatori e gli ufficiali&#x27;, &#x27;es&#x27;: &#x27;Reglas que rigen a las autoridades organizadoras y a los oficiales&#x27;, &#x27;pt&#x27;: &#x27;Regras que regem as autoridades organizadoras e os oficiais&#x27;, &#x27;de&#x27;: &#x27;Regeln für Veranstalter und Offizielle&#x27;}">Règle 5</a><a href="/cours-regles-de-course.html#r6" title="{&#x27;fr&#x27;: &#x27;Règlements de World Sailing&#x27;, &#x27;en&#x27;: &#x27;World Sailing Regulations&#x27;, &#x27;it&#x27;: &#x27;Regolamenti di World Sailing&#x27;, &#x27;es&#x27;: &#x27;Reglamentos de World Sailing&#x27;, &#x27;pt&#x27;: &#x27;Regulamentos da World Sailing&#x27;, &#x27;de&#x27;: &#x27;World-Sailing-Vorschriften&#x27;}">Règle 6</a><a href="/cours-regles-de-course.html#r10" title="{&#x27;fr&#x27;: &#x27;Sur des amures opposées&#x27;, &#x27;en&#x27;: &#x27;On Opposite Tacks&#x27;, &#x27;it&#x27;: &#x27;Su mure opposte&#x27;, &#x27;es&#x27;: &#x27;En bordos opuestos&#x27;, &#x27;pt&#x27;: &#x27;Em amuras opostas&#x27;, &#x27;de&#x27;: &#x27;Auf entgegengesetztem Bug&#x27;}">Règle 10</a><a href="/cours-regles-de-course.html#r11" title="{&#x27;fr&#x27;: &#x27;Sur la même amure, engagés&#x27;, &#x27;en&#x27;: &#x27;On the Same Tack, Overlapped&#x27;, &#x27;it&#x27;: &#x27;Sulla stessa mura, in overlap&#x27;, &#x27;es&#x27;: &#x27;En el mismo bordo, con overlap&#x27;, &#x27;pt&#x27;: &#x27;Na mesma amura, com sobreposição&#x27;, &#x27;de&#x27;: &#x27;Auf demselben Bug, überlappend&#x27;}">Règle 11</a><a href="/cours-regles-de-course.html#r12" title="{&#x27;fr&#x27;: &#x27;Sur la même amure, non engagés&#x27;, &#x27;en&#x27;: &#x27;On the Same Tack, Not Overlapped&#x27;, &#x27;it&#x27;: &#x27;Sulla stessa mura, non in overlap&#x27;, &#x27;es&#x27;: &#x27;En el mismo bordo, sin overlap&#x27;, &#x27;pt&#x27;: &#x27;Na mesma amura, sem sobreposição&#x27;, &#x27;de&#x27;: &#x27;Auf demselben Bug, nicht überlappend&#x27;}">Règle 12</a><a href="/cours-regles-de-course.html#r13" title="{&#x27;fr&#x27;: &#x27;En virant de bord&#x27;, &#x27;en&#x27;: &#x27;While Tacking&#x27;, &#x27;it&#x27;: &#x27;Durante la virata&#x27;, &#x27;es&#x27;: &#x27;Mientras vira por avante&#x27;, &#x27;pt&#x27;: &#x27;Durante a viragem&#x27;, &#x27;de&#x27;: &#x27;Beim Wenden&#x27;}">Règle 13</a><a href="/cours-regles-de-course.html#r14" title="{&#x27;fr&#x27;: &#x27;Éviter le contact&#x27;, &#x27;en&#x27;: &#x27;Avoiding Contact&#x27;, &#x27;it&#x27;: &#x27;Evitare il contatto&#x27;, &#x27;es&#x27;: &#x27;Evitar el contacto&#x27;, &#x27;pt&#x27;: &#x27;Evitar o contacto&#x27;, &#x27;de&#x27;: &#x27;Kontakt vermeiden&#x27;}">Règle 14</a><a href="/cours-regles-de-course.html#r15" title="{&#x27;fr&#x27;: &#x27;Acquérir la priorité&#x27;, &#x27;en&#x27;: &#x27;Acquiring Right of Way&#x27;, &#x27;it&#x27;: &#x27;Acquisire il diritto di rotta&#x27;, &#x27;es&#x27;: &#x27;Adquirir el derecho de paso&#x27;, &#x27;pt&#x27;: &#x27;Adquirir o direito de passagem&#x27;, &#x27;de&#x27;: &#x27;Wegerecht erwerben&#x27;}">Règle 15</a><a href="/cours-regles-de-course.html#r16" title="{&#x27;fr&#x27;: &#x27;Changer de route&#x27;, &#x27;en&#x27;: &#x27;Changing Course&#x27;, &#x27;it&#x27;: &#x27;Cambiare rotta&#x27;, &#x27;es&#x27;: &#x27;Cambiar de rumbo&#x27;, &#x27;pt&#x27;: &#x27;Mudar de rumo&#x27;, &#x27;de&#x27;: &#x27;Kursänderung&#x27;}">Règle 16</a><a href="/cours-regles-de-course.html#r17" title="{&#x27;fr&#x27;: &#x27;Sur la même amure ; route normale&#x27;, &#x27;en&#x27;: &#x27;On the Same Tack; Proper Course&#x27;, &#x27;it&#x27;: &#x27;Sulla stessa mura; rotta propria&#x27;, &#x27;es&#x27;: &#x27;En el mismo bordo; rumbo propio&#x27;, &#x27;pt&#x27;: &#x27;Na mesma amura; rumo próprio&#x27;, &#x27;de&#x27;: &#x27;Auf demselben Bug; Raumkurs&#x27;}">Règle 17</a><a href="/cours-regles-de-course.html#r18" title="{&#x27;fr&#x27;: &#x27;Place à la marque&#x27;, &#x27;en&#x27;: &#x27;Mark-Room&#x27;, &#x27;it&#x27;: &#x27;Spazio alla boa&#x27;, &#x27;es&#x27;: &#x27;Espacio en la baliza&#x27;, &#x27;pt&#x27;: &#x27;Espaço na marca&#x27;, &#x27;de&#x27;: &#x27;Raum an der Tonne&#x27;}">Règle 18</a><a href="/cours-regles-de-course.html#r19" title="{&#x27;fr&#x27;: &#x27;Place pour passer un obstacle&#x27;, &#x27;en&#x27;: &#x27;Room to Pass an Obstruction&#x27;, &#x27;it&#x27;: &#x27;Spazio per passare un ostacolo&#x27;, &#x27;es&#x27;: &#x27;Espacio para pasar un obstáculo&#x27;, &#x27;pt&#x27;: &#x27;Espaço para passar um obstáculo&#x27;, &#x27;de&#x27;: &#x27;Raum zum Passieren eines Hindernisses&#x27;}">Règle 19</a><a href="/cours-regles-de-course.html#r20" title="{&#x27;fr&#x27;: &#x27;Place pour virer à un obstacle&#x27;, &#x27;en&#x27;: &#x27;Room to Tack at an Obstruction&#x27;, &#x27;it&#x27;: &#x27;Spazio per virare a un ostacolo&#x27;, &#x27;es&#x27;: &#x27;Espacio para virar en un obstáculo&#x27;, &#x27;pt&#x27;: &#x27;Espaço para virar num obstáculo&#x27;, &#x27;de&#x27;: &#x27;Raum zum Wenden an einem Hindernis&#x27;}">Règle 20</a><a href="/cours-regles-de-course.html#r21" title="{&#x27;fr&#x27;: &#x27;Erreurs de départ ; pénalités ; sur le dos de la voile&#x27;, &#x27;en&#x27;: &#x27;Starting Errors; Taking Penalties; Backing a Sail&#x27;, &#x27;it&#x27;: &#x27;Errori di partenza; penalità; vela a collo&#x27;, &#x27;es&#x27;: &#x27;Errores de salida; penalizaciones; vela a la contra&#x27;, &#x27;pt&#x27;: &#x27;Erros de partida; penalizações; vela ao contrário&#x27;, &#x27;de&#x27;: &#x27;Startfehler; Strafen; Segel back halten&#x27;}">Règle 21</a><a href="/cours-regles-de-course.html#r22" title="{&#x27;fr&#x27;: &#x27;Chaviré, au mouillage ou échoué ; sauvetage&#x27;, &#x27;en&#x27;: &#x27;Capsized, Anchored or Aground; Rescuing&#x27;, &#x27;it&#x27;: &quot;Scuffiato, all&#x27;ancora o incagliato; soccorso&quot;, &#x27;es&#x27;: &#x27;Volcado, fondeado o varado; rescate&#x27;, &#x27;pt&#x27;: &#x27;Virado, fundeado ou encalhado; salvamento&#x27;, &#x27;de&#x27;: &#x27;Gekentert, vor Anker oder aufgelaufen; Rettung&#x27;}">Règle 22</a><a href="/cours-regles-de-course.html#r23" title="{&#x27;fr&#x27;: &#x27;Gêner un autre bateau&#x27;, &#x27;en&#x27;: &#x27;Interfering with Another Boat&#x27;, &#x27;it&#x27;: &quot;Ostacolare un&#x27;altra barca&quot;, &#x27;es&#x27;: &#x27;Interferir con otro barco&#x27;, &#x27;pt&#x27;: &#x27;Interferir com outro barco&#x27;, &#x27;de&#x27;: &#x27;Ein anderes Boot behindern&#x27;}">Règle 23</a><a href="/cours-regles-de-course.html#r25" title="{&#x27;fr&#x27;: &#x27;Avis de course, instructions de course et signaux&#x27;, &#x27;en&#x27;: &#x27;Notice of Race, Sailing Instructions and Signals&#x27;, &#x27;it&#x27;: &#x27;Bando di regata, istruzioni di regata e segnali&#x27;, &#x27;es&#x27;: &#x27;Anuncio de regata, instrucciones de regata y señales&#x27;, &#x27;pt&#x27;: &#x27;Aviso de regata, instruções de regata e sinais&#x27;, &#x27;de&#x27;: &#x27;Ausschreibung, Wettfahrtbestimmungen und Signale&#x27;}">Règle 25</a><a href="/cours-regles-de-course.html#r26" title="{&#x27;fr&#x27;: &#x27;Départ des courses&#x27;, &#x27;en&#x27;: &#x27;Starting Races&#x27;, &#x27;it&#x27;: &#x27;Partenza delle regate&#x27;, &#x27;es&#x27;: &#x27;Salida de las regatas&#x27;, &#x27;pt&#x27;: &#x27;Partida das regatas&#x27;, &#x27;de&#x27;: &#x27;Starten von Wettfahrten&#x27;}">Règle 26</a><a href="/cours-regles-de-course.html#r27" title="{&#x27;fr&#x27;: &#x27;Autres actions du comité de course avant le signal de départ&#x27;, &#x27;en&#x27;: &#x27;Other Race Committee Actions Before the Starting Signal&#x27;, &#x27;it&#x27;: &#x27;Altre azioni del comitato prima del segnale di partenza&#x27;, &#x27;es&#x27;: &#x27;Otras acciones del comité de regatas antes de la señal de salida&#x27;, &#x27;pt&#x27;: &#x27;Outras ações da comissão de regatas antes do sinal de partida&#x27;, &#x27;de&#x27;: &#x27;Weitere Maßnahmen des Wettfahrtleiters vor dem Startsignal&#x27;}">Règle 27</a><a href="/cours-regles-de-course.html#r28" title="{&#x27;fr&#x27;: &#x27;Suivre le parcours&#x27;, &#x27;en&#x27;: &#x27;Sailing the Course&#x27;, &#x27;it&#x27;: &#x27;Seguire il percorso&#x27;, &#x27;es&#x27;: &#x27;Navegar el recorrido&#x27;, &#x27;pt&#x27;: &#x27;Navegar o percurso&#x27;, &#x27;de&#x27;: &#x27;Den Kurs segeln&#x27;}">Règle 28</a><a href="/cours-regles-de-course.html#r29" title="{&#x27;fr&#x27;: &#x27;Rappels&#x27;, &#x27;en&#x27;: &#x27;Recalls&#x27;, &#x27;it&#x27;: &#x27;Richiami&#x27;, &#x27;es&#x27;: &#x27;Llamadas&#x27;, &#x27;pt&#x27;: &#x27;Chamadas&#x27;, &#x27;de&#x27;: &#x27;Rückrufe&#x27;}">Règle 29</a><a href="/cours-regles-de-course.html#r30" title="{&#x27;fr&#x27;: &#x27;Pénalités au départ&#x27;, &#x27;en&#x27;: &#x27;Starting Penalties&#x27;, &#x27;it&#x27;: &#x27;Penalità di partenza&#x27;, &#x27;es&#x27;: &#x27;Penalizaciones de salida&#x27;, &#x27;pt&#x27;: &#x27;Penalizações de partida&#x27;, &#x27;de&#x27;: &#x27;Startstrafen&#x27;}">Règle 30</a><a href="/cours-regles-de-course.html#r31" title="{&#x27;fr&#x27;: &#x27;Toucher une marque&#x27;, &#x27;en&#x27;: &#x27;Touching a Mark&#x27;, &#x27;it&#x27;: &#x27;Toccare una boa&#x27;, &#x27;es&#x27;: &#x27;Tocar una baliza&#x27;, &#x27;pt&#x27;: &#x27;Tocar numa marca&#x27;, &#x27;de&#x27;: &#x27;Eine Tonne berühren&#x27;}">Règle 31</a><a href="/cours-regles-de-course.html#r32" title="{&#x27;fr&#x27;: &#x27;Réduire ou annuler après le départ&#x27;, &#x27;en&#x27;: &#x27;Shortening or Abandoning After the Start&#x27;, &#x27;it&#x27;: &#x27;Accorciare o annullare dopo la partenza&#x27;, &#x27;es&#x27;: &#x27;Acortar o anular después de la salida&#x27;, &#x27;pt&#x27;: &#x27;Encurtar ou anular depois da partida&#x27;, &#x27;de&#x27;: &#x27;Verkürzen oder Abbrechen nach dem Start&#x27;}">Règle 32</a><a href="/cours-regles-de-course.html#r33" title="{&#x27;fr&#x27;: &#x27;Changer le bord suivant du parcours&#x27;, &#x27;en&#x27;: &#x27;Changing the Next Leg of the Course&#x27;, &#x27;it&#x27;: &#x27;Cambiare il lato successivo del percorso&#x27;, &#x27;es&#x27;: &#x27;Cambiar el siguiente tramo del recorrido&#x27;, &#x27;pt&#x27;: &#x27;Mudar a perna seguinte do percurso&#x27;, &#x27;de&#x27;: &#x27;Den nächsten Schenkel des Kurses ändern&#x27;}">Règle 33</a><a href="/cours-regles-de-course.html#r34" title="{&#x27;fr&#x27;: &#x27;Marque manquante&#x27;, &#x27;en&#x27;: &#x27;Mark Missing&#x27;, &#x27;it&#x27;: &#x27;Boa mancante&#x27;, &#x27;es&#x27;: &#x27;Baliza ausente&#x27;, &#x27;pt&#x27;: &#x27;Marca ausente&#x27;, &#x27;de&#x27;: &#x27;Fehlende Marke&#x27;}">Règle 34</a><a href="/cours-regles-de-course.html#r35" title="{&#x27;fr&#x27;: &#x27;Temps limite de la course et classement&#x27;, &#x27;en&#x27;: &#x27;Race Time Limit and Scores&#x27;, &#x27;it&#x27;: &#x27;Tempo limite e punteggi&#x27;, &#x27;es&#x27;: &#x27;Tiempo límite de la prueba y puntuaciones&#x27;, &#x27;pt&#x27;: &#x27;Tempo limite da prova e pontuação&#x27;, &#x27;de&#x27;: &#x27;Zeitlimit und Wertung&#x27;}">Règle 35</a><a href="/cours-regles-de-course.html#r36" title="{&#x27;fr&#x27;: &#x27;Courses relancées ou courues à nouveau&#x27;, &#x27;en&#x27;: &#x27;Races Restarted or Resailed&#x27;, &#x27;it&#x27;: &#x27;Prove ripartite o rifatte&#x27;, &#x27;es&#x27;: &#x27;Pruebas reiniciadas o navegadas de nuevo&#x27;, &#x27;pt&#x27;: &#x27;Provas reiniciadas ou refeitas&#x27;, &#x27;de&#x27;: &#x27;Neu gestartete oder wiederholte Wettfahrten&#x27;}">Règle 36</a><a href="/cours-regles-de-course.html#r37" title="{&#x27;fr&#x27;: &#x27;Instructions de recherche et sauvetage&#x27;, &#x27;en&#x27;: &#x27;Search and Rescue Instructions&#x27;, &#x27;it&#x27;: &#x27;Istruzioni di ricerca e soccorso&#x27;, &#x27;es&#x27;: &#x27;Instrucciones de búsqueda y salvamento&#x27;, &#x27;pt&#x27;: &#x27;Instruções de busca e salvamento&#x27;, &#x27;de&#x27;: &#x27;Such- und Rettungsanweisungen&#x27;}">Règle 37</a><a href="/cours-regles-de-course.html#r40" title="{&#x27;fr&#x27;: &#x27;Équipements individuels de flottabilité&#x27;, &#x27;en&#x27;: &#x27;Personal Flotation Devices&#x27;, &#x27;it&#x27;: &#x27;Dispositivi individuali di galleggiamento&#x27;, &#x27;es&#x27;: &#x27;Dispositivos personales de flotación&#x27;, &#x27;pt&#x27;: &#x27;Dispositivos individuais de flutuação&#x27;, &#x27;de&#x27;: &#x27;Persönliche Schwimmhilfen&#x27;}">Règle 40</a><a href="/cours-regles-de-course.html#r41" title="{&#x27;fr&#x27;: &#x27;Aide extérieure&#x27;, &#x27;en&#x27;: &#x27;Outside Help&#x27;, &#x27;it&#x27;: &#x27;Aiuto esterno&#x27;, &#x27;es&#x27;: &#x27;Ayuda exterior&#x27;, &#x27;pt&#x27;: &#x27;Ajuda exterior&#x27;, &#x27;de&#x27;: &#x27;Fremde Hilfe&#x27;}">Règle 41</a><a href="/cours-regles-de-course.html#r42" title="{&#x27;fr&#x27;: &#x27;Propulsion&#x27;, &#x27;en&#x27;: &#x27;Propulsion&#x27;, &#x27;it&#x27;: &#x27;Propulsione&#x27;, &#x27;es&#x27;: &#x27;Propulsión&#x27;, &#x27;pt&#x27;: &#x27;Propulsão&#x27;, &#x27;de&#x27;: &#x27;Antrieb&#x27;}">Règle 42</a><a href="/cours-regles-de-course.html#r43" title="{&#x27;fr&#x27;: &#x27;Exonération&#x27;, &#x27;en&#x27;: &#x27;Exoneration&#x27;, &#x27;it&#x27;: &#x27;Esonero&#x27;, &#x27;es&#x27;: &#x27;Exoneración&#x27;, &#x27;pt&#x27;: &#x27;Exoneração&#x27;, &#x27;de&#x27;: &#x27;Freistellung&#x27;}">Règle 43</a><a href="/cours-regles-de-course.html#r44" title="{&#x27;fr&#x27;: &quot;Pénalités au moment de l&#x27;incident&quot;, &#x27;en&#x27;: &#x27;Penalties at the Time of an Incident&#x27;, &#x27;it&#x27;: &quot;Penalità al momento dell&#x27;incidente&quot;, &#x27;es&#x27;: &#x27;Penalizaciones en el momento del incidente&#x27;, &#x27;pt&#x27;: &#x27;Penalizações no momento do incidente&#x27;, &#x27;de&#x27;: &#x27;Strafen zum Zeitpunkt des Vorfalls&#x27;}">Règle 44</a><a href="/cours-regles-de-course.html#r45" title="{&#x27;fr&#x27;: &#x27;Hâlage, amarrage, mouillage&#x27;, &#x27;en&#x27;: &#x27;Hauling Out; Making Fast; Anchoring&#x27;, &#x27;it&#x27;: &#x27;Alaggio, ormeggio, ancoraggio&#x27;, &#x27;es&#x27;: &#x27;Varada, amarre, fondeo&#x27;, &#x27;pt&#x27;: &#x27;Alar, amarrar, fundear&#x27;, &#x27;de&#x27;: &#x27;An Land Holen, Festmachen, Ankern&#x27;}">Règle 45</a><a href="/cours-regles-de-course.html#r46" title="{&#x27;fr&#x27;: &#x27;Responsable à bord&#x27;, &#x27;en&#x27;: &#x27;Person in Charge&#x27;, &#x27;it&#x27;: &#x27;Responsabile a bordo&#x27;, &#x27;es&#x27;: &#x27;Responsable a bordo&#x27;, &#x27;pt&#x27;: &#x27;Responsável a bordo&#x27;, &#x27;de&#x27;: &#x27;Verantwortliche Person&#x27;}">Règle 46</a><a href="/cours-regles-de-course.html#r47" title="{&#x27;fr&#x27;: &#x27;Déchets&#x27;, &#x27;en&#x27;: &#x27;Trash Disposal&#x27;, &#x27;it&#x27;: &#x27;Rifiuti&#x27;, &#x27;es&#x27;: &#x27;Eliminación de basura&#x27;, &#x27;pt&#x27;: &#x27;Eliminação de lixo&#x27;, &#x27;de&#x27;: &#x27;Müllentsorgung&#x27;}">Règle 47</a><a href="/cours-regles-de-course.html#r48" title="{&#x27;fr&#x27;: &quot;Limites de l&#x27;équipement et de l&#x27;équipage&quot;, &#x27;en&#x27;: &#x27;Limitations on Equipment and Crew&#x27;, &#x27;it&#x27;: &quot;Limiti sull&#x27;equipaggiamento e sull&#x27;equipaggio&quot;, &#x27;es&#x27;: &#x27;Limitaciones del equipo y de la tripulación&#x27;, &#x27;pt&#x27;: &#x27;Limitações do equipamento e da tripulação&#x27;, &#x27;de&#x27;: &#x27;Beschränkungen für Ausrüstung und Crew&#x27;}">Règle 48</a><a href="/cours-regles-de-course.html#r49" title="{&#x27;fr&#x27;: &quot;Position de l&#x27;équipage ; filières&quot;, &#x27;en&#x27;: &#x27;Crew Position; Lifelines&#x27;, &#x27;it&#x27;: &quot;Posizione dell&#x27;equipaggio; draglie&quot;, &#x27;es&#x27;: &#x27;Posición de la tripulación; guardamancebos&#x27;, &#x27;pt&#x27;: &#x27;Posição da tripulação; vida&#x27;, &#x27;de&#x27;: &#x27;Crewposition; Seereling&#x27;}">Règle 49</a><a href="/cours-regles-de-course.html#r50" title="{&#x27;fr&#x27;: &#x27;Vêtements et équipement des coureurs&#x27;, &#x27;en&#x27;: &#x27;Competitor Clothing and Equipment&#x27;, &#x27;it&#x27;: &#x27;Abbigliamento e attrezzatura dei concorrenti&#x27;, &#x27;es&#x27;: &#x27;Ropa y equipo de los regatistas&#x27;, &#x27;pt&#x27;: &#x27;Vestuário e equipamento dos concorrentes&#x27;, &#x27;de&#x27;: &#x27;Kleidung und Ausrüstung der Teilnehmer&#x27;}">Règle 50</a><a href="/cours-regles-de-course.html#r51" title="{&#x27;fr&#x27;: &#x27;Lest mobile&#x27;, &#x27;en&#x27;: &#x27;Movable Ballast&#x27;, &#x27;it&#x27;: &#x27;Zavorra mobile&#x27;, &#x27;es&#x27;: &#x27;Lastre móvil&#x27;, &#x27;pt&#x27;: &#x27;Lastro móvel&#x27;, &#x27;de&#x27;: &#x27;Beweglicher Ballast&#x27;}">Règle 51</a><a href="/cours-regles-de-course.html#r52" title="{&#x27;fr&#x27;: &#x27;Force musculaire&#x27;, &#x27;en&#x27;: &#x27;Manual Power&#x27;, &#x27;it&#x27;: &#x27;Forza manuale&#x27;, &#x27;es&#x27;: &#x27;Fuerza manual&#x27;, &#x27;pt&#x27;: &#x27;Força manual&#x27;, &#x27;de&#x27;: &#x27;Muskelkraft&#x27;}">Règle 52</a><a href="/cours-regles-de-course.html#r53" title="{&#x27;fr&#x27;: &#x27;Frottement de la peau&#x27;, &#x27;en&#x27;: &#x27;Skin Friction&#x27;, &#x27;it&#x27;: &#x27;Attrito superficiale&#x27;, &#x27;es&#x27;: &#x27;Fricción superficial&#x27;, &#x27;pt&#x27;: &#x27;Atrito superficial&#x27;, &#x27;de&#x27;: &#x27;Hautreibung&#x27;}">Règle 53</a><a href="/cours-regles-de-course.html#r54" title="{&#x27;fr&#x27;: &quot;Étais avant et points d&#x27;amure des voiles d&#x27;avant&quot;, &#x27;en&#x27;: &#x27;Forestays and Headsail Tacks&#x27;, &#x27;it&#x27;: &#x27;Stralli e mura dei fiocchi&#x27;, &#x27;es&#x27;: &#x27;Estays de proa y puntos de amura de los foques&#x27;, &#x27;pt&#x27;: &#x27;Estais e pontos de amura das velas de proa&#x27;, &#x27;de&#x27;: &#x27;Vorstagen und Segelhälse der Vorsegel&#x27;}">Règle 54</a><a href="/cours-regles-de-course.html#r55" title="{&#x27;fr&#x27;: &#x27;Établir et border les voiles&#x27;, &#x27;en&#x27;: &#x27;Setting and Sheeting Sails&#x27;, &#x27;it&#x27;: &#x27;Issare e regolare le vele&#x27;, &#x27;es&#x27;: &#x27;Izar y cazar las velas&#x27;, &#x27;pt&#x27;: &#x27;Içar e caçar as velas&#x27;, &#x27;de&#x27;: &#x27;Setzen und Trimmen der Segel&#x27;}">Règle 55</a><a href="/cours-regles-de-course.html#r56" title="{&#x27;fr&#x27;: &#x27;Signaux de brume et feux ; dispositifs de séparation du trafic ; systèmes de suivi&#x27;, &#x27;en&#x27;: &#x27;Fog Signals and Lights; Traffic Separation Schemes; Tracking Systems&#x27;, &#x27;it&#x27;: &#x27;Segnali da nebbia e fanali; dispositivi di separazione del traffico; sistemi di tracciamento&#x27;, &#x27;es&#x27;: &#x27;Señales de niebla y luces; dispositivos de separación del tráfico; sistemas de seguimiento&#x27;, &#x27;pt&#x27;: &#x27;Sinais de nevoeiro e luzes; esquemas de separação de tráfego; sistemas de seguimento&#x27;, &#x27;de&#x27;: &#x27;Nebelsignale und Lichter; Verkehrstrennungsgebiete; Trackingsysteme&#x27;}">Règle 56</a><a href="/cours-regles-de-course.html#r60" title="{&#x27;fr&#x27;: &#x27;Réclamations&#x27;, &#x27;en&#x27;: &#x27;Protests&#x27;, &#x27;it&#x27;: &#x27;Proteste&#x27;, &#x27;es&#x27;: &#x27;Protestas&#x27;, &#x27;pt&#x27;: &#x27;Protestos&#x27;, &#x27;de&#x27;: &#x27;Proteste&#x27;}">Règle 60</a><a href="/cours-regles-de-course.html#r61" title="{&#x27;fr&#x27;: &#x27;Réparation&#x27;, &#x27;en&#x27;: &#x27;Redress&#x27;, &#x27;it&#x27;: &#x27;Riparazione&#x27;, &#x27;es&#x27;: &#x27;Reparación&#x27;, &#x27;pt&#x27;: &#x27;Reparação&#x27;, &#x27;de&#x27;: &#x27;Wiedergutmachung&#x27;}">Règle 61</a><a href="/cours-regles-de-course.html#r62" title="{&#x27;fr&#x27;: &quot;Personnes d&#x27;assistance&quot;, &#x27;en&#x27;: &#x27;Support Persons&#x27;, &#x27;it&#x27;: &#x27;Persone di supporto&#x27;, &#x27;es&#x27;: &#x27;Personas de apoyo&#x27;, &#x27;pt&#x27;: &#x27;Pessoas de apoio&#x27;, &#x27;de&#x27;: &#x27;Betreuungspersonen&#x27;}">Règle 62</a><a href="/cours-regles-de-course.html#r63" title="{&#x27;fr&#x27;: &#x27;Déroulement des auditions&#x27;, &#x27;en&#x27;: &#x27;Conduct of Hearings&#x27;, &#x27;it&#x27;: &#x27;Svolgimento delle udienze&#x27;, &#x27;es&#x27;: &#x27;Desarrollo de las audiencias&#x27;, &#x27;pt&#x27;: &#x27;Condução das audiências&#x27;, &#x27;de&#x27;: &#x27;Durchführung von Verhandlungen&#x27;}">Règle 63</a><a href="/cours-regles-de-course.html#r64" title="{&#x27;fr&#x27;: &#x27;Pénalités à la discrétion du comité&#x27;, &#x27;en&#x27;: &#x27;Discretionary Penalties&#x27;, &#x27;it&#x27;: &#x27;Penalità discrezionali&#x27;, &#x27;es&#x27;: &#x27;Penalizaciones discrecionales&#x27;, &#x27;pt&#x27;: &#x27;Penalizações discricionárias&#x27;, &#x27;de&#x27;: &#x27;Ermessensstrafen&#x27;}">Règle 64</a><a href="/cours-regles-de-course.html#r65" title="{&#x27;fr&#x27;: &#x27;Responsabilité légale et frais&#x27;, &#x27;en&#x27;: &#x27;Legal Liability and Costs&#x27;, &#x27;it&#x27;: &#x27;Responsabilità legale e costi&#x27;, &#x27;es&#x27;: &#x27;Responsabilidad legal y costes&#x27;, &#x27;pt&#x27;: &#x27;Responsabilidade legal e custos&#x27;, &#x27;de&#x27;: &#x27;Rechtliche Haftung und Kosten&#x27;}">Règle 65</a><a href="/cours-regles-de-course.html#r69" title="{&#x27;fr&#x27;: &#x27;Mauvaise conduite&#x27;, &#x27;en&#x27;: &#x27;Misconduct&#x27;, &#x27;it&#x27;: &#x27;Condotta scorretta&#x27;, &#x27;es&#x27;: &#x27;Mala conducta&#x27;, &#x27;pt&#x27;: &#x27;Má conduta&#x27;, &#x27;de&#x27;: &#x27;Fehlverhalten&#x27;}">Règle 69</a><a href="/cours-regles-de-course.html#r70" title="{&#x27;fr&#x27;: &quot;Appels et demandes auprès d&#x27;une autorité nationale&quot;, &#x27;en&#x27;: &#x27;Appeals and Requests to a National Authority&#x27;, &#x27;it&#x27;: &quot;Appelli e richieste a un&#x27;autorità nazionale&quot;, &#x27;es&#x27;: &#x27;Apelaciones y solicitudes a una autoridad nacional&#x27;, &#x27;pt&#x27;: &#x27;Recursos e pedidos a uma autoridade nacional&#x27;, &#x27;de&#x27;: &#x27;Berufungen und Anträge an eine nationale Behörde&#x27;}">Règle 70</a><a href="/cours-regles-de-course.html#r71" title="{&#x27;fr&#x27;: &quot;Décisions de l&#x27;autorité nationale&quot;, &#x27;en&#x27;: &#x27;National Authority Decisions&#x27;, &#x27;it&#x27;: &quot;Decisioni dell&#x27;autorità nazionale&quot;, &#x27;es&#x27;: &#x27;Decisiones de la autoridad nacional&#x27;, &#x27;pt&#x27;: &#x27;Decisões da autoridade nacional&#x27;, &#x27;de&#x27;: &#x27;Entscheidungen der nationalen Behörde&#x27;}">Règle 71</a><a href="/cours-regles-de-course.html#r72" title="{&#x27;fr&#x27;: &#x27;Interprétations&#x27;, &#x27;en&#x27;: &#x27;Interpretations&#x27;, &#x27;it&#x27;: &#x27;Interpretazioni&#x27;, &#x27;es&#x27;: &#x27;Interpretaciones&#x27;, &#x27;pt&#x27;: &#x27;Interpretações&#x27;, &#x27;de&#x27;: &#x27;Auslegungen&#x27;}">Règle 72</a><a href="/cours-regles-de-course.html#r75" title="{&#x27;fr&#x27;: &#x27;Inscription à une épreuve&#x27;, &#x27;en&#x27;: &#x27;Entering an Event&#x27;, &#x27;it&#x27;: &#x27;Iscrizione a un evento&#x27;, &#x27;es&#x27;: &#x27;Inscripción en una prueba&#x27;, &#x27;pt&#x27;: &#x27;Inscrição numa prova&#x27;, &#x27;de&#x27;: &#x27;Meldung zu einer Veranstaltung&#x27;}">Règle 75</a><a href="/cours-regles-de-course.html#r76" title="{&#x27;fr&#x27;: &#x27;Exclusion de bateaux ou de coureurs&#x27;, &#x27;en&#x27;: &#x27;Exclusion of Boats or Competitors&#x27;, &#x27;it&#x27;: &#x27;Esclusione di barche o concorrenti&#x27;, &#x27;es&#x27;: &#x27;Exclusión de barcos o regatistas&#x27;, &#x27;pt&#x27;: &#x27;Exclusão de barcos ou concorrentes&#x27;, &#x27;de&#x27;: &#x27;Ausschluss von Booten oder Teilnehmern&#x27;}">Règle 76</a><a href="/cours-regles-de-course.html#r77" title="{&#x27;fr&#x27;: &#x27;Identification sur les voiles&#x27;, &#x27;en&#x27;: &#x27;Identification on Sails&#x27;, &#x27;it&#x27;: &#x27;Identificazione sulle vele&#x27;, &#x27;es&#x27;: &#x27;Identificación en las velas&#x27;, &#x27;pt&#x27;: &#x27;Identificação nas velas&#x27;, &#x27;de&#x27;: &#x27;Kennzeichnung der Segel&#x27;}">Règle 77</a><a href="/cours-regles-de-course.html#r78" title="{&#x27;fr&#x27;: &#x27;Conformité aux règles de classe ; certificats&#x27;, &#x27;en&#x27;: &#x27;Compliance with Class Rules; Certificates&#x27;, &#x27;it&#x27;: &#x27;Conformità alle regole di classe; certificati&#x27;, &#x27;es&#x27;: &#x27;Cumplimiento de las reglas de clase; certificados&#x27;, &#x27;pt&#x27;: &#x27;Cumprimento das regras de classe; certificados&#x27;, &#x27;de&#x27;: &#x27;Einhaltung der Klassenregeln; Zertifikate&#x27;}">Règle 78</a><a href="/cours-regles-de-course.html#r79" title="{&#x27;fr&#x27;: &#x27;Catégorisation&#x27;, &#x27;en&#x27;: &#x27;Categorization&#x27;, &#x27;it&#x27;: &#x27;Categorizzazione&#x27;, &#x27;es&#x27;: &#x27;Categorización&#x27;, &#x27;pt&#x27;: &#x27;Categorização&#x27;, &#x27;de&#x27;: &#x27;Kategorisierung&#x27;}">Règle 79</a><a href="/cours-regles-de-course.html#r80" title="{&#x27;fr&#x27;: &#x27;Épreuve reportée&#x27;, &#x27;en&#x27;: &#x27;Rescheduled Event&#x27;, &#x27;it&#x27;: &#x27;Evento riprogrammato&#x27;, &#x27;es&#x27;: &#x27;Evento reprogramado&#x27;, &#x27;pt&#x27;: &#x27;Evento reagendado&#x27;, &#x27;de&#x27;: &#x27;Verlegte Veranstaltung&#x27;}">Règle 80</a><a href="/cours-regles-de-course.html#r85" title="{&#x27;fr&#x27;: &#x27;Modifications des règles&#x27;, &#x27;en&#x27;: &#x27;Changes to Rules&#x27;, &#x27;it&#x27;: &#x27;Modifiche alle regole&#x27;, &#x27;es&#x27;: &#x27;Cambios en las reglas&#x27;, &#x27;pt&#x27;: &#x27;Alterações às regras&#x27;, &#x27;de&#x27;: &#x27;Änderungen von Regeln&#x27;}">Règle 85</a><a href="/cours-regles-de-course.html#r86" title="{&#x27;fr&#x27;: &#x27;Modifications des règles de course&#x27;, &#x27;en&#x27;: &#x27;Changes to the Racing Rules&#x27;, &#x27;it&#x27;: &#x27;Modifiche alle regole di regata&#x27;, &#x27;es&#x27;: &#x27;Cambios en las reglas de regata&#x27;, &#x27;pt&#x27;: &#x27;Alterações às regras de regata&#x27;, &#x27;de&#x27;: &#x27;Änderungen der Wettfahrtregeln&#x27;}">Règle 86</a><a href="/cours-regles-de-course.html#r87" title="{&#x27;fr&#x27;: &#x27;Modifications des règles de classe&#x27;, &#x27;en&#x27;: &#x27;Changes to Class Rules&#x27;, &#x27;it&#x27;: &#x27;Modifiche alle regole di classe&#x27;, &#x27;es&#x27;: &#x27;Cambios en las reglas de clase&#x27;, &#x27;pt&#x27;: &#x27;Alterações às regras de classe&#x27;, &#x27;de&#x27;: &#x27;Änderungen der Klassenregeln&#x27;}">Règle 87</a><a href="/cours-regles-de-course.html#r88" title="{&#x27;fr&#x27;: &#x27;Prescriptions nationales&#x27;, &#x27;en&#x27;: &#x27;National Prescriptions&#x27;, &#x27;it&#x27;: &#x27;Prescrizioni nazionali&#x27;, &#x27;es&#x27;: &#x27;Prescripciones nacionales&#x27;, &#x27;pt&#x27;: &#x27;Prescrições nacionais&#x27;, &#x27;de&#x27;: &#x27;Nationale Vorschriften&#x27;}">Règle 88</a><a href="/cours-regles-de-course.html#r89" title="{&#x27;fr&#x27;: &#x27;Autorité organisatrice ; avis de course ; nomination des officiels&#x27;, &#x27;en&#x27;: &#x27;Organizing Authority; Notice of Race; Appointment of Race Officials&#x27;, &#x27;it&#x27;: &#x27;Autorità organizzatrice; bando di regata; nomina degli ufficiali&#x27;, &#x27;es&#x27;: &#x27;Autoridad organizadora; anuncio de regata; nombramiento de oficiales&#x27;, &#x27;pt&#x27;: &#x27;Autoridade organizadora; aviso de regata; nomeação de oficiais&#x27;, &#x27;de&#x27;: &#x27;Veranstalter; Ausschreibung; Ernennung der Offiziellen&#x27;}">Règle 89</a><a href="/cours-regles-de-course.html#r90" title="{&#x27;fr&#x27;: &#x27;Comité de course ; instructions de course ; classement&#x27;, &#x27;en&#x27;: &#x27;Race Committee; Sailing Instructions; Scoring&#x27;, &#x27;it&#x27;: &#x27;Comitato di regata; istruzioni di regata; classifica&#x27;, &#x27;es&#x27;: &#x27;Comité de regatas; instrucciones de regata; clasificación&#x27;, &#x27;pt&#x27;: &#x27;Comissão de regatas; instruções de regata; classificação&#x27;, &#x27;de&#x27;: &#x27;Wettfahrtleitung; Wettfahrtbestimmungen; Wertung&#x27;}">Règle 90</a><a href="/cours-regles-de-course.html#r91" title="{&#x27;fr&#x27;: &#x27;Comité de réclamation&#x27;, &#x27;en&#x27;: &#x27;Protest Committee&#x27;, &#x27;it&#x27;: &#x27;Giuria&#x27;, &#x27;es&#x27;: &#x27;Comité de protestas&#x27;, &#x27;pt&#x27;: &#x27;Comité de protestos&#x27;, &#x27;de&#x27;: &#x27;Protestkomitee&#x27;}">Règle 91</a><a href="/cours-regles-de-course.html#r92" title="{&#x27;fr&#x27;: &#x27;Comité technique&#x27;, &#x27;en&#x27;: &#x27;Technical Committee&#x27;, &#x27;it&#x27;: &#x27;Comitato tecnico&#x27;, &#x27;es&#x27;: &#x27;Comité técnico&#x27;, &#x27;pt&#x27;: &#x27;Comité técnico&#x27;, &#x27;de&#x27;: &#x27;Technisches Komitee&#x27;}">Règle 92</a></div></div><div class="ref-g"><h2>Ailleurs sur le site</h2><table><tr><th>Page</th><th>Ce qu'on y trouve</th><th>Adresse</th></tr><tr><td><a href="/lexique.html">Le lexique de la mer</a></td><td class="ref-d">Les mots, de la manœuvre au métier.</td><td class="ref-a">lexique.html</td></tr><tr><td><a href="/bateaux.html">Les bateaux</a></td><td class="ref-d">Les modèles, leurs chiffres, leur comportement.</td><td class="ref-a">bateaux.html</td></tr><tr><td><a href="/ports.html">Les ports</a></td><td class="ref-d">Le port choisi, avec l&#x27;eau, la place et l&#x27;abri.</td><td class="ref-a">ports.html</td></tr><tr><td><a href="/stages.html">Les stages</a></td><td class="ref-d">Les écoles comparées, classées par prix affiché.</td><td class="ref-a">stages.html</td></tr></table></div><p class="ref-retour"><a href="/cours.html">← Revenir au cours théorique</a></p></div>
+<footer class="pied">
+  <a href="/stages.html">Stages · Courses</a>
+  <a href="/regates.html">Régates · Regattas</a>
+  <a href="/cours.html">Cours · Lessons</a>
+  <a href="/cours-regles-de-course.html">Règles · Rules</a>
+  <a href="/lexique.html">Lexique · Glossary</a>
+  <a href="/mentions-legales.html">Mentions légales · Legal notice</a>
+  <a href="/confidentialite.html">Confidentialité · Privacy</a>
+  <a href="/delete.html">Suppression de données · Data deletion</a>
+  <span>© 2026 Sailing More</span>
+</footer>
+</body></html>
