@@ -26,6 +26,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
+import peau_d5_ports  # noqa: E402
 import ports_i18n_textes as TX  # noqa: E402
 import site_blocks  # noqa: E402
 
@@ -36,7 +37,7 @@ URL = "https://sailingmore.fr"
 DICO = {**TX.FIXES, **TX.PAYS, **TX.DIRECTIONS}
 MOTIFS = [(re.compile(m), s) for m, s in TX.MOTIFS]
 NEUTRES = {"OpenStreetMap", "OpenSeaMap", "EMODnet", "EMODnet Human Activities", "Google Maps", "Sailing More", "Instagram",
-           "Facebook", "NM", "VHF", "5 NM", "10 NM", "20 NM", "40 NM", "80 NM", "© 2026 Sailing More — sailingmore.fr", "⟵"}
+           "Facebook", "NM", "VHF", "Sailing", "More", "© 2026 Sailing More", "5 NM", "10 NM", "20 NM", "40 NM", "80 NM", "© 2026 Sailing More — sailingmore.fr", "⟵"}
 # lignes de tableau dont la valeur est un nom propre ou une coordonnée de contact : reprise telle quelle
 LIGNES_NOMS = {"Commune", "Adresse", "Code postal", "Exploitant", "Téléphone", "Courriel", "Site web"}
 HEURES = re.compile(r"^(?:24/7|(?:Mo|Tu|We|Th|Fr|Sa|Su|PH|SH|off|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|sunrise|sunset|[0-9]|[ ,;:+\-/\[\]])+)$")
@@ -418,7 +419,11 @@ def poser(page: str, rel: str) -> str:
     deja = 'class="avis-construction"' in page
     avis = "" if deja else ('<div data-pl="1" style="display:contents">'
                             + site_blocks.avis_construction(sans_barre=True) + "</div>")
-    page = re.sub(r"<body[^>]*>", lambda m: m.group(0) + _bloc(avis + selecteur()), page, count=1)
+    ancre = r"<body[^>]*>"
+    if g != "story" and peau_d5_ports.MARQUE in page:       # D5 : la barre d'abord, le bandeau habillé par le socle
+        avis = peau_d5_ports.sans_style_avis(avis)
+        ancre = r'<header class="entete">.*?</header>'
+    page = re.sub(ancre, lambda m: m.group(0) + _bloc(avis + selecteur()), page, count=1, flags=re.S)
     if ajout:
         page = page.replace("</body>", _bloc(ajout) + "</body>", 1)
     return page

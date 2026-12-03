@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import jsonld
-import site_blocks as _sb
+import tete_page
 
 LGS = ["fr", "en", "de", "it", "es", "pt"]
 NOMS_LANGUES = {"fr": "français", "en": "English", "de": "Deutsch",
@@ -89,51 +89,40 @@ Q_TRAD = {
 Q_TROU = {"fr": "Quel mot manque ?", "en": "Which word is missing?", "de": "Welches Wort fehlt?",
           "it": "Quale parola manca?", "es": "¿Qué palabra falta?", "pt": "Que palavra falta?"}
 
+# Parti « la fiche ». Les valeurs et la feuille de base viennent du socle (voir `lexique_page.feuille`).
 CSS_PLUS = """
-.mot-tete{margin:0 0 .4rem}
-.fil{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#6f8598;margin:1.4rem 0 0}
-.fil a{color:#9db2c6}
-.fil a:hover{color:#fff}
-.def{font-size:1.02rem;color:#dbe6f0;max-width:38rem;margin:.2rem 0 1.6rem}
-.bloc{border-top:1px solid rgba(255,255,255,.09);padding:1.3rem 0 .3rem;margin-top:1.2rem}
-.bloc h2{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#9db2c6;
-  font-weight:500;margin:0 0 .8rem}
-.citation{margin:0 0 .8rem;padding-left:.9rem;border-left:2px solid var(--rouge);
-  color:#cfe0ee;font-size:.95rem;max-width:40rem}
-.chap-lien{display:inline-block;color:#fff;border-bottom:1px solid rgba(226,58,62,.6);
-  font-size:.9rem;padding-bottom:1px}
-.chap-lien:hover{color:var(--rouge)}
-table.trad{width:100%;border-collapse:collapse;font-size:.92rem;max-width:34rem}
-table.trad th,table.trad td{text-align:left;padding:.32rem 0;border-bottom:1px solid rgba(255,255,255,.06);
-  font-weight:400}
-table.trad th{width:9rem;color:#9db2c6;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.enveloppe{max-width:820px}
+.fil{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:13.5px;margin:0 0 1.4rem}
+.enveloppe .def-mot{font-size:19px;color:var(--encre);max-width:54ch;margin:0 0 1.8rem}
+.bloc{border-top:3px solid var(--encre);padding-top:.9rem;margin:0 0 2rem}
+.bloc h2{font-size:20px;margin:0 0 .8rem}
+.citation{margin:0 0 .8rem;padding:.7rem .9rem;background:var(--bande);font-size:15px}
+table.langues-mot{width:100%;border-collapse:collapse;font-size:14.5px}
+.langues-mot th,.langues-mot td{text-align:left;padding:.45rem 0;border-bottom:1px solid var(--filet)}
+.langues-mot th{width:9rem;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette)}
 .q{margin:0 0 1.2rem}
-.q p{margin:0 0 .5rem;font-size:.95rem}
-.q .choix{display:flex;gap:.4rem;flex-wrap:wrap}
-.q button{background:none;border:1px solid rgba(157,178,198,.32);color:#cfe0ee;border-radius:999px;
-  padding:.34rem .8rem;font:inherit;font-size:.86rem;cursor:pointer}
-.q button:hover{border-color:#9db2c6;color:#fff}
-.q button.juste{border-color:#3fbf7f;color:#8ff0c0}
-.q button.faux{border-color:var(--rouge);color:#ffb3b5}
-.q .dit{font-size:.78rem;color:#9db2c6;margin-top:.4rem;min-height:1em}
-.voisins ul{list-style:none;padding:0;margin:0;display:flex;gap:.4rem .9rem;flex-wrap:wrap}
-.voisins a{font-size:.88rem;color:#cfe0ee;border-bottom:1px solid rgba(226,58,62,.35)}
-.voisins a:hover{color:#fff}
-.pas{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem;font-size:.82rem;
-  border-top:1px solid rgba(255,255,255,.09);padding-top:1rem}
-.pas a{color:#9db2c6}
-.pas a:hover{color:#fff}
-.stage-lien{display:inline-block;margin-top:.2rem;border:1px solid rgba(226,58,62,.7);color:#fff;
-  border-radius:2px;padding:.55rem 1rem;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
-.stage-lien:hover{background:rgba(226,58,62,.16)}
+.q p{margin:0 0 .5rem}
+.q .choix{display:flex;gap:.5rem;flex-wrap:wrap}
+.q button{font:inherit;font-size:14px;background:var(--blanc);color:var(--texte);border:1.5px solid var(--filet);
+  border-radius:2px;padding:.45rem .8rem;cursor:pointer}
+.q button:hover{border-color:var(--bleu)}
+.q button.juste{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
+.q button.juste::before{content:"\\2713\\00a0"}
+.q button.faux{border-style:dashed;text-decoration:line-through;color:var(--etiquette)}
+.q .dit{font-size:13px;color:var(--etiquette);margin-top:.4rem;min-height:1em}
+.stage-lien{display:inline-block;background:var(--encre);color:var(--blanc);text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.55rem 1rem}
+.voisins .terme{padding-left:0;border-left:0}
+.pas{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--filet);padding-top:1rem;font-size:14px}
+.fiches-bateaux{border:1.5px solid var(--filet);padding:.8rem 1rem;margin:1.6rem 0 0;font-size:14px}
 """
 
 JS = r"""
 (function(){
   var D = null;
   try{ D = JSON.parse(document.getElementById('mot-donnees').textContent); }catch(e){ return; }
-  var L = (typeof window.smLangue === 'function') ? window.smLangue() : 'fr';
-  if(L === 'bzh' || L.indexOf) {}
+  function choisir(){ return (typeof window.smLangue === 'function') ? window.smLangue() : 'fr'; }
+  var L = choisir();
   if(D.langues.indexOf(L) < 0) L = 'fr';
   var u = D.ui[L] || D.ui.fr;
   function txt(id, v){ var e = document.getElementById(id); if(e && v != null) e.textContent = v; }
@@ -153,11 +142,12 @@ JS = r"""
   function cours(){
     var z = document.getElementById('zone-cours'); if(!z) return;
     var c = D.cours[L] || D.cours.fr;
+    var lg = D.cours[L] ? L : 'fr';
     if(!c){ z.innerHTML = ''; return; }
     z.innerHTML = (c.phrase ? '<p class="citation">« ' + esc(c.phrase) + ' »</p>' : '')
       + '<a class="chap-lien"></a>';
     var a = z.querySelector('.chap-lien');
-    if(a){ a.textContent = c.titre; a.href = '../cours.html#ch' + c.n + '-' + L; }
+    if(a){ a.textContent = c.titre; a.href = '../' + c.page + '#ch' + c.n + '-' + lg; }
   }
 
   function apply(){
@@ -168,9 +158,14 @@ JS = r"""
     var stage = document.getElementById('lien-stage'); if(stage) stage.textContent = u.stage;
     var th = document.getElementById('lien-theme'); if(th) th.textContent = D.theme.nom[L];
     questions(); cours();
-    document.querySelectorAll('.voisins a').forEach(function(a, i){
-      var v = D.voisins[i]; if(v) a.textContent = v.mot[L];
+    document.querySelectorAll('.voisins .terme').forEach(function(el, i){
+      var v = D.voisins[i]; if(!v) return;
+      el.querySelector('a').textContent = v.mot[L]; el.querySelector('.def').textContent = v.def[L];
     });
+    document.querySelectorAll('[data-mot]').forEach(function(a){
+      var m = JSON.parse(a.dataset.mot); a.textContent = a.dataset.sens === 'prec' ? '← ' + m[L] : m[L] + ' →';
+    });
+    var origine = document.getElementById('origine'); if(origine) origine.hidden = (L !== 'fr');
     document.querySelectorAll('td[data-lg]').forEach(function(c){ c.textContent = D.mot[c.dataset.lg]; });
   }
 
@@ -187,6 +182,18 @@ JS = r"""
       box.querySelectorAll('button').forEach(function(x){ if(x.dataset.bon === '1') x.classList.add('juste'); });
       dit.textContent = u.faux + ' ' + (q ? q.a[q.bon] : '');
     }
+  });
+
+  document.querySelectorAll('#langues button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.dataset.lang;
+      try{ localStorage.setItem('sm-langue', v); }catch(e){}
+      L = v === 'auto' ? choisir() : v;
+      if(D.langues.indexOf(L) < 0) L = 'fr';
+      u = D.ui[L] || D.ui.fr;
+      document.documentElement.lang = L;
+      apply();
+    });
   });
 
   apply();
@@ -223,19 +230,23 @@ def _a_trou(texte: str, mot: str) -> str:
     return unicodedata.normalize("NFC", remplace) if n else texte
 
 
-def sections(site: Path) -> dict[str, dict]:
-    """Les chapitres du cours publié, découpés par langue : {(n, langue): {titre, texte}}."""
-    f = site / "cours.html"
-    if not f.exists():
-        return {}
-    h = f.read_text(encoding="utf-8")
+def sections(site: Path) -> dict[tuple, dict]:
+    """Les chapitres du cours publié (une page par chapitre et par langue) : {(n, langue): {titre, texte, page}}."""
+    from lexique_page import lecons  # noqa: PLC0415 (import circulaire)
     out = {}
-    for m in re.finditer(r'<section[^>]*id="ch(\d+)-([a-z]{2})"[^>]*>(.*?)</section>', h, flags=re.S):
-        n, lg, corps = int(m.group(1)), m.group(2), m.group(3)
-        t = re.search(r"<h2>(.*?)</h2>", corps, flags=re.S)
-        titre = _plat(t.group(1)) if t else ""
-        titre = re.sub(r"^\d+\s*", "", titre)
-        out[(n, lg)] = {"titre": titre, "texte": _plat(corps)}
+    for nom in sorted(set(lecons(site).values())):
+        f = site / nom
+        if not f.exists():
+            continue
+        h = f.read_text(encoding="utf-8")
+        for m in re.finditer(r'<section[^>]*id="ch(\d+)-([a-z]{2})"[^>]*>(.*?)</section>', h, flags=re.S):
+            n, lg, corps = int(m.group(1)), m.group(2), m.group(3)
+            t = re.search(r"<h([12])[^>]*>(.*?)</h\1>", corps, flags=re.S)
+            titre = _plat(re.sub(r'<span class="no">.*?</span>', "", t.group(2))) if t else ""
+            titre = re.sub(r"^\d+\s*", "", titre)
+            texte = re.sub(r"<(svg|figure|h[1-6])\b[^>]*>.*?</\1>", ". ", corps, flags=re.S)
+            texte = re.sub(r"(?<!\.)([.!?])\.(?!\.)", r"\1", _plat(texte))     # le point ajouté en trop
+            out[(n, lg)] = {"titre": titre, "texte": texte, "page": f.name}
     return out
 
 
@@ -254,6 +265,9 @@ def ou_est(mot: dict, secs: dict, prefere: int | None = None) -> dict:
     for lg in LGS:
         res[lg] = None
         m = _nu(mot.get(lg, "")).strip()
+        p = secs.get((prefere, lg)) if prefere else None
+        if p:       # la leçon du thème, même quand le mot n'y est pas cité
+            res[lg] = {"n": prefere, "titre": p["titre"], "page": p["page"], "phrase": ""}
         if len(m) < 3:
             continue
         motif = r"\b" + re.escape(m) + r"\b"
@@ -267,11 +281,10 @@ def ou_est(mot: dict, secs: dict, prefere: int | None = None) -> dict:
             if best is None or c > best[0] or (c == best[0] and n < best[1]):
                 best = (c, n, s)
         # Le chapitre du thème d'abord : c'est celui que le lexique annonce déjà au lecteur.
-        p = secs.get((prefere, lg)) if prefere else None
         if p and re.search(motif, _nu(p["texte"])):
             best = (1, prefere, p)
         if best:
-            res[lg] = {"n": best[1], "titre": best[2]["titre"],
+            res[lg] = {"n": best[1], "titre": best[2]["titre"], "page": best[2]["page"],
                        "phrase": _phrase(best[2]["texte"], motif)}
     return res
 
@@ -314,19 +327,33 @@ def questions(cle: str, mot: dict, defs: dict, cours: dict, voisins: list) -> di
                 choix = _melange(cle + lg + "td" + str(k), [bon_mot] + faux)
                 qs.append({"q": gabarit.format(m=m), "a": choix, "bon": choix.index(bon_mot)})
         if qs:
-            res[lg] = qs
+            res[lg] = qs[:2]      # le titre en annonce deux
     return res
+
+
+def origines() -> dict:
+    """Les formes anciennes relevées au CNRTL (`lexique_origine.py`). On ne garde qu'une glose marine."""
+    from lexique_page import ICI  # noqa: PLC0415 (import circulaire)
+    f = ICI / "projets/sailingmore/9-cours/socle/recherche-langues/origines-fr.json"
+    if not f.exists():
+        return {}
+    marin = re.compile(r"\b(navires?|nefs?|vaisseaux?|bateaux?|m[aâ]ts?|mer|marine?)\b", re.I)
+    return {k: v for k, v in json.loads(f.read_text(encoding="utf-8")).items() if marin.search(v.get("glose", ""))}
 
 
 # ── la page ───────────────────────────────────────────────────────────────────────────────────
 def page_mot(entree: dict, voisins: list, prec: dict | None, suiv: dict | None,
-             ou: dict, css: str, url_theme: str) -> str:
+             ou: dict, url_theme: str, origine: dict | None = None, verification: str = "",
+             retour_fiches: str = "") -> str:
+    from lexique_page import barre, feuille  # noqa: PLC0415 (import circulaire)
+    import trad_auto  # noqa: PLC0415
+    P = tete_page.peau()
     e = _html.escape
     x, theme = entree["x"], entree["theme"]
     cle = x["cle"]
     fr = "fr"
     qs = questions(cle, x["mot"], x["def"], ou, voisins)
-    vi = [{"cle": v["cle"], "mot": v["mot"]} for v in voisins]
+    vi = [{"cle": v["cle"], "mot": v["mot"], "def": v["def"]} for v in voisins]
     donnees = {"langues": LGS, "cle": cle, "ui": UI,
                "theme": {"cle": theme["cle"], "nom": theme["nom"]},
                "mot": {lg: x["mot"][lg] for lg in LGS},
@@ -337,7 +364,7 @@ def page_mot(entree: dict, voisins: list, prec: dict | None, suiv: dict | None,
     # Le chapitre français, écrit en dur pour les moteurs de recherche.
     c = ou.get(fr)
     bloc_cours = (f'<p class="citation">« {e(c["phrase"])} »</p>' if c and c["phrase"] else "") + (
-        f'<a class="chap-lien" href="cours.html#ch{c["n"]}-fr">{e(c["titre"])}</a>' if c else "")
+        f'<a class="chap-lien" href="../{c["page"]}#ch{c["n"]}-fr">{e(c["titre"])}</a>' if c else "")
 
     # Les questions françaises, écrites en dur (le script les reconstruit pour les autres langues).
     qhtml = []
@@ -348,9 +375,22 @@ def page_mot(entree: dict, voisins: list, prec: dict | None, suiv: dict | None,
                      f'<div class="choix">{boutons}</div><div class="dit"></div></div>')
 
     voisins_html = "".join(
-        f'<li><a href="{e(v["cle"])}.html">{e(v["mot"][fr])}</a></li>' for v in voisins)
-    prec_html = (f'<a href="{e(prec["cle"])}.html">← {e(prec["mot"][fr])}</a>' if prec else "<span></span>")
-    suiv_html = (f'<a href="{e(suiv["cle"])}.html">{e(suiv["mot"][fr])} →</a>' if suiv else "<span></span>")
+        f'<div class="terme"><h3><a href="{e(v["cle"])}.html">{e(v["mot"][fr])}</a></h3>'
+        f'<p class="def">{e(v["def"][fr])}</p></div>' for v in voisins)
+
+    def pas(v, sens):
+        if not v:
+            return "<span></span>"
+        mots = e(json.dumps({lg: v["mot"][lg] for lg in LGS}, ensure_ascii=False))
+        texte = f'← {e(v["mot"][fr])}' if sens == "prec" else f'{e(v["mot"][fr])} →'
+        return f'<a href="{e(v["cle"])}.html" data-sens="{sens}" data-mot="{mots}">{texte}</a>'
+
+    # L'origine : française seulement (une vieille langue par page, celle de la page), masquée ailleurs.
+    bloc_origine = ""
+    if origine:
+        bloc_origine = ('<section class="bloc" id="origine" lang="fr"><h2>L’origine du mot</h2>'
+                        f'<p>Forme ancienne : <b>{e(origine["forme"])}</b>, datée de {e(origine["date"])} — '
+                        f'« {e(origine["glose"])} ».</p><p class="date">Source : {e(origine["source"])}</p></section>')
 
     titre_seo = f"{x['mot'][fr]} : définition, traduction et questions | Lexique de voile"
     desc = re.sub(r"\s+", " ", x["def"][fr])[:155]
@@ -365,25 +405,18 @@ def page_mot(entree: dict, voisins: list, prec: dict | None, suiv: dict | None,
          "url": url, "inDefinedTermSet": {"@id": f"{jsonld.SITE}/lexique.html#lexique"},
          "inLanguage": "fr"})
 
-    return (
-        '<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>{e(titre_seo)}</title>"
-        f'<link rel="canonical" href="{url}">'
-        + _sb.script_langue() + ld +
-        f'<meta name="description" content="{e(desc)}">'
-        + jsonld.social(f"lexique/{cle}.html", titre_seo, desc) +
-        "<style>" + css + CSS_PLUS + "</style></head><body>"
-        + _sb.barre_autonome("lexique.html", LGS) +
-        '<main class="page">'
-        f'<p class="fil"><a id="l-retour" href="../index.html">← Sailing More</a> · '
-        f'<a id="l-lexique" href="../lexique.html">Lexique</a> · '
-        f'<a id="lien-theme" href="{e(url_theme)}">{e(theme["nom"][fr])}</a></p>'
-        f'<h1 class="mot-tete" id="titre">{e(x["mot"][fr])}</h1>'
-        f'<p class="def" id="def">{e(x["def"][fr])}</p>'
+    corps = (
+        _liens_du_dossier(barre()) +
+        '<main class="enveloppe">'
+        f'<nav class="fil"><a id="l-retour" href="../index.html">← Sailing More</a>'
+        f'<a id="l-lexique" href="../lexique.html">Lexique</a>'
+        f'<a id="lien-theme" href="{e(url_theme)}">{e(theme["nom"][fr])}</a></nav>'
+        f'<h1 id="titre">{e(x["mot"][fr])}</h1>'
+        f'<p class="def-mot" id="def">{e(x["def"][fr])}</p>'
+        + bloc_origine +
         '<section class="bloc"><h2 id="t-trad">Le mot dans six langues</h2>'
-        '<table class="trad">'
-        + "".join(f'<tr><th>{e(NOMS_LANGUES[lg])}</th><td data-lg="{lg}">{e(x["mot"][lg])}</td></tr>'
+        '<table class="langues-mot">'
+        + "".join(f'<tr><th>{e(NOMS_LANGUES[lg])}</th><td data-lg="{lg}" lang="{lg}">{e(x["mot"][lg])}</td></tr>'
                   for lg in LGS)
         + '</table></section>'
         '<section class="bloc"><h2 id="t-ou">Où l\'apprendre</h2>'
@@ -394,20 +427,21 @@ def page_mot(entree: dict, voisins: list, prec: dict | None, suiv: dict | None,
         f'<a class="stage-lien" id="lien-stage" href="../stages.html?q={quote(x["mot"][fr])}">Réserver un stage</a>'
         '</section>'
         '<section class="bloc voisins"><h2 id="t-voisins">Les mots de la même famille</h2>'
-        f'<ul>{voisins_html}</ul></section>'
-        f'<nav class="pas">{prec_html}{suiv_html}</nav>'
-        '</main>'
+        f'<div class="termes">{voisins_html}</div></section>'
+        f'<nav class="pas">{pas(prec, "prec")}{pas(suiv, "suiv")}</nav>'
+        + retour_fiches +
+        '</main>' + P.pied("../") +
         f'<script type="application/json" id="mot-donnees">{brut}</script>'
-        "<script>" + JS + "</script></body></html>\n"
+        "<script>" + JS + "</script>" + (trad_auto.BALISE % "../")
     )
+    return tete_page.document(f"lexique/{cle}.html", titre_seo, desc, corps, donnees=ld,
+                              verification=verification, css=feuille() + CSS_PLUS)
 
 
 def _liens_du_dossier(html: str) -> str:
-    """Les pages vivent dans `lexique/` : tout lien du site écrit en relatif remonte d'un cran.
+    """La barre du socle écrit des adresses de la racine : depuis `lexique/`, elles remontent d'un cran.
 
-    La barre du site, le chapitre du cours et le stage écrivent `cours.html`, `stages.html` : depuis
-    `lexique/`, ces adresses tombent dans le vide. On les préfixe ici, une fois, plutôt que de faire
-    deux barres ou deux listes de liens.
+    Appliqué à la barre seule : les liens entre mots restent dans le dossier.
     """
     def remplace(m):
         url = m.group(1)
@@ -417,36 +451,43 @@ def _liens_du_dossier(html: str) -> str:
     return re.sub(r'href="([^"]*)"', remplace, html)
 
 
-def ecrire_tout(site: Path, themes: list[dict], css: str) -> tuple[int, int]:
+def ecrire_tout(site: Path, themes: list[dict]) -> tuple[int, int]:
     """Écrit une page par mot. Rend (nombre de pages, nombre de pages avec une phrase du cours)."""
-    from lexique_page import ancre_cours, numero_chapitre  # noqa: PLC0415 (import circulaire)
+    from lexique_page import ancre_cours, numero_chapitre, verification_posee  # noqa: PLC0415
     secs = sections(site)
+    anciennes = origines()
     dossier = site / "lexique"
     dossier.mkdir(parents=True, exist_ok=True)
     # Tous les mots, dans l'ordre alphabétique français, pour les liens précédent/suivant.
     tous = [{"x": x, "theme": t} for t in themes for x in t["termes"]]
     tous.sort(key=lambda o: _nu(o["x"]["mot"]["fr"]))
+
+    def court(o):
+        return {"cle": o["x"]["cle"], "mot": o["x"]["mot"], "def": o["x"]["def"]}
+
     n_cours = 0
     for i, o in enumerate(tous):
         x, t = o["x"], o["theme"]
-        voisins = [{"cle": v["x"]["cle"], "mot": v["x"]["mot"]}
-                   for v in tous if v["theme"]["cle"] == t["cle"] and v["x"]["cle"] != x["cle"]][:5]
+        voisins = [court(v) for v in tous if v["theme"]["cle"] == t["cle"] and v["x"]["cle"] != x["cle"]][:5]
         prefere = numero_chapitre().get(ancre_cours(t["cle"]), 1)
-        url_theme = "../lexique.html#" + t["cle"]
         ou = ou_est(x["mot"], secs, prefere)
-        av = {"cle": tous[i - 1]["x"]["cle"], "mot": tous[i - 1]["x"]["mot"]} if i else None
-        ap = ({"cle": tous[i + 1]["x"]["cle"], "mot": tous[i + 1]["x"]["mot"]}
-              if i + 1 < len(tous) else None)
-        html = page_mot(o, voisins, av, ap, ou, css, url_theme)
-        (dossier / f"{x['cle']}.html").write_text(_liens_du_dossier(html), encoding="utf-8")
-        if ou.get("fr"):
+        av = court(tous[i - 1]) if i else None
+        ap = court(tous[i + 1]) if i + 1 < len(tous) else None
+        cible = dossier / f"{x['cle']}.html"
+        ancien = cible.read_text(encoding="utf-8") if cible.exists() else ""
+        # le lien retour posé par `fiches_bateaux.py` reste en place d'une écriture à l'autre
+        m = re.search(r"<!--fiches-bateaux-->.*?<!--/fiches-bateaux-->", ancien, re.S)
+        html = page_mot(o, voisins, av, ap, ou, "../lexique.html#theme-" + t["cle"], anciennes.get(x["cle"]),
+                        verification_posee(cible), m.group(0) if m else "")
+        cible.write_text(html, encoding="utf-8")
+        if ou.get("fr") and ou["fr"]["phrase"]:
             n_cours += 1
     return len(tous), n_cours
 
 
 def ecrire_page(site: Path) -> str:
     """Le point d'entrée appelé par `accueil_site.py --site`, comme les autres pages du site."""
-    from lexique_page import CSS, charger, themes_affichables  # noqa: PLC0415 (import circulaire)
+    from lexique_page import charger, themes_affichables  # noqa: PLC0415 (import circulaire)
     d = charger()
-    n, avec = ecrire_tout(site, themes_affichables(d), CSS)
+    n, avec = ecrire_tout(site, themes_affichables(d))
     return f"{n} page(s) de mot, {avec} avec une phrase du cours"

@@ -25,7 +25,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
-RACINE = Path("/opt/data")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import peau_d5_ports  # noqa: E402  (la peau D5 de la famille, tâche 85)
+
+RACINE = Path(__file__).resolve().parents[1]
 DB = RACINE / "projets/sailingmore/ports.sqlite"
 SITE = RACINE / "projets/sailingmore/site"
 SORTIE = SITE / "ports"
@@ -35,7 +38,9 @@ MANIFESTE = RACINE / "cache/ports-fiches.json"
 DESCRIPTIFS = RACINE / "ports-descriptions.json"
 # Photo et webcam par port : correspondance `id -> {photo, webcam}`, hors du HTML (tâche 83).
 MEDIAS = RACINE / "projets/sailingmore/ports-medias.json"
-WEBCAM_VALIDITE_JOURS = 21   # une webcam non revérifiée depuis plus longtemps ne s'affiche pas
+# Contrôle mensuel (Nicolas, 02/12/2026) : la fenêtre dépasse un mois, sinon la caméra
+# disparaîtrait neuf jours sur trente entre deux passages.
+WEBCAM_VALIDITE_JOURS = 45   # une webcam non revérifiée depuis plus longtemps ne s'affiche pas
 BASE_URL = "https://sailingmore.fr"
 
 # Le lien de signalement ne porte aucune adresse en clair : le HTML ne contient que les deux
@@ -495,40 +500,6 @@ def voisins(lieux, n=6):
     return out
 
 
-CSS = """*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:#0a1a2b;color:#e8eef4;font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-a{color:#7fc4e8;text-decoration:none}a:hover{text-decoration:underline}
-header{border-bottom:1px solid #17334d;padding:14px 18px}header a{font-weight:600;letter-spacing:.02em}
-main{max-width:820px;margin:0 auto;padding:22px 18px 60px}
-nav.fil{font-size:13px;color:#8aa3b8;margin-bottom:18px}
-h1{font-size:1.6em;line-height:1.25;margin:.2em 0 .1em}
-.sous{color:#9fb6c9;margin:0 0 22px;font-size:.95em}
-h2{font-size:1.05em;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid #17334d;color:#cfe1ee}
-p{margin:.6em 0}
-table{width:100%;border-collapse:collapse;font-size:.94em}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #14293d;vertical-align:top}
-th{color:#9fb6c9;font-weight:500;width:44%}
-ul{padding-left:18px}li{margin:.25em 0}
-.pos{font-variant-numeric:tabular-nums;color:#cfe1ee}
-.carte-haut{position:relative;margin:0 0 6px}
-.carte-haut .carte{display:block;width:100%;height:clamp(260px,44vh,400px);border:1px solid #17334d;border-radius:6px;background:#0d2033}
-.carte-panneau{position:absolute;z-index:800;left:12px;right:auto;bottom:12px;max-width:min(24rem,78%);background:rgba(8,22,36,.9);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:10px 12px;color:#eef3f7;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.carte-panneau p{margin:0;line-height:1.35}
-.carte-panneau .cp1{font-weight:600;font-size:.98em}
-.carte-panneau .cp2{font-size:.86em;color:#c7d5e1;margin-top:2px}
-.carte-panneau .cp3{font-size:.84em;margin-top:6px}
-.carte-panneau .cp4{font-size:.76em;color:#c7d5e1;margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:1px 10px}
-.carte-panneau .sv{color:#eef3f7}
-.carte-panneau .sv::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:middle}
-.legende{font-size:.74em;color:#8aa3b8;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.legende .pt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:4px}
-.carte-panneau .cp3 a{color:#8fd0f5;white-space:nowrap}
-@media(max-width:560px){
-  .carte-panneau{left:8px;right:8px;max-width:none;bottom:8px;padding:8px 10px}
-}
-.pied{margin-top:44px;border-top:1px solid #17334d;padding-top:14px;font-size:13px;color:#8aa3b8}
-@media(max-width:520px){th{width:40%}}
-"""
 
 
 # Ce qu'un marin cherche autour d'un port : du carburant, de l'eau, une cale, de l'accastillage,
@@ -960,7 +931,7 @@ def main():
         print(f"  attention : {len(retenus)} fiches indexables, {len(textes)} textes rédigés "
               f"— les autres gardent leur chapô de gabarit", flush=True)
 
-    cible = Path("/opt/data/cache/scratch/ports-essai") if a.essai else SORTIE
+    cible = RACINE / "cache/scratch/ports-essai" if a.essai else SORTIE
     # Le manifeste mémorise l'empreinte des fiches écrites. Quand la règle d'indexabilité change, le
     # HTML change sans que la fiche change : `--force` est le chemin prévu pour ça, et on le rappelle
     # ici plutôt que de republier 18 000 pages identiques avec le manifeste remis à zéro.
@@ -973,7 +944,7 @@ def main():
     for i, p in enumerate(lot):
         pays = pays_fr(p["pays"], p["pays_nom"])
         rel = f"{slugifier(p['nom'] + ' ' + pays)}-{p['id']}.html"
-        contenu = page_fiche(p, v[i], par_pays, textes)
+        contenu = peau_d5_ports.habiller(page_fiche(p, v[i], par_pays, textes), f"ports/{rel}")
         dest = cible / rel
         empreinte = hashlib.sha1(contenu.encode("utf-8")).hexdigest()
         if not a.force and neuf.get(str(p["id"])) == empreinte and dest.exists():
@@ -987,8 +958,9 @@ def main():
             print(f"  {ecrites} fiches écrites…", flush=True)
 
     if not a.essai:
-        (cible / "fiches.css").write_text(CSS, encoding="utf-8")
-        (cible / "index.html").write_text(page_index(lieux, par_pays), encoding="utf-8")
+        (cible / "fiches.css").write_text(peau_d5_ports.feuille(), encoding="utf-8")
+        (cible / "index.html").write_text(peau_d5_ports.habiller(page_index(lieux, par_pays), "ports/index.html"),
+                                         encoding="utf-8")
         # Une fiche dont le port a été fusionné ne doit pas rester en ligne : on efface les pages
         # que le manifeste ne connaît plus (une fusion a gardé l'autre nom, la page est morte).
         gardees = {f"{slugifier(p['nom'] + ' ' + pays_fr(p['pays'], p['pays_nom']))}-{p['id']}.html"

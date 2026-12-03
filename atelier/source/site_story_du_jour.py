@@ -143,30 +143,6 @@ def page_du_jour(jour: str, feuilles: list[dict], eventail: Path | None) -> str:
 <title>La story du {_date_longue(jour)} — Sailing More</title>
 <meta name="description" content="Les {len(feuilles)} feuilles de la story du {_date_longue(jour)} : classements, écarts et photos du jour.">
 <meta property="og:image" content="{html.escape(jour)}/eventail.jpg">
-<style>
-  body{{margin:0;background:#071c31;color:#eef1f4;
-    font-family:system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.6;
-    -webkit-font-smoothing:antialiased}}
-  .page{{max-width:72rem;margin:0 auto;padding:3.4rem 1.4rem 4rem}}
-  a.retour{{color:#8d9298;text-decoration:none;font-size:.64rem;letter-spacing:.14em;
-    text-transform:uppercase;font-weight:500}}
-  h1{{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.06;margin:1.4rem 0 .3rem;font-weight:300;
-    letter-spacing:-.01em}}
-  h1 span{{color:#fff}}
-  .filet{{width:3.4rem;height:3px;background:#e23a3e;margin:1.1rem 0 1.6rem}}
-  p.note{{color:#c3d6e6;font-size:.92rem;max-width:36rem}}
-  figure.ouverture{{margin:1.6rem 0 2.4rem;text-align:center}}
-  figure.ouverture img{{width:100%;max-width:26rem;height:auto;border-radius:1.1rem;
-    box-shadow:0 24px 60px rgba(0,0,0,.45)}}
-  figure.ouverture figcaption{{color:#8d9298;font-size:.78rem;letter-spacing:.04em;margin-top:.7rem}}
-  .grille{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}}
-  .feuille{{position:relative;display:block;border-radius:.9rem;overflow:hidden;background:#0f2438;
-    border:1px solid rgba(226,58,62,.35)}}
-  .feuille img{{display:block;width:100%;height:auto}}
-  .feuille .num{{position:absolute;top:.5rem;left:.5rem;background:#e23a3e;color:#fff;
-    font-size:.7rem;font-weight:700;border-radius:999px;padding:.1rem .45rem}}
-  .retour-bas{{margin-top:2.6rem}}
-</style>
 </head>
 <body>
 <div class="page">
@@ -237,7 +213,9 @@ def mettre_le_jour(jour: str) -> list[Path]:
     _copier_tailles(feuilles, jour)
     eventail = carte_du_jour(jour, feuilles)
     page = SITE / "stories" / f"{jour}.html"
-    page.write_text(page_du_jour(jour, feuilles, eventail), encoding="utf-8")
+    import peau_d5_divers  # noqa: PLC0415  (la peau D5 de la famille `divers`)
+    page.write_text(peau_d5_divers.habiller(page_du_jour(jour, feuilles, eventail), f"stories/{jour}.html"),
+                    encoding="utf-8")
     tuile = _tuile(jour, feuilles, eventail)
     return [page, *([eventail] if eventail else []), tuile]
 

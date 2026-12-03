@@ -13,14 +13,15 @@ Sans drapeau, rien n'est écrit. La page est autonome : tous les termes sont emb
 `<script type="application/json">`, rien n'est chargé par `fetch`, la page s'affiche hors ligne. Une
 version française est aussi écrite dans le HTML lui-même : sans JavaScript, la liste reste lisible.
 
-La mer animée n'est pas écrite ici : `accueil_site.poser_mer_partout()` la pose sur chaque page de
-`site/` à la construction du site, y compris celle-ci.
+Peau D5 : la page est écrite entière par `tete_page.document()` ; les passes d'habillage de l'ancienne
+peau la sautent.
 """
 from __future__ import annotations
 
 import html as _html
 import json
 import os
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -114,6 +115,19 @@ def ancre_cours(cle_theme: str) -> str:
     return COURS_PAR_THEME.get(cle_theme, COURS_DEFAUT)
 
 
+def lecons(site: Path | None = None) -> dict[tuple, str]:
+    """{(n, langue): page} lu dans les sommaires des cours (`cours.html`, `cours-<l>.html`) : une page par
+    chapitre. Les autres glisses numérotent aussi leurs chapitres, elles ne sont pas dans ces sommaires."""
+    site = site or SITE
+    out = {}
+    for l in LANGUES:
+        f = site / ("cours.html" if l == "fr" else f"cours-{l}.html")
+        if f.exists():
+            for page, n in re.findall(rf'href="(cours-[a-z0-9-]+\.html)#ch(\d+)-{l}"', f.read_text(encoding="utf-8")):
+                out[(int(n), l)] = page
+    return out
+
+
 def liens_vers(x: dict, cle_theme: str, lang: str) -> str:
     """Les deux liens d'un mot : son chapitre de cours, puis le stage à réserver."""
     from urllib.parse import quote
@@ -126,165 +140,86 @@ def liens_vers(x: dict, cle_theme: str, lang: str) -> str:
         suffixe = "" if langue == "fr" else f"?lang={langue}"
         fiche = f'<a href="{e(x["fiche"])}{suffixe}">{e(u["fiche"])}</a>'
     return (f'<p class="vers">{fiche}<a href="lexique/{e(x["cle"])}.html">{e(u["detail"])}</a>'
-            f'<a href="cours.html#ch{n}-{langue}">{e(u["cours"])}</a>'
+            f'<a href="{lecons().get((n, langue), "cours.html")}#ch{n}-{langue}">{e(u["cours"])}</a>'
             f'<a href="stages.html?q={quote(x["mot"]["fr"])}">{e(u["stage"])}</a></p>')
 
-# Mêmes variables et mêmes gestes que regates_page.py : charte Signal B, filets droits, rouge qui
-# souligne et n'écrit pas (jamais de texte courant en rouge).
+# La peau (valeurs, feuille, icônes, barre, pied) vient du socle : `tete_page.peau()`. Ici seulement la mise
+# en page du parti « la recherche en tête » (maquette pub/d5/lexique-V2.html), écrite avec les variables du
+# socle. Commune à la page de recherche et aux fiches de mot.
 CSS = """
-:root{--nuit:#0a1a2b;--panneau:#0f2438;--ivoire:#eef3f7;--gris:#9db2c6;--rouge:#e23a3e}
-*{box-sizing:border-box}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:#071c31;color:var(--ivoire);
-  font-family:ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-  line-height:1.6;-webkit-font-smoothing:antialiased}
-.page{max-width:64rem;margin:0 auto;padding:3.6rem 1.4rem 5rem}
-.haut{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-a.retour{color:var(--gris);text-decoration:none;font-size:.64rem;letter-spacing:.14em;
-  text-transform:uppercase;font-weight:500}
-a.retour:hover{color:#fff}
-.langues{display:flex;gap:.15rem;align-items:center}
-.langues button{background:none;border:0;color:var(--gris);font:inherit;font-size:.72rem;
-  padding:.2rem .45rem;border-radius:2px;cursor:pointer;letter-spacing:.04em}
-.langues button:hover{color:#fff}
-.langues button[aria-pressed="true"]{color:#fff;box-shadow:inset 0 -2px 0 var(--rouge)}
-h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.04;margin:1.6rem 0 0;letter-spacing:-.01em;
-  color:#fff;font-weight:300;text-transform:uppercase}
-h1::after{content:"";display:block;width:3.4rem;height:3px;background:var(--rouge);margin:1.3rem 0 1.6rem}
-.chapo{color:var(--gris);font-size:.95rem;max-width:34rem;margin:0 0 1.5rem}
-.trad{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:0 0 2rem}
-.trad .dit{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#6f8598;margin-right:.45rem}
-.trad button{background:none;border:1px solid rgba(157,178,198,.32);color:#9db2c6;border-radius:999px;
-  padding:.3rem .75rem;font:inherit;font-size:.78rem;line-height:1.2;cursor:pointer;
-  transition:color .15s,border-color .15s,background .15s}
-.trad button:hover{color:#fff;border-color:#9db2c6}
-.trad button[aria-pressed="true"]{border-color:var(--rouge);color:#fff;background:rgba(226,58,62,.14)}
-/* Deux mots côte à côte : le même terme dans la langue de la page et dans celle qu'on a choisie. */
-.terme.double{display:grid;grid-template-columns:1fr 1fr;column-gap:1.8rem;row-gap:.2rem}
-.terme.double .col h3{margin-top:0}
-.terme.double .vers{grid-column:1 / -1}
-@media (max-width:700px){.terme.double{grid-template-columns:1fr;column-gap:0}
-  .terme.double .col+.col{margin-top:.4rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.07)}}
-a{color:#fff;text-decoration:none}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-
-.panneau{background:#0a1f33;border:1px solid rgba(255,255,255,.09);border-radius:2px;
-  padding:0 1.2rem 1.4rem;margin:0 0 1rem;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.recherche{position:sticky;top:0;z-index:20;background:#0a1f33;
-  padding:.9rem 1.2rem 1rem;margin:0 -1.2rem .4rem}
-.champ{display:flex;align-items:center;gap:.6rem;background:var(--panneau);
-  border:1px solid rgba(255,255,255,.13);border-radius:3px;padding:.62rem .8rem}
-.champ:focus-within{border-color:rgba(226,58,62,.7)}
-.champ input{flex:1;background:none;border:0;color:var(--ivoire);font-size:.95rem;outline:none;
-  font-family:inherit;min-width:0}
-.champ input::placeholder{color:#6f8598}
-.champ svg{flex:0 0 auto;opacity:.55}
-.filtres{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.7rem}
-.filtres .etiq{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:#6f8598;
-  margin-right:.2rem}
-.puce{font:inherit;font-size:.72rem;letter-spacing:.04em;color:var(--gris);background:none;
-  border:1px solid rgba(255,255,255,.16);border-radius:2px;padding:.28rem .6rem;cursor:pointer}
-.puce:hover{color:#fff;border-color:rgba(255,255,255,.4)}
-.puce[aria-pressed="true"]{color:#fff;border-color:var(--rouge);background:rgba(226,58,62,.14)}
-@media (prefers-reduced-motion:no-preference){
-  .puce{transition:color .15s,border-color .15s,background .15s}}
-.compte{color:var(--gris);font-size:.72rem;letter-spacing:.06em;margin:.9rem 0 .2rem}
-.compte b{color:#fff;font-weight:500}
-
-.theme{margin:0 0 2.2rem}
-.theme h2{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gris);
-  font-weight:500;margin:0 0 .2rem;padding-top:1rem;border-top:1px solid rgba(226,58,62,.22)}
-.theme h2 span{color:#6f8598;letter-spacing:.1em;margin-left:.5rem}
-.terme{padding:.95rem 0 .9rem .9rem;border-bottom:1px solid rgba(255,255,255,.07);
-  border-left:3px solid transparent;scroll-margin-top:9rem}
-.terme:hover{background:rgba(255,255,255,.025)}
-.terme:target{border-left-color:var(--rouge);background:rgba(226,58,62,.06)}
-.terme h3{margin:0;font-size:1.05rem;font-weight:500;color:#fff;line-height:1.35}
-.terme h3 a:hover{text-decoration:underline;text-decoration-color:rgba(226,58,62,.7);
-  text-underline-offset:.25em}
-.terme .def{margin:.25rem 0 0;color:#c9d6e2;font-size:.92rem;max-width:44rem}
-.terme .autres{margin:.45rem 0 0;color:#6f8598;font-size:.7rem;letter-spacing:.04em;
-  display:flex;flex-wrap:wrap;gap:.25rem .8rem}
-/* `nowrap` seul laissait la ligne des cinq équivalents déborder de la page sur un écran étroit
-   (scrollWidth 1042 pour 780 px de fenêtre, 21/11/2026) : le flex-wrap garantit le repli. */
-.terme .autres span{white-space:nowrap;min-width:0;overflow-wrap:anywhere}
-.terme .autres b{color:var(--gris);font-weight:500}
-.terme .autres .manque{opacity:.75}
-.terme .autres .manque i{font-style:italic;color:#8fa3b5}
-.terme .autres .manque sup{font-size:.85em;vertical-align:.2em}
-.terme .vers{margin:.55rem 0 0;display:flex;gap:1rem;flex-wrap:wrap;font-size:.7rem;
-  letter-spacing:.04em;text-transform:uppercase}
-.terme .vers a{color:#9db2c6;border-bottom:1px solid rgba(226,58,62,.45);padding-bottom:1px}
-.terme .vers a:hover{color:#fff;border-bottom-color:var(--rouge)}
-.vide{padding:3rem 0;color:var(--gris);font-size:.9rem}
-.pied{margin-top:3.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.09);
-  color:#6f8598;font-size:.72rem;line-height:1.8}
-
-@media (max-width:640px){
-  .page{padding:2.4rem 1rem 4rem}
-  .recherche{padding:.7rem 0 .8rem}
-  .filtres .etiq{width:100%}
-  .terme{padding-left:.6rem;scroll-margin-top:11rem}
+[hidden]{display:none!important}
+.enveloppe h1{margin:0 0 1.1rem}
+.enveloppe a{text-underline-offset:3px}
+.recherche{position:sticky;top:calc(var(--avis-top,6rem) + var(--h-avis,1.6rem));z-index:20;background:var(--blanc);
+  padding:.7rem 0 .6rem;border-bottom:1.5px solid var(--filet)}
+.champ{display:flex;align-items:center;gap:.6rem;border:1.5px solid var(--encre);min-height:56px;padding:.4rem .8rem}
+.champ:focus-within{border-color:var(--bleu)}
+.champ input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--encre);font:inherit;font-size:17px}
+.champ svg{color:var(--etiquette)}
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}
+.etiq{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette)}
+.puce,.trad button{font:inherit;font-size:13.5px;background:var(--blanc);color:var(--texte);border:1.5px solid var(--filet);
+  border-radius:2px;padding:.4rem .75rem;cursor:pointer}
+.puce .n{color:var(--etiquette);font-weight:400;margin-left:.35rem}
+.puce:hover,.trad button:hover{border-color:var(--bleu)}
+.puce[aria-pressed="true"],.trad button[aria-pressed="true"]{border-color:var(--encre);color:var(--encre);font-weight:750}
+.compte{font-size:14px;color:var(--etiquette);margin:1.2rem 0 .3rem}
+.compte b{font-size:30px;font-weight:800;letter-spacing:-.045em;color:var(--encre);margin-right:.2rem}
+.enveloppe .chapo{margin:0 0 1rem}
+.trad{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:0 0 1.6rem}
+.theme{margin:0 0 2.2rem;scroll-margin-top:17rem}
+.theme h2{font-size:20px;border-top:3px solid var(--encre);padding-top:.9rem}
+.theme h2 span{font-size:13px;font-weight:600;letter-spacing:0;color:var(--etiquette);margin-left:.5rem}
+.terme{border-bottom:1px solid var(--filet);border-left:3px solid transparent;padding:.8rem 0 .8rem .7rem;scroll-margin-top:17rem}
+.terme:target{border-left-color:var(--bleu);background:var(--bande)}
+.terme h3{margin:0;font-size:16px;letter-spacing:-.02em}
+.terme h3 a{color:var(--encre);text-decoration:none}
+.terme h3 a:hover{color:var(--bleu)}
+.terme .def{font-size:14.5px;margin:.2rem 0 0;max-width:68ch}
+.autres{display:flex;flex-wrap:wrap;gap:.3rem;margin:.45rem 0 0;font-size:12px;color:var(--etiquette)}
+.autres span{border:1px solid var(--filet);padding:0 .4rem;min-width:0;overflow-wrap:anywhere}
+.autres b{color:var(--texte);font-weight:650}
+.autres sup{font-size:.85em}
+.vers{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;margin:.5rem 0 0;font-size:13.5px}
+.vers a{padding:.25rem 0}
+.terme.double{display:grid;grid-template-columns:1fr 1fr;column-gap:1.8rem}
+.terme.double .autres,.terme.double .vers{grid-column:1/-1}
+.vide{padding:3rem 0;color:var(--etiquette)}
+#stages-proches{margin:2rem auto!important}
+@media (max-width:760px){
+  .filtres{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .filtres .etiq{display:none}
+  .puce{flex:0 0 auto;min-height:44px}
+  .champ{min-height:52px}
+  .champ input{font-size:16px}
+  .terme.double{grid-template-columns:1fr}
 }
 """
 
-CSS_D5 = """
-/* ── Peau D5, parti V2 « la recherche en tête » (tâche 21, 01/12/2026). Couleurs de la peau D5 des
-   régates et des cours. Préfixe `body` : passe devant la feuille d'équilibre.
-   Revenir en arrière : retirer CSS_D5 et remettre chapô et « Deuxième mot » avant le panneau. ── */
-body{--panneau:#fff;--ivoire:#0b1220;--gris:#475067;--rouge:#1c46ff;background:#f5f7fc;color:#0b1220}
-body .mer-fond{display:none}
-body .page{padding-top:1.4rem}
-body .page h1{color:#0b1220;font-weight:800;text-transform:none;letter-spacing:-.025em;margin:.2rem 0 .8rem}
-body .page h1::after{height:4px;margin:.6rem 0 0}
-body .panneau{background:#fff;border:1px solid #dde2ee;border-radius:8px;box-shadow:none}
-body .recherche{top:calc(var(--h-barre,3.2rem) + var(--h-avis,0px));background:#fff;
-  border-bottom:1px solid #dde2ee;border-radius:8px 8px 0 0}
-body .champ{border:2px solid #1c46ff;border-radius:8px;background:#fff;min-height:56px;padding:.5rem .9rem}
-body .champ:focus-within{border-color:#1c46ff;box-shadow:0 0 0 3px rgba(28,70,255,.25)}
-body .champ input{font-size:1.15rem;color:#0b1220}
-body .champ input::placeholder{color:#5f6880}
-body .champ svg{opacity:1;width:20px;height:20px}
-body .champ svg *{stroke:#0b1220}
-body .filtres .etiq,body .trad .dit,body .theme h2 span,body .terme .autres,
-body .terme .autres .manque i{color:#5f6880}
-body .puce,body .trad button{color:#0b1220;border-color:#8a93ab}
-body .puce:hover,body .trad button:hover{color:#0b1220;border-color:#1c46ff}
-body .puce[aria-pressed="true"],body .trad button[aria-pressed="true"]{color:#0b1220;border-color:#1c46ff;
-  background:#e8edff}
-body .compte{font-size:1rem;color:#475067}
-body .compte b{color:#1c46ff;font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
-body .chapo{font-size:.9rem;margin:0 0 .7rem}
-body .trad{margin:0 0 1rem}
-body .page .theme h2{font-size:1.05rem!important;letter-spacing:0;text-transform:none;font-weight:800;
-  color:#0b1220;border-top:0;border-bottom:3px solid #1c46ff;padding:.8rem 0 .3rem}
-body .theme h2 span{font-size:.75rem;font-weight:400}
-body .terme{border-bottom-color:#dde2ee;scroll-margin-top:17rem}
-body .terme:hover{background:#f0f3ff}
-body .terme:target{border-left-color:#1c46ff;background:#e8edff}
-body .terme h3{color:#0b1220;font-weight:800}
-body .terme h3 a{color:#0b1220}
-body .terme h3 a:hover{text-decoration-color:#1c46ff}
-body .terme .def{color:#26304a}
-body .terme .autres b{color:#0b1220}
-body .terme.double .col+.col{border-top-color:#dde2ee}
-body .terme .vers a{color:#1c46ff;border-bottom-color:#9fb0ff;padding:.35rem 0 1px}
-body .terme .vers a:hover{color:#0b1220;border-bottom-color:#1c46ff}
-body :focus-visible{outline-color:#1c46ff}
-body .entete :focus-visible{outline-color:#fff}
-body .vide{color:#475067}
-body #stages-proches:not([hidden]){background:#0b1220;color:#eef3f7;border-radius:8px}
-body .copyright-site{color:#475067!important}
-@media (max-width:640px){
-  body .filtres{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.2rem}
-  body .filtres .etiq{display:none}
-  body .puce{flex:0 0 auto;min-height:44px}
-  body .champ{min-height:52px}
-  body .champ input{font-size:1rem}
-  body .terme{scroll-margin-top:15rem}
-}
-"""
-CSS += CSS_D5
+
+def feuille() -> str:
+    """Les variables tirées des valeurs du socle, puis la mise en page de la famille."""
+    from peau_d5_cours import _racine_css  # noqa: PLC0415
+    return _racine_css() + CSS
+
+
+def barre() -> str:
+    """La barre D5 du socle, le sélecteur de langue et le bandeau « site en construction » partagés."""
+    import accueil_2026  # noqa: PLC0415
+    import site_blocks  # noqa: PLC0415
+    import tete_page  # noqa: PLC0415
+    adresses = {titre: fichier for fichier, titre, _ in site_blocks.MENU_PAGES}
+    return (tete_page.peau().entete(adresses, site_blocks.selecteur_langue(LANGUES),
+                                    ("stages.html", "<span>Stages de voile</span>"), actif="Lexique")
+            + accueil_2026._scripts_partages())
+
+
+def verification_posee(page: Path) -> str:
+    """La balise Search Console déjà posée sur la page : on la garde en réécrivant."""
+    ancien = page.read_text(encoding="utf-8") if page.exists() else ""
+    m = re.search(r"<!--gsc-debut-->.*?<!--gsc-fin-->", ancien, re.S)
+    return m.group(0) if m else ""
+
 
 JS = r"""
 (function(){
@@ -326,7 +261,7 @@ JS = r"""
     var h = '<span class="etiq">' + esc(u.theme) + '</span>'
       + '<button class="puce" type="button" data-theme="tous" aria-pressed="' + (etat.theme==='tous') + '">' + esc(u.tous) + '</button>';
     themes.forEach(function(t){
-      h += '<button class="puce" type="button" data-theme="' + esc(t.cle) + '" aria-pressed="' + (etat.theme===t.cle) + '">' + esc(t.nom[lang]) + '</button>';
+      h += '<button class="puce" type="button" data-theme="' + esc(t.cle) + '" aria-pressed="' + (etat.theme===t.cle) + '">' + esc(t.nom[lang]) + '<span class="n">' + t.termes.length + '</span></button>';
     });
     zoneThemes.innerHTML = h;
   }
@@ -344,9 +279,10 @@ JS = r"""
     }
     var fiche = x.fiche ? '<a href="' + esc(x.fiche) + (lang === 'fr' || lang === 'bzh' ? '' : '?lang=' + lang) + '">'
       + esc(u.fiche) + '</a>' : '';
+    var n = data.cours[t.cle] || data.cours_defaut, lc = lang === 'bzh' ? 'fr' : lang;
+    var lecon = (data.lecons[lc] || {})[n] || 'cours.html';
     var liens = '<p class="vers">' + fiche + '<a href="lexique/' + encodeURIComponent(x.cle) + '.html">'
-      + esc(u.detail) + '</a><a href="cours.html#ch' + (data.cours[t.cle] || data.cours_defaut)
-      + '-' + (lang === 'bzh' ? 'fr' : lang) + '">'
+      + esc(u.detail) + '</a><a href="' + lecon + '#ch' + n + '-' + lc + '">'
       + esc(u.cours) + '</a><a href="stages.html?q=' + encodeURIComponent(x.mot.fr) + '">'
       + esc(u.stage) + '</a></p>';
     if (langB && langB !== lang) {   // deux mots : le terme dans les deux langues, l'un à côté de l'autre
@@ -375,7 +311,7 @@ JS = r"""
       if(!gardes.length) return;
       gardes.sort(function(a,b){ return a.mot[lang].localeCompare(b.mot[lang], lang); });
       total += gardes.length;
-      h += '<section class="theme"><h2>' + esc(t.nom[lang]) + '<span>' + gardes.length + '</span></h2>'
+      h += '<section class="theme" id="theme-' + esc(t.cle) + '"><h2>' + esc(t.nom[lang]) + '<span>' + gardes.length + '</span></h2>'
         + gardes.map(function(x){ return carte(x, t); }).join('') + '</section>';
     });
     liste.innerHTML = h || '<p class="vide">' + esc(u.aucun) + '</p>';
@@ -401,6 +337,8 @@ JS = r"""
   function versLAncre(){
     var id = decodeURIComponent((location.hash||'').slice(1));
     if(!id) return;
+    var th = themes.filter(function(t){ return 'theme-' + t.cle === id; })[0];
+    if(th){ etat = {theme:th.cle, texte:''}; champ.value = ''; boutonsThemes(); dessine(); return; }
     var el = document.getElementById(id);
     // Le terme est filtré par la recherche ou le thème : on lève les filtres pour qu'un lien direct marche.
     if(!el && (etat.texte || etat.theme !== 'tous')){
@@ -413,14 +351,13 @@ JS = r"""
   document.querySelectorAll('#langues button').forEach(function(b){
     b.addEventListener('click', function(){
       try{ localStorage.setItem('sm-langue', b.dataset.lang); }catch(e){}
-      lang = choisir(); traduit();
+      lang = UI[b.dataset.lang] ? b.dataset.lang : choisir(); traduit();
     });
   });
   // La barre de traduction commande directement la langue : passer par `choisir()` la faisait
   // dépendre du stockage local, qui lève sur certains navigateurs en aperçu local.
   document.querySelectorAll('#trad button').forEach(function(b){
     b.addEventListener('click', function(){
-      try{ localStorage.setItem('sm-langue', b.dataset.lang); }catch(e){}
       // Deuxième mot : cliquer la langue déjà choisie la retire et revient à l'affichage simple.
       langB = (b.dataset.lang === langB) ? null : b.dataset.lang;
       try{ localStorage.setItem('sm-lexique-b', langB || ''); }catch(e){}
@@ -476,7 +413,7 @@ def liste_statique(d: dict, lang: str = "fr") -> str:
                 f'<h3><a href="#{e(x["cle"])}">{e(x["mot"][lang])}</a></h3>'
                 f'<p class="def">{e(x["def"][lang])}</p><p class="autres">{autres}</p>'
                 + liens_vers(x, t["cle"], lang) + '</article>')
-        sortie.append(f'<section class="theme"><h2>{e(t["nom"][lang])}<span>{len(termes)}</span></h2>'
+        sortie.append(f'<section class="theme" id="theme-{e(t["cle"])}"><h2>{e(t["nom"][lang])}<span>{len(termes)}</span></h2>'
                       + "".join(cartes) + "</section>")
     return "".join(sortie)
 
@@ -501,38 +438,30 @@ def page_lexique(d: dict | None = None) -> str:
     ui = UI["fr"]
     donnees = {"langues": LANGUES, "ui": UI, "themes": themes,
                "cours": {c: numero_chapitre().get(a, 1) for c, a in COURS_PAR_THEME.items()},
-               "cours_defaut": numero_chapitre().get(COURS_DEFAUT, 1)}
+               "cours_defaut": numero_chapitre().get(COURS_DEFAUT, 1),
+               "lecons": {l: {n: p for (n, lg), p in lecons().items() if lg == l} for l in LANGUES}}
     # `</` dans un JSON embarqué fermerait le <script> : on l'échappe.
     brut = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    # La barre du site (nom, menu, langues) vient d'un seul endroit : site_blocks (23/11/2026).
-    import site_blocks as _sb  # noqa: PLC0415
     themes_html = (
         f'<span class="etiq">{ui["theme"]}</span>'
         '<button class="puce" type="button" data-theme="tous" aria-pressed="true">'
         f'{ui["tous"]}</button>'
         + "".join(f'<button class="puce" type="button" data-theme="{_html.escape(t["cle"])}" '
-                  f'aria-pressed="false">{_html.escape(t["nom"]["fr"])}</button>' for t in themes))
+                  f'aria-pressed="false">{_html.escape(t["nom"]["fr"])}<span class="n">{len(t["termes"])}</span></button>'
+                  for t in themes))
     # Audit SEO du 24/11/2026, correction 4 : textes de l'audit, le compteur vient de `total` (les termes).
     seo_titre = f"Lexique de la voile : {total} mots définis | Sailing More"
     seo_desc = (f"Bôme, choquer, lofer, empanner : {total} mots de la voile définis en une phrase, classés par "
                 "thème, en six langues, chacune avec le chapitre du cours et le stage qui vont avec.")
-    return (
-        '<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>{seo_titre}</title>"
-        '<link rel="canonical" href="https://sailingmore.fr/lexique.html">'
-        + _ld_lexique(themes) +
-        f'<meta name="description" content="{seo_desc}">'
-        + __import__("jsonld").social("lexique.html", seo_titre, seo_desc) +
-        "<style>" + CSS + "</style></head><body>"
-        + _sb.barre_autonome("lexique.html", LANGUES) +
-        '<main class="page">'
+    import stages_page  # noqa: PLC0415
+    import tete_page  # noqa: PLC0415
+    import trad_auto  # noqa: PLC0415
+    P = tete_page.peau()
+    corps = (
+        barre()
+        + '<main class="enveloppe">'
         '<h1 data-t="titre">' + ui["titre"] + "</h1>"
-        '<div class="panneau">'
-        '<div class="recherche"><div class="champ">'
-        '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">'
-        '<circle cx="7" cy="7" r="5" stroke="#eef3f7" stroke-width="1.4"/>'
-        '<path d="M10.6 10.6 14 14" stroke="#eef3f7" stroke-width="1.4"/></svg>'
+        '<div class="recherche"><div class="champ">' + P.ic("loupe") +
         f'<input id="champ-q" type="search" placeholder="{ui["placeholder"]}" '
         f'aria-label="{ui["aria"]}" autocomplete="off"></div>'
         '<div class="filtres" id="themes">' + themes_html + "</div></div>"
@@ -540,15 +469,17 @@ def page_lexique(d: dict | None = None) -> str:
         f'<b>{total}</b> {ui["n"] if total > 1 else ui["un"]}</div>'
         '<p class="chapo" data-t="chapo">' + ui["chapo"] + "</p>"
         '<nav class="trad" id="trad" aria-label="' + ui["mot2"] + '">'
-        '<span class="dit" data-t="mot2">' + ui["mot2"] + "</span>"
+        '<span class="etiq" data-t="mot2">' + ui["mot2"] + "</span>"
         + "".join(f'<button type="button" data-lang="{l}">{NOMS_LANGUES[l]}</button>' for l in LANGUES)
         + "</nav>"
         '<div id="liste-termes">' + liste_statique(d) + "</div>"
-        "</div></main>"
+        "</main>" + P.pied() +
         '<script type="application/json" id="donnees-lexique">' + brut + "</script>"
         "<script>" + JS + "</script>"
-        "</body></html>\n"
+        + stages_page.BLOC_HTML + (trad_auto.BALISE % "")
     )
+    return tete_page.document("lexique.html", seo_titre, seo_desc, corps, donnees=_ld_lexique(themes),
+                              verification=verification_posee(SITE / "lexique.html"), css=feuille())
 
 
 def verifier(d: dict) -> list[str]:
@@ -598,13 +529,15 @@ def main() -> int:
         page = page_lexique(d)
         (SITE / "lexique.html").write_text(page, encoding="utf-8")
         print(f"{SITE / 'lexique.html'} · {len(page):,} car · {n} termes".replace(",", " "))
+        import lexique_mot_page  # noqa: PLC0415
+        sys.modules.setdefault("lexique_page", sys.modules[__name__])
+        print(lexique_mot_page.ecrire_page(SITE))
     if "--publier" in sys.argv:
-        # La mer et l'équilibre sont posés par `accueil_site.py --site` sur toutes les pages de site/ :
-        # on n'envoie pas une page nue. Cette ligne n'envoie qu'elle, en ajout au dépôt existant.
-        # --publier ne réécrit pas la page : réécrire effacerait la mer posée par la construction.
+        # La page est complète à la sortie du générateur (peau du socle). Cette ligne n'envoie qu'elle, en ajout au dépôt existant.
+        # --publier ne réécrit pas la page.
         if not (SITE / "lexique.html").exists() or \
-                "<!--mer-debut-->" not in (SITE / "lexique.html").read_text(encoding="utf-8"):
-            print("page sans mer : lancer d'abord `accueil_site.py --site`, puis `--publier`.")
+                'data-peau="d5"' not in (SITE / "lexique.html").read_text(encoding="utf-8"):
+            print("page absente ou sans la peau D5 : lancer d'abord `accueil_site.py --site`, puis `--publier`.")
             return 1
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import accueil_site

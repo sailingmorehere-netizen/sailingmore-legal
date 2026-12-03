@@ -710,6 +710,8 @@ if(window.smPays)window.smPays.pays(paysLu);else paysLu('');
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ports_html_statique  # tâche 76 (02/12/2026) : pays, fiches et liens en HTML réel
 page = ports_html_statique.poser(page)
+import peau_d5_ports  # tâche 85 : la peau D5 de la famille
+page = peau_d5_ports.habiller(page, 'ports.html')
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(page)
 print('ok', len(page), 'octets;', total, 'ports;', n_fiches, 'passent le seuil de fiche (', SEUIL_FICHE, ')')

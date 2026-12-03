@@ -359,16 +359,18 @@ JS = r"""/* Écrit par scripts/fiches_bateaux.py : ne pas retoucher à la main. 
   var srcs = {};
   zone.querySelectorAll('ul[data-s]').forEach(function(u){ srcs[u.getAttribute('data-s')] = u.cloneNode(true); });
   zone.querySelectorAll('[data-i]').forEach(function(x){ fr.z[x.getAttribute('data-i')] = x.innerHTML; });
-  var liens = [].slice.call(document.querySelectorAll('.entete .menu-d > nav a'));
-  liens.forEach(function(a){ a.setAttribute('data-fr', a.textContent); });
+  var liens = [].slice.call(document.querySelectorAll('.entete .nav a'));
+  function mot(a){ return a.querySelector('span') || a; }
+  liens.forEach(function(a){ a.setAttribute('data-fr', mot(a).textContent); });
   function barre(l){
     var m = MENU[l];
     liens.forEach(function(a){
       var k = (a.getAttribute('href') || '').replace(/^\//, '');
-      a.textContent = m && m[k] ? m[k] : a.getAttribute('data-fr');
+      if(k === 'boat-diagram.html') k = 'bateaux.html';
+      mot(a).textContent = m && m[k] ? m[k] : a.getAttribute('data-fr');
     });
-    [['.entete .menu-d > nav','_pages','Toutes les pages du site'], ['#langue-sel','_langue','Langue du site'],
-     ['.entete .nom','_accueil','Sailing More, retour à l’accueil']].forEach(function(c){
+    [['.entete .nav','_pages','Toutes les pages du site'], ['#langue-sel','_langue','Langue du site'],
+     ['.entete .marque','_accueil','Sailing More, retour à l’accueil']].forEach(function(c){
       var x = q(c[0]); if(x) x.setAttribute('aria-label', m ? m[c[1]] : c[2]);
     });
   }

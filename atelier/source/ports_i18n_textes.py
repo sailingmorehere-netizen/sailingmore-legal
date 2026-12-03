@@ -263,6 +263,34 @@ La première dit ce qui a changé depuis la veille, la dernière ce qu'on suit d
 """)
 
 # Directions « à … d'un point » : clé = forme française de ports_fiches.CARDINAUX_LIEU.
+# La barre et le pied D5 (tâche 85).
+FIXES.update(_t("""
+Sailing More, retour à l’accueil|Sailing More, back to the home page|Sailing More, zurück zur Startseite|Sailing More, torna alla pagina iniziale|Sailing More, volver al inicio|Sailing More, voltar ao início
+Toutes les pages du site|All pages of the site|Alle Seiten der Website|Tutte le pagine del sito|Todas las páginas del sitio|Todas as páginas do site
+Stages de voile|Sailing courses|Segelkurse|Corsi di vela|Cursos de vela|Cursos de vela
+Team building à la voile|Sailing team building|Teambuilding unter Segeln|Team building in barca a vela|Team building a vela|Team building à vela
+Comparatif team building|Team building comparison|Teambuilding im Vergleich|Confronto team building|Comparativa de team building|Comparação de team building
+Calendrier des régates|Regatta calendar|Regattakalender|Calendario delle regate|Calendario de regatas|Calendário de regatas
+Cours théoriques|Theory lessons|Theoriekurse|Lezioni di teoria|Clases teóricas|Aulas teóricas
+Références|References|Nachschlagewerke|Riferimenti|Referencias|Referências
+Permis en Europe|Boating licences in Europe|Bootsführerscheine in Europa|Patenti nautiche in Europa|Titulaciones náuticas en Europa|Cartas náuticas na Europa
+Bourse aux équipiers|Crew finder|Crewbörse|Cerca equipaggio|Bolsa de tripulantes|Bolsa de tripulantes
+Bateaux|Boats|Boote|Barche|Barcos|Barcos
+Lexique|Glossary|Lexikon|Glossario|Léxico|Léxico
+Ports du monde|Ports of the world|Häfen der Welt|Porti del mondo|Puertos del mundo|Portos do mundo
+Chants de marins|Sea shanties|Seemannslieder|Canti marinareschi|Canciones marineras|Cantigas de marinheiros
+Annonceurs|Advertisers|Werbepartner|Inserzionisti|Anunciantes|Anunciantes
+Qui sommes-nous ?|About us|Über uns|Chi siamo|Quiénes somos|Quem somos
+Stages · Courses|Courses|Segelkurse|Corsi|Cursos|Cursos
+Régates · Regattas|Regattas|Regatten|Regate|Regatas|Regatas
+Cours · Lessons|Lessons|Unterricht|Lezioni|Clases|Aulas
+Règles · Rules|Rules|Regeln|Regole|Reglas|Regras
+Lexique · Glossary|Glossary|Lexikon|Glossario|Léxico|Léxico
+Mentions légales · Legal notice|Legal notice|Impressum|Note legali|Aviso legal|Aviso legal
+Confidentialité · Privacy|Privacy|Datenschutz|Privacy|Privacidad|Privacidade
+Suppression de données · Data deletion|Data deletion|Datenlöschung|Cancellazione dei dati|Eliminación de datos|Eliminação de dados
+"""))
+
 DIRECTIONS = _t("""
 au nord|north|nördlich|a nord|al norte|a norte
 au nord-est|north-east|nordöstlich|a nord-est|al noreste|a nordeste
@@ -410,6 +438,7 @@ _DIR = "(?:" + "|".join(DIRECTIONS) + ")"
 # {1} repris tel quel · {t1} traduit (sinon le motif échoue) · {d1} décimale (virgule → point en anglais)
 # {D1} date française « 27 novembre 2026 » · {J1} jour de la semaine.
 MOTIFS = [
+    _r(r"^Les (\d+) chants$", "The {1} songs", "Die {1} Lieder", "I {1} canti", "Las {1} canciones", "As {1} cantigas"),
     _r(rf"^({_DIST}) ({_DIR})$", "{d1} {t2}", "{d1} {t2}", "{d1} {t2}", "{d1} {t2}", "{d1} {t2}"),
     _r(rf"^— ({_DIST} {_DIR})$", "— {t1}", "— {t1}", "— {t1}", "— {t1}", "— {t1}"),
     _r(rf"^(.+) — ({_DIST} {_DIR})$", "{1} — {t2}", "{1} — {t2}", "{1} — {t2}", "{1} — {t2}", "{1} — {t2}"),

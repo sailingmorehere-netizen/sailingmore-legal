@@ -1525,7 +1525,10 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
             brut = (SORTIE / nom).read_text()
             if nom == "confidentialite.html":
                 brut = avec_section_alertes(brut)
-            (SITE / nom).write_text(tete_pages_legales(nom, habillage_pages_legales(brut)))
+            # Déjà en D5 (la sortie revient habillée) : l'ancien habillage la déferait.
+            if accueil_2026.MARQUE_D5 not in brut:
+                brut = habillage_pages_legales(brut)
+            (SITE / nom).write_text(tete_pages_legales(nom, brut))
     for nom in ("carte-monde.png", "favicon-32.png", "icon-180.png", "icon-512.png", "og-image.jpg"):
         if (SORTIE / nom).exists():
             shutil.copy2(SORTIE / nom, SITE / nom)
@@ -1625,6 +1628,24 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"cours en D5 : {peau_d5_cours.passer(SITE)}")
     except Exception as e:  # noqa: BLE001
         print(f"cours en D5 non posé : {e}")
+    # Design D5 de la famille `bateaux` : même chemin, après la dernière écriture de ses pages.
+    try:
+        import peau_d5_bateaux
+        print(f"bateaux en D5 : {peau_d5_bateaux.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"bateaux en D5 non posé : {e}")
+    # Design D5 de la famille `divers` (tâche 84) : qui sommes-nous, légal, compte, 404, stories.
+    try:
+        import peau_d5_divers
+        print(f"divers en D5 : {peau_d5_divers.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"divers en D5 non posé : {e}")
+    # Design D5 de la famille `ports` (tâche 85) : pages d'avant la bascule, et pied © reposé par les passes.
+    try:
+        import peau_d5_ports
+        print(f"ports en D5 : {peau_d5_ports.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"ports en D5 non posé : {e}")
     # Le sitemap est reconstruit ici, après le socle SEO dont il lit les dates : c'est le seul écrivain de la liste
     # (24/11/2026). `ports.html` et `simulateur.html` n'y figuraient jamais — publiées, jamais
     # déclarées, donc jamais envoyées à Bing par IndexNow. Les générateurs qui ajoutaient leur

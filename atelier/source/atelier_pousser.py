@@ -66,7 +66,7 @@ SOURCE = {"accueil_site.py", "site_blocks.py", "mer_louvoyage.py", "carte_site.p
           "peau_d5.py", "tete_page.py", "icones_site.py", "chants-menu.json",
           # Design D5 de la famille `cours` (tâche 82) : `accueil_site` l'importe ; sans lui dans
           # l'atelier, la reconstruction remettrait l'ancienne peau sur ces pages.
-          "peau_d5_cours.py",
+          "peau_d5_cours.py", "peau_d5_bateaux.py",
           # Trois générateurs oubliés dans cette liste : sans eux, une modification faite ici ne
           # pouvait pas entrer dans l'atelier, donc n'était jamais publiée — le 23/11/2026, neuf
           # tâches cochées « faites » n'avaient rien en ligne pour cette seule raison.

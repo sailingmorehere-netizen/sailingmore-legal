@@ -22,10 +22,11 @@ import sqlite3
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/opt/data/scripts")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ports_fiches as pf  # mêmes noms de pays, même slug, même lecture des fiches
+import peau_d5_ports
 
-RACINE = Path("/opt/data")
+RACINE = Path(__file__).resolve().parents[1]
 SORTIE = RACINE / "projets/sailingmore/site/ports"
 
 # Ce qu'on garde par port : de quoi calculer et de quoi décider d'y aller.
@@ -75,55 +76,6 @@ PAGE = """<!doctype html>
 <meta name="description" content="Dites d'où vous partez : les ports atteignables, classés par distance, avec cap, heure d'arrivée et ce qu'il y a autour (carburant, eau, cale, courses).">
 <link rel="canonical" href="https://sailingmore.fr/ports/escale.html">
 <meta name="theme-color" content="#0a1a2b">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0a1a2b;color:#e8eef4;font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
-a{color:#7fc4e8;text-decoration:none}a:hover{text-decoration:underline}
-header{border-bottom:1px solid #17334d;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-header a.mark{font-weight:600;letter-spacing:.02em;color:#e8eef4}
-header a.ret{font-size:13px;color:#8aa3b8}
-main{max-width:760px;margin:0 auto;padding:26px 18px 70px}
-h1{font-size:1.75em;line-height:1.2;margin:0 0 6px}
-.sous{color:#9fb6c9;margin:0 0 22px}
-.demande{background:#0d2033;border:1px solid #1d3b57;border-radius:10px;padding:16px}
-label{display:block;font-size:13px;color:#9fb6c9;margin-bottom:6px}
-input[type=search],input[type=number]{width:100%;padding:14px;background:#0a1a2b;border:1px solid #24506f;border-radius:8px;color:#e8eef4;font:inherit}
-input[type=search]:focus,input[type=number]:focus{outline:none;border-color:#4f9ed4;box-shadow:0 0 0 3px rgba(79,158,212,.25)}
-.ligne{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-button{cursor:pointer;font:inherit;border-radius:8px;border:1px solid #24506f;background:#12304a;color:#e8eef4;padding:12px 16px}
-button:hover{border-color:#4f9ed4}
-button.prim{background:#2f7fb8;border-color:#2f7fb8;font-weight:600}
-button.prim:hover{background:#3b8fc9}
-button.ghost{background:transparent}
-.puces{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.puce{border:1px solid #24506f;background:transparent;padding:8px 12px;border-radius:20px;font-size:14px;color:#cfe1ee}
-.puce[aria-pressed=true]{background:#2f7fb8;border-color:#2f7fb8;color:#fff;font-weight:600}
-details{margin-top:14px}
-summary{cursor:pointer;color:#9fb6c9;font-size:14px}
-.opt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-@media(max-width:560px){.opt{grid-template-columns:1fr}}
-.exemples{margin:18px 0 0;font-size:14px;color:#8aa3b8}
-.exemples a{display:inline-block;margin-right:12px}
-#zone{display:none;margin-top:22px}
-#zone.on{display:block}
-.radar{width:100%;max-width:420px;margin:0 auto;display:block;touch-action:manipulation}
-.radar text{fill:#9fb6c9;font-size:11px;font-family:inherit}
-.radar .ring{fill:none;stroke:#1d3b57;stroke-width:1}
-.radar .axe{stroke:#14293d;stroke-width:1}
-.radar .pt{fill:#7fc4e8;cursor:pointer}
-.radar .pt.proche{fill:#ffd166}
-.radar .moi{fill:#e8eef4}
-.etat{color:#cfe1ee;margin:20px 0 8px;font-size:15px}
-.res{list-style:none;padding:0;margin:0}
-.res li{border:1px solid #14293d;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#0d2033}
-.res .tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.res .nom{font-weight:600;font-size:1.05em}
-.res .dist{font-variant-numeric:tabular-nums;color:#ffd166;font-weight:600;white-space:nowrap}
-.res .meta{color:#9fb6c9;font-size:.9em;margin-top:2px}
-.res .svc{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.res .svc span{font-size:12px;border:1px solid #24506f;border-radius:12px;padding:2px 9px;color:#8fd0a0}
-.note{font-size:13px;color:#8aa3b8;margin-top:26px;border-top:1px solid #17334d;padding-top:14px}
-</style>
 </head><body>
 <header><a class="mark" href="/ports.html">Sailing More · Ports du monde</a><a class="ret" href="/ports/index.html">Les fiches →</a></header>
 <main>
@@ -341,7 +293,7 @@ def main():
     # Le fichier de données est à part : 15 000 ports en dur dans la page feraient 2,5 Mo à télécharger
     # avant le premier pixel, alors que la page elle-même tient en 9 Ko.
     (SORTIE / "escale.json").write_text(donnees, encoding="utf-8")
-    (SORTIE / "escale.html").write_text(PAGE, encoding="utf-8")
+    (SORTIE / "escale.html").write_text(peau_d5_ports.habiller(PAGE, "ports/escale.html"), encoding="utf-8")
     print(f"escale : {len(lignes)} ports, {(SORTIE / 'escale.html').stat().st_size / 1e3:.0f} Ko de page, "
           f"{(SORTIE / 'escale.json').stat().st_size / 1e6:.1f} Mo de données")
 

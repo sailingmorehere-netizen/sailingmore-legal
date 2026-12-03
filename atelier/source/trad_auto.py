@@ -44,6 +44,20 @@ JS = r"""/* Traduction automatique du lexique — écrite par trad_auto.py, ne p
 
   document.documentElement.lang = L;
 
+  // Repli : si le moteur ne sait pas traduire cette langue (ou ne répond pas), la page passe en anglais —
+  // c'est la langue de secours du site, plus le français. Nicolas, 25/11/2026 : « Si on a pas la langue ça
+  // lui mets en anglais. »
+  function enAnglais() {
+    try {
+      if (sessionStorage.getItem('sm-verso-anglais')) { return; }
+      sessionStorage.setItem('sm-verso-anglais', '1');
+      localStorage.setItem('sm-langue', 'en');
+    } catch (e) { /* navigation privée : on recharge quand même */ }
+    location.replace(location.pathname + '?v=anglais');
+  }
+
+  var essais = 0;
+
   var IGNORE = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, CODE: 1, PRE: 1, TEXTAREA: 1 };
   function noeuds(racine) {
     var out = [], w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null);
@@ -99,20 +113,33 @@ JS = r"""/* Traduction automatique du lexique — écrite par trad_auto.py, ne p
 
   function envoyer(paquet) {
     var textes = paquet.map(function (n) { return n.nodeValue.trim(); });
+    essais += 1;
     return demander(textes).then(function (trouves) {
+      var rendus = 0, identiques = 0;
       paquet.forEach(function (n, i) {
         var t = textes[i];
-        if (trouves[i]) { cache[t] = trouves[i]; appliquer(n, trouves[i]); }
+        if (trouves[i]) {
+          rendus += 1;
+          if (trouves[i] === t) { identiques += 1; }
+          cache[t] = trouves[i]; appliquer(n, trouves[i]);
+        }
       });
+      // Rien de rendu, ou tout rendu à l'identique : cette langue n'est pas traduite. On bascule en anglais.
+      if (essais === 1 && (!rendus || identiques === rendus)) { enAnglais(); return; }
       memo();
-    }).catch(function () { /* moteur muet : la page reste en français, sans erreur */ });
+    }).catch(function () {
+      if (essais === 1) { enAnglais(); }   // moteur muet dès la première requête : anglais
+    });
   }
 
   function vider() {
     if (envoi || !file.length) { return; }
     envoi = true;
     var paquet = file.shift();
-    envoyer(paquet).then(function () { envoi = false; if (file.length) { vider(); } else { memo(); } });
+    envoyer(paquet).then(function () {
+      envoi = false;
+      if (file.length) { vider(); } else { memo(); }
+    });
   }
 
   function traduire(racine) {
@@ -141,14 +168,14 @@ JS = r"""/* Traduction automatique du lexique — écrite par trad_auto.py, ne p
     d.id = 'trad-auto';
     d.setAttribute('style', 'position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:.6rem;' +
       'align-items:center;justify-content:center;padding:.45rem .8rem;font-size:.72rem;' +
-      'background:rgba(10,26,43,.96);color:#9db2c6;border-top:1px solid rgba(226,58,62,.45);' +
+      'background:__BANDE__;color:__TEXTE__;border-top:1.5px solid __FILET__;' +
       'font-family:ui-sans-serif,system-ui,Arial,sans-serif');
     var t = document.createElement('span');
     t.textContent = 'Traduit automatiquement depuis le français';
     var a = document.createElement('a');
     a.href = location.pathname + '?auto=0';
     a.textContent = 'Voir en français';
-    a.setAttribute('style', 'color:#e8eef4;border-bottom:1px solid rgba(226,58,62,.7)');
+    a.setAttribute('style', 'color:__BLEU__');
     d.appendChild(t); d.appendChild(a);
     document.body.appendChild(d);
     document.body.style.paddingBottom = '2.6rem';
@@ -188,7 +215,11 @@ BALISE = '<script src="%sauto-trad.js" defer></script>'
 
 def poser(site: Path, pages: list[Path]) -> int:
     """Écrit `auto-trad.js` et pose la balise sur les pages qui l'ont demandée. Rend le nombre de pages."""
-    (site / "auto-trad.js").write_text(JS, encoding="utf-8")
+    import tete_page  # noqa: PLC0415
+    js = JS
+    for nom, valeur in tete_page.peau().VALEURS.items():
+        js = js.replace(f"__{nom.upper()}__", valeur)
+    (site / "auto-trad.js").write_text(js, encoding="utf-8")
     fait = 0
     for page in pages:
         if not page.exists():

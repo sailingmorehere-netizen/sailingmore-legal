@@ -54,21 +54,18 @@ def poser(page: str) -> str:
                    + "</ul>")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import site_blocks
-    bloc = (f'{DEBUT}<section id="ports-statique" style="max-width:60rem;margin:0 auto;padding:0 1.2rem 3rem;color:#eef3f7">'
+    bloc = (f'{DEBUT}<section id="ports-statique">'
             "<h2>Les ports par pays</h2>"
             f"<p>La base compte {len(D)} ports, marinas et mouillages nommés dans {len(pays)} pays. "
             "Le tableau donne, pour chaque pays, le nombre de ports relevés et le nombre de fiches détaillées "
             "disponibles ; la liste dessous cite les ports les plus renseignés de chaque pays. "
             "Toutes les fiches sont réunies dans <a href=\"/ports/index.html\">l'index des fiches de ports</a>.</p>"
-            "<table style=\"border-collapse:collapse;font-size:.85rem\"><caption style=\"text-align:left;padding-bottom:.4rem\">"
+            "<table><caption>"
             "Ports relevés (OpenStreetMap, EMODnet) et fiches par pays</caption>"
             "<thead><tr><th scope=\"col\">Pays</th><th scope=\"col\">Ports relevés</th><th scope=\"col\">Fiches</th></tr></thead>"
             f"<tbody>{lignes}</tbody></table>"
             f"<h2>Fiches de ports</h2>{fiches}"
             f"<h2>Le reste du site</h2>{site_blocks.liens_pages('ports.html')}"
-            f"<style>#ports-statique th,#ports-statique td{{border:1px solid rgba(255,255,255,.18);padding:.25rem .5rem;text-align:left}}"
-            f"#ports-statique a{{color:#8fd0f5}}#ports-statique h3{{font-size:.95rem;margin:1rem 0 .3rem}}"
-            f"#ports-statique ul{{columns:3 12rem;padding-left:1rem;margin:.2rem 0}}</style>"
             f"</section>{FIN}")
     page = re.sub(re.escape(DEBUT) + r".*?" + re.escape(FIN), "", page, flags=re.S)
     i = page.rfind("</body>")
