@@ -260,6 +260,20 @@ _L = [
 ("l:Baiona", "Baiona", "Baiona", "Baiona", "Baiona", "Baiona", "Baiona"),
 ("l:Toulouse", "Toulouse", "Toulouse", "Toulouse", "Tolosa", "Toulouse", "Toulouse"),
 ("l:Franeker", "Franeker", "Franeker", "Franeker", "Franeker", "Franeker", "Franeker"),
+# Cinquième passe, tâche 13
+("o:malta-sailing-experiences-regate", "Course d'équipe sur voiliers identiques à Malte", "Team race on identical yachts in Malta", "Teamregatta auf baugleichen Yachten in Malta", "Regata di squadra su barche identiche a Malta", "Regata por equipos en veleros idénticos en Malta", "Regata de equipas em veleiros idênticos em Malta"),
+("o:odpluj-team-building", "Une journée d'équipe aux manœuvres d'un voilier", "A team day handling a sailing boat", "Ein Teamtag an den Manövern eines Segelboots", "Una giornata di squadra alle manovre di una barca a vela", "Una jornada de equipo a las maniobras de un velero", "Um dia de equipa nas manobras de um veleiro"),
+("o:wi-yachts-corporate-regatta", "Régate d'entreprise avec skippers professionnels", "Corporate regatta with professional skippers", "Firmenregatta mit Profi-Skippern", "Regata aziendale con skipper professionisti", "Regata de empresa con patrones profesionales", "Regata de empresa com skippers profissionais"),
+("o:croatiayachts-corporate-3j", "Trois jours d'équipe en voilier au départ de Split", "Three-day team sailing from Split", "Drei Tage Teamsegeln ab Split", "Tre giorni di vela di squadra da Spalato", "Tres días de vela en equipo desde Split", "Três dias de vela em equipa a partir de Split"),
+("o:edinburgh-boat-charters-corporate", "Affrètement à la voile pour équipes en Écosse", "Team sailing charters in Scotland", "Segelcharter für Teams in Schottland", "Noleggio a vela per squadre in Scozia", "Chárter a vela para equipos en Escocia", "Fretamento à vela para equipas na Escócia"),
+("o:indomptable-journee-auray", "Journée d'initiation à la voile traditionnelle en groupe", "Group day of traditional sailing", "Gruppentag zum Einstieg ins traditionelle Segeln", "Giornata di gruppo di vela tradizionale", "Jornada en grupo de vela tradicional", "Dia em grupo de vela tradicional"),
+("o:scarlett-regate-costa-brava", "Régate d'équipe sur la Costa Brava", "Team regatta on the Costa Brava", "Teamregatta an der Costa Brava", "Regata di squadra in Costa Brava", "Regata por equipos en la Costa Brava", "Regata de equipas na Costa Brava"),
+("o:quicksail-valencia-regate", "Régate de team building à Valence", "Team-building regatta in Valencia", "Teambuilding-Regatta in Valencia", "Regata di team building a Valencia", "Regata de team building en Valencia", "Regata de team building em Valência"),
+("o:mrcyb-regata-experience", "Journée régate d'entreprise à Baiona", "Full-day company regatta in Baiona", "Ganztägige Firmenregatta in Baiona", "Giornata di regata aziendale a Baiona", "Jornada de regata de empresa en Baiona", "Dia de regata de empresa em Baiona"),
+("l:Malte", "Malte", "Malta", "Malta", "Malta", "Malta", "Malta"),
+("l:Malte et Gozo", "Malte et Gozo", "Malta and Gozo", "Malta und Gozo", "Malta e Gozo", "Malta y Gozo", "Malta e Gozo"),
+("l:Lieu non publié", "Lieu non publié", "Location not published", "Ort nicht veröffentlicht", "Luogo non pubblicato", "Lugar no publicado", "Local não publicado"),
+("l:Costa Brava", "Costa Brava", "Costa Brava", "Costa Brava", "Costa Brava", "Costa Brava", "Costa Brava"),
 ]
 
 assert all(len(x) == len(LANGUES) + 1 for x in _L), "une ligne n'a pas ses six langues"

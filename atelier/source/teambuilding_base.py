@@ -329,6 +329,26 @@ o("interlaken-thoune-charter", "Fiche Interlaken Tourisme", "Sortie d'entreprise
 o("tallship-company-sortie", "Tallship Company", "Journée d'entreprise sur grand voilier", "Pays-Bas", "Franeker",
   "https://tallship-company.com/en/events-en-company-outings", 1, 0, 140, note="Jusqu'à 140 personnes ; Franeker est le bureau, le port varie.")
 
+# Cinquième passe du 03/12/2026 (tâche 13)
+o("malta-sailing-experiences-regate", "Malta Sailing Experiences", "Course d'équipe sur voiliers identiques à Malte", "Malte", "Malte et Gozo",
+  "https://maltasailing.squarespace.com", 0, 0, 0, note="Page : course sur voiliers identiques de 48 pieds, repas au mouillage ; durée non chiffrée.")
+o("odpluj-team-building", "École de voile ODPLUJ (article In Your Pocket)", "Une journée d'équipe aux manœuvres d'un voilier", "Slovénie", "Lieu non publié",
+  "https://www.inyourpocket.com/slovenia/ljubljana-slovenscina/articles/team-building-na-jadrnici-ko-ekipa-postane-posadka", 1, 0, 0, note="Article en slovène présentant le programme de l'école ; port non publié.")
+o("wi-yachts-corporate-regatta", "WI Yachts", "Régate d'entreprise avec skippers professionnels", "Plusieurs pays", "Plusieurs bases",
+  "https://www.wiyachts.com/en/corporate.html", 1, 10, 0, note="Page : à partir de 10 personnes, un ou plusieurs jours, un ou plusieurs bateaux.")
+o("croatiayachts-corporate-3j", "CroatiaYachts.com", "Trois jours d'équipe en voilier au départ de Split", "Croatie", "Split",
+  "https://croatiayachts.com/en/services/corporate-sailing-and-team-building", 3, 0, 0, note="Itinéraire d'exemple Split, Brač, Hvar ; page distincte de l'offre « regatta charter ».")
+o("edinburgh-boat-charters-corporate", "Edinburgh Boat Charters (fiche PlaySport)", "Affrètement à la voile pour équipes en Écosse", "Royaume-Uni", "Plusieurs bases",
+  "https://playsport.com/edinburghboatchartersltd_ag_6d5aec37", 0, 0, 0, note="Fiche d'annuaire : côtes est et ouest de l'Écosse ; ni durée ni taille de groupe pour l'offre privée.")
+o("indomptable-journee-auray", "Voilier L'Indomptable (fiche Morbihan Tourisme)", "Journée d'initiation à la voile traditionnelle en groupe", "France", "Auray",
+  "https://morbihan.com/a-voir-a-faire/activites-et-loisirs/voilier-lindomptable-auray-fr-4403165/", 1, 5, 13, note="Fiche : activité comité d'entreprise citée ; Pâques à la Toussaint.")
+o("scarlett-regate-costa-brava", "Scarlett Entertainment (agence)", "Régate d'équipe sur la Costa Brava", "Espagne", "Costa Brava",
+  "https://scarlettentertainment.com/acts/sailing-regatta-costa-brava", 0, 10, 200, note="Équipes de 5 à 9 par bateau ; durée non publiée.")
+o("quicksail-valencia-regate", "Quicksail (fiche Valencia Convention Bureau)", "Régate de team building à Valence", "Espagne", "Valence",
+  "https://www.valenciaconventionbureau.com/en/organize-your-event/tourist-services/quicksail", 0, 15, 400, note="Groupes de 15 à 400 ; durée non publiée.")
+o("mrcyb-regata-experience", "Monte Real Club de Yates", "Journée régate d'entreprise à Baiona", "Espagne", "Baiona",
+  "https://www.mrcyb.es/en/?p=74528", 1, 0, 0, note="Formule journée complète ; distincte de l'atelier mrcyb-cap-commun.")
+
 # Lues puis écartées : une ligne à déplacer si le périmètre change.
 COURT = "moins d'une journée (périmètre : 1 à 3 jours)"
 for nom, lien in [

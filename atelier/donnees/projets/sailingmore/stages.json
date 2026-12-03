@@ -9481,7 +9481,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -9540,7 +9542,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -9570,7 +9574,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -9600,7 +9606,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -9630,7 +9638,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -9660,7 +9670,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -9690,7 +9702,9 @@
       "lat": 54.0,
       "lon": -2.5,
       "precision": "pays",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -10080,7 +10094,9 @@
       "precision": "pays",
       "image": "stages-img/5508fdc1c0519792.jpg",
       "image_src": "ecole",
-      "info": true
+      "info": true,
+      "hors_offre": true,
+      "hors_offre_motif": "page de liste UKSA, pas une offre (copie du 25/11/2026 : renvois vers des fiches, aucun prix)"
     },
     {
       "ecole": "UKSA",
@@ -12877,7 +12893,9 @@
       "image_src": "ecole",
       "lat": 47.37,
       "lon": 8.541,
-      "precision": "ville"
+      "precision": "ville",
+      "hors_offre": true,
+      "hors_offre_motif": "cours retiré : page en 404 et aucun forfait Grundkurs + Intensivkurs au catalogue lagoo.ch (lu le 03/12/2026, tâche 56)"
     },
     {
       "ecole": "Sailway",
@@ -15511,16 +15529,16 @@
       "pays": "ITA",
       "pays_nom": "Italie",
       "niveau": "intermediaire",
-      "debut": null,
-      "fin": null,
-      "prix": 350.0,
+      "debut": "2027-07-03",
+      "fin": "2027-07-04",
+      "prix": null,
       "devise": "EUR",
-      "prix_eur": 350,
-      "prix_publie": true,
-      "duree_jours": null,
+      "prix_eur": null,
+      "prix_publie": false,
+      "duree_jours": 2,
       "type": "apprentissage",
-      "lien": "https://www.oltremare.it/corso-spinnaker/",
-      "verifie": "2026-12-02",
+      "lien": "https://www.oltremare.it/corsi-di-vela-in-adriatico/",
+      "verifie": "2026-12-03",
       "image": "stages-img/72104d74be68eb13.jpg",
       "image_src": "ecole",
       "lat": 42.8,
@@ -25635,8 +25653,8 @@
       "duree_jours": null,
       "duree_texte": "22 h teórie + 15 h praxe (kat. C)",
       "type": "apprentissage",
-      "lien": "https://proyacht.sk/kapitanske-kurzy/vodca-maleho-plavidla/",
-      "verifie": "2026-11-26",
+      "lien": "https://proyacht.sk/?pagename=kapitanske-kurzy/vodca-maleho-plavidla",
+      "verifie": "2026-12-03",
       "lat": 48.6,
       "lon": 17.83,
       "precision": "ville",
