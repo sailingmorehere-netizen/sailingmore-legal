@@ -7,6 +7,7 @@ Deux prix par bateau : neuf et occasion, chacun avec sa source et la date du rel
 """
 from __future__ import annotations
 import json
+import re
 from html import escape as e
 from pathlib import Path
 
@@ -26,7 +27,21 @@ def un_prix(b, genre):
     if v is None:
         return '<span class="d">non relevé</span>'
     return (f'{v:,} €'.replace(",", " ") +
-            f' <span class="d">({e(b.get(f"prix_{genre}_source") or "")}, médiane relevée le {e(b["prix_date"])})</span>')
+            f' <span class="d">({source(b.get(f"prix_{genre}_source") or "")} ; relevé le {e(b["prix_date"])})</span>')
+
+
+def source(texte):
+    """« libellé, https://… » devient un libellé cliquable."""
+    libelle, sep, url = texte.rpartition(", https://")
+    return f'<a href="https://{e(url)}" rel="nofollow">{e(libelle)}</a>' if sep else e(texte)
+
+
+def remplace(page, motif, neuf):
+    """Remplace le seul bloc de données d'une page déjà habillée ; échoue s'il a disparu."""
+    page, n = re.subn(motif, lambda _: neuf, page, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"bloc introuvable : {motif}")
+    return page
 
 
 def fiche(slug):
@@ -67,6 +82,10 @@ GUIDE = """<h2 id="guide">Guide d'achat : neuf ou occasion</h2>
 <h3>Ce qui se revend bien</h3>
 <p>Les séries de classe actives, avec une flotte locale et un marché d'occasion suivi, se revendent plus facilement que les bateaux isolés. Un bateau entretenu, avec factures et voiles datées, se vend plus vite.</p>"""
 
+INTRO = ("<p>Cotes relevées sur les sources citées dans chaque fiche. Un prix n'est affiché que s'il a une source et une date ; "
+         "la source dit s'il s'agit d'un prix catalogue ou d'une médiane, et sur quoi elle porte. Jamais de fourchette ni "
+         "d'estimation. Sinon la case dit « non relevé » et la raison suit sous le tableau.</p>")
+
 html = f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Comparatif des bateaux du cours : cotes, prix neuf et occasion | Sailing More</title>
@@ -75,7 +94,7 @@ html = f"""<!doctype html>
 {STYLE}</head><body><main>
 <p><a href="bateaux/">← Fiches bateaux</a> · <a href="questionnaire-bateau.html">Questionnaire : trouver son bateau</a></p>
 <h1>Comparatif des bateaux du cours</h1>
-<p>Cotes relevées sur les sources citées dans chaque fiche. Un prix n'est affiché que s'il a une source et une date : c'est la médiane de ce qui est relevé, jamais une fourchette ni une estimation. Sinon la case dit « non relevé » et la raison suit sous le tableau.</p>
+{INTRO}
 <div class="t"><table>
 <thead><tr><th scope="col">Bateau</th><th scope="col">Longueur</th><th scope="col">Mât</th><th scope="col">Tirant</th><th scope="col">Prix neuf</th><th scope="col">Prix d'occasion</th><th scope="col">À qui il s'adresse</th></tr></thead>
 <tbody>
@@ -87,7 +106,14 @@ html = f"""<!doctype html>
 {GUIDE}
 </main></body></html>
 """
-(SITE / "comparatif-bateaux.html").write_text(html, encoding="utf-8")
+cible = SITE / "comparatif-bateaux.html"
+if cible.exists():  # page déjà habillée (peau, socle SEO) : seules les données changent
+    html = cible.read_text(encoding="utf-8")
+    html = remplace(html, r"<p>Cotes relevées sur les sources.*?</p>", INTRO)
+    html = remplace(html, r"<tbody>.*?</tbody>", f"<tbody>\n{chr(10).join(lignes)}\n</tbody>")
+    html = remplace(html, r"<h2[^>]*>Pourquoi certains prix manquent</h2>\s*<ul>.*?</ul>",
+                    f"<h2>Pourquoi certains prix manquent</h2>\n<ul>{notes}</ul>")
+cible.write_text(html, encoding="utf-8")
 
 # --- questionnaire : une question par écran, données prises dans bateaux_cotes.json ---
 data = {s: {"nom": noms.get(s, s), "fiche": fiche(s), "profil": cotes[s]["profil"],
@@ -146,5 +172,8 @@ ecran();
 </script>
 </main></body></html>
 """
-(SITE / "questionnaire-bateau.html").write_text(q, encoding="utf-8")
+cible = SITE / "questionnaire-bateau.html"
+if cible.exists():
+    q = remplace(cible.read_text(encoding="utf-8"), r"var B = \{.*?\};\n", f"var B = {json.dumps(data, ensure_ascii=False)};\n")
+cible.write_text(q, encoding="utf-8")
 print(f"{len(lignes)} lignes écrites ; questionnaire écrit")
