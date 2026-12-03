@@ -109,7 +109,8 @@ def manage2sail(annee: int) -> list[dict]:
             def txt(s):
                 return H.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
 
-            lien = re.search(r'href="(/[a-z]{2}-[A-Z]{2}/event/[0-9a-f-]{36})"', tds[3])
+            # identifiant long OU adresse courte (« /event/AWKMV26 ») : les deux sont la page propre
+            lien = re.search(r'href="(/[a-z]{2}-[A-Z]{2}/event/[^"?#]+)"', tds[3])
             d, f = txt(tds[1]), txt(tds[2])
             if not re.match(r"\d{2}\.\d{2}\.", d):
                 continue
@@ -124,7 +125,8 @@ def manage2sail(annee: int) -> list[dict]:
                     "pays": txt(tds[5]),
                     "ville": txt(tds[6]) if len(tds) > 6 else "",
                     "club": txt(tds[7]) if len(tds) > 7 else "",
-                    "lien": "https://www.manage2sail.com" + lien.group(1) if lien else "",
+                    "lien": "https://www.manage2sail.com"
+                    + urllib.parse.quote(H.unescape(lien.group(1).strip()), safe="/%") if lien else "",
                 }
             )
         print(f"  manage2sail {annee} : page {pg}/{dernieres}", flush=True)
