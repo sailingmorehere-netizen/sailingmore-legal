@@ -246,8 +246,10 @@ var CarteEpreuves = (function(){
         var seul = g.membres.length === 1, e = g.membres[0];
         var cls = 'pt' + (seul ? (e.champ ? ' champ' : '') + (e.ap ? ' ap' : '') : ' groupe');
         var n = el('g', {'class': cls, 'data-g': i, tabindex: 0, role: 'button',
-          /* le survol affiche ce libellé : pour un rond numéroté, les noms des épreuves groupées */
-          'aria-label': seul ? e.label : g.membres.slice(0, 3).map(function(x){ return x.label; }).join(' · ')
+          'aria-label': seul ? e.label : C.groupe.replace('{n}', g.membres.length),
+          /* le survol lit `data-noms` : pour un rond numéroté, les noms des épreuves groupées
+             (l'`aria-label` reste la phrase courte, sinon un lecteur d'écran débite trois titres) */
+          'data-noms': seul ? e.label : g.membres.slice(0, 3).map(function(x){ return String(x.label).split(',')[0]; }).join(' · ')
             + (g.membres.length > 3 ? ' …' : '')});
         n.appendChild(el('circle', {'class': 'hit', cx: g.x, cy: g.y, r: px(22)}));
         n.appendChild(el('circle', {'class': 'dot', cx: g.x, cy: g.y, r: px(seul ? 6 : 11), 'stroke-width': px(1.5)}));
@@ -358,7 +360,7 @@ var CarteEpreuves = (function(){
       var n = sur(ev);
       /* au doigt, c'est le clic qui parle (la fiche sous la carte) : pas de bulle collée au doigt */
       if(!n || glisse || ev.pointerType === 'touch'){ b.hidden = true; bulleQ = null; return; }
-      var t = n.getAttribute('aria-label') || '';
+      var t = n.getAttribute('data-noms') || n.getAttribute('aria-label') || '';
       if(!t){ b.hidden = true; bulleQ = null; return; }
       if(t !== bulleQ){ bulleQ = t; b.textContent = t; b.hidden = false; }
       var r = n.getBoundingClientRect(), p = (b.offsetParent || svg.parentNode).getBoundingClientRect();
