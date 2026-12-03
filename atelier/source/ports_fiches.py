@@ -96,8 +96,17 @@ window.__carteFiche = function () {
   var carte = new google.maps.Map(document.getElementById('carte'), {
     center: centre, zoom: 13, mapTypeControl: false, streetViewControl: false,
     fullscreenControl: true, scaleControl: true, clickableIcons: false,
-    gestureHandling: 'cooperative'
+    zoomControl: false, gestureHandling: 'cooperative'
   });
+  // Les boutons de zoom sont les nôtres (44 px, visibles sans survol, sous le doigt) : ceux de
+  // Google se replient dans le contrôle caméra et n'apparaissent pas ici.
+  function bouton(id, action) {
+    var b = document.getElementById(id);
+    if (b) { b.addEventListener('click', function () { b.blur(); action(); }); }
+  }
+  bouton('carte-plus', function () { var z = carte.getZoom(); if (z < 18) carte.setZoom(z + 1); });
+  bouton('carte-moins', function () { var z = carte.getZoom(); if (z > 3) carte.setZoom(z - 1); });
+  bouton('carte-centre', function () { carte.setZoom(13); carte.panTo(centre); });
   var info = new google.maps.InfoWindow();
   function point(pos, couleur, rayon, trait, texte) {
     var m = new google.maps.Marker({
@@ -115,7 +124,7 @@ window.__carteFiche = function () {
     point({lat: s[0], lng: s[1]}, c2[0], 6, '#0a1a2b', s[3] + ' · ' + c2[1] + ' · ' + s[4] + ' km');
   });
   @@PROCHES@@.forEach(function (v) { point({lat: v[0], lng: v[1]}, '#9db2c6', 4, '#0a1a2b', v[2]); });
-  point(centre, '#e23a3e', 8, '#ffffff', @@NOM@@);
+  point(centre, '#1c46ff', 8, '#ffffff', @@NOM@@);
   var balisage = new google.maps.ImageMapType({
     getTileUrl: function (c) {
       return 'https://tiles.openseamap.org/seamark/' + c.z + '/' + c.x + '/' + c.y + '.png';
@@ -137,7 +146,14 @@ _CARTE_LEAFLET = """<script>
 /* La carte de la fiche : le port, les plus proches autour, et le balisage quand on zoome.
    Tuiles OpenStreetMap et OpenSeaMap : aucun compte, aucune clé d'API. */
 (function(){
-  var c=L.map('carte',{zoomControl:true,scrollWheelZoom:false}).setView([@@LAT@@,@@LON@@],13);
+  var c=L.map('carte',{zoomControl:false,scrollWheelZoom:false}).setView([@@LAT@@,@@LON@@],13);
+  // Mêmes boutons que la variante Google (44 px, en haut à gauche) : un seul dessin pour les deux.
+  (function(){
+    function bouton(id,f){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){b.blur();f()})}
+    bouton('carte-plus',function(){if(c.getZoom()<18)c.zoomIn()});
+    bouton('carte-moins',function(){if(c.getZoom()>3)c.zoomOut()});
+    bouton('carte-centre',function(){c.setView([@@LAT@@,@@LON@@],13)});
+  })();
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Balisage <a href="https://www.openseamap.org">OpenSeaMap</a>'
   }).addTo(c);
@@ -156,7 +172,7 @@ _CARTE_LEAFLET = """<script>
     L.circleMarker([v[0],v[1]],{radius:4,color:'#0a1a2b',weight:1,fillColor:'#9db2c6',fillOpacity:.9})
       .addTo(c).bindTooltip(v[2],{direction:'top'});
   });
-  L.circleMarker([@@LAT@@,@@LON@@],{radius:8,color:'#fff',weight:2,fillColor:'#e23a3e',fillOpacity:1}).addTo(c);
+  L.circleMarker([@@LAT@@,@@LON@@],{radius:8,color:'#fff',weight:2,fillColor:'#1c46ff',fillOpacity:1}).addTo(c);
 })();
 </script>"""
 
@@ -798,7 +814,7 @@ def page_fiche(p, proches, par_pays, textes=None):
 <meta property="og:image" content="{BASE_URL}/images/ports/{p['id']}.jpg" data-image-a-fournir="1">
 <meta property="og:image:alt" content="Port de {echappe(p['nom'])}, {echappe(pays)}">
 <link rel="canonical" href="{BASE_URL}/ports/{slugifier(p['nom'] + ' ' + pays)}-{p['id']}.html">
-<link rel="stylesheet" href="/ports/fiches.css?v=2">
+<link rel="stylesheet" href="/ports/fiches.css?v=3">
 {tete_carte}
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 <script type="application/ld+json">{json.dumps(ariane_ld, ensure_ascii=False).replace("</", chr(60) + chr(92) + "/")}</script>
@@ -810,7 +826,10 @@ def page_fiche(p, proches, par_pays, textes=None):
 <p class="sous">{sous}</p>
 
 <div class="carte-haut">
+<div class="carte-bloc">
 <div id="carte" class="carte" role="img" aria-label="Carte du port : {echappe(p['nom'])}"></div>
+<div class="carte-zoom"><button class="carte-z" type="button" id="carte-plus" aria-label="Zoom avant" title="Zoom avant">+</button><button class="carte-z" type="button" id="carte-moins" aria-label="Zoom arrière" title="Zoom arrière">−</button><button class="carte-z" type="button" id="carte-centre" aria-label="Recentrer la carte" title="Recentrer la carte">⌂</button></div>
+</div>
 <div class="carte-panneau">
 <p class="cp1">{echappe(p['nom'])}</p>
 <p class="cp2">{typ.capitalize()}{'' if sans_pays else ' · ' + echappe(pays)} · <span class="pos">{pos_txt}</span></p>
@@ -818,7 +837,7 @@ def page_fiche(p, proches, par_pays, textes=None):
 <p class="cp3"><a href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']:.5f}%2C{p['lon']:.5f}" rel="nofollow noopener" target="_blank">Itinéraire</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query={p['lat']:.5f}%2C{p['lon']:.5f}" rel="nofollow noopener" target="_blank">Google Maps</a> · <a href="https://www.openstreetmap.org/?mlat={p['lat']:.5f}&amp;mlon={p['lon']:.5f}#map=15/{p['lat']:.5f}/{p['lon']:.5f}" rel="nofollow noopener" target="_blank">OpenStreetMap</a></p>
 </div>
 </div>
-<p class="legende"><span class="pt" style="--c:#e23a3e"></span>ce port
+<p class="legende"><span class="pt" style="--c:#1c46ff"></span>ce port
 <span class="pt" style="--c:#f5a623"></span>carburant <span class="pt" style="--c:#3fa9f5"></span>eau
 <span class="pt" style="--c:#9b59b6"></span>cale <span class="pt" style="--c:#f1c40f"></span>accastillage
 <span class="pt" style="--c:#2ecc71"></span>courses <span class="pt" style="--c:#9db2c6"></span>autres ports</p>
@@ -883,7 +902,7 @@ def page_index(lieux, par_pays):
 <title>Fiches de ports par pays — Sailing More</title>
 <meta name="description" content="Chaque port a sa fiche : coordonnées, places, services, contacts et ports les plus proches. {len(lieux)} ports documentés, par pays.">
 <link rel="canonical" href="{BASE_URL}/ports/index.html">
-<link rel="stylesheet" href="/ports/fiches.css?v=2">
+<link rel="stylesheet" href="/ports/fiches.css?v=3">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head><body>
