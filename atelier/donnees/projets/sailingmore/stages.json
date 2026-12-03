@@ -1405,7 +1405,7 @@
       "region": "Grèce",
       "pays": "GRC",
       "pays_nom": "Grèce",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": null,
       "fin": null,
       "prix": 420.0,
@@ -1421,7 +1421,8 @@
       "lat": 39.0,
       "lon": 22.0,
       "precision": "pays",
-      "duree_src": "page"
+      "duree_src": "page",
+      "niveau_src": "page"
     },
     {
       "ecole": "Seven Seas School of Yachting",
@@ -2104,7 +2105,7 @@
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": "2026-12-03",
       "fin": null,
       "prix": 450.0,
@@ -2119,7 +2120,8 @@
       "image_src": "stage",
       "lat": 54.0,
       "lon": -2.5,
-      "precision": "pays"
+      "precision": "pays",
+      "niveau_src": "page"
     },
     {
       "ecole": "BH Marine",
@@ -4807,7 +4809,7 @@
       "region": "Espagne",
       "pays": "ESP",
       "pays_nom": "Espagne",
-      "niveau": null,
+      "niveau": "tous_niveaux",
       "debut": null,
       "fin": null,
       "prix": 150.0,
@@ -4822,7 +4824,8 @@
       "image_src": "stage",
       "lat": 38.74,
       "lon": 0.23,
-      "precision": "ville"
+      "precision": "ville",
+      "niveau_src": "page"
     },
     {
       "ecole": "Club Nàutic Portitxol",
@@ -5741,7 +5744,7 @@
       "region": "Allemagne",
       "pays": "DEU",
       "pays_nom": "Allemagne",
-      "niveau": null,
+      "niveau": "confirme",
       "debut": null,
       "fin": null,
       "prix": 865.0,
@@ -5756,7 +5759,8 @@
       "lon": 10.4,
       "precision": "pays",
       "image": "og-image.jpg",
-      "image_src": "site"
+      "image_src": "site",
+      "niveau_src": "page"
     },
     {
       "ecole": "Segelschule Rückenwind",
@@ -8737,7 +8741,7 @@
       "region": "Pays-Bas",
       "pays": "NLD",
       "pays_nom": "Pays-Bas",
-      "niveau": null,
+      "niveau": "tous_niveaux",
       "debut": null,
       "fin": null,
       "prix": null,
@@ -8753,7 +8757,8 @@
       "lat": 52.2,
       "lon": 5.3,
       "precision": "pays",
-      "duree_src": "page"
+      "duree_src": "page",
+      "niveau_src": "page"
     },
     {
       "ecole": "Tip Top Sailing",
@@ -9462,7 +9467,7 @@
       "region": "Allemagne",
       "pays": "DEU",
       "pays_nom": "Allemagne",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": null,
       "fin": null,
       "prix": 399.0,
@@ -9477,7 +9482,8 @@
       "lon": 9.165,
       "precision": "ville",
       "image": "stages-img/5d29df10f9005a05.jpg",
-      "image_src": "site"
+      "image_src": "site",
+      "niveau_src": "page"
     },
     {
       "ecole": "UKSA",
@@ -14782,7 +14788,7 @@
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": null,
       "fin": null,
       "prix": 233.19,
@@ -14798,7 +14804,8 @@
       "precision": "pays",
       "duree_src": "page",
       "image": "stages-img/b1e8573c9d2480ae.png",
-      "image_src": "stage"
+      "image_src": "stage",
+      "niveau_src": "page"
     },
     {
       "ecole": "Segelschule Schluchsee",
@@ -15368,7 +15375,7 @@
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": null,
       "fin": null,
       "prix": 286.19,
@@ -15384,7 +15391,8 @@
       "precision": "pays",
       "image": "stages-img/f561cd79ed4e40c0.jpg",
       "image_src": "stage",
-      "duree_src": "page : 5 diwrnod"
+      "duree_src": "page : 5 diwrnod",
+      "niveau_src": "page"
     },
     {
       "ecole": "Plas Menai",
@@ -15398,7 +15406,7 @@
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
-      "niveau": null,
+      "niveau": "debutant",
       "debut": null,
       "fin": null,
       "prix": 286.19,
@@ -15414,7 +15422,8 @@
       "precision": "pays",
       "duree_src": "page",
       "image": "stages-img/b4f20e571a607cec.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "niveau_src": "page"
     },
     {
       "ecole": "Segelschule Grosse Freiheit",
@@ -17273,7 +17282,7 @@
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": null,
       "fin": null,
       "prix": 614.79,
@@ -17289,7 +17298,8 @@
       "precision": "pays",
       "image": "stages-img/c8eaa90b3fdaa695.jpg",
       "image_src": "stage",
-      "duree_src": "page : Hyd: 5 diwrnod"
+      "duree_src": "page : Hyd: 5 diwrnod",
+      "niveau_src": "page"
     },
     {
       "ecole": "Plas Menai",
@@ -17303,7 +17313,7 @@
       "region": "Royaume-Uni",
       "pays": "GBR",
       "pays_nom": "Royaume-Uni",
-      "niveau": null,
+      "niveau": "debutant",
       "debut": null,
       "fin": null,
       "prix": 614.79,
@@ -17319,7 +17329,8 @@
       "precision": "pays",
       "image": "stages-img/1fb47716539d823b.jpg",
       "image_src": "stage",
-      "duree_src": "page : Hyd: 5 diwrnod"
+      "duree_src": "page : Hyd: 5 diwrnod",
+      "niveau_src": "page"
     },
     {
       "ecole": "Lagoo Segelschule Zürich",
@@ -26226,7 +26237,7 @@
       "region": "Hongrie",
       "pays": "HUN",
       "pays_nom": "Hongrie",
-      "niveau": null,
+      "niveau": "debutant",
       "debut": null,
       "fin": null,
       "prix": 259900.0,
@@ -26247,7 +26258,8 @@
       "source": "europe-vague2 26/11/2026",
       "duree_src": "page",
       "image": "stages-img/7fd33b7f6f15b45f.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "niveau_src": "page"
     },
     {
       "ecole": "Dél-Balatoni Vitorlás",
@@ -29521,7 +29533,7 @@
       "region": "Suède",
       "pays": "SWE",
       "pays_nom": "Suède",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": null,
       "fin": null,
       "prix": 1800.0,
@@ -29542,7 +29554,8 @@
       "controle": "oui",
       "source": "tache 25 regate 30/11/2026",
       "image": "stages-img/656de14bbafa5705.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "niveau_src": "page"
     },
     {
       "ecole": "Göteborgs Kungliga Segelsällskap (GKSS)",
@@ -29556,7 +29569,7 @@
       "region": "Suède",
       "pays": "SWE",
       "pays_nom": "Suède",
-      "niveau": null,
+      "niveau": "intermediaire",
       "debut": null,
       "fin": null,
       "prix": 2250.0,
@@ -29577,7 +29590,8 @@
       "controle": "oui",
       "source": "tache 25 regate 30/11/2026",
       "image": "stages-img/692d109d8d808ef1.jpg",
-      "image_src": "stage"
+      "image_src": "stage",
+      "niveau_src": "page"
     },
     {
       "ecole": "Kongelig Norsk Seilforening",
