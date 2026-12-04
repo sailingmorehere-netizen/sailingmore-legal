@@ -1614,6 +1614,13 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"ports en D5 : {peau_d5_ports.passer(SITE)}")
     except Exception as e:  # noqa: BLE001
         print(f"ports en D5 non posé : {e}")
+    # Design D5 de la famille `stages` : stages, écoles, comparatifs, team building, références. Avant
+    # les langues (les copies reprennent le parti français) et avant le découpage de stages.html.
+    try:
+        import peau_d5_stages
+        print(f"stages en D5 : {peau_d5_stages.passer(SITE)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"stages en D5 non posé : {e}")
     # Design D5 de la famille `langues` (tâche 86) : les pages /en/ /de/ /es/ /it/ /pt/ reprennent le parti
     # de leur page française, donc après toutes les passes des familles françaises.
     try:

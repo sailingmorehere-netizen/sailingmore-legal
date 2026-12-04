@@ -96,7 +96,7 @@ UI = {
         "langue": "Langue du stage", "destination": "Destination", "pays_ecole": "Pays de l'école",
         "ecole": "École", "niveau": "Niveau", "quand": "Date", "prix": "Prix max.",
         "tous": "Toutes", "tout_age": "Tout âge", "avenir": "À venir", "mois": "Ce mois-ci",
-        "chercher": "Chercher (école, stage, lieu)", "dates_ecole": "dates chez l'école",
+        "chercher": "Chercher (école, stage, lieu)", "dates_ecole": "dates chez l'école", "sur_demande": "dates sur demande",
         "compte": "{n} offres · {e} écoles", "aucune": "Aucune offre ne répond à ces filtres.", "effacer": "Tout effacer",
         "filtrer": "Filtrer",
         "vide": "Aucune offre n'est publiée pour le moment : le relevé se fait sur les fiches des écoles.",
@@ -110,7 +110,7 @@ UI = {
         "langue": "Course language", "destination": "Destination", "pays_ecole": "School's country",
         "ecole": "School", "niveau": "Level", "quand": "Date", "prix": "Max. price",
         "tous": "All", "tout_age": "Any age", "avenir": "Upcoming", "mois": "This month",
-        "chercher": "Search (school, course, place)", "dates_ecole": "dates at the school",
+        "chercher": "Search (school, course, place)", "dates_ecole": "dates at the school", "sur_demande": "dates on request",
         "compte": "{n} offers · {e} schools", "aucune": "No offer matches these filters.", "effacer": "Clear all",
         "filtrer": "Filters",
         "vide": "No offer is published yet: the list is read from the schools' own pages.",
@@ -124,7 +124,7 @@ UI = {
         "langue": "Lingua del corso", "destination": "Destinazione", "pays_ecole": "Paese della scuola",
         "ecole": "Scuola", "niveau": "Livello", "quand": "Data", "prix": "Prezzo max.",
         "tous": "Tutti", "tout_age": "Ogni età", "avenir": "In arrivo", "mois": "Questo mese",
-        "chercher": "Cerca (scuola, corso, luogo)", "dates_ecole": "date presso la scuola",
+        "chercher": "Cerca (scuola, corso, luogo)", "dates_ecole": "date presso la scuola", "sur_demande": "date su richiesta",
         "compte": "{n} offerte · {e} scuole", "aucune": "Nessuna offerta con questi filtri.", "effacer": "Cancella tutto",
         "filtrer": "Filtra",
         "vide": "Nessuna offerta è ancora pubblicata: l'elenco si legge dalle pagine delle scuole.",
@@ -139,7 +139,7 @@ UI = {
         "langue": "Idioma del curso", "destination": "Destino", "pays_ecole": "País de la escuela",
         "ecole": "Escuela", "niveau": "Nivel", "quand": "Fecha", "prix": "Precio máx.",
         "tous": "Todos", "tout_age": "Cualquier edad", "avenir": "Próximos", "mois": "Este mes",
-        "chercher": "Buscar (escuela, curso, lugar)", "dates_ecole": "fechas en la escuela",
+        "chercher": "Buscar (escuela, curso, lugar)", "dates_ecole": "fechas en la escuela", "sur_demande": "fechas a petición",
         "compte": "{n} ofertas · {e} escuelas", "aucune": "Ninguna oferta con estos filtros.", "effacer": "Borrar todo",
         "filtrer": "Filtrar",
         "vide": "Todavía no hay ofertas publicadas: la lista se lee de las fichas de las escuelas.",
@@ -154,7 +154,7 @@ UI = {
         "langue": "Idioma do curso", "destination": "Destino", "pays_ecole": "País da escola",
         "ecole": "Escola", "niveau": "Nível", "quand": "Data", "prix": "Preço máx.",
         "tous": "Todos", "tout_age": "Qualquer idade", "avenir": "Próximos", "mois": "Este mês",
-        "chercher": "Procurar (escola, curso, local)", "dates_ecole": "datas na escola",
+        "chercher": "Procurar (escola, curso, local)", "dates_ecole": "datas na escola", "sur_demande": "datas a pedido",
         "compte": "{n} ofertas · {e} escolas", "aucune": "Nenhuma oferta com estes filtros.", "effacer": "Limpar tudo",
         "filtrer": "Filtrar",
         "vide": "Ainda não há ofertas publicadas: a lista é lida das páginas das escolas.",
@@ -169,7 +169,7 @@ UI = {
         "langue": "Kurssprache", "destination": "Ziel", "pays_ecole": "Land der Schule",
         "ecole": "Schule", "niveau": "Niveau", "quand": "Datum", "prix": "Max. Preis",
         "tous": "Alle", "tout_age": "Jedes Alter", "avenir": "Kommende", "mois": "Diesen Monat",
-        "chercher": "Suchen (Schule, Kurs, Ort)", "dates_ecole": "Termine bei der Schule",
+        "chercher": "Suchen (Schule, Kurs, Ort)", "dates_ecole": "Termine bei der Schule", "sur_demande": "Termine auf Anfrage",
         "compte": "{n} Angebote · {e} Schulen", "aucune": "Kein Angebot mit diesen Filtern.", "effacer": "Alles zurücksetzen",
         "filtrer": "Filtern",
         "vide": "Noch kein Angebot veröffentlicht: die Liste wird von den Seiten der Schulen gelesen.",
@@ -476,10 +476,27 @@ def _prix(o: dict) -> str:
                                                          "SEK": "SEK", "DKK": "DKK", "USD": "$"}.get(o.get("devise") or "EUR", o.get("devise") or "")
 
 
+def _duree(o: dict) -> str:
+    """« 5 jours », ou la fourchette relevée (`duree_texte` de la forme « 5–6 », en jours) quand
+    `duree_jours` manque. Les autres `duree_texte` sont des notes de relevé en texte libre, dans
+    la langue de l'école : elles ne s'affichent pas. Même règle dans le script (`duree`)."""
+    n = o.get("duree_jours")
+    if n:
+        return f'{n} {"jour" if n == 1 else UI["fr"]["jours"]}'
+    t = o.get("duree_texte") or ""
+    return f'{t} {UI["fr"]["jours"]}' if re.fullmatch(r"[0-9]+–[0-9]+", t) else ""
+
+
+def _sans_date(o: dict) -> str:
+    """« dates sur demande » seulement quand la fiche de l'école le dit (`sur_demande`, phrase citée dans
+    `sur_demande_src`) ; sinon « dates chez l'école ». Même règle dans le script (`sansDate`)."""
+    return UI["fr"]["sur_demande" if o.get("sur_demande") else "dates_ecole"]
+
+
 def _carte_html(o: dict) -> str:
     T = UI["fr"]
     if not o.get("debut"):
-        dates = T["dates_ecole"]
+        dates = _sans_date(o)
     elif o.get("fin") and o["fin"] != o["debut"]:
         dates = f'{T["du"]} {_dt(o["debut"])} {T["au"]} {_dt(o["fin"])}'
     else:
@@ -504,7 +521,7 @@ def _carte_html(o: dict) -> str:
         + (f' · {H.escape(o["ecole_pays_nom"])}' if o.get("ecole_pays_nom") else "") + "</div></div></div>"
         f'<div class="prix">{_prix(o)}</div>'
         f'<div class="dates">{H.escape(dates)}'
-        + (f' · {o["duree_jours"]} {"jour" if o["duree_jours"] == 1 else T["jours"]}' if o.get("duree_jours") else "")
+        + (f' · {H.escape(_duree(o))}' if _duree(o) else "")
         + '</div>'
         f'<div class="ligne">{"".join(morceaux)}</div>'
         f'<div class="bas"><span>{T["verifie"]} {_dt(o.get("verifie"))}</span>'
@@ -597,7 +614,7 @@ def _catalogue_html(offres: list[dict]) -> str:
         lis = []
         for o in lot:
             if not o.get("debut"):
-                dates = "dates sur demande"
+                dates = _sans_date(o)
             elif o.get("fin") and o["fin"] != o["debut"]:
                 dates = f'du {_dt(o["debut"])} au {_dt(o["fin"])}'
             else:
@@ -605,7 +622,7 @@ def _catalogue_html(offres: list[dict]) -> str:
             lieu = ", ".join(dict.fromkeys(x for x in (o.get("lieu"), o.get("pays_nom")) if x))
             langue = LANGUES.get(o.get("langue") or "", (o.get("langue") or "").upper())
             prix = "prix sur demande" if o.get("prix") is None else _prix(o)
-            duree = (f'{o["duree_jours"]} jour' + ("s" if o["duree_jours"] != 1 else "")) if o.get("duree_jours") else ""
+            duree = _duree(o)
             infos = [x for x in (lieu, langue, prix, duree, dates) if x]
             lis.append(f'<li><a href="{H.escape(o.get("lien") or "")}" rel="noopener nofollow">'
                        f'{H.escape(o.get("titre") or "")}</a> — {" · ".join(H.escape(re.sub("<[^>]+>", "", str(x))) for x in infos)}</li>')
@@ -696,6 +713,8 @@ def construire(d: dict | None = None) -> str:
     # Le champ restait dans les données et pesait 375 adresses dans le JSON de la page.
     for o in offres:
         o.pop("image", None)
+        o.pop("duree_texte_preuve", None)
+        o.pop("sur_demande_src", None)  # la preuve reste dans la base
     offres.sort(key=lambda o: (o.get("debut") or "9999-12-31", o.get("prix_eur") or 0))
     ui = {lg: {**textes, **LIBELLES_NIVEAU.get(lg, LIBELLES_NIVEAU["en"])} for lg, textes in UI.items()}
     donnees = {
@@ -1116,8 +1135,9 @@ function mois(iso){
   var t=(N[L]||N.fr)[m-1];
   return t.charAt(0).toUpperCase()+t.slice(1)+' '+y;
 }
+function sansDate(o){return t(o.sur_demande?'sur_demande':'dates_ecole')}
 function carteHtml(o){
-    var dates=!o.debut?t('dates_ecole'):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
+    var dates=!o.debut?sansDate(o):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
     var ou=o.lieu?(o.lieu===o.pays_nom?o.lieu:o.lieu+' · '+o.pays_nom):(o.region||o.pays_nom);
     /* Langue : on n'affiche que ce qui est certain (Nicolas, 25/11/2026 : « si t'es pas sûr de la
        langue, affiche rien »). Les 801 offres actuelles ont une langue déduite de l'école
@@ -1133,7 +1153,7 @@ function carteHtml(o){
       +'<div class="ecole"><a href="ecole-'+esc(o.ecole_slug||'ecole')+'.html">'+esc(o.ecole)+'</a>'
       +(o.ecole_pays_nom?' · '+esc(o.ecole_pays_nom):'')+'</div></div></div>'
       +'<div class="prix">'+(o.prix!=null?o.prix.toLocaleString(L)+' '+sym(o.devise):'<span style="font-weight:400;font-size:.85rem">'+t('prix_vide')+'</span>')+'</div>' 
-      +'<div class="dates">'+esc(dates)+(o.duree_jours?' · '+o.duree_jours+' '+(o.duree_jours===1?c('jour'):t('jours')):'')+'</div>'
+      +'<div class="dates">'+esc(dates)+(duree(o)?' · '+esc(duree(o)):'')+'</div>'
       +'<div class="ligne"><span>'+esc(ou)+loin+'</span>' 
       +'<span>'+esc(lng)+marque+'</span>'
       +(o.niveau?'<span>'+t(o.niveau)+'</span>':'')+'</div>'
@@ -1164,7 +1184,7 @@ function dessinerUne(liste){
   var vus=[],ecoles={};
   l.forEach(function(o){var k=o.ecole_slug||o.ecole;if(vus.length<5&&!ecoles[k]){ecoles[k]=1;vus.push(o)}});
   function lien(o,classe){
-    var quand=o.debut?dt(o.debut):t('dates_ecole');
+    var quand=o.debut?dt(o.debut):sansDate(o);
     var gros=proche?Math.round(distance(o)).toLocaleString(L)+' km':quand;
     var infos=[o.ecole,o.lieu||o.pays_nom,proche?quand:'',
       o.prix!=null?o.prix.toLocaleString(L)+' '+sym(o.devise):t('prix_vide')].filter(Boolean).join(' · ');
@@ -1255,7 +1275,7 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
   if(!window.carteStages)window.carteStages=CarteEpreuves.creer({textes:MT});
   var dlong=function(s){try{return new Intl.DateTimeFormat(L,{day:'numeric',month:'long',year:'numeric'}).format(new Date(s+'T12:00:00'))}catch(x){return s}};
   window.carteStages.montre(vus.filter(function(o){return o.lat!=null&&o.lon!=null}).map(function(o){
-    var dates=!o.debut?t('dates_ecole'):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
+    var dates=!o.debut?sansDate(o):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
     var ou=o.lieu?(o.lieu===o.pays_nom?o.lieu:o.lieu+' · '+o.pays_nom):(o.region||o.pays_nom);
     return {lat:o.lat,lon:o.lon,ap:o.precision==='pays',champ:false,
       label:o.titre+', '+(o.lieu||o.pays_nom||'')+(o.debut?', '+dlong(o.debut):''),
@@ -1339,9 +1359,11 @@ function cmpLibelle(i){var p=cmpPos(i);return p>=0?'✓ '+(p+1)+' · '+c('dans')
 function cmpPos(i){for(var k=0;k<CMP.length;k++)if(CMP[k]===i)return k;return -1}
 function cmpBascule(i){var p=cmpPos(i);if(p>=0){CMP.splice(p,1);return true}
   if(CMP.length>=4)return false;CMP.push(i);return true}
+function duree(o){if(o.duree_jours)return o.duree_jours+' '+(o.duree_jours===1?c('jour'):t('jours'));
+  return /^[0-9]+–[0-9]+$/.test(o.duree_texte||'')?o.duree_texte+' '+t('jours'):''}
 function parJour(o){var p=(o.prix_eur!=null?o.prix_eur:null),d=o.duree_jours;if(p==null||!d)return null;return p/d}
 function cmpPrix(o){return o.prix!=null?o.prix.toLocaleString(L)+' '+sym(o.devise):c('np')}
-function cmpDates(o){if(!o.debut)return t('dates_ecole');
+function cmpDates(o){if(!o.debut)return sansDate(o);
   return o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut)}
 function cmpLieu(o){return o.lieu?(o.lieu===o.pays_nom?o.lieu:o.lieu+' · '+o.pays_nom):(o.region||o.pays_nom||'')}
 function cmpLigne(lab,fn,mieux){
@@ -1370,7 +1392,7 @@ function dessinerCmp(){
       +cmpLigne(c('prix'),function(o){return cmpPrix(o)})
       +cmpLigne(c('prix_jour'),function(o){var v=parJour(o);
           return v==null?null:Math.round(v).toLocaleString(L)+' €'},function(k){return k===best&&CMP.length>1})
-      +cmpLigne(c('duree'),function(o){return o.duree_jours?(o.duree_jours+' '+(o.duree_jours===1?c('jour'):t('jours'))):null})
+      +cmpLigne(c('duree'),function(o){return esc(duree(o))})
       +cmpLigne(c('dates'),function(o){return esc(cmpDates(o))})
       +cmpLigne(c('lieu'),function(o){return esc(cmpLieu(o))})
       +cmpLigne(c('langue'),function(o){return o.langue?(D.langues[o.langue]||o.langue.toUpperCase()):null})
@@ -1792,8 +1814,8 @@ def _page_ecole(slug: str, offres: list[dict]) -> str:
     triees = sorted(offres, key=lambda x: (x.get("debut") or "9999", x.get("prix") or 0))
     for rang, o in enumerate(triees, 1):
         quand = (f'{_dt(o["debut"])}' + (f' → {_dt(o["fin"])}' if o.get("fin") and o["fin"] != o.get("debut") else "")
-                 if o.get("debut") else "dates chez l'école")
-        duree = (f'{o["duree_jours"]} ' + ("jour" if o["duree_jours"] == 1 else "jours")) if o.get("duree_jours") else ""
+                 if o.get("debut") else _sans_date(o))
+        duree = _duree(o)
         p = (f'{o["prix"]:,.0f}'.replace(",", " ") + " " + {"EUR": "€", "GBP": "£"}.get(o.get("devise") or "EUR", o.get("devise") or "")) if o.get("prix") is not None else "prix non publié"
         lignes.append(
             f'<tr id="offre-{rang}">'
@@ -2039,3 +2061,6 @@ def ecrire_page(dossier: Path = SITE) -> int:
 
 if __name__ == "__main__":
     print(f"stages.html : {ecrire_page()} offre(s) publiable(s)")
+    # lancé seul, le générateur ne doit pas remettre la page sur l'ancienne peau
+    import peau_d5_stages  # noqa: E402
+    print(f"stages en D5 : {peau_d5_stages.passer(SITE)}")

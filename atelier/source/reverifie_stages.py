@@ -91,7 +91,7 @@ def date_presente(iso, txt):
 def lire(lien):
     f = CACHE / (hashlib.md5(lien.encode()).hexdigest() + ".html")
     if f.exists() and time.time() - f.stat().st_mtime < 86400:
-        return 200, f.read_text(encoding="utf-8")
+        return 200, f.read_text(encoding="utf-8"), date.fromtimestamp(f.stat().st_mtime).isoformat()
     url = urllib.parse.quote(lien, safe=":/?&=#%+,;@!$'()*-._~")
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; relecture-liens)"})
     try:
@@ -99,9 +99,9 @@ def lire(lien):
             brut = r.read(4_000_000)
             page = brut.decode(r.headers.get_content_charset() or "utf-8", "replace")
     except Exception as e:  # noqa: BLE001
-        return getattr(e, "code", type(e).__name__), ""
+        return getattr(e, "code", type(e).__name__), "", None
     f.write_text(page, encoding="utf-8")
-    return 200, page
+    return 200, page, AUJ
 
 
 def main():
@@ -128,7 +128,7 @@ def main():
 
     resultat, bilan = [], Counter()
     for n, o in cibles:
-        statut, page = pages.get(o["lien"], ("non lu", ""))
+        statut, page, lue_le = pages.get(o["lien"], ("non lu", "", None))
         manque = []
         if statut != 200:
             manque.append(f"page {statut}")
@@ -144,7 +144,7 @@ def main():
         resultat.append({"fichier": n, "ecole": o.get("ecole_slug"), "titre": o["titre"], "lien": o["lien"],
                          "prix": o.get("prix"), "debut": o.get("debut"), "verifie": o.get("verifie"), "manque": manque})
         if not manque:
-            o["verifie"] = AUJ
+            o["verifie"] = lue_le  # date de la lecture réelle, pas celle d'une relance sur cache
     (CACHE / "resultat.json").write_text(json.dumps(resultat, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(cibles)} offres visées, {len(pages)} pages lues")
     for k, v in bilan.most_common():
