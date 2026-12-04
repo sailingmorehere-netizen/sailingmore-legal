@@ -7,7 +7,8 @@ créée pour l'accueil et on présente les différents groupes facebook ».
 Design D5 (tâche 82) : parti « le tableau ». La page est écrite entière par `tete_page.document()` ;
 la peau vient du socle, ici seulement la mise en page.
 
-Une seule source pour la carte : `site_blocks.marques_bourses()` et `site_blocks.encart_france()`.
+La carte du monde est la brique commune `carte_epreuves.py` (zoom, regroupement à 44 px, clavier) ; la
+mini-carte de France reste `site_blocks.encart_france()`, posée dessous.
 Les groupes sont lus dans `projets/sailingmore/bourses.json`, jamais recopiés ici.
 
 Un seul écrivain : ce module. `accueil_site.py` l'appelle comme les autres pages et publie le fichier.
@@ -17,6 +18,7 @@ from __future__ import annotations
 import html as H
 from pathlib import Path
 
+import carte_epreuves
 import clics_sortants
 import site_blocks
 import tete_page
@@ -46,7 +48,12 @@ UI = {
         "vide": "Aucun groupe affiché pour le moment.",
         "z_monde": "Monde entier",
         "bulle_participants": "participants",
-        "alt": "Carte du monde des bourses aux équipiers : un bateau par groupe",
+        "alt": "Carte du monde des bourses aux équipiers : une pastille par groupe",
+        "aide": "Touchez une pastille pour voir le groupe ; un rond numéroté en réunit plusieurs.",
+        "ap": "position approximative ou symbolique",
+        "compte": "{n} sur la carte, {m} sans position (ils figurent dans la liste).",
+        "groupe_ici": "{n} groupes à cet endroit",
+        "plus": "et {n} autres",
     },
     "en": {
         "titre": "Crew finder groups",
@@ -70,7 +77,12 @@ UI = {
         "vide": "No group listed at the moment.",
         "z_monde": "Worldwide",
         "bulle_participants": "participants",
-        "alt": "World map of crew finder groups: one boat per group",
+        "alt": "World map of crew finder groups: one dot per group",
+        "aide": "Tap a dot to see the group; a numbered circle holds several.",
+        "ap": "approximate or symbolic position",
+        "compte": "{n} on the map, {m} without a position (they are in the list).",
+        "groupe_ici": "{n} groups at this place",
+        "plus": "and {n} more",
     },
     "de": {
         "titre": "Die Crewbörse",
@@ -94,7 +106,12 @@ UI = {
         "vide": "Zurzeit ist keine Gruppe aufgeführt.",
         "z_monde": "Weltweit",
         "bulle_participants": "Teilnehmer",
-        "alt": "Weltkarte der Crewbörsen: ein Boot je Gruppe",
+        "alt": "Weltkarte der Crewbörsen: ein Punkt je Gruppe",
+        "aide": "Punkt antippen, um die Gruppe zu sehen; ein nummerierter Kreis fasst mehrere zusammen.",
+        "ap": "ungefähre oder symbolische Position",
+        "compte": "{n} auf der Karte, {m} ohne Position (sie stehen in der Liste).",
+        "groupe_ici": "{n} Gruppen an diesem Ort",
+        "plus": "und {n} weitere",
     },
     "it": {
         "titre": "La borsa degli equipaggi",
@@ -118,7 +135,12 @@ UI = {
         "vide": "Nessun gruppo in elenco per il momento.",
         "z_monde": "Tutto il mondo",
         "bulle_participants": "partecipanti",
-        "alt": "Mappa del mondo delle borse degli equipaggi: una barca per gruppo",
+        "alt": "Mappa del mondo delle borse degli equipaggi: un punto per gruppo",
+        "aide": "Tocca un punto per vedere il gruppo; un cerchio numerato ne riunisce diversi.",
+        "ap": "posizione approssimativa o simbolica",
+        "compte": "{n} sulla mappa, {m} senza posizione (sono nell'elenco).",
+        "groupe_ici": "{n} gruppi in questo luogo",
+        "plus": "e altri {n}",
     },
     "es": {
         "titre": "La bolsa de tripulantes",
@@ -142,7 +164,12 @@ UI = {
         "vide": "Ningún grupo en la lista por ahora.",
         "z_monde": "Todo el mundo",
         "bulle_participants": "participantes",
-        "alt": "Mapamundi de las bolsas de tripulantes: un barco por grupo",
+        "alt": "Mapamundi de las bolsas de tripulantes: un punto por grupo",
+        "aide": "Toca un punto para ver el grupo; un círculo numerado reúne varios.",
+        "ap": "posición aproximada o simbólica",
+        "compte": "{n} en el mapa, {m} sin posición (están en la lista).",
+        "groupe_ici": "{n} grupos en este lugar",
+        "plus": "y {n} más",
     },
     "pt": {
         "titre": "A bolsa de tripulantes",
@@ -166,7 +193,12 @@ UI = {
         "vide": "Nenhum grupo na lista de momento.",
         "z_monde": "Mundo inteiro",
         "bulle_participants": "participantes",
-        "alt": "Mapa-múndi das bolsas de tripulantes: um barco por grupo",
+        "alt": "Mapa-múndi das bolsas de tripulantes: um ponto por grupo",
+        "aide": "Toque num ponto para ver o grupo; um círculo numerado reúne vários.",
+        "ap": "posição aproximada ou simbólica",
+        "compte": "{n} no mapa, {m} sem posição (estão na lista).",
+        "groupe_ici": "{n} grupos neste local",
+        "plus": "e mais {n}",
     },
 }
 
@@ -193,18 +225,12 @@ CSS = """
 .vide p{margin:0;color:var(--encre)}
 .note{margin-top:1.6rem;font-size:14px}
 .note a{color:var(--encre)}
-.planisphere{position:relative}
-.mer-carte{position:relative;border:1.5px solid var(--filet)}
-.mer-carte>img{display:block;width:100%;height:auto;filter:invert(1) grayscale(1)}
+.planisphere{position:relative;margin:.6rem 0 0}
 .planisphere .pt-b{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;display:block;
   line-height:0;z-index:7;text-decoration:none;color:var(--encre);transition:transform .18s}
 .planisphere .pt-b>svg{width:22px;height:22px;display:block}
 .planisphere .pt-b.icone>img{width:20px;height:20px;border-radius:2px;object-fit:cover}
 .planisphere .pt-b:hover,.planisphere .pt-b:focus-visible{transform:translate(-50%,-50%) scale(1.35);z-index:9}
-.planisphere .liens-bourses{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-.liens-bourses .lien-fond{stroke:var(--blanc);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
-.liens-bourses .lien-trait{stroke:var(--encre);stroke-width:1.2;fill:none;stroke-dasharray:3.2 2.4;vector-effect:non-scaling-stroke}
-.liens-bourses circle{fill:var(--encre);stroke:var(--blanc);stroke-width:1;vector-effect:non-scaling-stroke}
 .planisphere .bulle{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);display:grid;gap:2px;
   width:max-content;max-width:200px;padding:6px 9px;background:var(--blanc);border:1.5px solid var(--encre);
   line-height:1.25;color:var(--encre);visibility:hidden;pointer-events:none}
@@ -219,14 +245,13 @@ CSS = """
 .planisphere .pt-b.promenade{transition:left 22s linear,top 22s linear,transform .18s}
 .planisphere .pt-b.promenade.vif{transition:left 9s linear,top 9s linear,transform .18s}
 .planisphere .pt-b.errant.promenade{transition:left 8s ease-in-out,top 8s ease-in-out,transform .18s}
-.encart-france{position:absolute;right:.7rem;bottom:.7rem;width:min(250px,40%);aspect-ratio:1000/632;
+.encart-france{position:relative;width:min(420px,100%);aspect-ratio:1000/632;
   background:var(--blanc);border:1.5px solid var(--encre);z-index:8}
 .encart-france .fond{position:absolute;inset:0;width:100%;height:100%}
 .encart-france .fond .cote{fill:none;stroke:var(--etiquette);stroke-width:4;stroke-linejoin:round}
 .encart-france .fond .terre{fill:none;stroke:var(--etiquette);stroke-width:9;stroke-linecap:round;opacity:.35}
 .planisphere .encart-france .pt-b,.planisphere .encart-france .pt-b>svg{width:16px;height:16px}
 .encart-france .titre-fr{display:none}
-@media (max-width:700px){.encart-france{position:relative;right:auto;bottom:auto;width:100%;margin:.6rem 0 0}}
 @media (max-width:560px){
   .table-groupes thead{display:none}
   .table-groupes tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--filet);padding:.5rem 0}
@@ -261,7 +286,31 @@ JS = """<script>
       if(v && e.dataset.n !== undefined) v = v.replace('{n}', e.dataset.n);
       if(v) e.textContent = v;
     });
-    document.querySelectorAll('[data-ta]').forEach(function(e){ e.alt = t(e.dataset.ta); });
+    carte();
+  }
+  // La carte : brique commune carte_epreuves.py, une pastille par bourse.
+  var brique = null;
+  function esc(v){ return String(v).replace(/[&<>"]/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); }
+  function carte(){
+    var D = window.SM_BOURSES;
+    if(!D || !window.CarteEpreuves) return;
+    if(!brique){
+      var tx = {};
+      Object.keys(U).forEach(function(l){
+        var u = U[l];
+        tx[l] = {titre: u.carte, carte: u.alt, aide: u.aide, ap: u.ap, compte: u.compte, groupe: u.groupe_ici, plus: u.plus};
+      });
+      // La brique lit la langue sur <html> : on l'accorde aux textes déjà affichés.
+      if(L !== 'fr') document.documentElement.lang = L;
+      brique = CarteEpreuves.creer({textes: tx});
+    }
+    brique.montre(D.map(function(b){
+      var zone = b.monde ? t('z_monde') : (b.jeu ? t('jeu') : b.zone);
+      var gens = b.gens ? b.gens + t('bulle_participants') : '';
+      return {lat: b.lat, lon: b.lon, ap: b.ap, label: [b.nom, zone, gens].filter(Boolean).join(', '),
+        html: '<b>' + esc(b.nom) + '</b>' + (zone ? ' · ' + esc(zone) : '') + (gens ? ' · ' + esc(gens) : '')
+          + ' · <a href="' + esc(b.lien) + '" target="_blank" rel="nofollow noopener">' + esc(t('voir')) + ' ↗</a>'};
+    }), D.length);
   }
   function choisir(v){
     if(window.smChoisirLangue) window.smChoisirLangue(v);
@@ -292,23 +341,35 @@ def _json_script(obj) -> str:
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
-def _carte(bourses: list[dict], alt: str) -> str:
-    """La carte de `site_blocks`, repeinte aux valeurs du socle (ses bateaux portent l'ancienne peau)."""
+def _points(bourses: list[dict]) -> list[dict]:
+    """Une pastille par bourse placée. Sans lat/lon, rien n'est inventé : la bourse reste dans le tableau.
+
+    `ap` : la pastille pâlit quand la place n'est pas un lieu relevé (centre de pays ou de plan d'eau,
+    jeu en ligne, groupe mondial).
+    """
+    points = []
+    for b in bourses:
+        if b.get("carte") is False or b.get("lat") is None or b.get("lon") is None:
+            continue
+        monde = (b.get("ou") or "").strip().lower() in ("monde", "monde entier")
+        points.append({"nom": b["groupe"], "lat": float(b["lat"]), "lon": float(b["lon"]),
+                       "zone": site_blocks._zone(b), "monde": monde, "jeu": bool(b.get("jeu")),
+                       "gens": site_blocks._participants(b.get("membres")),
+                       "lien": clics_sortants.lien(b["lien"], "bourse"),
+                       "ap": monde or bool(b.get("jeu")) or b.get("methode") != "géocodé"})
+    return points
+
+
+def _carte(bourses: list[dict], f: dict) -> str:
+    """La carte commune, puis la mini-carte de France de `site_blocks`, repeinte aux valeurs du socle."""
     v = tete_page.peau().VALEURS
     teintes = {"#e23a3e": v["encre"], "#08131f": v["encre"], "#f2f5f8": v["blanc"], "#d9e0e7": v["bande"],
                "#9db2c6": v["filet"], "#c8873f": v["etiquette"]}
-
-    def repeindre(h: str) -> str:
-        for ancienne, neuve in teintes.items():
-            h = h.replace(ancienne, neuve)
-        return h.replace('<span class="zone">Monde entier</span>',
-                         '<span class="zone" data-t="z_monde">Monde entier</span>')
-
-    # Les repères sont placés en % de `.mer-carte` : l'encart, passé dessous sur téléphone, ne les décale pas.
-    return ('<div class="planisphere"><div class="mer-carte">'
-            f'<img src="carte-monde.png" width="1000" height="500" alt="{H.escape(alt, quote=True)}" data-ta="alt">'
-            f"{repeindre(site_blocks.marques_bourses(bourses))}</div>"
-            f"{repeindre(site_blocks.encart_france(bourses))}</div>")
+    encart = site_blocks.encart_france(bourses)
+    for ancienne, neuve in teintes.items():
+        encart = encart.replace(ancienne, neuve)
+    bloc = carte_epreuves.html().replace(">Les épreuves sur la carte</h2>", f">{H.escape(f['carte'])}</h2>")
+    return bloc + (f'<div class="planisphere">{encart}</div>' if encart else "")
 
 
 def _tableau(bourses: list[dict], f: dict) -> str:
@@ -364,7 +425,7 @@ def construire(dossier: Path | None = None, groupes: list[dict] | None = None) -
                    + f'<div class="nombres"><div class="nombre cle"><b>{len(bourses)}</b>{t("groupes", "span")}</div>'
                    f'<div class="nombre"><b>{_nombre(total)}</b>{t("total_membres", "span")}</div></div>'
                    + t("liste", "h2") + _tableau(bourses, f)
-                   + t("carte", "h2") + _carte(bourses, f["alt"]))
+                   + _carte(bourses, f))
     else:
         seo_titre = "Bourse aux équipiers | Sailing More"
         seo_desc = "La bourse aux équipiers de Sailing More."
@@ -383,10 +444,12 @@ def construire(dossier: Path | None = None, groupes: list[dict] | None = None) -
              f'{t("note_fin", "span")}</p>'
              "</main>" + P.pied()
              + f"<script>window.SM_PAGE_UI={_json_script(UI)};</script>"
-             + (site_blocks.CARTE_JS if bourses else "") + SCRIPT_COURRIEL + JS)
+             + (f"<script>window.SM_BOURSES={_json_script(_points(bourses))};</script>"
+                f"<script>{carte_epreuves.js()}</script>" + site_blocks.CARTE_JS if bourses else "")
+             + SCRIPT_COURRIEL + JS)
     return tete_page.document(PAGE, seo_titre, seo_desc, corps, donnees=jsonld.page_simple(PAGE, f["titre"]),
                               verification=verification_posee(dossier / PAGE) if dossier else "",
-                              css=_racine_css() + CSS)
+                              css=_racine_css() + CSS + carte_epreuves.css_d5(P.VALEURS))
 
 
 def ecrire_page(dossier: Path) -> int:
