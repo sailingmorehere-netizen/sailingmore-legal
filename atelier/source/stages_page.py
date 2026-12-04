@@ -92,7 +92,7 @@ def avec_niveau(o: dict) -> dict:
 
 UI = {
  "fr": {"titre": "Stages de voile", "retour": "← Sailing More",
-        "chapo": "Les stages et cours que vendent des écoles de voile européennes, sur leurs propres eaux comme aux Antilles, en Atlantique ou en mer du Nord. Chaque offre renvoie à la fiche de l'école, qui fait foi. Kite, wingfoil, planche à voile et pumpfoil : choisissez-les dans le filtre Support.",
+        "chapo": "Les stages et cours que vendent des écoles de voile européennes, sur leurs propres eaux comme aux Antilles, en Atlantique ou en mer du Nord. Chaque offre renvoie à la fiche de l'école, qui fait foi. Aile et planche (wing foil, kite ou planche à voile) et pumpfoil : choisissez-les dans le filtre Support.",
         "langue": "Langue du stage", "destination": "Destination", "pays_ecole": "Pays de l'école",
         "ecole": "École", "niveau": "Niveau", "quand": "Date", "prix": "Prix max.",
         "tous": "Toutes", "tout_age": "Tout âge", "avenir": "À venir", "mois": "Ce mois-ci",
@@ -106,7 +106,7 @@ UI = {
         "langue_supposee": "langue du pays de l'école : l'école ne l'affiche pas",
         "verifie": "vérifié le", "pied": "Relevé sur les fiches des écoles, offre par offre. Une offre sans prix affiché n'est pas reprise ; un stage manque ou un prix a changé ?"},
  "en": {"titre": "Sailing courses and camps", "retour": "← Sailing More",
-        "chapo": "Courses and camps sold by European sailing schools, on their own waters and far from them — Antilles, Atlantic, North Sea. Each offer links to the school's own page, which is the authority. Kite, wingfoil, windsurf and pumpfoil: pick them in the Board and boat filter.",
+        "chapo": "Courses and camps sold by European sailing schools, on their own waters and far from them — Antilles, Atlantic, North Sea. Each offer links to the school's own page, which is the authority. Wing and board (wing foil, kite or windsurf) and pumpfoil: pick them in the Type filter.",
         "langue": "Course language", "destination": "Destination", "pays_ecole": "School's country",
         "ecole": "School", "niveau": "Level", "quand": "Date", "prix": "Max. price",
         "tous": "All", "tout_age": "Any age", "avenir": "Upcoming", "mois": "This month",
@@ -120,7 +120,7 @@ UI = {
         "langue_supposee": "school country's language: the school does not state it",
         "verifie": "checked on", "pied": "Read off the schools' own pages, offer by offer. An offer without a published price is not listed; a course missing or a price changed?"},
  "it": {"titre": "Corsi e stage di vela", "retour": "← Sailing More",
-        "chapo": "Corsi e stage venduti da scuole di vela europee, nelle proprie acque come alle Antille, in Atlantico o nel Mare del Nord. Ogni offerta rimanda alla pagina della scuola, che fa fede. Kite, wingfoil, windsurf e pumpfoil: selezionali nel filtro Supporto.",
+        "chapo": "Corsi e stage venduti da scuole di vela europee, nelle proprie acque come alle Antille, in Atlantico o nel Mare del Nord. Ogni offerta rimanda alla pagina della scuola, che fa fede. Ala e tavola (wing foil, kite o windsurf) e pumpfoil: selezionali nel filtro Tipo.",
         "langue": "Lingua del corso", "destination": "Destinazione", "pays_ecole": "Paese della scuola",
         "ecole": "Scuola", "niveau": "Livello", "quand": "Data", "prix": "Prezzo max.",
         "tous": "Tutti", "tout_age": "Ogni età", "avenir": "In arrivo", "mois": "Questo mese",
@@ -135,7 +135,7 @@ UI = {
         "langue_supposee": "lingua del paese della scuola: la scuola non la indica",
         "verifie": "verificato il", "pied": "Letto dalle pagine delle scuole, offerta per offerta. Un'offerta senza prezzo pubblicato non è ripresa; manca un corso o un prezzo è cambiato?"},
  "es": {"titre": "Cursos y estancias de vela", "retour": "← Sailing More",
-        "chapo": "Cursos y estancias que venden escuelas de vela europeas, en sus propias aguas y también en Antillas, Atlántico o mar del Norte. Cada oferta remite a la ficha de la escuela, que es la que manda. Kite, wingfoil, windsurf y pumpfoil: elíjalos en el filtro Soporte.",
+        "chapo": "Cursos y estancias que venden escuelas de vela europeas, en sus propias aguas y también en Antillas, Atlántico o mar del Norte. Cada oferta remite a la ficha de la escuela, que es la que manda. Ala y tabla (wing foil, kite o windsurf) y pumpfoil: elíjalos en el filtro Tipo.",
         "langue": "Idioma del curso", "destination": "Destino", "pays_ecole": "País de la escuela",
         "ecole": "Escuela", "niveau": "Nivel", "quand": "Fecha", "prix": "Precio máx.",
         "tous": "Todos", "tout_age": "Cualquier edad", "avenir": "Próximos", "mois": "Este mes",
@@ -150,7 +150,7 @@ UI = {
         "langue_supposee": "idioma del país de la escuela: la escuela no lo indica",
         "verifie": "verificado el", "pied": "Leído en las fichas de las escuelas, oferta por oferta. Una oferta sin precio publicado no se recoge; ¿falta un curso o ha cambiado un precio?"},
  "pt": {"titre": "Cursos e estágios de vela", "retour": "← Sailing More",
-        "chapo": "Cursos e estágios vendidos por escolas de vela europeias, nas suas próprias águas e também nas Antilhas, no Atlântico ou no Mar do Norte. Cada oferta remete para a página da escola, que é quem decide. Kite, wingfoil, windsurf e pumpfoil: escolha-os no filtro Suporte.",
+        "chapo": "Cursos e estágios vendidos por escolas de vela europeias, nas suas próprias águas e também nas Antilhas, no Atlântico ou no Mar do Norte. Cada oferta remete para a página da escola, que é quem decide. Asa e prancha (wing foil, kite ou windsurf) e pumpfoil: escolha-os no filtro Tipo.",
         "langue": "Idioma do curso", "destination": "Destino", "pays_ecole": "País da escola",
         "ecole": "Escola", "niveau": "Nível", "quand": "Data", "prix": "Preço máx.",
         "tous": "Todos", "tout_age": "Qualquer idade", "avenir": "Próximos", "mois": "Este mês",
@@ -165,7 +165,7 @@ UI = {
         "langue_supposee": "idioma do país da escola: a escola não o indica",
         "verifie": "verificado a", "pied": "Lido nas páginas das escolas, oferta por oferta. Uma oferta sem preço publicado não é recolhida; falta um curso ou mudou um preço?"},
  "de": {"titre": "Segelkurse und Camps", "retour": "← Sailing More",
-        "chapo": "Kurse und Camps von europäischen Segelschulen, auf eigenen Gewässern wie in der Karibik, im Atlantik oder in der Nordsee. Jedes Angebot führt zur Seite der Schule, die massgebend ist. Kite, Wingfoil, Windsurfen und Pumpfoil: im Filter Sportgerät wählen.",
+        "chapo": "Kurse und Camps von europäischen Segelschulen, auf eigenen Gewässern wie in der Karibik, im Atlantik oder in der Nordsee. Jedes Angebot führt zur Seite der Schule, die massgebend ist. Wing und Board (Wingfoil, Kite oder Windsurfen) und Pumpfoil: im Filter Art wählen.",
         "langue": "Kurssprache", "destination": "Ziel", "pays_ecole": "Land der Schule",
         "ecole": "Schule", "niveau": "Niveau", "quand": "Datum", "prix": "Max. Preis",
         "tous": "Alle", "tout_age": "Jedes Alter", "avenir": "Kommende", "mois": "Diesen Monat",
@@ -635,7 +635,11 @@ def _itemlist(offres: list[dict]) -> dict:
 # écoles ». Une école vend souvent quatre choses très différentes : la croisière, le dériveur, la
 # théorie, la régate. On range par là, avec les mêmes mots-clés que le script — l'ordre compte :
 # la théorie d'abord (« Day Skipper Theory » est un cours de théorie, pas de croisière).
-ORDRE_FAMILLES = ("fam_croisiere", "fam_deriveur", "fam_kite", "fam_wingfoil", "fam_planche", "fam_pumpfoil", "fam_theorie", "fam_regate", "fam_autre")
+# Aile et planche (tâche 82) : wingfoil, kite et planche à voile ne font qu'un support tant que l'offre est
+# mince. Les trois disciplines restent dans la base ; pour rouvrir les trois, vider SUPPORTS_AILE (et son
+# jumeau JavaScript) et remettre les trois clés dans ORDRE_FAMILLES et FAM_ORDRE.
+SUPPORTS_AILE = ("fam_wingfoil", "fam_kite", "fam_planche")
+ORDRE_FAMILLES = ("fam_croisiere", "fam_deriveur", "fam_aile", "fam_pumpfoil", "fam_theorie", "fam_regate", "fam_autre")
 _FAMILLES = (
     ("fam_theorie", re.compile(r"th[ée]ori|theory|\bvhf\b|radio|m[ée]t[ée]o|first aid|secour|diesel|"
                                r"navigation|navigatie|avondcursus|zaterdagcursus|cours du soir|theorie-examen", re.I)),
@@ -651,6 +655,11 @@ _FAMILLES = (
 
 
 def _famille(o: dict) -> str:
+    cle = _famille_fine(o)
+    return "fam_aile" if cle in SUPPORTS_AILE else cle
+
+
+def _famille_fine(o: dict) -> str:
     if o.get("discipline"):
         return "fam_" + o["discipline"]
     if o.get("regate"):
@@ -665,7 +674,7 @@ def _famille(o: dict) -> str:
 def _glisse_html(offres: list[dict]) -> str:
     """Une ligne par discipline avec ses écoles, lisible sans JavaScript."""
     lignes = []
-    for d in ("kite", "wingfoil", "planche", "pumpfoil"):
+    for d in ("aile", "pumpfoil"):
         ecoles = {}
         for o in offres:
             if _famille(o) == "fam_" + d and o.get("discipline"):
@@ -673,7 +682,8 @@ def _glisse_html(offres: list[dict]) -> str:
         if ecoles:
             liens = " · ".join(f'<a href="ecole-{s}.html">{H.escape(n)}</a>'
                                for s, n in sorted(ecoles.items(), key=lambda x: x[1].lower()))
-            lignes.append(f'<p class="pied" id="ecoles-{d}"><b data-c="fam_{d}">'
+            ancres = "".join(f'<span id="ecoles-{a[4:]}"></span>' for a in SUPPORTS_AILE) if d == "aile" else ""
+            lignes.append(f'<p class="pied" id="ecoles-{d}">{ancres}<b data-c="fam_{d}">'
                           f'{CMP_TEXTES["fr"]["fam_" + d]}</b> : {liens}</p>')
     return "".join(lignes)
 
@@ -957,7 +967,8 @@ function remplir(){
     fr.innerHTML='<option value="">'+esc(t('tous'))+'</option><option value="1">'+esc(c('regate_seul'))+' ('+nr+')</option>';fr.value=vr}
   var fs=document.getElementById('f-support');
   if(fs&&!fs.options.length){fs.innerHTML='<option value="">'+t('tous')+'</option>'+FAM_ORDRE.map(function(f){
-    return '<option value="'+f+'">'+esc(c(f))+'</option>'}).join('')}
+    return '<option value="'+(f==='fam_aile'?'aile':f)+'" data-f="'+f+'">'+esc(c(f))+'</option>'}).join('')}
+  else if(fs){Array.prototype.forEach.call(fs.options,function(o){var f=o.getAttribute('data-f');o.textContent=f?c(f):t('tous')})}
   var ft=document.getElementById('f-tol');
   if(ft&&!ft.options.length){ft.innerHTML=[[0,c('tol0')],[3,c('tol3')],[7,c('tol7')],[14,c('tol14')]]
     .map(function(x){return '<option value="'+x[0]+'">'+esc(x[1])+'</option>'}).join('')}
@@ -1026,7 +1037,10 @@ function grouper(vus){
   });
 }
 /* Même découpage que côté Python : croisière, dériveur, théorie, régate, autres. L'ordre compte. */
-var FAM_ORDRE=['fam_croisiere','fam_deriveur','fam_kite','fam_wingfoil','fam_planche','fam_pumpfoil','fam_theorie','fam_regate','fam_autre'];
+var SUPPORTS_AILE=['fam_wingfoil','fam_kite','fam_planche'];
+/* Anciennes valeurs de ?support= : elles filtrent le groupe, et l'adresse se réécrit en support=aile. */
+var SUPPORT_ANCIEN=/^(fam_)?(aile|wing|wingfoil|kite|planche)$/;
+var FAM_ORDRE=['fam_croisiere','fam_deriveur','fam_aile','fam_pumpfoil','fam_theorie','fam_regate','fam_autre'];
 var FAM_RX=[['fam_theorie',/th[ée]ori|theory|\bvhf\b|radio|m[ée]t[ée]o|first aid|secour|diesel|navigation|navigatie|avondcursus|zaterdagcursus|cours du soir|theorie-examen/i],
   ['fam_regate',/r[ée]gat|regatt|racing|spinnaker|performance|course au large/i],
   ['fam_pumpfoil',/pump ?foil/i],['fam_wingfoil',/wing ?foil|wing ?surf/i],['fam_kite',/\bkite(surf\w*|board\w*|foil\w*)?\b/i],
@@ -1034,6 +1048,9 @@ var FAM_RX=[['fam_theorie',/th[ée]ori|theory|\bvhf\b|radio|m[ée]t[ée]o|first 
   ['fam_deriveur',/d[ée]riveur|dinghy|jolle|laser|optimist|catamaran|hobie|\b420\b|\b470\b/i],
   ['fam_croisiere',/croisi[èe]re|cruising|habitable|yacht|keelboat|skipper|coastal|offshore|hauturier|c[o]mp[ée]tent|crew/i]];
 function famille(o){
+  var f=familleFine(o);return SUPPORTS_AILE.indexOf(f)<0?f:'fam_aile';
+}
+function familleFine(o){
   if(o.discipline)return 'fam_'+o.discipline;
   if(o.regate)return 'fam_regate';
   var base=(o.titre||'')+' '+(o.type||'');
@@ -1195,7 +1212,7 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
     if(qd==='avenir'&&!futur(o))return false;
     if(qd==='mois'&&(!o.debut||o.debut.slice(0,7)!==mois))return false;
     if(q){var s=(o.titre+' '+o.ecole+' '+o.lieu+' '+o.pays_nom+' '+o.region).toLowerCase();if(s.indexOf(q)<0)return false}
-    if(sp&&famille(o)!==sp)return false;
+    if(sp&&famille(o)!==(sp==='aile'?'fam_aile':sp))return false;
     if(rg&&!o.regate)return false;
     if(w1||w2){
       if(!o.debut)return false;
@@ -1274,6 +1291,7 @@ function lireUrl(){
     var v=p.get(c[0]);if(v===null)return;
     var e=document.getElementById(c[1]);if(!e)return;
     if(v==='tous')v='';
+    if(c[1]==='f-support'&&SUPPORT_ANCIEN.test(v))v='aile';
     if(c[1]==='f-q'||c[1]==='f-prix'||c[1]==='f-prix-min'){e.value=v.slice(0,80);return}
     if(c[1]==='f-debut'||c[1]==='f-fin'){if(/^\d{4}-\d{2}-\d{2}$/.test(v))e.value=v;return}
     if(Array.prototype.some.call(e.options,function(o){return o.value===v}))e.value=v;
@@ -1487,7 +1505,7 @@ CMP_TEXTES = {
            "np": "Prix non publié",
            "offres": "offres", "offre1": "offre", "autre_offre": "autre offre", "autres_offres": "autres offres",
            "des": "dès", "plus_ecoles": "Afficher {n} écoles de plus",
-           "fam_croisiere": "Croisière", "fam_deriveur": "Dériveur", "fam_kite": "Kite", "fam_wingfoil": "Wingfoil", "fam_planche": "Planche à voile", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Théorie",
+           "fam_croisiere": "Croisière", "fam_deriveur": "Dériveur", "fam_aile": "Aile et planche", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Théorie",
            "fam_regate": "Régate", "fam_autre": "Autres cours",
            "support": "Support", "du": "Du", "au": "Au", "pres": "À quelques jours près",
            "duree": "Durée", "tol0": "exactes", "tol3": "± 3 jours", "tol7": "± 7 jours",
@@ -1503,7 +1521,7 @@ CMP_TEXTES = {
            "np": "Price not published",
            "offres": "offers", "offre1": "offer", "autre_offre": "more offer", "autres_offres": "more offers",
            "des": "from", "plus_ecoles": "Show {n} more schools",
-           "fam_croisiere": "Cruising", "fam_deriveur": "Dinghy", "fam_kite": "Kite", "fam_wingfoil": "Wingfoil", "fam_planche": "Windsurf", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Theory",
+           "fam_croisiere": "Cruising", "fam_deriveur": "Dinghy", "fam_aile": "Wing and board", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Theory",
            "fam_regate": "Racing", "fam_autre": "Other courses",
            "support": "Type", "du": "From", "au": "To", "pres": "Within a few days",
            "duree": "Duration", "tol0": "exact", "tol3": "± 3 days", "tol7": "± 7 days",
@@ -1519,7 +1537,7 @@ CMP_TEXTES = {
            "np": "Preis nicht veröffentlicht",
            "offres": "Angebote", "offre1": "Angebot", "autre_offre": "weitere Angebote", "autres_offres": "weitere Angebote",
            "des": "ab", "plus_ecoles": "{n} weitere Schulen zeigen",
-           "fam_croisiere": "Fahrtensegeln", "fam_deriveur": "Jolle", "fam_kite": "Kite", "fam_wingfoil": "Wingfoil", "fam_planche": "Windsurfen", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Theorie",
+           "fam_croisiere": "Fahrtensegeln", "fam_deriveur": "Jolle", "fam_aile": "Wing und Board", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Theorie",
            "fam_regate": "Regatta", "fam_autre": "Weitere Kurse",
            "support": "Art", "du": "Von", "au": "Bis", "pres": "Einige Tage Spielraum",
            "duree": "Dauer", "tol0": "genau", "tol3": "± 3 Tage", "tol7": "± 7 Tage",
@@ -1535,7 +1553,7 @@ CMP_TEXTES = {
            "np": "Prezzo non pubblicato",
            "offres": "offerte", "offre1": "offerta", "autre_offre": "altra offerta", "autres_offres": "altre offerte",
            "des": "da", "plus_ecoles": "Mostra altre {n} scuole",
-           "fam_croisiere": "Crociera", "fam_deriveur": "Deriva", "fam_kite": "Kite", "fam_wingfoil": "Wingfoil", "fam_planche": "Windsurf", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Teoria",
+           "fam_croisiere": "Crociera", "fam_deriveur": "Deriva", "fam_aile": "Ala e tavola", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Teoria",
            "fam_regate": "Regata", "fam_autre": "Altri corsi",
            "support": "Tipo", "du": "Dal", "au": "Al", "pres": "Con qualche giorno di margine",
            "duree": "Durata", "tol0": "esatte", "tol3": "± 3 giorni", "tol7": "± 7 giorni",
@@ -1551,7 +1569,7 @@ CMP_TEXTES = {
            "np": "Precio no publicado",
            "offres": "ofertas", "offre1": "oferta", "autre_offre": "oferta más", "autres_offres": "ofertas más",
            "des": "desde", "plus_ecoles": "Mostrar {n} escuelas más",
-           "fam_croisiere": "Crucero", "fam_deriveur": "Vela ligera", "fam_kite": "Kite", "fam_wingfoil": "Wingfoil", "fam_planche": "Windsurf", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Teoría",
+           "fam_croisiere": "Crucero", "fam_deriveur": "Vela ligera", "fam_aile": "Ala y tabla", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Teoría",
            "fam_regate": "Regata", "fam_autre": "Otros cursos",
            "support": "Tipo", "du": "Desde", "au": "Hasta", "pres": "Con unos días de margen",
            "duree": "Duración", "tol0": "exactas", "tol3": "± 3 días", "tol7": "± 7 días",
@@ -1567,7 +1585,7 @@ CMP_TEXTES = {
            "np": "Preço não publicado",
            "offres": "ofertas", "offre1": "oferta", "autre_offre": "oferta mais", "autres_offres": "ofertas mais",
            "des": "desde", "plus_ecoles": "Mostrar mais {n} escolas",
-           "fam_croisiere": "Cruzeiro", "fam_deriveur": "Vela ligeira", "fam_kite": "Kite", "fam_wingfoil": "Wingfoil", "fam_planche": "Windsurf", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Teoria",
+           "fam_croisiere": "Cruzeiro", "fam_deriveur": "Vela ligeira", "fam_aile": "Asa e prancha", "fam_pumpfoil": "Pumpfoil", "fam_theorie": "Teoria",
            "fam_regate": "Regata", "fam_autre": "Outros cursos",
            "support": "Tipo", "du": "De", "au": "Até", "pres": "Com alguns dias de margem",
            "duree": "Duração", "tol0": "exatas", "tol3": "± 3 dias", "tol7": "± 7 dias",

@@ -1754,7 +1754,7 @@ def formulaire_kit(adresse: str = "hello.sailingmore" + "@" + "gmail.com") -> st
             f'<a class="courriel" href="#" data-a="{local}" data-b="{domaine}" '
             f'data-t="kit_lien">notre adresse</a>.</p>'
             "<noscript><p class=\"kit-ou\">Sans JavaScript, demandez la grille par la page "
-            "<a href=\"/qui-sommes-nous.html\">contact</a> — elle part le jour même.</p></noscript>"
+            "<a href=\"/qui-sommes-nous.html\">contact</a>. Elle part le jour même.</p></noscript>"
             "<script>(function(){"
             "document.querySelectorAll('form.kit-form').forEach(function(f){"
             "if(f.dataset.a&&f.dataset.b)f.action='https://formsubmit.co/'+f.dataset.a+'@'+f.dataset.b;});"
