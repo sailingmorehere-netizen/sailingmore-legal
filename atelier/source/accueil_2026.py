@@ -27,6 +27,13 @@ from pathlib import Path
 import tete_page
 
 LANGUES = ["fr", "en", "de", "it", "es", "pt"]
+
+# Vérification Bing Webmaster Tools (04/12/2026, demandée par Nicolas) : la seule balise qui manquait
+# pour ouvrir le compte. Le jeton est public — il vit dans le HTML servi — donc il s'écrit ici et se
+# repose à chaque construction : aucun fichier à retrouver, rien à perdre au prochain rebuild.
+BING = ('<!--bing-debut--><meta name="msvalidate.01" content="B6C484461D23E3D0B822B0027AB487A7">'
+        '<!--bing-fin-->')
+
 MOIS = {
     "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -359,7 +366,7 @@ def page(racine: Path, verification: str = "") -> str:
     desc = (f"{sp_(x['offres'])} stages de voile à prix publiés dans {x['pays_offres']} pays, {sp_(x['regates'])} "
             "régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.")
     return tete_page.document(
-        "index.html", titre, desc, corps(x, T), verification=verification,
+        "index.html", titre, desc, corps(x, T), verification=verification + BING,
         donnees=jsonld.bloc(jsonld.site_web(), jsonld.organisation()),
         image_alt="Sailing More — la voile et la course au large, en images")
 
