@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # © 2026 Sailing More — tous droits réservés. All rights reserved.
-"""Importeur : ajoute à site/bateaux-fiches.json les voiliers à infobox de six autres Wikipédia (sv, nl, de, da, it, es).
+"""Importeur : ajoute à site/bateaux-fiches.json les voiliers à infobox de huit autres Wikipédia (sv, nl, de, da, it, es ; ru, pl comme sources).
 
 N'écrit aucun HTML (seul fiches_bateaux.py le fait). Ajoute seulement : une fiche existante n'est jamais touchée.
 Rejouable : les fiches `origine = wikipedia-autre` sont reconstruites depuis cache/bx-autres/, images conservées.
-Relève (GET seuls) : cache/_f56a_releve.py (pages) et cache/_f56a_liens.py (article anglais, élément Wikidata).
+Relève (GET seuls) : cache/_f56a_releve.py (pages) et cache/_f56a_liens.py (article anglais, élément Wikidata) ; ru et pl : cache/t28/releve.py.
 Seuil : nom + constructeur + 5 cotes physiques distinctes. Décision de la tâche 67 appliquée aux gabarits de
 classe (nl, de, da, it, es) : sans chantier nommé, la fiche part comme monotype, constructeur vide. En suédois le
 gabarit décrit des modèles de série : sans `tillverkare`, la page est refusée.
@@ -18,8 +18,11 @@ from fiches_bateaux_import import RACINE, SOURCE, cle, coherence, noms, slugifie
 CACHE = RACINE / "cache/bx-autres"
 DATE = "2026-12-03"
 ORIGINE = "wikipedia-autre"
+TARDIVES = {"ru": "2026-12-04", "pl": "2026-12-04"}   # relevées après coup : elles ne prennent jamais la place d'une fiche
+CYRILLIQUE = {"м²": "m²", "кв. м": "m²", "м2": "m²", "кг": "kg", "см": "cm", "мм": "mm", "м": "m"}
 GABARIT = {"sv": "Segelbåtsfakta", "nl": "Infobox zeilboot", "de": "Infobox Bootsklasse", "da": "Infoboks sejlbåd",
-           "it": "Barca a vela", "es": "Ficha de embarcación a vela"}
+           "it": "Barca a vela", "es": "Ficha de embarcación a vela",
+           "ru": "Карточка класса яхт", "pl": "Jacht infobox"}
 # paramètre -> champ ; « tirant » accepte une plage (dérive haute / basse)
 CHAMPS = {
     "sv": {"längd": "loa_m", "vattenlinjeslängd": "lwl_m", "vattenlinjelängd": "lwl_m", "bredd": "beam_m", "djup": "tirant",
@@ -41,16 +44,26 @@ CHAMPS = {
     "es": {"eslora": "loa_m", "LLF": "lwl_m", "manga": "beam_m", "calado": "tirant", "desplazamiento": "deplacement_kg",
            "peso": "deplacement_kg", "lastre": "lest_kg", "mayor": "gv_m2", "foque": "genoese_m2", "génova": "genoese_m2",
            "spinnaker": "spi_m2"},
+    "ru": {"наибольшая длина": "loa_m", "длина корпуса": "hull_length_m", "длина по ватерлинии": "lwl_m", "ширина габаритная": "beam_m",
+           "бимс": "beam_m", "ширина корпуса": "beam_m", "осадка": "tirant", "водоизмещение": "deplacement_kg", "масса корпуса": "poids_coque_kg",
+           "площадь парусов": "voilure_m2", "площадь грота": "gv_m2", "площадь фока": "genoese_m2", "площадь стакселя": "genoese_m2",
+           "площадь спинакера": "spi_m2"},
+    # unités fixées par le gabarit polonais : m, m², kg ; zanurzenie (zmin, zmax) en cm
+    "pl": {"długość": "loa_m", "lwk": "lwl_m", "szerokość": "beam_m", "zmin": "tirant", "zmax": "tirant", "wyporność": "deplacement_kg",
+           "masa": "deplacement_kg", "balast": "lest_kg", "powierzchnia": "voilure_m2", "grot": "gv_m2", "fok": "genoese_m2",
+           "spinaker": "spi_m2"},
 }
 # gabarits à unité fixe (la valeur nue est en m, kg, m²) ; ailleurs l'unité doit être écrite
-UNITE_FIXE = {"nl", "de", "it"}
+UNITE_FIXE = {"nl", "de", "it", "pl"}
 # en italien « costruttori » porte souvent l'architecte : seul « cantiere » (chantier) est lu
 CONSTRUCTEUR = {"sv": ("tillverkare",), "it": ("cantiere",)}
 PAS_UN_BATEAU = {"America's Cup World Series 2011-2013"}
 # un bateau unique, ou un modèle déjà fiché sous un autre nom (cotes comparées le 03/12/2026)
-ECARTEES = {"S/Y Moshulu", "Jeanneau Gin Fizz", "Scampi", "Hallberg-Rassy 24", "Efsix"}
+ECARTEES = {"S/Y Moshulu", "Jeanneau Gin Fizz", "Scampi", "Hallberg-Rassy 24", "Efsix",
+            "Moth international", "I Love Poland",
+            "Venus"}   # Moth et Venus (= Venus 22, cotes identiques) déjà fichés ; I Love Poland : une unité, pas un modèle
 ARCHITECTE = {"sv": ("konstruktör",), "nl": ("architect",), "da": ("designer",), "it": ("Progettista",)}
-ANNEE = {"sv": ("tillverkningsår",), "nl": ("jaar",), "da": ("år", "year"), "it": ("varata",)}
+ANNEE = {"pl": ("rok",), "ru": ("год",), "sv": ("tillverkningsår",), "nl": ("jaar",), "da": ("år", "year"), "it": ("varata",)}
 BORNE = {"max": "≤", "maximal": "≤", "maximaal": "≤", "máx": "≤", "min": "≥", "mind": "≥", "minimum": "≥", "mín": "≥", "minimaal": "≥"}
 
 
@@ -118,6 +131,12 @@ def mesure(v, champ, lg):
     t = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", v).replace("&nbsp;", " ").replace("\xa0", " ").replace("''", "")
     t = re.sub(r"\{\{\s*(?:nowrap|formatnum:?)\s*\|?([^{}|]*)\}\}", r"\1", t, flags=re.I)
     t = re.sub(r"\s+", " ", t).strip().rstrip(".")
+    if lg == "ru":
+        for cyr, lat in CYRILLIQUE.items():
+            t = t.replace(cyr, lat)
+        t = t.rstrip(".")
+    if lg == "pl" and champ == "tirant" and re.fullmatch(r"\d+(?:[.,]\d+)?", t):
+        t += " cm"
     borne = ""
     m = re.match(r"(?i)(maximal|maximaal|minimaal|minimum|máx|mín|max|mind|min)\b\.?\s*:?\s*", t)
     if m:
@@ -164,6 +183,8 @@ def fiche(page, lg):
         if p not in ib:
             continue
         r = mesure(ib[p], champ, lg)
+        if lg == "pl" and champ == "tirant" and r and not all(.03 <= x <= 6 for x in r[0]):
+            r = None
         if not r:
             continue
         ligne = f"| {p} = " + re.sub(r"\s+", " ", ib[p])[:200]
@@ -208,7 +229,7 @@ def fiche(page, lg):
     sources = []
 
     def src(champ, citation):
-        sources.append({"url": url, "champ": champ, "citation": citation, "consulte_le": DATE})
+        sources.append({"url": url, "champ": champ, "citation": citation, "consulte_le": TARDIVES.get(lg, DATE)})
     for champ, v in val.items():
         if champ == "draft":
             lo, hi = min(v), max(v)
@@ -239,7 +260,7 @@ def fiche(page, lg):
         src("production_debut", f"| {p} = " + re.sub(r"\s+", " ", ib[p])[:200])
     if constructeurs:
         src("constructeur", passage or f"| {pcons} = " + re.sub(r"\s+", " ", brut)[:200])
-    b.update(sources=sources, divergences=div, confiance="moyenne", releve_le=DATE)
+    b.update(sources=sources, divergences=div, confiance="moyenne", releve_le=TARDIVES.get(lg, DATE))
     return b, ""
 
 
@@ -270,10 +291,16 @@ def main():
                 continue
             candidats.append((b, lg, page["titre"], liens.get(f"{lg}:{page['titre']}", {})))
     # le même bateau sur plusieurs Wikipédia (même élément Wikidata) : on garde la page la mieux cotée
-    candidats.sort(key=lambda c: -len(c[0]["sources"]))
+    candidats.sort(key=lambda c: (c[1] in TARDIVES, -len(c[0]["sources"])))
     neuf, qids = [], set()
     for b, lg, titre, li in candidats:
         en = li.get("en", "")
+        if lg in TARDIVES:      # nom en caractères latins : celui de l'article anglais s'il existe, jamais une translittération
+            latin = re.sub(r"\s*\([^()]*\)\s*$", "", en or b["nom"]).strip()
+            if re.search(r"[\u0400-\u04ff]", latin):
+                raisons[f"{lg} : pas de nom en caractères latins"] += 1
+                continue
+            b["nom"], b["slug"] = latin, slugifier(latin.replace("ł", "l").replace("Ł", "L"))
         k = {cle(b["nom"]), noyau(b["nom"])} | ({cle(en), noyau(en)} if en else set())
         b["constructeur"] = "Bénéteau" if b["constructeur"] == "Beneteau" else b["constructeur"]
         if b["nom"] in ECARTEES or en in urls_en or k & cles or (li.get("qid") and li["qid"] in qids) or not b["slug"] or b["slug"] == "index":

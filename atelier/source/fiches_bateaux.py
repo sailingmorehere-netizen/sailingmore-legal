@@ -19,7 +19,7 @@ SEUIL (ordre de Nicolas, 26/11/2026 au soir) : nom + constructeur + 5 cotes chif
 et sa date. Une valeur sans source ne compte pas. Une divergence ne bloque pas : elle s'écrit.
 Les fiches `origine = wikipedia-en` viennent de scripts/fiches_bateaux_import.py, les fiches
 `origine = chantier` de scripts/fiches_bateaux_chantiers.py, les fiches
-`origine = wikipedia-autre` (sv, nl, de, da, it, es) de scripts/fiches_bateaux_autres.py.
+`origine = wikipedia-autre` (sv, nl, de, da, it, es, ru, pl) de scripts/fiches_bateaux_autres.py.
 IMAGES : 0 à 2 par fiche, jamais bloquant (champ images[] = {fichier, auteur, licence, url_source, date}).
 
     python3 scripts/fiches_bateaux.py           # écrit dans la copie

@@ -20,7 +20,7 @@ def get(u):
 ecarts = []
 for u, attendu in (("api/health.php", "200"), ("api/compte.php", "401"), ("api/favoris.php", "401"), ("api/export.php", "401"),
                    ("api/connexion.php", "405"), ("api/inscription.php", "405"), ("api/google-connexion.php", "405"), ("api/_compte.php", "403"),
-                   ("api/sql/001_comptes.sql", "403"), ("donnees/config.php", "404")):
+                   ("api/sql/001_comptes.sql", "403"), ("donnees/", "403"), ("donnees/config.php", "403")):
     c, b = get(u)
     print(u, c, b[:80].decode("utf8", "replace") if u.startswith("api/") and c in ("200", "401", "405") else "")
     if c != attendu:

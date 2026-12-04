@@ -1238,7 +1238,10 @@ def fichiers_a_publier() -> list[str]:
                          "indexnow-cle.txt",
                          # La liste blanche des liens sortants et sa redirection (03/12/2026, tâche 82) : sans
                          # elles ici, la reconstruction laissait l'ancienne liste dans `cache/rhum/site`.
-                         "go-liens.json", "go.php")
+                         "go-liens.json", "go.php",
+                         # API même origine, lot 1 (04/12/2026, tâche 33) : la sonde de santé et sa
+                         # protection. Les autres PHP des comptes entrent avec leurs lots.
+                         "api/health.php", "api/.htaccess")
              if (SITE / n).exists()]
     # Une page par pavillon (24/11/2026, chapitre des pavillons du cours) : 42 pages `pavillon-<id>.html`.
     # Elles se publient avec les autres, sinon elles restent locales et les liens du cours mènent à un 404.
