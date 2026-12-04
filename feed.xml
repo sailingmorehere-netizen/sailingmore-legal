@@ -5,11 +5,46 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Fri, 04 Dec 2026 01:45:50 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 02:10:25 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
   <generator>sailingmore.fr/feed_rss.py</generator>
+  <item>
+    <title>Nomenclature des voiliers, pièce par pièce | Sailing More</title>
+    <link>https://sailingmore.fr/bateaux.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/bateaux.html</guid>
+    <pubDate>Fri, 04 Dec 2026 02:10:23 +0000</pubDate>
+    <description>Les pièces de 9 bateaux sur un schéma : X35, Hobie 16, Laser, 49er, iQFOiL, kite, wingfoil, IMOCA et Ultim. Chaque mot renvoie au lexique.</description>
+  </item>
+  <item>
+    <title>Calendrier des régates : Léman, France, monde | Sailing More</title>
+    <link>https://sailingmore.fr/regates.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/regates.html</guid>
+    <pubDate>Fri, 04 Dec 2026 02:09:48 +0000</pubDate>
+    <description>2434 régates à venir dans 45 pays : dates, lieux, clubs et classes. Filtrez le Léman, la France ou le monde et trouvez votre prochaine course.</description>
+  </item>
+  <item>
+    <title>Stages, régates et cours de voile en Europe | Sailing More</title>
+    <link>https://sailingmore.fr/</link>
+    <guid isPermaLink="true">https://sailingmore.fr/</guid>
+    <pubDate>Fri, 04 Dec 2026 02:09:48 +0000</pubDate>
+    <description>871 stages de voile à prix publiés dans 31 pays, 2 601 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
+  </item>
+  <item>
+    <title>Cours théorique de voile gratuit | Sailing More</title>
+    <link>https://sailingmore.fr/cours.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
+    <pubDate>Fri, 04 Dec 2026 01:46:51 +0000</pubDate>
+    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
+  </item>
+  <item>
+    <title>Lexique de la voile : 505 mots définis | Sailing More</title>
+    <link>https://sailingmore.fr/lexique.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
+    <pubDate>Fri, 04 Dec 2026 01:46:33 +0000</pubDate>
+    <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
+  </item>
   <item>
     <title>Stages de voile en Europe, prix publiés | Sailing More</title>
     <link>https://sailingmore.fr/stages.html</link>
@@ -39,46 +74,11 @@
     <description>130 chants de marins expliqués : à quoi ils servaient à bord, et les paroles du domaine public dans leur langue d&#x27;origine.</description>
   </item>
   <item>
-    <title>Nomenclature des voiliers, pièce par pièce | Sailing More</title>
-    <link>https://sailingmore.fr/bateaux.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/bateaux.html</guid>
-    <pubDate>Fri, 04 Dec 2026 01:45:48 +0000</pubDate>
-    <description>Les pièces de 9 bateaux sur un schéma : X35, Hobie 16, Laser, 49er, iQFOiL, kite, wingfoil, IMOCA et Ultim. Chaque mot renvoie au lexique.</description>
-  </item>
-  <item>
     <title>Publicité voile : formules annonceurs | Sailing More</title>
     <link>https://sailingmore.fr/annonceurs.html</link>
     <guid isPermaLink="true">https://sailingmore.fr/annonceurs.html</guid>
     <pubDate>Fri, 04 Dec 2026 01:45:47 +0000</pubDate>
     <description>Touchez les abonnés voile de Sailing More sur Facebook et Instagram : formules de 390 à 1 290 € HT, rapport de portée sous 72 h.</description>
-  </item>
-  <item>
-    <title>Calendrier des régates : Léman, France, monde | Sailing More</title>
-    <link>https://sailingmore.fr/regates.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/regates.html</guid>
-    <pubDate>Fri, 04 Dec 2026 01:45:16 +0000</pubDate>
-    <description>2434 régates à venir dans 45 pays : dates, lieux, clubs et classes. Filtrez le Léman, la France ou le monde et trouvez votre prochaine course.</description>
-  </item>
-  <item>
-    <title>Stages, régates et cours de voile en Europe | Sailing More</title>
-    <link>https://sailingmore.fr/</link>
-    <guid isPermaLink="true">https://sailingmore.fr/</guid>
-    <pubDate>Fri, 04 Dec 2026 01:45:15 +0000</pubDate>
-    <description>871 stages de voile à prix publiés dans 31 pays, 2 601 régates à venir, un cours théorique gratuit et les règles de course en clair. Le média de la voile.</description>
-  </item>
-  <item>
-    <title>Lexique de la voile : 505 mots définis | Sailing More</title>
-    <link>https://sailingmore.fr/lexique.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
-    <pubDate>Fri, 04 Dec 2026 01:13:44 +0000</pubDate>
-    <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui…</description>
-  </item>
-  <item>
-    <title>Cours théorique de voile gratuit | Sailing More</title>
-    <link>https://sailingmore.fr/cours.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/cours.html</guid>
-    <pubDate>Fri, 04 Dec 2026 01:13:42 +0000</pubDate>
-    <description>Apprenez la théorie de la voile gratuitement : allures, réglages, cartes, marées, météo, balisage, RIPAM et règles de course, avec exercices corrigés.</description>
   </item>
 </channel>
 </rss>
