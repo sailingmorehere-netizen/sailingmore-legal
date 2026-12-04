@@ -64,15 +64,15 @@ IQFOIL = {
                       "it": "windsurf con foil; vela fissata al galleggiante dal piede d'albero",
                       "es": "windsurf con foil; vela fijada al flotador por el pie de mástil",
                       "pt": "windsurf com foil; vela fixada ao flutuador pelo pé do mastro",
-                      "de": "Windsurfboard mit Foil; Segel über den Mastfuß am Schwimmer befestigt"},
+                      "de": "Windsurfboard mit Foil; Segel über den Mastfuß am Schwimmer befestigt", "el": "ιστιοσανίδα με foil· το πανί στερεώνεται στη σανίδα με τη βάση του καταρτιού"},
               "serie": {"pl": "zaprojektowana w 2018; klasa olimpijska w Paryżu 2024 i Los Angeles 2028", "fr": "conçue en 2018 ; classe olympique à Paris 2024 et Los Angeles 2028",
                         "en": "designed in 2018; Olympic class at Paris 2024 and Los Angeles 2028",
                         "it": "progettata nel 2018; classe olimpica a Parigi 2024 e Los Angeles 2028",
                         "es": "diseñada en 2018; clase olímpica en París 2024 y Los Ángeles 2028",
                         "pt": "concebida em 2018; classe olímpica em Paris 2024 e Los Angeles 2028",
-                        "de": "2018 entworfen; olympische Klasse in Paris 2024 und Los Angeles 2028"}},
+                        "de": "2018 entworfen; olympische Klasse in Paris 2024 und Los Angeles 2028", "el": "σχεδιάστηκε το 2018· ολυμπιακή κλάση στο Παρίσι 2024 και στο Λος Άντζελες 2028"}},
     "desc": {"pl": "deski iQFOiL", "fr": "de la planche iQFOiL", "en": "of the iQFOiL windsurf board", "it": "della tavola iQFOiL",
-             "es": "de la tabla iQFOiL", "pt": "da prancha iQFOiL", "de": "des iQFOiL-Boards"},
+             "es": "de la tabla iQFOiL", "pt": "da prancha iQFOiL", "de": "des iQFOiL-Boards", "el": "της ιστιοσανίδας iQFOiL"},
 }
 
 # ───────────────────────────────────────────────────────────────────────────── kite Formula Kite
@@ -112,15 +112,15 @@ KITE = {
                       "it": "kite a cassoni chiusi tenuto da linee, barra, imbragatura, tavola con foil",
                       "es": "kite de cajones cerrados sujeto por líneas, barra, arnés, tabla con foil",
                       "pt": "kite de caixões fechados preso por linhas, barra, arnês, prancha com foil",
-                      "de": "Kite mit geschlossenen Kammern an Leinen, Bar, Trapezgurt, Foilboard"},
+                      "de": "Kite mit geschlossenen Kammern an Leinen, Bar, Trapezgurt, Foilboard", "el": "αετός με κλειστές κυψέλες που κρατιέται με σχοινιά, μπάρα ελέγχου, τραπέζιο, σανίδα με foil"},
               "serie": {"pl": "klasa olimpijska: kiteboard mężczyzn i kobiet na igrzyskach w Los Angeles 2028", "fr": "classe olympique : kiteboard masculin et féminin aux Jeux de Los Angeles 2028",
                         "en": "Olympic class: men's and women's kiteboard at the Los Angeles 2028 Games",
                         "it": "classe olimpica: kiteboard maschile e femminile ai Giochi di Los Angeles 2028",
                         "es": "clase olímpica: kiteboard masculino y femenino en los Juegos de Los Ángeles 2028",
                         "pt": "classe olímpica: kiteboard masculino e feminino nos Jogos de Los Angeles 2028",
-                        "de": "olympische Klasse: Kiteboard der Männer und Frauen bei den Spielen von Los Angeles 2028"}},
+                        "de": "olympische Klasse: Kiteboard der Männer und Frauen bei den Spielen von Los Angeles 2028", "el": "ολυμπιακή κλάση: kiteboard ανδρών και γυναικών στους Αγώνες του Λος Άντζελες 2028"}},
     "desc": {"pl": "kite'a Formula Kite", "fr": "du kite Formula Kite", "en": "of the Formula Kite", "it": "del Formula Kite",
-             "es": "del Formula Kite", "pt": "do Formula Kite", "de": "des Formula Kite"},
+             "es": "del Formula Kite", "pt": "do Formula Kite", "de": "des Formula Kite", "el": "του Formula Kite"},
 }
 
 # ───────────────────────────────────────────────────────────────────────────── wing
@@ -161,15 +161,15 @@ WING = {
                       "it": "ala gonfiabile tenuta a mano, senza albero né linee; galleggiante con foil",
                       "es": "ala hinchable sujeta a mano, sin mástil ni líneas; flotador con foil",
                       "pt": "asa insuflável segura à mão, sem mastro nem linhas; flutuador com foil",
-                      "de": "aufblasbarer Handflügel ohne Mast und Leinen; Schwimmer mit Foil"},
+                      "de": "aufblasbarer Handflügel ohne Mast und Leinen; Schwimmer mit Foil", "el": "φουσκωτό φτερό που κρατιέται με τα χέρια, χωρίς κατάρτι και χωρίς σχοινιά· σανίδα με foil"},
               "serie": {"pl": "to nie jest klasa olimpijska: wingfoil uprawia się rekreacyjnie i na zawodach związkowych", "fr": "pas de série olympique : le wingfoil se pratique en loisir et en compétition fédérale",
                         "en": "not an Olympic class: wingfoiling is practised for leisure and in federation events",
                         "it": "non è una classe olimpica: il wingfoil si pratica per diporto e in gare federali",
                         "es": "no es clase olímpica: el wingfoil se practica por ocio y en competición federativa",
                         "pt": "não é classe olímpica: o wingfoil pratica-se em lazer e em competição federativa",
-                        "de": "keine olympische Klasse: Wingfoilen wird als Freizeitsport und im Verbandswettkampf betrieben"}},
+                        "de": "keine olympische Klasse: Wingfoilen wird als Freizeitsport und im Verbandswettkampf betrieben", "el": "δεν είναι ολυμπιακή κλάση: το wingfoil ασκείται για αναψυχή και σε διοργανώσεις των ομοσπονδιών"}},
     "desc": {"pl": "zestawu wingfoil", "fr": "du wingfoil", "en": "of the wingfoil", "it": "del wingfoil", "es": "del wingfoil",
-             "pt": "do wingfoil", "de": "des Wingfoils"},
+             "pt": "do wingfoil", "de": "des Wingfoils", "el": "του wingfoil"},
 }
 
 # ───────────────────────────────────────────────────────────────────────────── IMOCA
@@ -218,15 +218,15 @@ IMOCA = {
                       "it": "monoscafo di 60 piedi, albero-ala, fiocco, chiglia basculante con bulbo e foil",
                       "es": "monocasco de 60 pies, mástil-ala, foque, quilla pivotante con bulbo y foils",
                       "pt": "monocasco de 60 pés, mastro-asa, estai, quilha pivotante com bulbo e foils",
-                      "de": "60-Fuß-Monohull, Flügelmast, Fock, Schwenkkiel mit Bleibombe und Foils"},
+                      "de": "60-Fuß-Monohull, Flügelmast, Fock, Schwenkkiel mit Bleibombe und Foils", "el": "μονόγαστρο 60 ποδών, κατάρτι-φτερό, φλόκος, ανακλινόμενη καρίνα με βολβό και foils"},
               "serie": {"pl": "stowarzyszenie klasy powstało w 1991; hydroskrzydła pojawiły się w Vendée Globe 2016-2017", "fr": "association de classe créée en 1991 ; foils apparus au Vendée Globe 2016-2017",
                         "en": "class association created in 1991; foils arrived at the 2016-2017 Vendée Globe",
                         "it": "associazione di classe creata nel 1991; foil comparsi alla Vendée Globe 2016-2017",
                         "es": "asociación de clase creada en 1991; foils desde la Vendée Globe 2016-2017",
                         "pt": "associação de classe criada em 1991; foils desde a Vendée Globe 2016-2017",
-                        "de": "Klassenvereinigung 1991 gegründet; Foils seit der Vendée Globe 2016-2017"}},
+                        "de": "Klassenvereinigung 1991 gegründet; Foils seit der Vendée Globe 2016-2017", "el": "η ένωση της κλάσης ιδρύθηκε το 1991· τα foils εμφανίστηκαν στο Vendée Globe 2016-2017"}},
     "desc": {"pl": "jednokadłubowca IMOCA", "fr": "du monocoque IMOCA", "en": "of the IMOCA monohull", "it": "del monoscafo IMOCA",
-             "es": "del monocasco IMOCA", "pt": "do monocasco IMOCA", "de": "des IMOCA-Monohulls"},
+             "es": "del monocasco IMOCA", "pt": "do monocasco IMOCA", "de": "des IMOCA-Monohulls", "el": "του μονόγαστρου IMOCA"},
 }
 
 # ───────────────────────────────────────────────────────────────────────────── Ultim
@@ -280,15 +280,15 @@ ULTIM = {
                       "it": "trimarano con foil, albero-ala, randa e fiocco; larghezza massima di 23 m",
                       "es": "trimarán con foils, mástil-ala, mayor y foque; manga máxima de 23 m",
                       "pt": "trimarã com foils, mastro-asa, vela grande e estai; boca máxima de 23 m",
-                      "de": "Foiling-Trimaran, Flügelmast, Groß und Fock; maximale Breite 23 m"},
+                      "de": "Foiling-Trimaran, Flügelmast, Groß und Fock; maximale Breite 23 m", "el": "ιπτάμενο τριμαράν με foils, κατάρτι-φτερό, μαΐστρα και φλόκος· μέγιστο πλάτος 23 m"},
               "serie": {"pl": "klasa Ultim 32/23 utworzona oficjalnie w 2018 przez Francuską Federację Żeglarską", "fr": "classe Ultim 32/23 créée officiellement en 2018 par la Fédération française de voile",
                         "en": "Ultim 32/23 class officially created in 2018 by the French Sailing Federation",
                         "it": "classe Ultim 32/23 creata ufficialmente nel 2018 dalla Federazione francese di vela",
                         "es": "clase Ultim 32/23 creada oficialmente en 2018 por la Federación Francesa de Vela",
                         "pt": "classe Ultim 32/23 criada oficialmente em 2018 pela Federação Francesa de Vela",
-                        "de": "Klasse Ultim 32/23 2018 offiziell vom französischen Segelverband geschaffen"}},
+                        "de": "Klasse Ultim 32/23 2018 offiziell vom französischen Segelverband geschaffen", "el": "η κλάση Ultim 32/23 δημιουργήθηκε επίσημα το 2018 από τη Γαλλική Ομοσπονδία Ιστιοπλοΐας"}},
     "desc": {"pl": "trimarana Ultim", "fr": "du trimaran Ultim", "en": "of the Ultim trimaran", "it": "del trimarano Ultim",
-             "es": "del trimarán Ultim", "pt": "do trimarã Ultim", "de": "des Trimarans Ultim"},
+             "es": "del trimarán Ultim", "pt": "do trimarã Ultim", "de": "des Trimarans Ultim", "el": "του τριμαράν Ultim"},
 }
 
 BATEAUX_2 = [IQFOIL, KITE, WING, IMOCA, ULTIM]

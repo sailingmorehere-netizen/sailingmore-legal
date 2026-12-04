@@ -5135,7 +5135,9 @@
    "verifie": "2026-11-22",
    "lat": 47.694,
    "lon": 9.062,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/4803feebada5f110.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Segelschule Insel Reichenau",
@@ -5162,7 +5164,9 @@
    "verifie": "2026-11-22",
    "lat": 47.694,
    "lon": 9.062,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/b44760229f7b719d.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Segelschule Insel Reichenau",
@@ -5189,7 +5193,9 @@
    "verifie": "2026-11-22",
    "lat": 47.694,
    "lon": 9.062,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/d9d58a3cb63e36f4.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Segelschule Insel Reichenau",
@@ -5216,7 +5222,9 @@
    "verifie": "2026-11-22",
    "lat": 47.694,
    "lon": 9.062,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/515a07f311ff16a2.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Segelschule Insel Reichenau",
@@ -5243,7 +5251,9 @@
    "verifie": "2026-11-22",
    "lat": 47.694,
    "lon": 9.062,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/3fe44b053421950e.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Segelschule Insel Reichenau",
@@ -5270,7 +5280,9 @@
    "verifie": "2026-12-04",
    "lat": 47.694,
    "lon": 9.062,
-   "precision": "ville"
+   "precision": "ville",
+   "image": "stages-img/7773aa422eb545c1.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Segelschule Rückenwind",
@@ -25146,7 +25158,9 @@
    "lon": 13.59,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "image": "stages-img/e7cfe4d4b5688f7f.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Jadralni klub Pirat",
@@ -25178,7 +25192,9 @@
    "lon": 13.59,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "image": "stages-img/9357e527a0125463.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Jadralni klub Pirat",
@@ -25210,7 +25226,9 @@
    "lon": 13.59,
    "precision": "ville",
    "controle": "non controle",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "image": "stages-img/54464381e25836ef.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Jadralni klub Pirat",
@@ -25242,7 +25260,9 @@
    "lon": 13.59,
    "precision": "ville",
    "controle": "oui",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "image": "stages-img/17c2aca8c7922166.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Jadralni klub Pirat",
@@ -25274,7 +25294,9 @@
    "lon": 13.59,
    "precision": "ville",
    "controle": "oui",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "image": "stages-img/4c007e678ca352d1.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Jadralni klub Pirat",
@@ -25306,7 +25328,9 @@
    "lon": 13.59,
    "precision": "ville",
    "controle": "oui",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "image": "stages-img/c906388ecadc30bc.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Navtikon – šola jadranja",
@@ -25768,21 +25792,21 @@
    "niveau": "debutant",
    "debut": null,
    "fin": null,
-   "prix": null,
+   "prix": 590.0,
    "devise": "EUR",
-   "prix_eur": null,
-   "prix_publie": false,
+   "prix_eur": 590,
+   "prix_publie": true,
    "prix_releve": 590.0,
    "prix_releve_eur": 590,
    "duree_jours": null,
    "duree_texte": "22 h teórie + 15 h praxe (kat. C)",
    "type": "apprentissage",
    "lien": "https://proyacht.sk/?pagename=kapitanske-kurzy/vodca-maleho-plavidla",
-   "verifie": "2026-12-03",
+   "verifie": "2026-12-04",
    "lat": 48.6,
    "lon": 17.83,
    "precision": "ville",
-   "controle": "non controle",
+   "controle": "oui",
    "source": "europe-vague2 26/11/2026",
    "image": "stages-img/bf6f01488ec4903e.webp",
    "image_src": "site",
@@ -27188,7 +27212,9 @@
    "lon": 23.32,
    "precision": "ville",
    "controle": "oui",
-   "source": "europe-vague2 26/11/2026"
+   "source": "europe-vague2 26/11/2026",
+   "image": "stages-img/a9fcd64654d02628.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Deauville Yacht Club",
@@ -27328,7 +27354,9 @@
    "verifie": "2026-11-30",
    "controle": "oui",
    "source": "tache 25 regate 30/11/2026",
-   "niveau_src": "page"
+   "niveau_src": "page",
+   "image": "stages-img/82bb0adfc5123025.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Guides du Grand Large",
@@ -27362,7 +27390,9 @@
    "verifie": "2026-11-30",
    "controle": "oui",
    "source": "tache 25 regate 30/11/2026",
-   "niveau_src": "page"
+   "niveau_src": "page",
+   "image": "stages-img/3205ee2cde920cc8.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Société Nautique de La Trinité-sur-Mer",
@@ -29286,7 +29316,9 @@
    "prix_publie": true,
    "verifie": "2026-11-30",
    "controle": "oui",
-   "source": "tache 25 regate 30/11/2026"
+   "source": "tache 25 regate 30/11/2026",
+   "image": "stages-img/b0d02e5cf3773546.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Terra Incógnita",
@@ -29319,7 +29351,9 @@
    "prix_publie": true,
    "verifie": "2026-11-30",
    "controle": "oui",
-   "source": "tache 25 regate 30/11/2026"
+   "source": "tache 25 regate 30/11/2026",
+   "image": "stages-img/b0d02e5cf3773546.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Terra Incógnita",
@@ -29352,7 +29386,9 @@
    "prix_publie": true,
    "verifie": "2026-11-30",
    "controle": "oui",
-   "source": "tache 25 regate 30/11/2026"
+   "source": "tache 25 regate 30/11/2026",
+   "image": "stages-img/b0d02e5cf3773546.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Terra Incógnita",
@@ -29385,7 +29421,9 @@
    "prix_publie": true,
    "verifie": "2026-11-30",
    "controle": "oui",
-   "source": "tache 25 regate 30/11/2026"
+   "source": "tache 25 regate 30/11/2026",
+   "image": "stages-img/b0d02e5cf3773546.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Yacht Club Sharks",
@@ -30015,7 +30053,9 @@
    "prix_publie": true,
    "verifie": "2026-12-04",
    "controle": "oui",
-   "source": "tache 25 regate 30/11/2026"
+   "source": "tache 25 regate 30/11/2026",
+   "image": "stages-img/7f500ed38c775b61.jpg",
+   "image_src": "stage"
   },
   {
    "ecole": "Rotterdamsche Zeilvereeniging",

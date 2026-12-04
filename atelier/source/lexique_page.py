@@ -84,6 +84,24 @@ UI = {
            "un": "Begriff", "n": "Begriffe", "aucun": "Kein Begriff passt zu dieser Suche.",
            "desole": "Entschuldigung für das Französische: Das bretonische Wort für diesen Begriff fehlt noch.",
            "cours": "Die Lektion", "stage": "Kurs buchen", "trad": "Übersetzung", "mot2": "Zweites Wort", "fiche": "Das Bootsdatenblatt", "detail": "Das Wort im Detail"},
+ "el": {
+  "titre": "Ιστιοπλοϊκό λεξικό",
+  "chapo": "Οι λέξεις της ιστιοπλοΐας, καθεμία εξηγημένη σε μία πρόταση και μεταφρασμένη σε έξι γλώσσες.",
+  "retour": "← Sailing More",
+  "placeholder": "Μια λέξη, ένα μέρος του σκάφους, ένας ορισμός…",
+  "aria": "Αναζήτηση στο λεξικό",
+  "tous": "Όλα",
+  "theme": "Θέμα",
+  "un": "όρος",
+  "n": "όροι",
+  "aucun": "Κανένας όρος δεν ταιριάζει με αυτή την αναζήτηση.",
+  "desole": "Συγγνώμη για τα γαλλικά: η βρετονική λέξη λείπει ακόμη.",
+  "cours": "Το μάθημα",
+  "stage": "Κλείστε ένα μάθημα",
+  "trad": "Μετάφραση",
+  "mot2": "Δεύτερη λέξη",
+  "fiche": "Τεχνικό δελτίο σκάφους",
+  "detail": "Η λέξη αναλυτικά"},
 }
 
 # Chaque mot renvoie à deux endroits (Nicolas, 25/11/2026 : « il faut que les mots des lexiques renvoient
@@ -432,11 +450,12 @@ def _ld_lexique(themes: list[dict]) -> str:
 
 
 def page_lexique(d: dict | None = None) -> str:
+    import site_blocks  # servies() : langues ouvertes seulement
     d = d or charger()
     themes = themes_affichables(d)
     total = sum(len(t["termes"]) for t in themes)
     ui = UI["fr"]
-    donnees = {"langues": LANGUES, "ui": UI, "themes": themes,
+    donnees = {"langues": LANGUES, "ui": site_blocks.servies(UI), "themes": themes,
                "cours": {c: numero_chapitre().get(a, 1) for c, a in COURS_PAR_THEME.items()},
                "cours_defaut": numero_chapitre().get(COURS_DEFAUT, 1),
                "lecons": {l: {n: p for (n, lg), p in lecons().items() if lg == l} for l in LANGUES}}

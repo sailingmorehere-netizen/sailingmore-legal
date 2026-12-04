@@ -119,6 +119,36 @@ UI = {
            "sans_prix": "Pozostałe oferty bez ceny ({n}) są na stronie kursów, poza tym zestawieniem.",
            "stages": "Wszystkie oferty, z ceną i bez →",
            "pied": "Ceny odczytane ze stron szkół dnia {d}. Zmieniła się cena albo brakuje kursu? Wiążące są dane szkoły."},
+ "el": {
+  "titre": "Σύγκριση μαθημάτων ιστιοπλοΐας",
+  "retour": "← Sailing More",
+  "chapo": "Τα μαθήματα για τα οποία η σχολή δημοσιεύει τιμή, ταξινομημένα κατά τιμή ανά ημέρα. Η τιμή είναι της σχολής, στο νόμισμά της· το αντίστοιχο ποσό σε ευρώ είναι ενδεικτικό. Κάθε γραμμή οδηγεί στη σελίδα της σχολής, η οποία είναι και η αρμόδια.",
+  "pays": "Προορισμός",
+  "langue": "Γλώσσα",
+  "niveau": "Επίπεδο",
+  "duree": "Διάρκεια",
+  "tri": "Ταξινόμηση κατά",
+  "tous": "Όλα",
+  "t_jour": "Τιμή ανά ημέρα",
+  "t_total": "Συνολική τιμή",
+  "t_duree": "Διάρκεια",
+  "col_stage": "Μάθημα",
+  "col_prix": "Τιμή",
+  "col_jour": "Ανά ημέρα",
+  "col_duree": "Διάρκεια",
+  "col_niv": "Επίπεδο",
+  "col_lang": "Γλώσσα",
+  "col_pays": "Προορισμός",
+  "j": "ημ.",
+  "jours": "ημέρες",
+  "nd": "η διάρκεια δεν έχει δημοσιευτεί",
+  "compte": "Εμφανίζονται {n} προσφορές από {t}",
+  "aucune": "Καμία προσφορά δεν ταιριάζει με αυτά τα φίλτρα.",
+  "taux": "≈ {x} € (ισοτιμία της {d})",
+  "voir": "Δείτε →",
+  "sans_prix": "Άλλες {n} προσφορές δεν δείχνουν τιμή: βρίσκονται στη σελίδα των μαθημάτων, εκτός αυτής της κατάταξης.",
+  "stages": "Όλες οι προσφορές, με ή χωρίς τιμή →",
+  "pied": "Τιμές όπως διαβάστηκαν στις σελίδες των σχολών στις {d}. Άλλαξε κάποια τιμή ή λείπει κάποιο μάθημα; Αρμόδια είναι η σχολή."},
 }
 
 # Bloc « Prix de référence en France » (tâche n°22, 26/11/2026). Moyennes FFVoile 2025 : étude tarifaire EFVoile.
@@ -360,10 +390,11 @@ def lignes(d: dict | None = None):
 
 
 def construire(d: dict | None = None) -> str:
+    import site_blocks  # servies() : langues ouvertes seulement
     import site_blocks
     avec, sans, d = lignes(d)
     taux_date = d.get("releve") or d.get("maj") or ""
-    niv_noms = {n: {lg: SP.LIBELLES_NIVEAU.get(lg, SP.LIBELLES_NIVEAU["en"])[n] for lg in UI}
+    niv_noms = {n: {lg: SP.LIBELLES_NIVEAU.get(lg, SP.LIBELLES_NIVEAU["en"])[n] for lg in site_blocks.servies(UI)}
                 for n in SP.NIVEAUX if n in SP.LIBELLES_NIVEAU["fr"]}
     trs = []
     for o in avec:
@@ -391,7 +422,7 @@ def construire(d: dict | None = None) -> str:
             f"<td>{niv_cell}</td><td>{H.escape(LANG(o))}</td><td>{H.escape(o.get('pays_nom') or '')}</td>"
             f"<td><a href=\"{H.escape(lien, quote=True)}\" rel=\"nofollow noopener\" data-voir>Voir →</a></td></tr>")
     donnees = {
-        "ui": UI, "niv": niv_noms, "noms": SP.LANGUES,
+        "ui": site_blocks.servies(UI), "niv": niv_noms, "noms": SP.LANGUES,
         "pays": sorted({(o["pays"], o["pays_nom"]) for o in avec if o.get("pays")}, key=lambda x: x[1]),
         "langues": sorted({o["langue"] for o in avec if o.get("langue")}),
         "niveaux": [n for n in SP.NIVEAUX if any(o.get("niveau") == n for o in avec)],

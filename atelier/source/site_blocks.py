@@ -604,6 +604,11 @@ LANGUES_ETUDE = ["nl", "el", "hr", "sv", "da", "no", "tr"]
 LANGUES_CIBLES = LANGUES_SITE + LANGUES_ETUDE
 LANGUES_PRETES = {"fr", "en", "it", "es", "pt", "de"}
 LANGUES = [l for l in LANGUES_SITE if l in LANGUES_PRETES]
+
+
+def servies(textes: dict) -> dict:
+    """`textes` {langue: …} sans les langues à l'étude non ouvertes : traduites dans la source, absentes des pages."""
+    return {l: t for l, t in textes.items() if l not in LANGUES_ETUDE or l in LANGUES_PRETES}
 LANGUE_BZH = "bzh"
 LANGUES_INTERFACE = LANGUES + [LANGUE_BZH]
 BALISE_LANG = {"bzh": "br"}
@@ -867,7 +872,7 @@ AVIS_CONSTRUCTION = {
     # Le breton garde sa phrase telle quelle : « à ne pas partager » n'a pas de traduction
     # vérifiée, et on n'invente pas de breton (règle du site). Le sens « non public » y est déjà.
     "bzh": "Lec'hienn war sevel — n'eo ket publik",
-    "pl": "Strona w budowie — podgląd, nie udostępniać",
+    "pl": "Strona w budowie — podgląd, nie udostępniać", "el": "Ιστότοπος υπό κατασκευή — προεπισκόπηση, μην τον κοινοποιείτε",
 }
 
 _AVIS_CSS = """<style>
@@ -991,7 +996,7 @@ def avis_construction(sans_barre: bool = False) -> str:
     """
     spans = "".join(
         f'<span data-l="{l}"{" hidden" if l != "fr" else ""}>{t}</span>'
-        for l, t in AVIS_CONSTRUCTION.items()
+        for l, t in servies(AVIS_CONSTRUCTION).items()
     )
     if sans_barre:
         # Pages dont la tête n'est pas la barre `.entete` : collé tout en haut, langue lue sur <html lang>.

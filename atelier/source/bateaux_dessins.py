@@ -94,15 +94,15 @@ X35 = {
               "rig": {"pl": "slup z takielunkiem ułamkowym, grot i fok", "fr": "sloop fractionné, grand-voile et foc",
                       "en": "fractional sloop, mainsail and jib", "it": "sloop frazionato, randa e fiocco",
                       "es": "balandro fraccionado, mayor y foque", "pt": "sloop fracionado, vela grande e estai",
-                      "de": "Slup mit Fraktionalrigg, Groß und Fock"},
+                      "de": "Slup mit Fraktionalrigg, Groß und Fock", "el": "σλουπ με κλασματική αρματωσιά, μαΐστρα και φλόκος"},
               "serie": {"pl": "zaprojektowany w 2005, zwodowany w 2006; monotyp uznany przez World Sailing", "fr": "dessinée en 2005, lancée en 2006 ; monotype reconnu par World Sailing",
                         "en": "designed in 2005, launched in 2006; one-design recognised by World Sailing",
                         "it": "progettata nel 2005, varata nel 2006; monotipo riconosciuto da World Sailing",
                         "es": "diseñada en 2005, botada en 2006; monotipo reconocido por World Sailing",
                         "pt": "desenhada em 2005, lançada em 2006; monotipo reconhecido pela World Sailing",
-                        "de": "2005 entworfen, 2006 vorgestellt; von World Sailing anerkannte Einheitsklasse"}},
+                        "de": "2005 entworfen, 2006 vorgestellt; von World Sailing anerkannte Einheitsklasse", "el": "σχεδιάστηκε το 2005, καθελκύστηκε το 2006· μονοτυπία αναγνωρισμένη από τη World Sailing"}},
     "desc": {"pl": "jachtu X35", "fr": "du voilier habitable X35", "en": "of the X35 cruiser-racer", "it": "della barca X35",
-             "es": "del velero X35", "pt": "do veleiro X35", "de": "der Yacht X35"},
+             "es": "del velero X35", "pt": "do veleiro X35", "de": "der Yacht X35", "el": "του σκάφους αγώνων και κρουαζιέρας X35"},
 }
 
 # ───────────────────────────────────────────────────────────────────────────── Hobie 16
@@ -157,15 +157,15 @@ HOBIE = {
                       "it": "catamarano con trapezio; randa, fiocco, spinnaker opzionale",
                       "es": "catamarán con trapecio; mayor, foque, spinnaker opcional",
                       "pt": "catamarã com trapézio; vela grande, estai, spinnaker opcional",
-                      "de": "Trapez-Katamaran; Groß, Fock, Spinnaker als Option"},
+                      "de": "Trapez-Katamaran; Groß, Fock, Spinnaker als Option", "el": "καταμαράν με τραπέζιο· μαΐστρα, φλόκος, προαιρετικό μπαλόνι"},
               "serie": {"pl": "pierwsze łodzie w 1969; spinaker to dodatkowy zestaw poza przepisami klasy", "fr": "premiers bateaux en 1969 ; le spi est un kit hors jauge de la série",
                         "en": "first boats in 1969; the spinnaker is an optional kit outside the class rules",
                         "it": "primi esemplari nel 1969; lo spinnaker è un kit fuori dalla regola di classe",
                         "es": "primeros barcos en 1969; el spinnaker es un kit fuera del reglamento de la clase",
                         "pt": "primeiros barcos em 1969; o spinnaker é um kit fora das regras da classe",
-                        "de": "erste Boote 1969; der Spinnaker ist ein Zusatzkit außerhalb der Klassenregeln"}},
+                        "de": "erste Boote 1969; der Spinnaker ist ein Zusatzkit außerhalb der Klassenregeln", "el": "πρώτα σκάφη το 1969· το μπαλόνι είναι προαιρετικό κιτ εκτός των κανονισμών της κλάσης"}},
     "desc": {"pl": "katamaranu Hobie 16", "fr": "du catamaran Hobie 16", "en": "of the Hobie 16 catamaran", "it": "del catamarano Hobie 16",
-             "es": "del catamarán Hobie 16", "pt": "do catamarã Hobie 16", "de": "des Katamarans Hobie 16"},
+             "es": "del catamarán Hobie 16", "pt": "do catamarã Hobie 16", "de": "des Katamarans Hobie 16", "el": "του καταμαράν Hobie 16"},
 }
 
 # ───────────────────────────────────────────────────────────────────────────── Laser
@@ -213,15 +213,15 @@ LASER = {
               "rig": {"pl": "tylko jeden żagiel, bez foka i spinakera", "fr": "une seule voile, sans foc ni spinnaker",
                       "en": "one sail only, no jib and no spinnaker", "it": "una sola vela, senza fiocco né spinnaker",
                       "es": "una sola vela, sin foque ni spinnaker", "pt": "uma só vela, sem estai nem spinnaker",
-                      "de": "nur ein Segel, ohne Fock und Spinnaker"},
+                      "de": "nur ein Segel, ohne Fock und Spinnaker", "el": "ένα μόνο πανί, χωρίς φλόκο και χωρίς μπαλόνι"},
               "serie": {"pl": "zaprojektowany w 1970; żagiel 7,06 m² w takielunku standardowym (ILCA 7)", "fr": "dessiné en 1970 ; voile de 7,06 m² pour le gréement standard (ILCA 7)",
                         "en": "designed in 1970; 7.06 m² sail for the standard rig (ILCA 7)",
                         "it": "progettato nel 1970; vela di 7,06 m² per l'armo standard (ILCA 7)",
                         "es": "diseñado en 1970; vela de 7,06 m² en el aparejo estándar (ILCA 7)",
                         "pt": "desenhado em 1970; vela de 7,06 m² no aparelho padrão (ILCA 7)",
-                        "de": "1970 entworfen; 7,06 m² Segel im Standardrigg (ILCA 7)"}},
+                        "de": "1970 entworfen; 7,06 m² Segel im Standardrigg (ILCA 7)", "el": "σχεδιάστηκε το 1970· πανί 7,06 m² για τη βασική αρματωσιά (ILCA 7)"}},
     "desc": {"pl": "łodzi Laser", "fr": "du dériveur Laser", "en": "of the Laser dinghy", "it": "del dinghy Laser",
-             "es": "de la deriva Laser", "pt": "do dinghy Laser", "de": "der Jolle Laser"},
+             "es": "de la deriva Laser", "pt": "do dinghy Laser", "de": "der Jolle Laser", "el": "της λέμβου Laser"},
 }
 
 # ───────────────────────────────────────────────────────────────────────────── 49er
@@ -273,15 +273,15 @@ S49 = {
                       "it": "skiff a due trapezi; randa, fiocco e spinnaker asimmetrico su bompresso",
                       "es": "skiff con dos trapecios; mayor, foque y spinnaker asimétrico en bauprés",
                       "pt": "skiff com dois trapézios; vela grande, estai e spinnaker assimétrico em gurupés",
-                      "de": "Skiff mit zwei Trapezen; Groß, Fock und asymmetrischer Spinnaker am Bugspriet"},
+                      "de": "Skiff mit zwei Trapezen; Groß, Fock und asymmetrischer Spinnaker am Bugspriet", "el": "skiff με δύο τραπέζια· μαΐστρα, φλόκος και ασύμμετρο μπαλόνι σε μπαστούνι"},
               "serie": {"pl": "klasa olimpijska od igrzysk w Sydney w 2000 roku", "fr": "classe olympique depuis les Jeux de Sydney, en 2000",
                         "en": "Olympic class since the Sydney Games in 2000",
                         "it": "classe olimpica dai Giochi di Sydney, nel 2000",
                         "es": "clase olímpica desde los Juegos de Sídney, en 2000",
                         "pt": "classe olímpica desde os Jogos de Sydney, em 2000",
-                        "de": "olympische Klasse seit den Spielen von Sydney 2000"}},
+                        "de": "olympische Klasse seit den Spielen von Sydney 2000", "el": "ολυμπιακή κλάση από τους Αγώνες του Σίδνεϊ το 2000"}},
     "desc": {"pl": "skiffa 49er", "fr": "du skiff 49er", "en": "of the 49er skiff", "it": "dello skiff 49er",
-             "es": "del skiff 49er", "pt": "do skiff 49er", "de": "des 49er-Skiffs"},
+             "es": "del skiff 49er", "pt": "do skiff 49er", "de": "des 49er-Skiffs", "el": "του skiff 49er"},
 }
 
 def cotes_reelles() -> dict:

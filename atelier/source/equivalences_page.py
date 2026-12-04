@@ -131,6 +131,24 @@ UI = {
            "a_verifier": "do sprawdzenia", "compte": "Opublikowane równoważności: {n}",
            "pied": "Równoważność wydaje się błędna albo oficjalny dokument się zmienił? Napisz do nas: wiersz zostanie wycofany na czas sprawdzenia.",
            "stages": "Zobacz kursy żeglarskie →"},
+ "el": {
+  "titre": "Αντιστοιχίες ιστιοπλοϊκών πιστοποιήσεων",
+  "chapo": "Σε ποιο επίπεδο FFVoile, SKS ή ICC οδηγεί αυτό το μάθημα RYA στην Ελλάδα; Κάθε αντιστοιχία σε αυτή τη σελίδα προέρχεται από επίσημο έγγραφο, με σύνδεσμο, και έχει ελεγχθεί από εκπαιδευτή πριν δημοσιευτεί.",
+  "de": "Από το σύστημα",
+  "vers": "Προς το σύστημα",
+  "tous": "Όλα",
+  "niveau_source": "Επίπεδο που κατέχετε",
+  "niveau_cible": "Αντίστοιχο επίπεδο",
+  "prerequis": "Προαπαιτούμενα",
+  "passerelle": "Πώς αποκτάται",
+  "source": "Πηγή",
+  "voir_source": "επίσημο έγγραφο",
+  "vide": "Οι αντιστοιχίες ελέγχονται με βάση τα επίσημα έγγραφα. Θα εμφανίζονται εδώ μία μία, καθεμία με την πηγή της.",
+  "aucune": "Δεν έχει δημοσιευτεί αντιστοιχία για αυτό το ζεύγος συστημάτων.",
+  "a_verifier": "προς έλεγχο",
+  "compte": "Δημοσιευμένες αντιστοιχίες: {n}",
+  "pied": "Σας φαίνεται λανθασμένη μια αντιστοιχία ή άλλαξε ένα επίσημο έγγραφο; Ενημερώστε μας: η γραμμή αποσύρεται όσο την ελέγχουμε.",
+  "stages": "Δείτε τα μαθήματα ιστιοπλοΐας →"},
 }
 
 CSS = """
@@ -339,9 +357,10 @@ def _article(fr: dict, lignes: list[dict]) -> dict:
 
 
 def construire(d: dict, apercu: bool = False) -> str:
+    import site_blocks  # servies() : langues ouvertes seulement
     import jsonld
     lignes = lignes_page(d, apercu)
-    donnees = {"ui": UI, "lignes": lignes,
+    donnees = {"ui": site_blocks.servies(UI), "lignes": lignes,
                "de": sorted({x["de"] for x in lignes if x["de"]}),
                "vers": sorted({x["vers"] for x in lignes if x["vers"]})}
     fr = UI["fr"]

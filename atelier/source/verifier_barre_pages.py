@@ -40,7 +40,7 @@ def controler(html: str, nom: str = "") -> list[str]:
     # visiteur peut croire le site fini — c'est un contrôle, pas un détail d'affichage (28/11/2026).
     if 'class="avis-construction"' not in html:
         manques.append("pas de bandeau « en construction »")
-    elif html.count('<span data-l="') < len(site_blocks.AVIS_CONSTRUCTION):
+    elif html.count('<span data-l="') < len(site_blocks.servies(site_blocks.AVIS_CONSTRUCTION)):
         manques.append("bandeau sans toutes ses langues")
     for page in ATTENDUES:
         # L'accueil se lie par "/" dans la barre, pas par "index.html" : chercher le nom de fichier

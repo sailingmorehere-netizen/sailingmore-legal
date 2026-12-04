@@ -95,6 +95,24 @@ UI = {
         "aucune": "Brak opublikowanych przepisów dla tego zestawienia. To nie znaczy, że nic nie jest wymagane: zapytaj organ bandery.",
         "avert": "Informacja orientacyjna: obowiązuje tekst oficjalny, który mógł się zmienić od wskazanej daty.",
         "par_equ": "na członka załogi", "stages": "Zobacz kursy żeglarskie →"},
+ "el": {
+  "titre": "Υποχρεωτικός εξοπλισμός ασφαλείας ανά σημαία και ζώνη",
+  "chapo": "Δώστε τη σημαία του σκάφους, την απόσταση από καταφύγιο και τον αριθμό του πληρώματος: ο απαιτούμενος εξοπλισμός εμφανίζεται με το επίσημο κείμενο και την ημερομηνία του. Κανένας κανόνας δεν δημοσιεύεται χωρίς πηγή.",
+  "pavillon": "Σημαία",
+  "distance": "Απόσταση από καταφύγιο (ν.μ.)",
+  "equipiers": "Πλήρωμα",
+  "materiel": "Απαιτούμενος εξοπλισμός",
+  "quantite": "Ποσότητα",
+  "source": "Πηγή",
+  "date": "κείμενο με ημερομηνία",
+  "prix": "έλεγχος τιμής στις",
+  "acheter": "δείτε το στο κατάστημα ναυτιλιακών",
+  "pub": "σύνδεσμος συνεργασίας",
+  "vide": "Οι κανόνες ελέγχονται με βάση τα επίσημα κείμενα. Θα εμφανίζονται εδώ ένας ένας, καθένας με την πηγή και την ημερομηνία του.",
+  "aucune": "Δεν έχει δημοσιευτεί κανόνας για αυτόν τον συνδυασμό. Αυτό δεν σημαίνει ότι δεν απαιτείται εξοπλισμός: ρωτήστε την αρχή της σημαίας.",
+  "avert": "Μόνο ενδεικτικά: υπερισχύει το επίσημο κείμενο, το οποίο μπορεί να έχει αλλάξει μετά την ημερομηνία που αναγράφεται.",
+  "par_equ": "ανά μέλος του πληρώματος",
+  "stages": "Δείτε τα μαθήματα ιστιοπλοΐας →"},
 }
 
 JS = r"""
@@ -193,9 +211,10 @@ def lignes(d: dict, apercu: bool) -> list[dict]:
 
 
 def construire(d: dict, apercu: bool = False) -> str:
+    import site_blocks  # servies() : langues ouvertes seulement
     import jsonld
     fr = UI["fr"]
-    brut = json.dumps({"ui": UI, "regles": lignes(d, apercu)}, ensure_ascii=False,
+    brut = json.dumps({"ui": site_blocks.servies(UI), "regles": lignes(d, apercu)}, ensure_ascii=False,
                       separators=(",", ":")).replace("</", "<\\/")
     tete = ("<!doctype html><html lang=\"fr\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"

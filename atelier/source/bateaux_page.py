@@ -41,7 +41,18 @@ SRC_IMG = PROJET / "images-src" / "bateaux"
 MANIFESTE = RACINE / "bateaux-images.json"
 URL = "https://sailingmore.fr"
 from site_blocks import LANGUES  # noqa: E402  (une seule liste pour toutes les pages)
-BATEAUX = sorted(BATEAUX_1 + BATEAUX_2, key=lambda b: (b.get("cote") or {}).get("loa_m") or 0)  # du plus court au plus long
+# IMOCA et Ultim sont sortis de la nomenclature (Nicolas, 02/12/2026 — demandé trois fois) ;
+# le kite et le wing passent en dernier quel que soit l'ordre de longueur.
+DEGAGES = {"imoca", "ultim"}
+EN_DERNIER = {"wing", "kite", "iqfoil"}   # la planche à voile ferme la marche (Nicolas, 02/12/2026)
+BATEAUX = sorted(
+    [b for b in BATEAUX_1 + BATEAUX_2 if b["id"] not in DEGAGES],
+    key=lambda b: (b["id"] in EN_DERNIER, (b.get("cote") or {}).get("loa_m") or 0),
+)  # du plus court au plus long, kite et wing à la fin
+
+# La planche annotée du chantier, une par bateau : c'est elle qui s'affiche, pas un dessin maison.
+PLANCHE = {"iqfoil": "planche-a-voile", "laser": "laser", "49er": "49er", "hobie16": "hobie-16",
+           "x35": "x35", "wing": "wingfoil", "kite": "formula-kite"}
 
 W = 480            # largeur du repère local ; le dessin est posé à (260, 40) dans un cadre de 1000
 DX, DY = 260, 40
@@ -57,9 +68,9 @@ VEDETTE = {"x35": "quille", "hobie16": "spinnaker", "laser": "derive-mobile", "4
 # bout-dehors, pas comme synonyme de tangon) et « pataras / bastaque » (la bastaque est un autre hauban).
 ANCIEN = {"bome": "gui", "spinnaker": "spi"}
 
-CATS = ["tous", "habitable", "multicoque", "deriveur", "skiff", "planche", "kite", "wing", "large"]
+CATS = ["tous", "habitable", "multicoque", "deriveur", "skiff", "planche", "kite", "wing"]
 UI = {
-    "fr": {"titre": "Nomenclature des bateaux", "chapo": "Neuf supports dessinés de profil, chaque pièce nommée et reliée à sa définition du lexique.",
+    "fr": {"titre": "Nomenclature des bateaux", "chapo": "Sept supports dessinés de profil, chaque pièce nommée et reliée à sa définition du lexique.",
            "retour": "Lexique", "filtre": "Type de bateau", "niveau": "Niveau de détail", "ne": "Essentiel", "nt": "Tout",
            "tous": "Tous", "habitable": "Habitable", "multicoque": "Multicoque", "deriveur": "Dériveur", "skiff": "Skiff",
            "planche": "Planche", "kite": "Kite", "wing": "Wing", "large": "Course au large",
@@ -67,7 +78,7 @@ UI = {
            "rig": "Gréement", "serie": "Série", "cours": "Comprendre le vocabulaire et les allures : les cours théoriques de voile",
            "leg": "Image de la nomenclature à partager", "sur": "Sur les schémas", "fermer": "Fermer", "nouv": "s'ouvre dans un nouvel onglet",
            "m": "m", "sch": "Schéma"},
-    "en": {"titre": "Boat parts diagrams", "chapo": "Nine craft drawn in profile, every part named and linked to its glossary definition.",
+    "en": {"titre": "Boat parts diagrams", "chapo": "Seven craft drawn in profile, every part named and linked to its glossary definition.",
            "retour": "Glossary", "filtre": "Type of boat", "niveau": "Level of detail", "ne": "Essential", "nt": "Everything",
            "tous": "All", "habitable": "Cruiser", "multicoque": "Multihull", "deriveur": "Dinghy", "skiff": "Skiff",
            "planche": "Windsurf", "kite": "Kite", "wing": "Wing", "large": "Offshore racing",
@@ -75,7 +86,7 @@ UI = {
            "rig": "Rig", "serie": "Class", "cours": "Learn the vocabulary and the points of sail: the online sailing theory course",
            "leg": "Diagram image to share", "sur": "On the diagrams", "fermer": "Close", "nouv": "opens in a new tab",
            "m": "m", "sch": "Diagram"},
-    "it": {"titre": "Nomenclatura delle barche", "chapo": "Nove imbarcazioni disegnate di profilo, ogni parte con il suo nome e il rimando al lessico.",
+    "it": {"titre": "Nomenclatura delle barche", "chapo": "Sette imbarcazioni disegnate di profilo, ogni parte con il suo nome e il rimando al lessico.",
            "retour": "Lessico", "filtre": "Tipo di barca", "niveau": "Livello di dettaglio", "ne": "Essenziale", "nt": "Tutto",
            "tous": "Tutti", "habitable": "Crociera", "multicoque": "Multiscafo", "deriveur": "Deriva", "skiff": "Skiff",
            "planche": "Windsurf", "kite": "Kite", "wing": "Wing", "large": "Regata oceanica",
@@ -83,7 +94,7 @@ UI = {
            "rig": "Armo", "serie": "Classe", "cours": "Capire il vocabolario e le andature: i corsi teorici di vela",
            "leg": "Immagine della nomenclatura da condividere", "sur": "Negli schemi", "fermer": "Chiudi", "nouv": "si apre in una nuova scheda",
            "m": "m", "sch": "Schema"},
-    "es": {"titre": "Nomenclatura de los barcos", "chapo": "Nueve embarcaciones dibujadas de perfil, cada pieza con su nombre y enlazada a su definición del léxico.",
+    "es": {"titre": "Nomenclatura de los barcos", "chapo": "Siete embarcaciones dibujadas de perfil, cada pieza con su nombre y enlazada a su definición del léxico.",
            "retour": "Léxico", "filtre": "Tipo de barco", "niveau": "Nivel de detalle", "ne": "Esencial", "nt": "Todo",
            "tous": "Todos", "habitable": "Crucero", "multicoque": "Multicasco", "deriveur": "Deriva", "skiff": "Skiff",
            "planche": "Windsurf", "kite": "Kite", "wing": "Wing", "large": "Regata oceánica",
@@ -91,7 +102,7 @@ UI = {
            "rig": "Aparejo", "serie": "Clase", "cours": "Entender el vocabulario y los rumbos: los cursos teóricos de vela",
            "leg": "Imagen de la nomenclatura para compartir", "sur": "En los esquemas", "fermer": "Cerrar", "nouv": "se abre en una pestaña nueva",
            "m": "m", "sch": "Esquema"},
-    "pt": {"titre": "Nomenclatura dos barcos", "chapo": "Nove embarcações desenhadas de perfil, cada peça com o seu nome e ligada à definição do léxico.",
+    "pt": {"titre": "Nomenclatura dos barcos", "chapo": "Sete embarcações desenhadas de perfil, cada peça com o seu nome e ligada à definição do léxico.",
            "retour": "Léxico", "filtre": "Tipo de barco", "niveau": "Nível de detalhe", "ne": "Essencial", "nt": "Tudo",
            "tous": "Todos", "habitable": "Cruzeiro", "multicoque": "Multicasco", "deriveur": "Dinghy", "skiff": "Skiff",
            "planche": "Windsurf", "kite": "Kite", "wing": "Wing", "large": "Regata oceânica",
@@ -99,7 +110,7 @@ UI = {
            "rig": "Aparelho", "serie": "Classe", "cours": "Perceber o vocabulário e os rumos: os cursos teóricos de vela",
            "leg": "Imagem da nomenclatura para partilhar", "sur": "Nos esquemas", "fermer": "Fechar", "nouv": "abre num novo separador",
            "m": "m", "sch": "Esquema"},
-    "de": {"titre": "Bezeichnungen am Boot", "chapo": "Neun Boote im Profil gezeichnet, jedes Teil benannt und mit seiner Erklärung im Lexikon verknüpft.",
+    "de": {"titre": "Bezeichnungen am Boot", "chapo": "Sieben Boote im Profil gezeichnet, jedes Teil benannt und mit seiner Erklärung im Lexikon verknüpft.",
            "retour": "Lexikon", "filtre": "Bootstyp", "niveau": "Detailgrad", "ne": "Wesentliches", "nt": "Alles",
            "tous": "Alle", "habitable": "Fahrtenyacht", "multicoque": "Mehrrumpf", "deriveur": "Jolle", "skiff": "Skiff",
            "planche": "Windsurf", "kite": "Kite", "wing": "Wing", "large": "Hochseeregatta",
@@ -108,7 +119,7 @@ UI = {
            "leg": "Bild der Bezeichnungen zum Teilen", "sur": "In den Skizzen", "fermer": "Schließen", "nouv": "öffnet in einem neuen Tab",
            "m": "m", "sch": "Skizze"},
     "pl": {"titre": "Budowa łodzi – nazwy części",
-           "chapo": "Dziewięć jednostek narysowanych z profilu; każda część ma nazwę i odnośnik do definicji w słowniku.",
+           "chapo": "Siedem jednostek narysowanych z profilu; każda część ma nazwę i odnośnik do definicji w słowniku.",
            "retour": "Słownik",
            "filtre": "Typ łodzi",
            "niveau": "Poziom szczegółowości",
@@ -137,6 +148,37 @@ UI = {
            "nouv": "otwiera się w nowej karcie",
            "m": "m",
            "sch": "Schemat"},
+ "el": {
+  "titre": "Σχέδια με τα μέρη των σκαφών",
+  "chapo": "Επτά σκάφη σχεδιασμένα σε πλάγια όψη, με κάθε μέρος ονομασμένο και συνδεδεμένο με τον ορισμό του στο λεξικό.",
+  "retour": "Λεξικό",
+  "filtre": "Τύπος σκάφους",
+  "niveau": "Επίπεδο λεπτομέρειας",
+  "ne": "Τα βασικά",
+  "nt": "Όλα",
+  "tous": "Όλα",
+  "habitable": "Σκάφος με καμπίνα",
+  "multicoque": "Πολύγαστρο",
+  "deriveur": "Λέμβος με κινητή καρίνα",
+  "skiff": "Skiff",
+  "planche": "Ιστιοσανίδα",
+  "kite": "Kite",
+  "wing": "Wing",
+  "large": "Αγώνες ανοιχτής θάλασσας",
+  "un": "σκάφος",
+  "n": "σκάφη",
+  "liste": "Αριθμημένα μέρη",
+  "long": "Μήκος",
+  "crew": "Πλήρωμα",
+  "rig": "Αρματωσιά",
+  "serie": "Κλάση",
+  "cours": "Μάθετε το λεξιλόγιο και τις πλεύσεις: το διαδικτυακό μάθημα θεωρίας ιστιοπλοΐας",
+  "leg": "Εικόνα του σχεδίου για κοινοποίηση",
+  "sur": "Πάνω στα σχέδια",
+  "fermer": "Κλείσιμο",
+  "nouv": "ανοίγει σε νέα καρτέλα",
+  "m": "m",
+  "sch": "Σχέδιο"},
 }
 NOMS = {
     "x35": ["Voilier Habitable X35", "X35 cruiser-racer", "Barca da crociera X35", "Velero de crucero X35", "Veleiro de cruzeiro X35", "Fahrtenyacht X35"],
@@ -646,6 +688,7 @@ def stats(mises) -> str:
 
 
 def donnees_js(mots, mises) -> dict:
+    import site_blocks  # servies() : langues ouvertes seulement
     utiles = sorted({p["mot"] for m in mises for p in m.parts})
     bat = {}
     for b, m in zip(BATEAUX, mises):
@@ -658,7 +701,7 @@ def donnees_js(mots, mises) -> dict:
             "p": [[p["id"], p["mot"], p["niv"], p["n"], 1 if p["nu"] else 0, round(p["bx"]), round(p["by"]),
                    round(p["ax"]), round(p["ay"])] for p in sorted(m.parts, key=lambda q: q["n"])],
         }
-    return {"langues": LANGUES, "ui": UI, "cats": CATS, "ordre": [b["id"] for b in BATEAUX],
+    return {"langues": LANGUES, "ui": site_blocks.servies(UI), "cats": CATS, "ordre": [b["id"] for b in BATEAUX],
             "mots": {k: mots[k][0] for k in utiles}, "anc": ANCIEN, "bateaux": bat}
 
 
@@ -690,6 +733,7 @@ a{color:var(--eau)}
 .bat h2 .lg{font-size:14px;font-weight:700;letter-spacing:0;color:var(--eau);margin-left:.7rem}
 .sch{margin:0}
 .sch svg{display:block;width:100%;height:auto;font-family:inherit}
+.sch img.dsn{display:block;width:100%;height:auto}
 .dsn .lb a{cursor:pointer}
 .dsn .lb a:hover text{text-decoration:underline}
 .niv-ne .nt{display:none}
@@ -827,7 +871,7 @@ JS = r"""
       var num = w < 880, sec = figs[i].parentNode, svg = figs[i].querySelector('svg');
       if(num !== figs[i].classList.contains('num')){
         figs[i].classList.toggle('num', num);
-        svg.setAttribute('viewBox', num ? sec.getAttribute('data-vbn') : sec.getAttribute('data-vbc'));
+        if(svg){ svg.setAttribute('viewBox', num ? sec.getAttribute('data-vbn') : sec.getAttribute('data-vbc')); }
       }
     }
     var ols = racine.querySelectorAll('.bat');
@@ -987,13 +1031,11 @@ def _section(b, m, mots):
         f'data-vbc="0 0 1000 {h}" data-vbn="{_vue_tight(b)}">'
         f'<h2><span class="nm">{_html.escape(nom)}</span>'
         f'{"<span class=lg>" + _fmt_m(b["cote"]["loa_m"]) + " m</span>" if b.get("cote") else ""}</h2>'
-        f'<figure class="sch"><svg class="dsn" viewBox="0 0 1000 {h}" role="img" aria-label="{_html.escape(nom)}">'
-        f'<g transform="translate({DX} {DY})"><g class="d">{formes}</g>{ins}<g class="ls">{labels}</g><g class="bds"></g></g></svg></figure>'
+        f'<figure class="sch"><img class="dsn" src="images/schemas/{PLANCHE[b["id"]]}.webp" '
+        f'alt="{_html.escape(nom)} — nomenclature annotée" loading="lazy" decoding="async" '
+        f'width="1400" height="1400"></figure>'
         f'<p class="ls-t" hidden></p><ol class="liste" hidden></ol>'
-        f'<div class="bas"><div class="fiche">{fiche}</div>'
-        f'<figure class="vig"><a href="images/bateaux/{fichier}"><img src="images/bateaux/{fichier}" alt="{alt}" width="1200" height="{int(h * 1.2)}" '
-        f'loading="lazy" decoding="async" onerror="this.closest(\'figure\').hidden=true"></a>'
-        f'<figcaption>{_html.escape(_alt(b, mots, "fr").split(" : ")[0])} — {LEGENDE}</figcaption></figure></div></section>')
+        f'<div class="bas"><div class="fiche">{fiche}</div></div></section>')
 
 
 def page(mots, mises) -> str:
@@ -1012,7 +1054,7 @@ def _page_brut(mots, mises) -> str:
     # Le nombre vient de la liste des bateaux (9 dans cette copie : le texte de l'audit en annonçait 10, avec
     # la Surprise, qui n'est pas dans les données ; elle n'est donc pas nommée ici).
     desc = (f"Les pièces de {len(BATEAUX)} bateaux sur un schéma : X35, Hobie 16, Laser, 49er, iQFOiL, kite, "
-            "wingfoil, IMOCA et Ultim. Chaque mot renvoie au lexique.")
+            "wingfoil. Chaque mot renvoie au lexique.")
     og = f"{URL}/images/bateaux/{_nom_fichier(BATEAUX[0])}"
     filtres = "".join(f'<button type="button" class="puce" data-cat="{c}" aria-pressed="{"true" if c == "tous" else "false"}">{ui[c]}</button>' for c in CATS)
     return (
@@ -1098,6 +1140,8 @@ def ecrire_page(dossier: Path = SITE) -> str:
         lexique_page.JSON, lexique_page.SITE = LEXIQUE, dossier
         (dossier / "lexique.html").write_text(lexique_page.page_lexique(), encoding="utf-8")
     except Exception as err:  # noqa: BLE001
+        import traceback as _tb
+        _tb.print_exc()
         print("lexique.html non réécrit :", err)
     for p in pb:
         print("À VOIR ·", p)

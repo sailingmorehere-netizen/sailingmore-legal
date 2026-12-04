@@ -220,6 +220,50 @@ UI = {
            "langue_supposee": "język kraju szkoły: szkoła go nie podaje",
            "verifie": "sprawdzono",
            "pied": "Dane ze stron szkół, oferta po ofercie. Oferta bez podanej ceny nie jest uwzględniana. Brakuje kursu albo zmieniła się cena?"},
+ "el": {
+  "titre": "Μαθήματα και καμπ ιστιοπλοΐας",
+  "retour": "← Sailing More",
+  "chapo": "Μαθήματα και καμπ που πωλούν ευρωπαϊκές σχολές ιστιοπλοΐας, στα δικά τους νερά και μακριά από αυτά — Αντίλλες, Ατλαντικός, Βόρεια Θάλασσα. Κάθε προσφορά οδηγεί στη σελίδα της ίδιας της σχολής, η οποία είναι και η αρμόδια. Wing και σανίδα (wing foil, kite ή windsurf) και pumpfoil: επιλέξτε τα στο φίλτρο «Τύπος».",
+  "langue": "Γλώσσα του μαθήματος",
+  "destination": "Προορισμός",
+  "pays_ecole": "Χώρα της σχολής",
+  "ecole": "Σχολή",
+  "niveau": "Επίπεδο",
+  "quand": "Ημερομηνία",
+  "prix": "Μέγιστη τιμή",
+  "tous": "Όλα",
+  "tout_age": "Κάθε ηλικία",
+  "avenir": "Προσεχώς",
+  "mois": "Αυτόν τον μήνα",
+  "chercher": "Αναζήτηση (σχολή, μάθημα, τόπος)",
+  "dates_ecole": "ημερομηνίες στη σχολή",
+  "sur_demande": "ημερομηνίες κατόπιν αιτήματος",
+  "compte": "{n} προσφορές · {e} σχολές",
+  "aucune": "Καμία προσφορά δεν ταιριάζει με αυτά τα φίλτρα.",
+  "effacer": "Καθαρισμός όλων",
+  "filtrer": "Φίλτρα",
+  "vide": "Δεν έχει δημοσιευτεί ακόμη καμία προσφορά: η λίστα διαβάζεται από τις σελίδες των ίδιων των σχολών.",
+  "du": "από",
+  "au": "έως",
+  "voir": "Δείτε την προσφορά →",
+  "jours": "ημέρες",
+  "prix_vide": "η τιμή δεν έχει δημοσιευτεί",
+  "photo": "φωτογραφία:",
+  "tri": "Ταξινόμηση",
+  "proche": "Τα κοντινότερα πρώτα",
+  "prix_croissant": "Χαμηλότερη τιμή",
+  "date_proche": "Ημερομηνία",
+  "position_refusee": "Η τοποθεσία δεν επιτράπηκε · χώρα κατ’ εκτίμηση:",
+  "geoloc": "Χρήση της τοποθεσίας μου",
+  "type": "Τύπος",
+  "pratique": "Πράξη",
+  "theorie": "Θεωρία",
+  "debutant": "Αρχάριοι",
+  "intermediaire": "Μεσαίο",
+  "confirme": "Προχωρημένοι",
+  "langue_supposee": "γλώσσα της χώρας της σχολής: η σχολή δεν την αναφέρει",
+  "verifie": "ελέγχθηκε στις",
+  "pied": "Διαβασμένα από τις σελίδες των ίδιων των σχολών, προσφορά προς προσφορά. Προσφορά χωρίς δημοσιευμένη τιμή δεν καταχωρίζεται· λείπει κάποιο μάθημα ή άλλαξε κάποια τιμή;"},
 }
 
 LANGUES = {"fr": "Français", "en": "English", "nl": "Nederlands", "de": "Deutsch", "it": "Italiano",
@@ -706,6 +750,7 @@ def _glisse_html(offres: list[dict]) -> str:
 
 
 def construire(d: dict | None = None) -> str:
+    import site_blocks  # servies() : langues ouvertes seulement
     d = d if d is not None else charger()
     offres = [o for o in d.get("offres", []) if affichable(o) and not non_stage(o.get("titre"), o.get("prix_eur"))]
     offres = [avec_niveau(_avec_position(o)) for o in offres]
@@ -716,7 +761,7 @@ def construire(d: dict | None = None) -> str:
         o.pop("duree_texte_preuve", None)
         o.pop("sur_demande_src", None)  # la preuve reste dans la base
     offres.sort(key=lambda o: (o.get("debut") or "9999-12-31", o.get("prix_eur") or 0))
-    ui = {lg: {**textes, **LIBELLES_NIVEAU.get(lg, LIBELLES_NIVEAU["en"])} for lg, textes in UI.items()}
+    ui = {lg: {**textes, **LIBELLES_NIVEAU.get(lg, LIBELLES_NIVEAU["en"])} for lg, textes in site_blocks.servies(UI).items()}
     donnees = {
         "ui": ui, "offres": offres, "langues": LANGUES,
         "pays": sorted({(o["pays"], o["pays_nom"]) for o in offres if o.get("pays")}),

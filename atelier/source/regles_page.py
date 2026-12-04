@@ -181,6 +181,41 @@ UI = {
            "schema": "Schemat do przepisu",
            "video_lire": "Odtwórz film",
            "video_tiers": "Film osoby trzeciej, odtwarzany przez YouTube: nic nie jest ładowane przed Twoim kliknięciem."},
+ "el": {
+  "titre": "Κανονισμοί ιστιοπλοϊκών αγώνων",
+  "chapo": "Οι Κανονισμοί Αγώνων Ιστιοπλοΐας (RRS 2025-2028) εξηγημένοι με δικά μας λόγια, με ένα συγκεκριμένο παράδειγμα για τον καθένα. Αναζητήστε με αριθμό, τίτλο ή με μια κατάσταση που ζήσατε.",
+  "retour": "← Sailing More",
+  "placeholder": "Ένας αριθμός (10), μια λέξη (αριστερά), μια κατάσταση (σύγκρουση)…",
+  "aria": "Αναζήτηση στους κανονισμούς",
+  "tous": "Όλα",
+  "tous_m": "Όλα",
+  "partie": "Μέρος",
+  "themes_lib": "Τι ψάχνω",
+  "regles_lib": "Αριθμός κανόνα",
+  "toutes_regles": "Όλοι οι κανόνες",
+  "sommaire": "Περιεχόμενα",
+  "un": "κανόνας",
+  "n": "κανόνες",
+  "aucun": "Κανένας κανόνας δεν ταιριάζει με αυτή την αναζήτηση.",
+  "defs": "Ορισμοί",
+  "app": "Παραρτήματα",
+  "regle": "Κανόνας",
+  "def": "Ορισμός",
+  "appendice": "Παράρτημα",
+  "exemple": "Παράδειγμα",
+  "issue": "Έκβαση",
+  "voir": "Δείτε επίσης",
+  "sanction": "Ποινή",
+  "actifs": "Ενεργά φίλτρα",
+  "retirer": "Αφαίρεση του φίλτρου",
+  "effacer": "Καθαρισμός όλων",
+  "pdf": "Επίσημο κείμενο (δωρεάν PDF)",
+  "source": "Επίσημη πηγή: Racing Rules of Sailing 2025-2028, © World Sailing Limited. Οι περιλήψεις και τα παραδείγματα είναι του Sailing More· σε περίπτωση αμφιβολίας υπερισχύει το επίσημο κείμενο.",
+  "edition": "Έκδοση",
+  "corr": "διορθώσεις της",
+  "schema": "Σχέδιο του κανόνα",
+  "video_lire": "Αναπαραγωγή του βίντεο",
+  "video_tiers": "Βίντεο τρίτου, με αναπαραγωγή από το YouTube: τίποτα δεν φορτώνεται πριν κάνετε κλικ."},
 }
 
 # Même charte que `lexique_page.py` : palette Signal B, rouge qui souligne et n'écrit pas ; ici aucune
@@ -1025,13 +1060,14 @@ def _ld_regles(d: dict) -> str:
 
 
 def page_regles(d: dict | None = None, apercu: bool = False) -> str:
+    import site_blocks  # servies() : langues ouvertes seulement
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import site_blocks  # la barre du site : un seul endroit
     d = d or charger()
     e = _html.escape
     ui = UI["fr"]
     total = len(d["regles"])
-    donnees = {"langues": LANGUES, "ui": UI, "som_icones": SOM_ICONES, "parties": d["parties"], "themes": d["themes"],
+    donnees = {"langues": LANGUES, "ui": site_blocks.servies(UI), "som_icones": SOM_ICONES, "parties": d["parties"], "themes": d["themes"],
                "regles": d["regles"]}
     brut = json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     boutons_langue = '<button data-lang="auto" aria-pressed="true">Auto</button>' + "".join(
