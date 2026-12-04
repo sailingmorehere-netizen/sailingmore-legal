@@ -5,7 +5,9 @@ var $=function(i){return document.getElementById(i)};
 function pli(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 /* Le nom du pays en français, à partir du code : « HRV » donne « Croatie ». `smPays.nom` lit
    `Intl.DisplayNames`, donc tous les pays de la base sont nommés sans table à tenir à jour. */
-function nomPays(c){return (window.smPays&&window.smPays.nom(c))||c}
+function smL(s){return window.smPortsT?window.smPortsT(s):s}
+var LP=window.smPortsLangue||'fr';
+function nomPays(c){if(LP!=='fr'&&window.smPays){for(var k in window.smPays.ISO){if(window.smPays.ISO[k]===c){try{return new Intl.DisplayNames([LP],{type:'region'}).of(k)}catch(e){}}}}return (window.smPays&&window.smPays.nom(c))||c}
 D.forEach(function(d){d.push(pli(d[1]))});
 var ps=[],ts=[];
 D.forEach(function(d){if(d[2]&&ps.indexOf(d[2])<0)ps.push(d[2])});
@@ -18,10 +20,10 @@ ps.forEach(function(p){var o=document.createElement('option');o.value=p;o.textCo
 function paysLu(c){
   $('p').disabled=false;if('geolocation' in navigator)$('moi').hidden=false;
   if(c&&ps.indexOf(c)>=0){if(!$('p').value)$('p').value=c}
-  else if(c&&ps.length)$('geo').textContent='Rien encore pour '+nomPays(c)+' : la base couvre '+ps.length+' pays.';
+  else if(c&&ps.length)$('geo').textContent=smL('Rien encore pour')+' '+nomPays(c)+smL(': la base couvre')+' '+ps.length+' '+smL('pays.');
   filtre();
 }
-ts.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;$('t').appendChild(o)});
+ts.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=LP==='fr'?p:smL(typeFr(p));$('t').appendChild(o)});
 var dl=$('dl');D.forEach(function(d){var o=document.createElement('option');o.value=d[1]+' ('+nomPays(d[2])+') #'+d[0];dl.appendChild(o)});
 var res=[],shown=0;
 /* POS : la position du visiteur, seulement s'il a cliqué sur « Me localiser » (jamais demandée au
@@ -46,7 +48,7 @@ function filtre(){
   res=D.filter(function(d){return (!q||d[11].indexOf(q)>=0)&&(!p||d[2]===p)&&(!t||d[5]===t)});
   if(POS)res.sort(function(x,y){return hav(POS[0],POS[1],x[3],x[4])-hav(POS[0],POS[1],y[3],y[4])});
   shown=0;$('liste').innerHTML='';suite();
-  $('cpt').textContent=res.length+' port'+(res.length>1?'s':'');
+  $('cpt').textContent=res.length+' '+smL(res.length>1?'ports':'port');
   dessin();
 }
 function suite(){
@@ -61,7 +63,7 @@ function suite(){
 function dessin(){
   var cv=$('carte'),x=cv.getContext('2d'),W=cv.width,H=cv.height;
   x.clearRect(0,0,W,H);
-  if(!res.length){$('carte-inf').textContent='aucun port avec ce filtre';return}
+  if(!res.length){$('carte-inf').textContent=smL('aucun port avec ce filtre');return}
   /* Le cadre : là où sont vraiment les ports, pas les exceptions. La France et ses DOM-TOM cadraient
      sur l'Atlantique entier, la métropole dans un coin. On prend la médiane des positions — le centre
      du gros de la troupe — puis la bbox des 90 % les plus proches d'elle. */
@@ -126,7 +128,7 @@ function dessin(){
     x.beginPath();x.arc(px,py,r,0,6.2832);x.fill();
   });
   var lus=0;res.forEach(function(d){var px=X(d[4]),py=Y(d[3]);if(px>=-4&&px<=W+4&&py>=-4&&py<=H+4)lus++});
-  $('carte-inf').textContent=lus+(lus>1?' ports affichés':' port affiché')+' sur '+res.length;
+  $('carte-inf').textContent=lus+' '+smL(lus>1?'ports affichés':'port affiché')+' '+smL('sur')+' '+res.length;
   $('z0').textContent=cadre.mode==='manuel'?'⤢':'';
 }
 /* ---------- zoom, déplacement, pincer : la carte du monde se pilote à la main ---------- */
@@ -209,33 +211,33 @@ function trouve(v){var m=/#(\d+)$/.exec(v);if(m){var id=+m[1];for(var i=0;i<D.le
   var q=pli(v.trim());for(var j=0;j<D.length;j++)if(D[j][11]===q)return D[j];return null}
 function calc(){var A=trouve($('a').value),B=trouve($('b').value);
   if(!A||!B){$('res').textContent='';return}
-  var km=hav(A,B);$('res').textContent=A[1]+' → '+B[1]+' : '+Math.round(km)+' km, soit '+(km/1.852).toFixed(0)+' milles nautiques (vol d\'oiseau)'}
+  var km=hav(A,B);$('res').textContent=A[1]+' → '+B[1]+' : '+Math.round(km)+' '+smL('km, soit')+' '+(km/1.852).toFixed(0)+' '+smL('milles nautiques (vol d\'oiseau)')}
 $('q').addEventListener('input',filtre);$('p').addEventListener('change',filtre);$('t').addEventListener('change',filtre);
 $('plus').addEventListener('click',suite);
 /* « Me localiser » : le clic EST l'accord. La position ne sort pas du navigateur ; elle remplit le
    pays, ordonne la liste du plus proche au plus lointain, et nomme l'endroit. */
 $('moi').addEventListener('click',function(){
   var b=$('moi');
-  function stop(m){b.textContent=m;setTimeout(function(){b.textContent='Me localiser'},5000)}
+  function stop(m){b.textContent=m;setTimeout(function(){b.textContent=smL('Me localiser')},5000)}
   function parIP(){
     fetch('https://ipwho.is/?fields=latitude,longitude,country_code,city,region,success').then(function(r){return r.json()})
       .then(function(d){
-        if(!d||!d.success||d.latitude==null)return stop('Position indisponible');
+        if(!d||!d.success||d.latitude==null)return stop(smL('Position indisponible'));
         POS=[d.latitude,d.longitude];
         var c2=d.country_code?window.smPays.ISO[String(d.country_code).toUpperCase()]:'';
         if(c2&&ps.indexOf(c2)>=0)$('p').value=c2;
         var nom=[d.city,d.region].filter(Boolean).join(', ');
-        stop(nom?'Près de '+nom+' · tri par distance':'Position approximative · tri par distance');
+        stop(nom?smL('Près de')+' '+nom+' '+smL('· tri par distance'):smL('Position approximative · tri par distance'));
         filtre();
-      }).catch(function(){stop('Position indisponible')});
+      }).catch(function(){stop(smL('Position indisponible'))});
   }
   if(!navigator.geolocation)return parIP();
-  b.textContent='Recherche…';
+  b.textContent=smL('Recherche…');
   navigator.geolocation.getCurrentPosition(function(p){
     POS=[p.coords.latitude,p.coords.longitude];
     localisation(POS[0],POS[1],function(c,nom){
       if(c)$('p').value=c;
-      stop(nom?'Près de '+nom+' · tri par distance':'Tri du plus proche au plus lointain');
+      stop(nom?smL('Près de')+' '+nom+' '+smL('· tri par distance'):smL('Tri du plus proche au plus lointain'));
       filtre();
     });
   },parIP,{timeout:10000,maximumAge:600000});
