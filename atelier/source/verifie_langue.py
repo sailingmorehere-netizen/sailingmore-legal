@@ -237,6 +237,8 @@ def fiches_bateaux(code):
             print(f"  trou {quoi} : bateaux/{nom}", file=sys.stderr)
     for p in sorted(dossier.glob("*.html")):
         t = p.read_text(encoding="utf-8")
+        if '<meta http-equiv="refresh" content="0;' in t and re.search(r'name="robots" content="noindex', t):
+            continue          # renvoi immédiat d'une fiche en doublon (habillé par les passes) : rien à lire
         if f'data-lang="{code}"' not in t:
             trou("sans data-lang", p.name)
         if f'hreflang="{code}"' not in t:
@@ -270,6 +272,7 @@ def fiches_bateaux(code):
 def ports_et_stories(code):
     """(trous, détail) : ports.html, site/ports/ et site/stories/ (tâche 42). Lit les pages construites."""
     sys.path.insert(0, str(ICI))
+    import decoupe_index
     import ports_i18n
     detail, n = {}, 0
 
@@ -282,7 +285,8 @@ def ports_et_stories(code):
     for rel in ports_i18n.pages(SITE):
         fam = "stories" if rel.startswith("stories/") else "ports"
         try:
-            trous = ports_i18n.controle((SITE / rel).read_text(encoding="utf-8"), rel, code)
+            page = decoupe_index.entier(SITE / rel) if rel == "ports.html" else (SITE / rel).read_text(encoding="utf-8")
+            trous = ports_i18n.controle(page, rel, code)
         except Exception as e:
             trous = [("page illisible", repr(e))]
         for quoi, x in trous:

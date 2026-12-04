@@ -522,3 +522,26 @@ MOTIFS = [
     _r(r"^([\d.,]+) feet$", "{d1} ft", "{1} Fuß", "{1} piedi", "{1} pies", "{1} pés"),
     _r(r"^([\d.,]+) fathoms$", "{d1} fathoms", "{1} Faden", "{1} braccia", "{1} brazas", "{1} braças"),
 ]
+
+# Chaînes arrivées après la tâche 42 : lien d'évitement (accessibilite_site), zoom de la carte des
+# fiches, contenu en HTML réel de ports.html (ports_html_statique) et pagination (tâche 37, 04/12/2026).
+FIXES.update(_t("""
+Aller au contenu|Skip to content|Zum Inhalt springen|Vai al contenuto|Saltar al contenido|Saltar para o conteúdo
+Zoom avant|Zoom in|Vergrößern|Ingrandisci|Acercar|Aproximar
+Zoom arrière|Zoom out|Verkleinern|Riduci|Alejar|Afastar
+Recentrer la carte|Re-centre the map|Karte neu zentrieren|Ricentra la mappa|Volver a centrar el mapa|Recentrar o mapa
+Les ports par pays|Ports by country|Häfen nach Ländern|I porti per paese|Los puertos por país|Os portos por país
+l'index des fiches de ports|the index of port guides|Verzeichnis der Hafenseiten|l'indice delle schede dei porti|el índice de fichas de puertos|o índice das fichas de portos
+Ports relevés (OpenStreetMap, EMODnet) et fiches par pays|Ports listed (OpenStreetMap, EMODnet) and port guides by country|Erfasste Häfen (OpenStreetMap, EMODnet) und Hafenseiten nach Ländern|Porti rilevati (OpenStreetMap, EMODnet) e schede per paese|Puertos registrados (OpenStreetMap, EMODnet) y fichas por país|Portos registados (OpenStreetMap, EMODnet) e fichas por país
+Ports relevés|Ports listed|Erfasste Häfen|Porti rilevati|Puertos registrados|Portos registados
+Le reste du site|The rest of the site|Der Rest der Website|Il resto del sito|El resto del sitio|O resto do site
+Pages|Pages|Seiten|Pagine|Páginas|Páginas
+Pages du site|Site pages|Seiten der Website|Pagine del sito|Páginas del sitio|Páginas do site
+"""))
+
+MOTIFS.append(_r(r"^La base compte (\d+) ports, marinas et mouillages nommés dans (\d+) pays\. Le tableau donne, pour chaque pays, le nombre de ports relevés et le nombre de fiches détaillées disponibles ; la liste dessous cite les ports les plus renseignés de chaque pays\. Toutes les fiches sont réunies dans$",
+    "The database holds {1} named ports, marinas and anchorages in {2} countries. For each country, the table gives the number of ports listed and the number of detailed guides available; the list below names the best documented ports of each country. All the guides are gathered in",
+    "Die Datenbank enthält {1} benannte Häfen, Marinas und Ankerplätze in {2} Ländern. Die Tabelle nennt für jedes Land die Zahl der erfassten Häfen und der verfügbaren ausführlichen Hafenseiten; die Liste darunter führt die am besten dokumentierten Häfen jedes Landes auf. Alle Hafenseiten finden Sie im",
+    "La base conta {1} porti, marine e ancoraggi con nome in {2} paesi. Per ogni paese la tabella indica il numero di porti rilevati e di schede dettagliate disponibili; l'elenco sottostante cita i porti più documentati di ogni paese. Tutte le schede sono riunite qui:",
+    "La base reúne {1} puertos, marinas y fondeaderos con nombre en {2} países. La tabla indica, para cada país, el número de puertos registrados y de fichas detalladas disponibles; la lista de abajo cita los puertos mejor documentados de cada país. Todas las fichas están reunidas en",
+    "A base conta {1} portos, marinas e fundeadouros com nome em {2} países. A tabela indica, para cada país, o número de portos registados e de fichas detalhadas disponíveis; a lista abaixo cita os portos mais documentados de cada país. Todas as fichas estão reunidas em"))

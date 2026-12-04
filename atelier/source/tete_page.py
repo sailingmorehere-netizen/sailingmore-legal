@@ -222,7 +222,9 @@ def pages_indexables(site: Path = SITE) -> list[str]:
         r = f.relative_to(site).as_posix()
         if r in noms or f.name.startswith("_") or f.name == "404.html":
             continue
-        if "smLangue" in f.read_text(encoding="utf-8", errors="ignore"):
+        texte = f.read_text(encoding="utf-8", errors="ignore")
+        # `sm-langue-fixe` : un fichier par langue (permis en Europe), sa tête est posée par son générateur
+        if "smLangue" in texte and 'name="sm-langue-fixe"' not in texte:
             noms.append(r)
     return [p for p in noms if (site / p).is_file() and not _cours_par_langue(site, p)
             and not _NOINDEX.search((site / p).read_text(encoding="utf-8"))]

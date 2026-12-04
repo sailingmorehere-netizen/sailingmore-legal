@@ -41,7 +41,10 @@ def poser(page: str) -> str:
         p["n"] += 1
         if len(d) > 13 and d[13]:
             p["fiches"].append((d[6] or 0, d[1], d[13], d[5]))
-    lignes = "".join(f'<tr><th scope="row">{H.escape(str(p["nom"]))}</th><td>{p["n"]}</td>'
+    def nom(p):  # un code resté sans nom de pays dans la source se lit tel quel dans toutes les langues
+        n = str(p["nom"])
+        return f'<span data-nom="1">{H.escape(n)}</span>' if re.fullmatch(r"[A-Z]{2,3}", n) else H.escape(n)
+    lignes = "".join(f'<tr><th scope="row">{nom(p)}</th><td>{p["n"]}</td>'
                      f'<td>{len(p["fiches"])}</td></tr>'
                      for _, p in sorted(pays.items(), key=lambda kv: str(kv[1]["nom"]).lower()))
     fiches = ""
@@ -49,8 +52,8 @@ def poser(page: str) -> str:
         if not p["fiches"]:
             continue
         top = sorted(p["fiches"], key=lambda f: (-f[0], f[1].lower()))[:PAR_PAYS]
-        fiches += (f'<h3>{H.escape(str(p["nom"]))}</h3><ul>'
-                   + "".join(f'<li><a href="{H.escape(f[2])}">{H.escape(f[1])}</a></li>' for f in sorted(top, key=lambda f: f[1].lower()))
+        fiches += (f'<h3>{nom(p)}</h3><ul>'
+                   + "".join(f'<li><a data-nom="1" href="{H.escape(f[2])}">{H.escape(f[1])}</a></li>' for f in sorted(top, key=lambda f: f[1].lower()))
                    + "</ul>")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import site_blocks

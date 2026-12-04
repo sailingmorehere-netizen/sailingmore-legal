@@ -161,7 +161,6 @@ ul.liste li{padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.1);display
 <div id="carte-nav"><button type="button" id="z+">+</button><button type="button" id="z-">−</button><button type="button" id="z0" title="Vue entière">⤢</button></div>
 <div id="carte-inf"></div>
 <div id="carte-aide">Molette ou pincer pour zoomer · glisser pour se déplacer · double-clic pour rapprocher · cliquez un point pour sa fiche</div>
-<div id="carte-nom" hidden></div>
 <div id="fiche" hidden><button type="button" id="fiche-x" aria-label="Fermer">×</button><div id="fiche-c"></div></div>
 </div>
 <ul class="liste" id="liste"></ul>
@@ -188,7 +187,6 @@ ul.liste li{padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.1);display
 #carte-nav{position:absolute;top:.5rem;right:.5rem;display:flex;flex-direction:column;gap:.25rem}
 #carte-nav button{width:2.2rem;height:2.2rem;padding:0;font-size:1.1rem;line-height:1;background:rgba(18,48,77,.92);border:1px solid rgba(255,255,255,.25);border-radius:4px;color:#fff;cursor:pointer}
 #carte-aide{position:absolute;left:.6rem;bottom:.5rem;font-size:.78rem;color:#eef3f7;background:rgba(12,30,47,.6);padding:.25rem .5rem;border-radius:.4rem;pointer-events:none}
-#carte-nom{position:absolute;z-index:4;transform:translate(-50%%,-150%%);background:rgba(10,26,43,.96);border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:.22rem .5rem;font-size:.78rem;line-height:1.25;color:#fff;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 #carte-inf{position:absolute;left:.6rem;top:.5rem;font-size:.8rem;background:rgba(10,26,43,.86);border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:.2rem .5rem;color:#eef3f7;pointer-events:none}
 .modes{display:flex;gap:.4rem;margin-top:1rem}
 .modes button{background:rgba(18,48,77,.55);border:1px solid rgba(255,255,255,.22);color:#9db2c6;padding:.34rem .85rem;font-size:.82rem;border-radius:999px;cursor:pointer}
@@ -347,18 +345,16 @@ function dessin(){
   var lon0=P.cx-(W/2)/(P.k*P.ech), lon1=P.cx+(W/2)/(P.k*P.ech);
   noms(x,X,Y,W,H,lon1-lon0);
   /* il y a aussi des points, et eux sont la raison de la carte */
-  x.fillStyle='#1c46ff';
-  x.shadowColor='rgba(255,255,255,.9)';x.shadowBlur=1.5;
+  x.fillStyle='#d6392f';
   res.forEach(function(d){
     var px=X(d[4]),py=Y(d[3]);
     if(px<-4||px>W+4||py<-4||py>H+4)return;
     var r=pas>0.06?2.2:(pas>0.02?1.4:0.8);
     HIT.push([px,py,d]);
     x.beginPath();x.arc(px,py,r,0,6.2832);x.fill();
-    if(SEL===d){x.beginPath();x.arc(px,py,r+3.5,0,6.2832);x.strokeStyle='#0b0b0c';x.lineWidth=2;x.stroke();
+    if(SEL===d){x.beginPath();x.arc(px,py,r+3.5,0,6.2832);x.strokeStyle='#0a1a2b';x.lineWidth=2;x.stroke();
       x.beginPath();x.arc(px,py,r+5.5,0,6.2832);x.strokeStyle='#fff';x.lineWidth=1.2;x.stroke();}
   });
-  x.shadowBlur=0;
   var lus=0;res.forEach(function(d){var px=X(d[4]),py=Y(d[3]);if(px>=-4&&px<=W+4&&py>=-4&&py<=H+4)lus++});
   $('carte-inf').textContent=lus+(lus>1?' ports affichés':' port affiché')+' sur '+res.length;
   $('z0').textContent=cadre.mode==='manuel'?'⤢':'';
@@ -419,27 +415,6 @@ function zoomer(f,px,py){
     if(e&&e.type==='pointerup'&&g&&!g.mv&&mode==='ports')clicCarte(e);
   }
   cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
-  /* le survol : le nom du port sous le curseur, sans avoir à cliquer (souris et stylet) */
-  var NOM=$('carte-nom'),NOMQ=null;
-  function proche(ev){
-    var p=versNat(ev),best=null,bd=16;
-    for(var i=0;i<HIT.length;i++){
-      var q=HIT[i],dd=Math.sqrt((q[0]-p.x)*(q[0]-p.x)+(q[1]-p.y)*(q[1]-p.y));
-      if(dd<bd){bd=dd;best=q}
-    }
-    return best;
-  }
-  function survol(ev){
-    if(!NOM)return;
-    var q=(mode==='ports'&&!glisse)?proche(ev):null;
-    if(!q){NOM.hidden=true;NOMQ=null;return}
-    if(q[2]!==NOMQ){NOMQ=q[2];NOM.textContent=nomPort(q[2])+(typeFr(q[2][5])?' · '+typeFr(q[2][5]):'');NOM.hidden=false}
-    var rc=cv.getBoundingClientRect(),rw=$('carte-wrap').getBoundingClientRect();
-    NOM.style.left=Math.round((rc.left-rw.left)+q[0]*rc.width/cv.width)+'px';
-    NOM.style.top=Math.round((rc.top-rw.top)+q[1]*rc.height/cv.height)+'px';
-  }
-  cv.addEventListener('pointermove',function(ev){if(ev.pointerType!=='touch')survol(ev)});
-  cv.addEventListener('pointerleave',function(){if(NOM){NOM.hidden=true;NOMQ=null}});
   /* pincer à deux doigts, sur le téléphone */
   cv.addEventListener('touchstart',function(e){
     if(e.touches.length===2){glisse=null;
@@ -737,6 +712,8 @@ import ports_html_statique  # tâche 76 (02/12/2026) : pays, fiches et liens en 
 page = ports_html_statique.poser(page)
 import peau_d5_ports  # tâche 85 : la peau D5 de la famille
 page = peau_d5_ports.habiller(page, 'ports.html')
+import ports_i18n  # tâche 37 : la couche de langue, sinon la réécriture l'efface
+page = ports_i18n.poser(page, 'ports.html')
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(page)
 print('ok', len(page), 'octets;', total, 'ports;', n_fiches, 'passent le seuil de fiche (', SEUIL_FICHE, ')')

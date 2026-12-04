@@ -580,12 +580,14 @@ def pages(site: Path):
                     yield f"{dossier}/{nom}"
 
 
-def appliquer(site: Path = SITE) -> tuple[int, int, list]:
+def appliquer(site: Path = SITE, seulement=None) -> tuple[int, int, list]:
     (site / "js").mkdir(exist_ok=True)
     (site / "js" / "ports-langues.js").write_text(script_partage(), encoding="utf-8")
     vues = ecrites = 0
     rates = []
     for rel in pages(site):
+        if seulement and not seulement(rel):
+            continue
         p = site / rel
         avant = p.read_text(encoding="utf-8")
         vues += 1

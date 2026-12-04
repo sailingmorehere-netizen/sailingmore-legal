@@ -589,9 +589,10 @@ NOMS_LANGUES = {"fr": "Français", "en": "English", "it": "Italiano", "es": "Esp
 
 # UNE SEULE liste des langues du site (23/11/2026) : les pages l'importent, aucune ne la recopie.
 # LANGUES = les six langues dont les pages ont un texte complet. BZH s'y ajoute dans le sélecteur
-# (sept entrées partout) mais n'a aucun bloc de texte : tant qu'un brittophone n'a pas relu une page,
-# elle s'affiche en français avec un encart (jamais de breton produit par un modèle). La valeur
-# interne et `?lang=bzh` sont « bzh » ; la balise `lang` et le `hreflang` valent « br » (BCP-47).
+# (sept entrées partout) mais n'a aucun bloc de texte : une page sans breton s'affiche en français avec
+# un encart. Breton (Nicolas, 02/12/2026) : « Claude l'écrit. S'il n'arrive pas, tu mets du français » —
+# un mot que le dictionnaire dit faux reste en français, sans hreflang br. La valeur interne et
+# `?lang=bzh` sont « bzh » ; la balise `lang` et le `hreflang` valent « br » (BCP-47).
 # Les langues DU SITE, toutes au même rang (Nicolas, 02/12/2026 : « pl et breton, ajoute-les comme de
 # it es »). Huit codes, dans l'ordre voulu : fr, en, de, it, es, pt, puis pl et bzh — rangés comme les
 # autres et faits plus tard. LANGUES_PRETES = celles dont TOUS les textes existent (jamais de mélange) :

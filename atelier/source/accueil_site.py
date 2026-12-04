@@ -1621,6 +1621,14 @@ def sortir_le_site(jeu: str, blocs: str, miroir_complet: bool = True) -> int:
         print(f"langues en D5 : {peau_d5_langues.passer(SITE)}")
     except Exception as e:  # noqa: BLE001
         print(f"langues en D5 non posé : {e}")
+    # Langues de ports.html et des stories (tâche 37) : les stories sont recopiées de leur atelier à chaque
+    # reconstruction. Avant le découpage, qui sort les scripts de ports.html où la couche se branche.
+    try:
+        import ports_i18n
+        _v, _e, _rates = ports_i18n.appliquer(SITE, seulement=lambda r: r == "ports.html" or r.startswith("stories/"))
+        print(f"langues de ports.html et des stories : {_e} page(s) écrite(s) sur {_v}, échecs {_rates[:3]}")
+    except Exception as e:  # noqa: BLE001
+        print(f"langues des stories non posées : {e}")
     # Pages d'index sous 400 Ko (tâche 89) : ports, stages, lexique découpés après leur dernière écriture,
     # avant la mesure et le sitemap. Sans elle les trois repartent à plusieurs mégaoctets.
     try:
