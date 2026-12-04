@@ -1,0 +1,571 @@
+<!doctype html>
+<!-- © 2026 Sailing More — tous droits réservés. All rights reserved. -->
+<html lang="de" data-peau="d5"><head><!--gsc-debut--><meta name="google-site-verification" content="xcFPdZ1hIR4VNPke2aCCDFQTDn9lF4LiDZCJ7UbJaJU"><!--gsc-fin--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Das Küstenwetter — Segel-Theoriekurs | Sailing More</title><link rel="canonical" href="https://sailingmore.fr/cours-la-meteo-cotiere-de.html"><link rel="alternate" hreflang="fr" href="https://sailingmore.fr/cours-la-meteo-cotiere.html"><link rel="alternate" hreflang="en" href="https://sailingmore.fr/cours-la-meteo-cotiere-en.html"><link rel="alternate" hreflang="de" href="https://sailingmore.fr/cours-la-meteo-cotiere-de.html"><link rel="alternate" hreflang="it" href="https://sailingmore.fr/cours-la-meteo-cotiere-it.html"><link rel="alternate" hreflang="es" href="https://sailingmore.fr/cours-la-meteo-cotiere-es.html"><link rel="alternate" hreflang="pt" href="https://sailingmore.fr/cours-la-meteo-cotiere-pt.html"><link rel="alternate" hreflang="x-default" href="https://sailingmore.fr/cours-la-meteo-cotiere.html"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sailingmore.fr/"},{"@type":"ListItem","position":2,"name":"Segel-Theoriekurs","item":"https://sailingmore.fr/cours-de.html"},{"@type":"ListItem","position":3,"name":"Das Küstenwetter","item":"https://sailingmore.fr/cours-la-meteo-cotiere-de.html"}]},{"@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Sie segeln in einer Bucht. Der Bericht meldet Westwind Stärke 4. In drei Stunden fällt der Druck von 1 018 auf 1 012 hPa, und aus Südwest läuft eine lange Dünung ein. Ihr Zufluchtshafen wird durch eine nach Westen offene Passage angelaufen, und die Tide läuft ab. Was tun Sie, und warum?","acceptedAnswer":{"@type":"Answer","text":"Sechs hPa in drei Stunden: Ein Sturm ist nah, und die lange Dünung, die dem Wind vorausläuft, bestätigt es. Man läuft sofort ein, bevor der Wind die See aufbaut. Die Passage liegt nach Westen und der Ebbstrom läuft gegen die Dünung aus: der schlimmste Moment, eine steile, brechende See. Man plant die Ankunft also für Stillwasser oder den Beginn der Flut; geht das nicht, wählt man einen anderen, vor Westwind geschützten Hafen, im Voraus festgelegt."}}]},{"@type":"Organization","@id":"https://sailingmore.fr/#organisation","name":"Sailing More","url":"https://sailingmore.fr/","logo":"https://sailingmore.fr/icon-512.png","sameAs":["https://www.facebook.com/SailingMore","https://www.instagram.com/sailingmorehere/","https://www.youtube.com/@SailingMore","https://t.me/sailingmorehere","https://x.com/SailingMore"]},{"@type":"WebPage","@id":"https://sailingmore.fr/cours-la-meteo-cotiere-de.html#page","url":"https://sailingmore.fr/cours-la-meteo-cotiere-de.html","name":"Das Küstenwetter — Segel-Theoriekurs | Sailing More","inLanguage":"de","dateModified":"2026-12-03","isPartOf":{"@id":"https://sailingmore.fr/#site"}}]}</script><meta name="description" content="Der Küstenwetterbericht ist der Text, den der Wetterdienst für den Seestreifen bis 20 Meilen vor der Küste veröffentlicht. Man liest ihn im Internet, hört…"><meta property="og:title" content="Das Küstenwetter — Segel-Theoriekurs | Sailing More"><meta property="og:description" content="Der Küstenwetterbericht ist der Text, den der Wetterdienst für den Seestreifen bis 20 Meilen vor der Küste veröffentlicht. Man liest ihn im Internet, hört…"><meta property="og:url" content="https://sailingmore.fr/cours-la-meteo-cotiere-de.html"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Sailing More"><meta property="og:image" content="https://sailingmore.fr/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sailingmore.fr/og-image.jpg"><!--langue-debut--><script id="sm-langue-detecteur">
+(function(){
+  var L = ["fr", "en", "de", "it", "es", "pt"], ALIAS = {"nb": "no", "nn": "no", "iw": "he", "in": "id", "ji": "yi", "jw": "jv", "mo": "ro", "sh": "hr", "tl": "fil"};
+  function lu(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+  function base(c){ c = String(c||'').toLowerCase().replace(/_/g,'-'); var b = c.split('-')[0]; return ALIAS[b]||b; }
+  function connue(b){ return b === 'bzh' || L.indexOf(b) >= 0; }
+  /* Le choix d'une langue, mémorisé pour toutes les pages. Le breton garde le texte français. */
+  function retenir(v){
+    if(v === 'auto'){ ec('sm-bzh', null); ec('sm-langue', 'auto'); }
+    else if(v === 'bzh'){ ec('sm-bzh', '1'); ec('sm-langue', 'fr'); }
+    else { ec('sm-bzh', null); ec('sm-langue', v); }
+  }
+  window.smLangue = function(){
+    /* 1. l'adresse demandée */
+    var q = null; try{ q = new URLSearchParams(location.search).get('lang'); }catch(e){}
+    if(q){ var b = base(q); if(connue(b)){ retenir(b); return b; } }
+    /* 1 bis. la langue de la page physique (/de/, /en/… : attribut posé par tete_page.py), sauf choix
+       explicite fait pendant cette visite dans le sélecteur */
+    var pl = document.documentElement.getAttribute('data-sm-page-langue');
+    var choisi = false; try{ choisi = sessionStorage.getItem('sm-choix') === '1'; }catch(e){}
+    if(pl && !choisi && connue(pl)) return pl;
+    /* 2. le choix du visiteur, s'il en a fait un */
+    var v = lu('sm-langue');
+    if(v && v !== 'auto' && connue(v)) return (v === 'fr' && lu('sm-bzh') === '1') ? 'bzh' : v;
+    /* 3. le français, toujours : aucune détection par le navigateur (25/11/2026) */
+    return 'fr';
+  };
+  window.smChoisirLangue = function(v){ try{ sessionStorage.setItem('sm-choix','1'); }catch(e){} retenir(v); };
+  window.SM_LANGUES = L;
+  /* Un choix fait dans le sélecteur l'emporte, pour cette visite, sur la langue de la page physique. */
+  document.addEventListener('change', function(e){
+    var c = e.target;
+    if(c && (c.id === 'langue-sel' || (c.matches && c.matches('[data-sm-langue], .sel-langue')))){
+      try{ sessionStorage.setItem('sm-choix', '1'); }catch(x){}
+    }
+  }, true);
+  /* Avant le premier pixel : la langue retenue dans l'attribut, pour le CSS et pour les pages. */
+  try{
+    var retenu = window.smLangue();
+    document.documentElement.setAttribute('data-sm-langue', retenu);
+    if(retenu !== 'bzh') document.documentElement.setAttribute('lang', retenu);
+  }catch(e){}
+})();
+</script><!--langue-fin-->  <link rel="alternate" type="application/rss+xml" title="Sailing More" href="https://sailingmore.fr/feed.xml">
+<meta property="og:image:alt" content="Das Küstenwetter — Segel-Theoriekurs | Sailing More"><meta name="sm-peau" content="d5"><meta name="theme-color" content="#ffffff"><style id="peau-d5">:root{--encre:#0b0b0c;--texte:#41454b;--etiquette:#6b7076;--bleu:#1c46ff;--filet:#e6e6e8;--bande:#f4f5f7;--blanc:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#0b0b0c;font:400 16px/1.5 ui-sans-serif,system-ui,'Helvetica Neue',Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+a{color:#1c46ff}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.035em;font-weight:800}
+h1{font-size:clamp(30px,5.6vw,54px);max-width:22ch;text-wrap:balance}
+p{margin:0 0 .8rem;color:#41454b}
+svg.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:-4px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #1c46ff;outline-offset:2px}
+.entete{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap;padding:.8rem 1.3rem;border-bottom:1.5px solid #e6e6e8;
+  background:#ffffff;position:sticky;top:0;z-index:50}
+.marque{font-weight:800;font-size:17px;letter-spacing:-.05em;text-decoration:none;color:#0b0b0c}
+.marque span{color:#1c46ff}
+.lg{margin-left:auto}
+.lg>span{display:none}
+.lg select{font:inherit;font-size:13px;color:#0b0b0c;background:#ffffff;border:1.5px solid #e6e6e8;border-radius:2px;padding:.35rem .4rem;max-width:11rem}
+.nav-cta{display:inline-flex;align-items:center;gap:.38rem;background:#0b0b0c;color:#ffffff;text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.5rem .9rem}
+.nav{order:5;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;font-size:14px}
+.nav a{display:inline-flex;align-items:center;gap:.38rem;color:#6b7076;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#1c46ff}
+.nav a.sous-page{font-size:.86em;margin-left:-.45rem;padding-left:.5rem;border-left:1.5px solid #e6e6e8}
+.avis-construction{position:sticky;top:var(--avis-top,6rem);z-index:29;display:flex;align-items:center;justify-content:center;
+  height:var(--h-avis,1.6rem);margin:0;padding:0 .6rem;overflow:hidden;background:#f4f5f7;color:#0b0b0c;
+  border-bottom:1.5px solid #e6e6e8;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.avis-construction span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avis-construction span[hidden]{display:none}
+.enveloppe{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.chapo{font-size:17.5px;max-width:54ch;margin:1rem 0 1.8rem}
+.etiquette{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6b7076;margin:0 0 .8rem}
+.portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:0 0 2rem}
+.portes h2{grid-column:1/-1;font-size:20px}
+.porte{display:block;border-top:3px solid #0b0b0c;background:#f4f5f7;padding:1.1rem 1.1rem 1.3rem;text-decoration:none;color:#0b0b0c}
+.porte:hover{border-top-color:#1c46ff}
+.porte .pico{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border:1.5px solid #e6e6e8;background:#ffffff;margin-bottom:.7rem}
+.porte small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#1c46ff}
+.porte b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.2;margin:.4rem 0 .35rem}
+.porte .f{display:block;font-size:13.5px;color:#41454b}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem;margin:0 0 .6rem}
+.case{display:grid;grid-template-columns:24px 1fr;gap:.15rem .7rem;align-content:start;border:1.5px solid #e6e6e8;border-radius:2px;
+  padding:.85rem .95rem;text-decoration:none;color:#0b0b0c}
+.case:hover{border-color:#1c46ff;background:#f4f5f7}
+.case svg{color:#6b7076;grid-row:span 3;margin-top:.1rem}
+.case b{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.case .l{font-size:13px;color:#6b7076}
+.case .v{font-size:13px;font-weight:650;color:#0b0b0c;margin-top:.3rem}
+.bloc-chiffres{border-top:3px solid #0b0b0c;padding-top:.9rem;margin-top:2.2rem}
+.bloc-chiffres h2{font-size:20px}
+.date{font-size:12.5px;color:#6b7076;margin:.3rem 0 .8rem}
+.nombres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.nombre{border:1.5px solid #e6e6e8;padding:.9rem}
+.nombre b{display:block;font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nombre span{display:block;font-size:12.5px;color:#41454b;margin-top:.35rem}
+.nombre small{display:block;font-size:11.5px;color:#6b7076;margin-top:.25rem;line-height:1.35}
+.liens-sobres{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:2rem;font-size:14px}
+.liens-sobres a{padding:.45rem 0}
+#stages-proches{max-width:1100px!important;padding:0 1.3rem!important}
+#stages-proches h2{letter-spacing:-.035em}
+.cookies{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:60;max-width:62rem;margin:0 auto;display:flex;gap:1rem;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff;border:1.5px solid #0b0b0c;padding:.8rem 1rem;font-size:13px}
+.cookies p{margin:0}
+.cookies button{background:#0b0b0c;color:#ffffff;border:0;padding:.55rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+#cookies[hidden]{display:none}
+body:has(#cookies:not([hidden])) .pied{padding-bottom:7rem}
+.pied{border-top:1.5px solid #e6e6e8;padding:2rem 1.3rem;font-size:13px;color:#6b7076;display:flex;flex-wrap:wrap;gap:.7rem 1.1rem}
+.pied a{color:#6b7076}
+.pied a:hover{color:#1c46ff}
+.pied span{flex:0 0 100%}
+@media (max-width:760px){
+  .entete{padding:.55rem .9rem .5rem;gap:.4rem .5rem}
+  .nav{flex-wrap:nowrap;overflow-x:auto;gap:.95rem;font-size:13px;padding:.2rem 0;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;min-height:32px}
+  .lg select{max-width:5.5rem}
+  .nav-cta{font-size:12px;padding:.4rem .55rem}
+  .enveloppe{padding:1.4rem .9rem 2.4rem}
+  h1{font-size:28px}
+  .chapo{font-size:15.5px}
+}
+@media (max-width:520px){.nombres{grid-template-columns:1fr}}
+
+:root{--gris:var(--etiquette);--ivoire:var(--encre);--rouge:var(--bleu);--panneau:var(--blanc);
+  --teal:var(--bleu);--creme:var(--encre);--trait:var(--filet);--h-entete:calc(var(--avis-top,6rem) + 1.6rem)}
+[hidden]{display:none!important}
+[id]{scroll-margin-top:calc(var(--h-entete) + .8rem)}
+.page,main{max-width:1100px;margin:0 auto;padding:2.2rem 1.3rem 3rem}
+.page main{padding:0}
+.page h1,main h1{margin:.4rem 0 1rem}
+.page h2,main h2{font-size:22px;margin:2rem 0 .8rem}
+.page h3,main h3{font-size:16px;letter-spacing:-.02em;margin:1.2rem 0 .4rem;line-height:1.25}
+.page p,.page li,main p,main li{max-width:68ch}
+.page a,main a{text-underline-offset:3px}
+.intro,.chapo{font-size:17.5px;max-width:62ch}
+.note,.rev-intro,.src,.avert{font-size:13.5px;color:var(--etiquette)}
+summary{cursor:pointer;color:var(--encre);font-weight:650}
+details{margin:.6rem 0}
+img{max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:1rem 0}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette);
+  border-bottom:2px solid var(--encre);padding:.6rem .5rem}
+td{border-bottom:1px solid var(--filet);padding:.65rem .5rem;vertical-align:top;text-align:left}
+button,select,input{font:inherit}
+
+/* La progression : les familles se suivent, les leçons sont numérotées dans l'ordre où on les apprend. */
+.entree{counter-reset:etape lecon;margin:1.8rem 0}
+.entree .famille{counter-increment:etape;border-top:3px solid var(--encre);padding-top:.9rem;margin:0 0 2rem}
+.entree .famille h3{font-size:22px;margin:0}
+.entree .famille h3::before{content:counter(etape);color:var(--bleu);font-size:14px;font-weight:800;margin-right:.7rem}
+.entree .sous-fam{font-size:14.5px;margin:.3rem 0 .8rem}
+.case:not(:has(svg)){grid-template-columns:1fr}
+.entree .case{counter-increment:lecon;grid-template-columns:24px 1fr}
+.entree .case>svg{display:none}
+.entree .case>*{grid-column:2}
+.entree .case::before{content:counter(lecon,decimal-leading-zero);grid-column:1;grid-row:1/span 3;font-size:11px;
+  font-weight:800;color:var(--bleu);padding-top:.2rem}
+.entree .case .v{color:var(--etiquette);font-size:12px}
+.cases{margin:0 0 .6rem}
+.sommaire{border-top:3px solid var(--encre);background:var(--bande);padding:.9rem 1.1rem;margin:1.4rem 0}
+.sommaire ol{margin:.4rem 0 0;padding-left:1.5rem}
+.sommaire li{margin:.25rem 0}
+
+/* Une leçon. */
+.chap{border-top:3px solid var(--encre);padding-top:.9rem;margin:2rem 0}
+.chap h1{font-size:clamp(26px,4.4vw,40px)}
+.chap .no{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--bleu);margin-bottom:.4rem}
+.chap h2 .no{display:inline-block;min-width:2rem;margin:0}
+.regles ul{list-style:none;padding:0}
+a.regle,span.regle{display:inline-block;font-size:12px;color:var(--encre);border:1px solid var(--filet);padding:0 .4rem;
+  margin-right:.3rem;text-decoration:none;white-space:nowrap}
+.exo{background:var(--bande);padding:.2rem 1.1rem .8rem;margin:1.4rem 0}
+.encart-stage{border:1.5px solid var(--filet);padding:.2rem 1.1rem .6rem;margin:1.6rem 0}
+a.cta-stage{display:inline-block;background:var(--encre);color:var(--blanc);text-decoration:none;font-size:13.5px;
+  font-weight:650;padding:.55rem 1rem}
+a.haut-lien{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette);text-decoration:none}
+.cours-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:center;border-top:1px solid var(--filet);
+  border-bottom:1px solid var(--filet);padding:.8rem 0;margin:1.6rem 0;font-size:14px}
+.cours-nav a[rel="next"]{text-align:right;font-weight:750}
+
+/* Les schémas des bateaux et les scènes dessinées : tracés clairs, sur un panneau à l'encre. */
+.schemas{margin-top:.6rem}
+.schema{margin:.7rem 0 0;max-width:44rem;padding:0;list-style:none}
+ol.schema{display:flex;flex-wrap:wrap;gap:1.3rem}
+ol.schema>li{flex:1 1 11rem;max-width:15rem;margin:0}
+figure.schema{max-width:16rem}
+.schema figure{margin:0}
+.schema figcaption{margin:.35rem 0 0;font-size:12.5px;color:var(--texte);line-height:1.45}
+.schema .n{display:inline-block;min-width:1.15rem;text-align:center;margin-right:.25rem;background:var(--encre);
+  color:var(--blanc);border-radius:50%;font-size:11px;font-weight:700}
+svg.sc{display:block;width:100%;height:auto;background:var(--encre);--gris:var(--filet);--ivoire:var(--blanc)}
+.sc .sc-t{fill:none;stroke:var(--blanc);stroke-width:1.6}
+.sc .sc-td{fill:none;stroke:var(--filet);stroke-width:1.6;stroke-dasharray:4 3}
+.sc .sc-f{opacity:.4}
+.sc .sc-lien{fill:none;stroke:var(--filet);stroke-width:1;stroke-dasharray:1 3}
+.sc .sc-z{fill:none;stroke:var(--filet);stroke-width:1;stroke-dasharray:2 4;opacity:.6}
+.sc .sc-m{fill:var(--encre);stroke:var(--bleu);stroke-width:2.4}
+.sc .sc-x{fill:none;stroke:var(--bleu);stroke-width:2.4;stroke-linecap:round}
+.sc-v{fill:none;stroke:var(--filet);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sc .sc-pri{color:var(--blanc)}
+.sc .sc-ev{color:var(--filet)}
+.sc .sc-fant{color:var(--filet);opacity:.35}
+.schemas-bateaux{border:1.5px solid var(--filet);padding:.9rem 1.1rem;margin:1.4rem 0}
+.schemas-bateaux h2{margin:0 0 .3rem;font-size:18px}
+.schemas-bateaux summary{display:flex;justify-content:space-between;gap:.8rem;padding:.6rem 0;border-top:1px solid var(--filet);list-style:none}
+.schemas-bateaux summary small{display:block;font-weight:400;font-size:12px;color:var(--etiquette)}
+.schemas-bateaux .sb-intro,.schemas-bateaux .sb-note,.schemas-bateaux figcaption{font-size:12.5px;color:var(--etiquette)}
+.schemas-bateaux details[open] .bs-fleche{display:inline-block;transform:rotate(90deg)}
+.schemas-bateaux figure{margin:.1rem 0 .9rem}
+.schemas-bateaux img{display:block;width:100%;height:auto;background:var(--encre)}
+
+/* La procédure de départ. */
+.hcours{border:1.5px solid var(--filet);padding:1.2rem;margin:1.4rem 0}
+.hcours h3{margin:0 0 1.6rem}
+.hcours .hwrap{display:flex;flex-wrap:wrap;gap:3rem;align-items:center;padding:0 2.5rem}
+@property --a{syntax:'<angle>';inherits:true;initial-value:0deg}
+.hcours .cadran{--a:0deg;position:relative;flex:none;width:min(17rem,60vw);aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(var(--bleu) 0 var(--a),var(--bande) var(--a) 288deg,var(--filet) 288deg 360deg);transition:--a .9s ease-in-out}
+.hcours .rep{position:absolute;inset:-2.2rem;display:flex;justify-content:center;align-items:flex-start;pointer-events:none}
+.hcours .rep>span{font-size:12px;font-weight:800;white-space:nowrap}
+.hcours .marque{position:absolute;inset:0;transform:rotate(var(--a))}
+.hcours .marque::before{content:"";position:absolute;left:50%;top:0;width:5px;height:3rem;background:var(--blanc);transform:translateX(-50%)}
+.hcours .centre{position:absolute;inset:3rem;background:var(--blanc);border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:.25rem;text-align:center}
+.hcours .grand{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.hcours .petit,.hcours .petit2{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--etiquette)}
+.hcours .droite{flex:1 1 15rem;min-width:0}
+.hcours .reperes{list-style:none;margin:0;padding:0}
+.hcours .reperes li{display:grid;grid-template-columns:3rem 1fr;gap:.7rem;padding:.5rem 0;border-bottom:1px solid var(--filet);font-size:14px}
+.hcours .reperes i{font-style:normal;font-weight:800}
+.hcours .legende,.hcours .demo{font-size:12.5px;color:var(--etiquette);margin:.8rem 0 0}
+.hcours .rejouer{margin-top:.9rem;background:var(--encre);color:var(--blanc);border:0;padding:.55rem 1.1rem;font-weight:650;cursor:pointer}
+@media(max-width:34rem){.hcours .hwrap{padding:0 1.6rem;gap:2.4rem}}
+
+/* Exercices et simulateur. */
+.exo-sim{border:1.5px solid var(--filet);padding:1rem;margin:1.6rem 0}
+.entete-sc{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:11.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--etiquette);margin:.4rem 0}
+.badge{font-weight:800;color:var(--encre)}
+#scene,[id$="-scene"]{max-width:44rem}
+svg.sc.nuit,svg.pan{background:var(--encre)}
+svg.pan{display:block;width:150px;height:52px;margin:.5rem 0 0}
+.q{font-size:18px;font-weight:650;color:var(--encre);margin:1rem 0 .6rem}
+.page .rep[id],.exo-sim .rep,.page .nav,.exo-sim .nav,.page .filtres{display:flex;flex-wrap:wrap;gap:.5rem;
+  align-items:center;order:0;flex:none;overflow:visible;font-size:14px}
+.page .nav,.exo-sim .nav{margin-top:.9rem}
+.rep button,.exo-sim .nav button,.page .nav button,.page .filtres button,.page .filtres select,.puce,.actifs button,.video-lire,.lecture{
+  background:var(--blanc);color:var(--texte);border:1.5px solid var(--filet);border-radius:2px;padding:.45rem .8rem;font-size:13.5px;cursor:pointer}
+.rep button:hover,.nav button:hover,.puce:hover{border-color:var(--bleu)}
+.page .filtres button[aria-pressed="true"],.puce[aria-pressed="true"],.puce[aria-expanded="true"]{border-color:var(--encre);color:var(--encre);font-weight:750}
+.rep button.bon{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
+.rep button.bon::before{content:"\2713\00a0"}
+.rep button.mal{border-style:dashed;text-decoration:line-through;color:var(--etiquette)}
+.corr{margin:1rem 0;padding:.9rem 1rem;border-left:3px solid var(--encre);background:var(--bande)}
+.corr b{display:block;margin-bottom:.2rem}
+.score{margin-left:auto;font-size:13px;color:var(--etiquette)}
+.page .pied,.exo-sim .pied{display:block;border:0;padding:0;margin-top:1.4rem;font-size:12.5px;color:var(--etiquette)}
+.entete-claude{display:none}
+.filet{border-top:3px solid var(--encre);width:3.4rem;margin:.8rem 0 1.2rem}
+
+/* Les règles de course. */
+.panneau{margin:0}
+.recherche{position:sticky;top:var(--h-entete);z-index:20;background:var(--blanc);padding:.8rem 0;border-bottom:1px solid var(--filet)}
+.champ{display:flex;align-items:center;gap:.6rem;border:1.5px solid var(--filet);padding:.6rem .8rem}
+.champ:focus-within{border-color:var(--bleu)}
+.champ input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--encre)}
+.champ svg{flex:0 0 auto;width:18px;height:18px}
+.page .filtres{position:relative;margin-top:.6rem}
+.etiq{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette)}
+.som-p{position:absolute;left:0;top:calc(100% + .3rem);z-index:45;width:min(52rem,100%);max-height:60vh;overflow-y:auto;
+  background:var(--blanc);border:1.5px solid var(--encre);padding:.6rem}
+.actifs{display:none;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.6rem;font-size:13px}
+.actifs.on{display:flex}
+.actifs button::after{content:"\00a0\00d7"}
+.actifs button.tout::after{content:""}
+.compte{font-size:13px;color:var(--etiquette);margin:.9rem 0 .2rem}
+.groupe h2{border-top:3px solid var(--encre);padding-top:.9rem}
+.groupe h2 span{color:var(--etiquette);margin-left:.5rem;font-weight:600}
+article.regle{padding:.9rem 0 .9rem .8rem;border-bottom:1px solid var(--filet);border-left:3px solid transparent}
+article.regle:target{border-left-color:var(--bleu);background:var(--bande)}
+article.regle h3{margin:0}
+article.regle h3 a{color:var(--encre);text-decoration:none}
+.regle .num{display:inline-block;min-width:4.6rem;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--etiquette)}
+.regle .resume{margin:.3rem 0 0;font-size:14.5px}
+.regle details{border-left:2px solid var(--filet);padding-left:.8rem;max-width:44rem}
+.regle .renvois,.regle .sanction,.regle .credit,.video-tiers{font-size:12.5px;color:var(--etiquette);margin:.5rem 0 0}
+.regle .renvois a{margin-right:.6rem}
+.regle .seq{display:grid;gap:.1rem;margin:.9rem 0 .2rem}
+.regle .seq-etape{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:.6rem;align-items:center}
+.regle .seq-etape span,.regle .seq-fleche{font-size:11px;color:var(--etiquette)}
+.regle .seq-seul .seq-etape{grid-template-columns:1fr}
+.regle .seq-seul .seq-etape span{display:none}
+.regle .seq-svg{display:block;width:100%;max-width:320px;height:auto;background:var(--encre)}
+.regle .cadre{position:relative;padding-top:56.25%;margin-top:.6rem;background:var(--encre)}
+.regle .cadre iframe,.video iframe{border:0}
+.regle .cadre iframe{position:absolute;inset:0;width:100%;height:100%}
+.video iframe{display:block;width:100%;max-width:32rem;aspect-ratio:16/9}
+.vide{padding:3rem 0;color:var(--etiquette)}
+
+/* Pavillons et VHF. */
+.pav-inline{height:1em;width:auto;vertical-align:-2px;margin:0 .12em;border:1px solid var(--filet)}
+.pav-mot{text-decoration:none;white-space:nowrap}
+.pav-mot img{border:1px solid var(--filet);vertical-align:-6px;margin-right:.25em}
+.pav-groupe h3{text-transform:uppercase;letter-spacing:.06em;color:var(--etiquette);font-size:12px}
+.pav-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:.5rem}
+.pav-carte{display:flex;flex-direction:column;align-items:center;gap:.15rem;border:1.5px solid var(--filet);padding:.5rem .25rem;
+  text-decoration:none;color:var(--encre)}
+.pav-carte:hover{border-color:var(--bleu)}
+.pav-carte img{width:100%;height:auto;max-height:56px;object-fit:contain}
+.pav-carte span{font-size:11.5px;color:var(--etiquette);text-align:center;line-height:1.15}
+.pav-signaux ul{list-style:none;padding:0}
+.pav-signaux li{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0}
+.pav-signaux img{flex:0 0 40px;border:1px solid var(--filet)}
+.canal,.appel-mot,.alpha-l{font-weight:750;white-space:nowrap}
+.pav-alpha,.vhf-canaux,.vhf-appels{overflow-x:auto}
+.pav-alpha .alpha-n{white-space:nowrap}
+.pav-alpha .alpha-img{width:56px}
+.pav-alpha .alpha-img img{height:1.6em;width:auto;border:1px solid var(--filet)}
+.pav-fiche{display:flex;flex-wrap:wrap;gap:1.6rem;align-items:flex-start;margin:1.2rem 0;border-top:3px solid var(--encre);padding-top:1.2rem}
+.pav-fiche dl{margin:0;flex:1 1 20rem;min-width:0;max-width:34rem}
+dt{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--etiquette);margin-top:.8rem}
+dd{margin:.15rem 0 0}
+.pav-grande{max-width:100%;height:auto;border:1.5px solid var(--filet)}
+.pav-en{border-top:1px solid var(--filet);padding-top:.8rem;margin-top:1.6rem;font-size:14px}
+.pav-nav{margin:1.8rem 0;font-size:14px}
+
+/* Les permis. */
+.langues-p{display:flex;flex-wrap:wrap;gap:.3rem .9rem;list-style:none;padding:0;font-size:14px}
+.langues-p a{display:inline-block;padding:.4rem 0}
+.langues-p a[aria-current]{font-weight:750;color:var(--encre)}
+main .sommaire{display:flex;flex-wrap:wrap;gap:.3rem .9rem;list-style:none}
+.statut{display:inline-block;border:1.5px solid var(--encre);padding:.1rem .55rem;font-size:13px;font-weight:700}
+.fiche{border-top:3px solid var(--encre);padding-top:.8rem;margin:1.8rem 0}
+.src a{overflow-wrap:anywhere}
+#stages-proches{margin:2rem auto!important}
+
+@media (max-width:640px){
+  .page,main{padding:1.4rem .9rem 2.4rem}
+  .cours-nav{grid-template-columns:1fr}
+  .cours-nav a[rel="next"]{text-align:left}
+  .recherche{position:static}
+  .regle .num{display:block}
+  table{font-size:13px}
+  th,td{padding:.5rem .35rem}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--etiquette)}
+  table:has(td[data-l]) thead{display:none}
+  table:has(td[data-l]) tbody,table:has(td[data-l]) tr,td[data-l]{display:block}
+  table:has(td[data-l]) tr{border-top:3px solid var(--encre);background:var(--bande);margin-bottom:.7rem}
+}
+</style><!--a11y-css--><style>.evitement{position:absolute;left:-999em;top:0;z-index:1000;background:#0b0b0c;color:#ffffff;padding:.7rem 1rem;font:650 14px/1.4 ui-sans-serif,system-ui,Arial,sans-serif;text-decoration:none}html .evitement:focus{left:.5rem;top:.5rem;color:#ffffff}html :focus-visible{outline:2px solid currentColor;outline-offset:2px}html[data-peau] :focus-visible{outline-color:#1c46ff}#sm-contenu:focus{outline:none}html .nav a:where(:not([hidden])),html .pied a:where(:not([hidden])),html .liens-sobres a:where(:not([hidden])){display:inline-flex;align-items:center;min-height:24px;min-width:24px}html select,html summary,html .pl-langues button,html .cookies button{min-height:24px}html .avis-construction{background:#f4f5f7;color:#0b0b0c}</style></head><body><!--a11y-lien--><a class="evitement" href="#sm-contenu">Zum Inhalt springen</a><script>(function(){var T={fr:"Aller au contenu",en:"Skip to content",de:"Zum Inhalt springen",it:"Vai al contenuto",es:"Saltar al contenido",pt:"Saltar para o conteúdo"},a=document.querySelector("a.evitement"),r=document.documentElement;new MutationObserver(function(){var t=T[r.lang.slice(0,2)];if(t)a.textContent=t}).observe(r,{attributes:true,attributeFilter:["lang"]})})()</script><!--a11y-fin--><svg style="display:none" aria-hidden="true"><symbol id="i-sailboat" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="M13 6.5 18.5 15H13z"/><path d="M11 8 6 15h5z"/><path d="M3.5 15.5h17l-2.2 3.5H5.7z"/></symbol><symbol id="i-ancre" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.9"/><path d="M12 6.5V19"/><path d="M8.2 9.4h7.6"/><path d="M4.2 14.2a8 8 0 0 0 15.6 0"/><path d="M4.2 14.2 2.5 12.6M4.2 14.2l2.4-.4M19.8 14.2l1.7-1.6M19.8 14.2l-2.4-.4"/></symbol><symbol id="i-barre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.1"/><path d="M12 4.8v3.4M12 15.8v3.4M4.8 12h3.4M15.8 12h3.4M6.9 6.9l2.4 2.4M14.7 14.7l2.4 2.4M17.1 6.9l-2.4 2.4M9.3 14.7l-2.4 2.4"/></symbol><symbol id="i-bouee" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M7.6 7.6l2.4 2.4M14 14l2.4 2.4M16.4 7.6 14 10M10 14l-2.4 2.4"/></symbol><symbol id="i-fanion" viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-3.6 4.6 3.6 4.6H5z"/></symbol><symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3.8" y="5.8" width="16.4" height="14.4" rx="1.6"/><path d="M3.8 10.4h16.4"/><path d="M8.2 3.4v4M15.8 3.4v4"/><path d="M8.2 14.6h2.6M13.2 14.6h2.6"/></symbol><symbol id="i-carte" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11.2A7 7 0 1 0 5 9.8C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.5"/></symbol><symbol id="i-livre" viewBox="0 0 24 24"><path d="M4.2 5.6A2.6 2.6 0 0 1 6.8 3H19v15.2H7a2.8 2.8 0 0 0-2.8 2.8z"/><path d="M4.2 5.6v15.4"/><path d="M8.4 7.6h6.8M8.4 11h4.8"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><circle cx="8.6" cy="17.4" r="2.4"/><circle cx="16.6" cy="15.6" r="2.4"/><path d="M11 17.4V7.2l8-1.6v10"/></symbol><symbol id="i-lexique" viewBox="0 0 24 24"><path d="M4.4 19.6 9.6 4.4h2.2l5.2 15.2"/><path d="M6.6 14.6h8.2"/><path d="M17.4 8.4h3.2M19 6.8v3.2"/></symbol><symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.7 15.7 20.4 20.4"/></symbol><symbol id="i-prix" viewBox="0 0 24 24"><path d="M3.4 12.2 12 3.6h7.2a1.2 1.2 0 0 1 1.2 1.2V12l-8.6 8.6z"/><circle cx="16.2" cy="7.8" r="1.5"/></symbol><symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></symbol><symbol id="i-niveau" viewBox="0 0 24 24"><path d="M4.6 19.4v-4M9.5 19.4v-7.4M14.4 19.4V8M19.3 19.4V4.6"/></symbol><symbol id="i-fleche" viewBox="0 0 24 24"><path d="M4.6 12h14.2M13.4 6.6 19.4 12l-6 5.4"/></symbol><symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4.6 21 19.4H3L12 4.6Z"/><path d="M12 10v4.1"/><path d="M12 16.9h.01"/></symbol><symbol id="i-regle" viewBox="0 0 24 24"><rect x="4" y="9.4" width="16" height="5.2" rx=".8"/><path d="M8 9.4v2.2M11 9.4v2.2M14 9.4v2.2M17 9.4v2.2"/></symbol><symbol id="i-ecole" viewBox="0 0 24 24"><path d="M3.8 20.4V10.6L12 4.4l8.2 6.2v9.8"/><path d="M9.4 20.4v-5.6h5.2v5.6"/><path d="M12 4.4V1.6"/></symbol><symbol id="i-vent" viewBox="0 0 24 24"><path d="M3.6 8.6h9.8a2.6 2.6 0 1 0-2.6-2.6"/><path d="M3.6 13.2h13a2.6 2.6 0 1 1-2.6 2.6"/><path d="M3.6 17.8h6.2"/></symbol><symbol id="i-gilet" viewBox="0 0 24 24"><path d="M8.4 3.6h7.2l2.6 4.6v11.6h-3.4v-5.4h-5.6v5.4H5.8V8.2z"/><path d="M10.4 3.6v5.2M13.6 3.6v5.2"/></symbol><symbol id="i-partager" viewBox="0 0 24 24"><circle cx="17.6" cy="5.6" r="2.6"/><circle cx="6.4" cy="12" r="2.6"/><circle cx="17.6" cy="18.4" r="2.6"/><path d="M8.8 10.7 15.3 6.9M8.8 13.3l6.5 3.8"/></symbol></svg>
+<header class="entete"><a class="marque" href="/" aria-label="Sailing More, retour à l’accueil">Sailing<span>More</span></a><div class="lg"><span hidden>Langue</span><span class="globe" aria-hidden="true"></span><span class="code" aria-hidden="true">FR</span><span class="chev" aria-hidden="true"></span><select id="langue-sel" aria-label="Langue du site"><option value="auto">Auto (langue du navigateur)</option><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="es">ES · Español</option><option value="pt">PT · Português</option><option value="bzh">BZH · Brezhoneg</option></select></div><div class="langues" id="langues" style="display:none" aria-hidden="true"><button data-lang="auto" aria-pressed="true">Auto</button><button data-lang="fr" aria-pressed="false">FR</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="de" aria-pressed="false">DE</button><button data-lang="it" aria-pressed="false">IT</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="pt" aria-pressed="false">PT</button></div><a class="nav-cta" href="stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><nav class="nav" aria-label="Toutes les pages du site"><a href="stages.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sailboat"/></svg><span>Stages de voile</span></a><a href="team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Team building à la voile</span></a><a href="comparatif-team-building.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Comparatif team building</span></a><a href="regates.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fanion"/></svg><span>Calendrier des régates</span></a><a href="cours-de.html" aria-current="page"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-livre"/></svg><span>Cours théoriques</span></a><a href="references.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Références</span></a><a href="permis-bateau-europe.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Permis en Europe</span></a><a href="bourse-equipiers.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bouee"/></svg><span>Bourse aux équipiers</span></a><a href="boat-diagram.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-barre"/></svg><span>Bateaux</span></a><a href="lexique.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lexique"/></svg><span>Lexique</span></a><a href="ports.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-carte"/></svg><span>Ports du monde</span></a><a href="chants-de-marin.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><span>Chants de marins</span></a><a href="chants-de-marin.html" class="sous-page"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fleche"/></svg><span>Les 130 chants</span></a><a href="annonceurs.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-partager"/></svg><span>Annonceurs</span></a><a href="qui-sommes-nous.html"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ecole"/></svg><span>Qui sommes-nous ?</span></a></nav></header><!--avis-debut--><p class="avis-construction" role="note"><span data-l="fr">Site en construction — aperçu, à ne pas partager</span><span data-l="en" hidden>Site under construction — preview, do not share</span><span data-l="de" hidden>Website im Aufbau — Vorschau, nicht weitergeben</span><span data-l="it" hidden>Sito in costruzione — anteprima da non condividere</span><span data-l="es" hidden>Sitio en construcción — vista previa, no compartir</span><span data-l="pt" hidden>Site em construção — pré-visualização, não partilhar</span><span data-l="bzh" hidden>Lec'hienn war sevel — n'eo ket publik</span><span data-l="pl" hidden>Strona w budowie — podgląd, nie udostępniać</span></p><script>
+(function(){
+  var p = document.querySelector(".avis-construction"), b = document.querySelector(".entete");
+  if(!p || !b) return;
+  /* La barre n'a plus une hauteur fixe : le bandeau s'y ajoute et se colle sous elle. On mesure la
+     barre (`--h-barre-px`, position du bandeau) et la somme (`--h-entete` : ancres, barres collantes
+     des pages, carte plein écran qui retranche sa hauteur de 100dvh).
+     La hauteur est remesurée à chaque changement de la barre (police qui arrive, menu qui passe sur
+     deux lignes) : une hauteur mesurée une fois pour toutes laissait le bandeau à cheval sur la
+     barre des fiches de pavillon (28/11/2026). */
+  function caler(){
+    var h = b.offsetHeight, r = document.documentElement.style;
+    /* Une seule variable, et qui n'appartient qu'au bandeau. Écrire `--h-entete` ici bouclait : sur
+       les fiches de pavillon la feuille de la page fait `header.entete{height:var(--h-entete)}`, donc
+       chaque mesure ajoutait la hauteur du bandeau à la barre — 133, 160, 187, 214 px de suite
+       (28/11/2026). La barre garde ses variables, le bandeau a la sienne. */
+    r.setProperty("--avis-top", h + "px", "important");
+  }
+  /* La barre change de hauteur en défilant : on remesure à chaque défilement, une image sur deux au
+     plus, parce qu'un observateur de taille ne voit pas un changement venu d'une règle `:hover` ou
+     d'une classe posée par un autre script. */
+  var occupe = false, retard = 0;
+  function auDefilement(){
+    if(occupe) return;
+    occupe = true;
+    (window.requestAnimationFrame || function(f){ return setTimeout(f, 16); })(function(){
+      occupe = false; caler();
+    });
+    /* La barre ne prend pas sa nouvelle hauteur d'un coup : elle y va par une transition, donc la
+       mesure prise pendant le défilement lit encore l'ancienne (27 px de retard sur les fiches de
+       pavillon) et plus rien ne la relance une fois le doigt levé (28/11/2026). */
+    clearTimeout(retard);
+    retard = setTimeout(caler, 260);
+  }
+  /* Le bandeau parle la langue de la page : `lang` d'abord (les pages le tiennent à jour quand on
+     change de langue), la langue détectée ensuite, le français en dernier recours. */
+  function langue(){
+    var l = (document.documentElement.lang || "").slice(0, 2).toLowerCase()
+            || document.documentElement.getAttribute("data-sm-langue") || "fr";
+    if(l === "br") l = "bzh";  /* le breton se déclare `br` (code IANA), le site le nomme `bzh` */
+    var el = p.querySelector('[data-l="' + l + '"]') || p.querySelector('[data-l="fr"]');
+    if(!el) return;
+    for(var i = 0; i < p.children.length; i++) p.children[i].hidden = (p.children[i] !== el);
+  }
+  function tout(){ langue(); caler(); }
+  tout(); addEventListener("load", tout); addEventListener("resize", caler);
+  addEventListener("scroll", auDefilement, {passive: true});
+  b.addEventListener("transitionend", caler);
+  b.addEventListener("webkitTransitionEnd", caler);
+  setTimeout(tout, 200); setTimeout(tout, 700); setTimeout(caler, 1500); setTimeout(caler, 3000);
+  /* Les observateurs sont gardés dans une variable : non référencés, le ramasse-miettes peut les
+     emporter et la barre grandit alors sans que personne ne remesure (28/11/2026). */
+  if(window.ResizeObserver){
+    var ro1 = new ResizeObserver(caler), ro2 = new ResizeObserver(caler);
+    ro1.observe(b); ro2.observe(p);
+  }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  /* Le changement de langue est un vrai `change` sur le sélecteur : on l'écoute directement, en
+     capture, plutôt que de compter sur un observateur — non référencé, il peut être ramassé et le
+     bandeau reste alors en français quoi qu'on choisisse (28/11/2026). */
+  document.addEventListener("change", function(e){
+    var c = e.target;
+    if(c && (c.id === "langue-sel" || c.matches && c.matches("[data-sm-langue], .sel-langue"))){
+      setTimeout(langue, 30); setTimeout(langue, 200);
+    }
+  }, true);
+  if(window.MutationObserver){
+    new MutationObserver(langue)
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang", "data-sm-langue"]});
+  }
+})();
+</script><!--avis-fin--><script>
+(function(){
+  /* La carte plein écran se cale sous la barre du site : elle en mesure la hauteur réelle.
+     Avant tout le reste — une page sans menu de langues a quand même une carte à caler.
+     Ce qui compte ici, c'est la barre seule ; la hauteur du bandeau « en construction » et la
+     somme des deux sont posées par `avis_construction()`, qui voyage avec le bandeau. */
+  function caler(){
+    var b = document.querySelector(".entete");
+    if(b) document.documentElement.style.setProperty("--barre", b.offsetHeight + "px");
+  }
+  caler(); addEventListener("load", caler); addEventListener("resize", caler); setTimeout(caler, 300);
+  var sel = document.getElementById("langue-sel"), zone = document.getElementById("langues");
+  if(!sel || !zone) return;
+  /* Le breton (valeur « bzh ») n'a pas de bloc de texte dans les pages : choisi, il laisse la page en
+     français (clé `sm-langue` = fr, que les pages savent lire) et pose un drapeau `sm-bzh`. Ce script
+     ajoute alors l'encart, garde `lang="br"` (le code IANA ; « bzh » n'y est pas) et la pastille BZH.
+     `?lang=xx` choisit la langue avant que les scripts des pages ne la lisent. */
+  var SIX = ["fr", "en", "de", "it", "es", "pt"];
+  function st(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function ec(k, v){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} }
+  /* Plus aucune détection ici : le socle l'a faite dans le <head>, avant le premier pixel
+     (24/11/2026, une seule règle pour tout le site). `?lang=` et le choix du visiteur y sont déjà
+     rangeés sous `sm-langue`. */
+  var LANGUES = (typeof window !== "undefined" && window.SM_LANGUES) || SIX;
+  function bzh(){
+    var l = (typeof window.smLangue === "function") ? window.smLangue() : null;
+    if(l === "bzh") return true;
+    if(l) return false;                       /* une langue choisie l'emporte sur le drapeau */
+    return st("sm-bzh") === "1";
+  }
+  function encart(){
+    var e = document.getElementById("encart-bzh"), actif = bzh();
+    if(document.querySelector('meta[name="sm-bzh"]')) actif = false;      /* page dont le breton existe */
+    if(!actif){ if(e) e.remove(); return; }
+    if(e) return;
+    var h = document.querySelector(".entete");
+    if(!h) return;
+    e = document.createElement("p");
+    e.id = "encart-bzh"; e.setAttribute("role", "note");
+    e.style.cssText = "margin:0;padding:.6rem .9rem;background:#f4f5f7;color:#0b0b0c;font-size:.9rem;" +
+      "border-bottom:1px solid #e6e6e8";
+    e.appendChild(document.createTextNode("Cette page n’est pas encore traduite en breton. Écrivez-nous à "));
+    var a = document.createElement("a");
+    a.className = "courriel"; a.style.color = "inherit";
+    a.setAttribute("data-a", "hello.sailingmore"); a.setAttribute("data-b", "gmail.com");
+    var ad = "hello.sailingmore" + "@" + "gmail.com";
+    a.href = "mailto:" + ad; a.textContent = ad;
+    e.appendChild(a);
+    e.appendChild(document.createTextNode(" pour proposer la traduction."));
+    /* sous le bandeau « site en construction », qui reste collé à la barre */
+    var av = document.querySelector(".avis-construction");
+    h.parentNode.insertBefore(e, av ? av.nextSibling : h.nextSibling);
+  }
+  function balise(){
+    if(bzh() && document.documentElement.lang !== "br") document.documentElement.lang = "br";
+  }
+  /* Le code affiché sur la pastille : la langue choisie, ou celle que la page affiche en mode auto. */
+  var code = document.querySelector(".lg .code");
+  function etiq(v){
+    if(!code) return;
+    if(bzh()){ code.textContent = "BZH"; return; }
+    if(v && v !== "auto" && v !== "bzh"){ code.textContent = v.toUpperCase(); return; }
+    var l = (document.documentElement.lang || "fr").slice(0, 2).toUpperCase();
+    code.textContent = l || "FR";
+  }
+  function lire(){
+    if(st("sm-bzh") === "1" && st("sm-langue") !== "auto" && st("sm-langue")) return "bzh";
+    return window.SM_PAGE_LANGUE || st("sm-langue") || "auto";
+  }
+  function poser(){
+    balise(); encart(); avis();
+    var v = lire(), o = sel.options;
+    for(var i = 0; i < o.length; i++){ if(o[i].value === v){ sel.value = v; etiq(v); return; } }
+    sel.value = "auto"; etiq("auto");
+  }
+  sel.addEventListener("change", function(){
+    var v = sel.value, bs = zone.querySelectorAll("button[data-lang]");
+    var cible = (v === "bzh" || v === "auto") ? "fr" : v; if(window.SM_ALT && window.SM_ALT[cible]){ if(typeof window.smChoisirLangue === "function") window.smChoisirLangue(v); if(window.SM_ALT[cible] !== location.pathname.split("/").pop()){ location.href = window.SM_ALT[cible]; return; } }             /* le breton s'affiche sur le texte français */
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    for(var i = 0; i < bs.length; i++){
+      if(bs[i].getAttribute("data-lang") === cible){ bs[i].click(); break; }
+    }
+    ec("sm-bzh", v === "bzh" ? "1" : null);
+    balise(); encart(); etiq(v);
+    /* la langue de la page peut changer sans que `lang` bouge tout de suite */
+    avis(); setTimeout(avis, 150);
+  });
+  /* la page change de langue sans passer par le menu (auto, bouton, retour arrière) */
+  if(window.MutationObserver){
+    new MutationObserver(function(){ balise(); encart(); etiq(sel.value); })
+      .observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+  }
+  poser();
+  addEventListener("load", poser);
+  setTimeout(poser, 400);
+
+})();
+</script><svg width='0' height='0' style='position:absolute' aria-hidden='true' focusable='false'><defs><g id='sc-bat'><path d='M0,-10 C5,-4 5,6 3,10 L-3,10 C-5,6 -5,-4 0,-10Z' fill='currentColor'/><path d='M0,-6 L0,7' stroke='#0a1f33' stroke-width='1.2'/></g><g id='sc-vent'><path class='sc-v' d='M22,10 L22,38 M16,31 L22,38 L28,31'/></g></defs></svg>
+<div data-a11y="cible" id="sm-contenu" tabindex="-1" class="page">
+<div data-l="de">
+<section class="chap" id="ch16-de"><h1><span class="no">16</span>Das Küstenwetter</h1><p id="p-meteo-cotier-de-1">Der Küstenwetterbericht ist der Text, den der Wetterdienst für den Seestreifen bis 20 Meilen vor der Küste veröffentlicht. Man liest ihn im Internet, hört ihn im UKW-Seefunk (VHF, dem Bordfunk), und NAVTEX, ein Empfänger, der Seewarnungen ausdruckt, empfängt ihn ohne Telefonleitung. Für die nächsten 24 Stunden nennt er den mittleren Wind in Beaufort, den Seegang, die Sicht und die Tendenz. Was er sagt: ein Mittel über ein Gebiet von mehreren Dutzend Meilen Küste. Was er verschweigt: den Wind in Ihrer Bucht, die genaue Stunde einer Böe, die See über einer Tiderinne. Es ist wie die Durchschnittstemperatur eines Landes: Sie sagt nicht, ob es vor Ihrer Tür kalt ist. Man gleicht also ab: den Morgenbericht mit dem vom Vorabend, den sichtbaren Himmel, eine zweite Quelle und den Seefunk unterwegs, der Sturmwarnungen sendet, sobald sie herauskommen. Ein Bericht mit Stärke 5 kann am Ende einer Enge Stärke 7 verbergen.</p><p id="p-meteo-cotier-de-2">Der Gezeitenstrom ist der Wasserfluss, den die Tide entlang der Küste schiebt. Läuft er in Windrichtung, wird die See länger und flacher. Läuft er gegen den Wind, bremst er den Fuß jeder Welle, die sich aufsteilt: Die See wird kurz und steil, und die Kabbelsee, eine kurze, ungeordnete See, kann ein Boot zerschlagen, das zu schnell hineinfährt. Stellen Sie sich ein Laufband vor, das auf Sie zukommt: Je schneller es läuft, desto ruckartiger werden Ihre Schritte. Die Passage, eine enge Rinne zwischen zwei Inseln oder Bänken, und die Barre, eine flache Sand- oder Felsschwelle vor einer Hafeneinfahrt, sind die schlimmsten Stellen: Das Wasser wird dort zusammengedrückt, und die Dünung baut sich auf und bricht, vor allem bei Ebbe, wenn der Strom gegen die einlaufende Dünung ausläuft. Man passiert bei Stillwasser, wenn der Strom steht, oder mit günstigem Strom, nie gegen Wind und Dünung zugleich.</p><p id="p-meteo-cotier-de-3">Die Küste macht ihren eigenen Wind. Die Seebrise entsteht durch einen Wärmeunterschied: Nachmittags erwärmt sich das Land, die warme Luft steigt auf, und kühle Seeluft strömt nach, manchmal mit 10 bis 15 Knoten. Sie setzt gegen Mittag ein und schläft abends ein. Nachts kühlt das Land schneller ab als das Wasser, und die Bewegung kehrt sich um: Das ist die Landbrise, schwächer. Hinter einer Steilküste oder hohen Küste lässt der Windschatten, der Bereich, in dem das Relief den Wind abschneidet, trügerische Flaute und Wirbel über eine Strecke, die ein Mehrfaches der Hindernishöhe beträgt. Zwischen zwei Landspitzen oder in einer Enge wird der Wind gepresst wie Wasser in einem zusammengedrückten Gartenschlauch und gewinnt oft eine Windstärke. An der Spitze eines Kaps umströmt er das Relief beschleunigend, böig, und fällt dahinter ab. Man erkennt diese Zonen an der Wasserfarbe: dunkler, wo es weht.</p><p id="p-meteo-cotier-de-4">Nebel entsteht, wenn warme, feuchte Luft über kälteres Wasser zieht: Ihr Wasserdampf kondensiert zu Tröpfchen, wie Beschlag auf einer kalten Scheibe. Im Frühjahr und Frühsommer ist es Advektionsnebel, der mit dem Wind kommt und tagelang bleiben kann. In einer klaren, ruhigen Nacht ist es Strahlungsnebel, der über abgekühltem Land entsteht, in einer Flussmündung oder einem Hafen, und sich mit der Sonne hebt. Die Zeichen: schwacher Wind, sehr feuchte Luft, Lufttemperatur fast gleich der Wassertemperatur, ein Bericht mit Dunst oder verminderter Sicht. An Bord handelt man, bevor man nichts mehr sieht. Man schaltet die Positionslichter ein, legt Rettungswesten an, fährt langsamer, stellt einen Ausguck am Bug auf, der nicht mit der Crew plaudert, und gibt das Nebelsignal eines Segelschiffs in Fahrt: ein langer Ton, dann zwei kurze, alle zwei Minuten. Man notiert die GPS-Position, verlässt die Fahrwasser, in denen Schiffe fahren, und ankert abseits, wenn die Sicht auf wenige Bootslängen sinkt.</p><p id="p-meteo-cotier-de-5">Eine Welle beschreibt man mit drei Zahlen. Die Höhe: von Kamm zu Tal. Die Periode: die Sekunden zwischen zwei Kämmen. Die Richtung: woher sie kommt. Die Periode ändert alles. Eine Welle von eineinhalb Metern mit 12 Sekunden Periode ist eine lange Dünung: Das Boot hebt und senkt sich sanft. Dieselbe Höhe mit 5 Sekunden Periode ist eine kurze Kabbelsee, die alle fünf Sekunden an den Rumpf schlägt, die Crew durchschüttelt und das Boot stampfen lässt. Bei gleicher Höhe trägt die lange Dünung zudem viel mehr Energie: Auf flachem Grund steilt sie sich auf und bricht mit weit größerer Kraft. Die Welle von der Seite lässt das Boot rollen, und ein Brecher kann es umlegen: Man ändert den Kurs, um sie im 45-Grad-Winkel zu nehmen. Die Welle von hinten schiebt das Boot, das surft: Das Ruder wird hart, das Boot kann ausbrechen oder unvermittelt halsen. Man reduziert Segel, hält das Ruder fest und kontrolliert die Geschwindigkeit.</p><p id="p-meteo-cotier-de-6">Ein nahendes Tief kündigt sich durch den Druck an. Das Barometer misst den Luftdruck in Hektopascal, hPa. Ein langsames Fallen, ein hPa pro Stunde, warnt vor auffrischendem Wind; sechs hPa in drei Stunden vor einem nahen Sturm. Die Reihenfolge der Zeichen ist fast immer gleich. Zuerst eine lange Dünung von weit her, vor jedem Wind. Dann dünne weiße Wolken hoch oben, Zirren, und ein verschleierter Himmel mit Hof um die Sonne. Dann verdichtet und senkt sich der Himmel, das Barometer stürzt, Regen setzt ein, und der Wind dreht. Zwischen zwei Störungen ist das Wetterfenster die ruhige Spanne, die erlaubt, heimzukehren oder ein Kap zu runden. Man misst sie im Voraus, mit dem Bericht. Den Zufluchtshafen legt man vor dem Auslaufen fest, bei klarem Wetter, nicht im Regen: Man notiert ihn, kennt seine Einfahrt, bei welchem Tidenstand sie befahrbar ist und vor welchem Wind er schützt. Wenn die lange Dünung kommt und das Barometer fällt, wird nicht diskutiert: Man läuft ein.</p><div class="exo"><h3 aria-level="2" data-a11y="niveau">Übung</h3><p>Sie segeln in einer Bucht. Der Bericht meldet Westwind Stärke 4. In drei Stunden fällt der Druck von 1 018 auf 1 012 hPa, und aus Südwest läuft eine lange Dünung ein. Ihr Zufluchtshafen wird durch eine nach Westen offene Passage angelaufen, und die Tide läuft ab. Was tun Sie, und warum?</p><details><summary>Lösung</summary><p>Sechs hPa in drei Stunden: Ein Sturm ist nah, und die lange Dünung, die dem Wind vorausläuft, bestätigt es. Man läuft sofort ein, bevor der Wind die See aufbaut. Die Passage liegt nach Westen und der Ebbstrom läuft gegen die Dünung aus: der schlimmste Moment, eine steile, brechende See. Man plant die Ankunft also für Stillwasser oder den Beginn der Flut; geht das nicht, wählt man einen anderen, vor Westwind geschützten Hafen, im Voraus festgelegt.</p></details></div><aside class="encart-stage"><h3 aria-level="2" data-a11y="niveau">Von der Theorie aufs Boot</h3><p>Ein Tag auf dem Wasser lehrt mehr als ein ganzes Kapitel. Kurse, deren Preis die Schule veröffentlicht, werden hier nach Preis pro Tag verglichen.</p><p><a class="cta-stage" href="comparatif-stages.html">Verglichene Kurse ansehen</a></p></aside><p><a class="haut-lien" href="cours-de.html#sommaire-de">↑ Inhalt</a></p></section>
+<nav class="cours-nav" aria-label="Segel-Theoriekurs"><a href="cours-la-vhf-usage-et-canaux-de.html" rel="prev">← UKW: Gebrauch und Kanäle</a><a href="cours-de.html#sommaire-de">Inhalt</a><a href="cours-la-meteo-de-regate-de.html" rel="next">Das Regattawetter →</a></nav>
+<p class="note">Quellen: Racing Rules of Sailing 2025-2028 (World Sailing, <a href="https://sailing.org/inside-world-sailing/rules-regulations/racingrules/" rel="noopener">sailing.org</a>); COLREG 1972 (IMO), mit den Überschriften des offiziellen englischen Textes; Betonnung IALA, Region A. Diese Zusammenfassungen ersetzen die Texte nicht, die maßgeblich sind; Sonderfälle werden nicht behandelt, und der Kurs ersetzt weder eine praktische Ausbildung noch die Prüfung.</p>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var T = [300, 240, 60, 0], PAS = 1400;
+  Array.prototype.forEach.call(document.querySelectorAll('.hcours'), function(h){
+    var cad = h.querySelector('.cadran'), gr = h.querySelector('.grand'), nom = h.querySelector('.petit2'),
+        btn = h.querySelector('.rejouer'), noms = JSON.parse(h.getAttribute('data-noms')), tm = null;
+    function aff(i){
+      var t = T[i];
+      gr.textContent = Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+      cad.style.setProperty('--a', (360 * (300 - t) / 300) + 'deg');
+      nom.textContent = noms[i];
+      h.setAttribute('data-etape', i);
+    }
+    function rejouer(){
+      clearTimeout(tm);
+      aff(0);
+      var i = 0;
+      (function suite(){ tm = setTimeout(function(){ i++; aff(i); if(i < 3) suite(); }, PAS); })();
+    }
+    btn.hidden = false;
+    btn.addEventListener('click', rejouer);
+  });
+})();
+</script>
+<footer class="pied">
+  <a href="stages.html">Stages · Courses</a>
+  <a href="regates.html">Régates · Regattas</a>
+  <a href="cours.html">Cours · Lessons</a>
+  <a href="cours-regles-de-course.html">Règles · Rules</a>
+  <a href="lexique.html">Lexique · Glossary</a>
+  <a href="mentions-legales.html">Mentions légales · Legal notice</a>
+  <a href="confidentialite.html">Confidentialité · Privacy</a>
+  <a href="delete.html">Suppression de données · Data deletion</a>
+  <span>© 2026 Sailing More</span>
+</footer>
+</body></html>

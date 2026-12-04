@@ -2,15 +2,13 @@
  "page": "bateaux.html",
  "genere_par": "scripts/bateaux_page.py",
  "bateaux": {
-  "wing": "Wingfoil",
-  "kite": "Kite Formula Kite",
-  "iqfoil": "Planche à voile iQFOiL",
   "laser": "Dériveur Laser",
   "49er": "Skiff 49er",
   "hobie16": "Catamaran Hobie 16 avec spi",
   "x35": "Voilier Habitable X35",
-  "imoca": "IMOCA",
-  "ultim": "Ultim"
+  "wing": "Wingfoil",
+  "kite": "Kite Formula Kite",
+  "iqfoil": "Planche à voile iQFOiL"
  },
  "mots": {
   "aile-avant": [
@@ -130,16 +128,6 @@
     "bateau": "x35",
     "ancre": "x35-bome",
     "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-bome",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-bome",
-    "niveau": "essentiel"
    }
   ],
   "bord-d-attaque": [
@@ -155,11 +143,6 @@
    }
   ],
   "bordure": [
-   {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-bordure",
-    "niveau": "tout"
-   },
    {
     "bateau": "laser",
     "ancre": "laser-bordure",
@@ -181,13 +164,8 @@
     "niveau": "tout"
    },
    {
-    "bateau": "imoca",
-    "ancre": "imoca-bordure",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-bordure",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-bordure",
     "niveau": "tout"
    }
   ],
@@ -201,20 +179,6 @@
     "bateau": "x35",
     "ancre": "x35-bout-dehors",
     "niveau": "tout"
-   }
-  ],
-  "bras-de-liaison": [
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-bras-de-liaison",
-    "niveau": "essentiel"
-   }
-  ],
-  "bulbe": [
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-bulbe",
-    "niveau": "essentiel"
    }
   ],
   "cale-pieds": [
@@ -239,16 +203,6 @@
     "bateau": "x35",
     "ancre": "x35-capot",
     "niveau": "tout"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-capot",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-capot",
-    "niveau": "tout"
    }
   ],
   "chaumard": [
@@ -259,11 +213,6 @@
    }
   ],
   "chute": [
-   {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-chute",
-    "niveau": "tout"
-   },
    {
     "bateau": "laser",
     "ancre": "laser-chute",
@@ -285,13 +234,8 @@
     "niveau": "tout"
    },
    {
-    "bateau": "imoca",
-    "ancre": "imoca-chute",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-chute",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-chute",
     "niveau": "tout"
    }
   ],
@@ -299,16 +243,6 @@
    {
     "bateau": "x35",
     "ancre": "x35-cockpit",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-cockpit",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-cockpit",
     "niveau": "essentiel"
    }
   ],
@@ -332,16 +266,6 @@
     "bateau": "x35",
     "ancre": "x35-coque",
     "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-coque",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-coque",
-    "niveau": "essentiel"
    }
   ],
   "cunningham": [
@@ -360,11 +284,6 @@
    {
     "bateau": "49er",
     "ancre": "49er-derive-mobile",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-derive-mobile",
     "niveau": "essentiel"
    }
   ],
@@ -424,16 +343,6 @@
     "bateau": "x35",
     "ancre": "x35-etai",
     "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-etai",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-etai",
-    "niveau": "tout"
    }
   ],
   "etambot": [
@@ -445,16 +354,6 @@
    {
     "bateau": "x35",
     "ancre": "x35-etambot",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-etambot",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-etambot",
     "niveau": "tout"
    }
   ],
@@ -478,16 +377,6 @@
     "bateau": "x35",
     "ancre": "x35-etrave",
     "niveau": "tout"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-etrave",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-etrave",
-    "niveau": "essentiel"
    }
   ],
   "flotteur": [
@@ -499,11 +388,6 @@
    {
     "bateau": "iqfoil",
     "ancre": "iqfoil-flotteur",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-flotteur",
     "niveau": "essentiel"
    }
   ],
@@ -522,16 +406,6 @@
     "bateau": "x35",
     "ancre": "x35-foc",
     "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-foc",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-foc",
-    "niveau": "essentiel"
    }
   ],
   "foil": [
@@ -548,16 +422,6 @@
    {
     "bateau": "iqfoil",
     "ancre": "iqfoil-foil",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-foil",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-foil",
     "niveau": "essentiel"
    }
   ],
@@ -598,24 +462,9 @@
     "bateau": "x35",
     "ancre": "x35-grand-voile",
     "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-grand-voile",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-grand-voile",
-    "niveau": "essentiel"
    }
   ],
   "guindant": [
-   {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-guindant",
-    "niveau": "tout"
-   },
    {
     "bateau": "laser",
     "ancre": "laser-guindant",
@@ -637,13 +486,8 @@
     "niveau": "tout"
    },
    {
-    "bateau": "imoca",
-    "ancre": "imoca-guindant",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-guindant",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-guindant",
     "niveau": "tout"
    }
   ],
@@ -693,16 +537,6 @@
     "bateau": "x35",
     "ancre": "x35-hauban",
     "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-hauban",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-hauban",
-    "niveau": "tout"
    }
   ],
   "hublot": [
@@ -713,11 +547,6 @@
    }
   ],
   "latte": [
-   {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-latte",
-    "niveau": "essentiel"
-   },
    {
     "bateau": "laser",
     "ancre": "laser-latte",
@@ -739,14 +568,9 @@
     "niveau": "tout"
    },
    {
-    "bateau": "imoca",
-    "ancre": "imoca-latte",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-latte",
-    "niveau": "tout"
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-latte",
+    "niveau": "essentiel"
    }
   ],
   "latte-centrale": [
@@ -791,11 +615,6 @@
   ],
   "mat": [
    {
-    "bateau": "iqfoil",
-    "ancre": "iqfoil-mat",
-    "niveau": "essentiel"
-   },
-   {
     "bateau": "laser",
     "ancre": "laser-mat",
     "niveau": "essentiel"
@@ -816,13 +635,8 @@
     "niveau": "essentiel"
    },
    {
-    "bateau": "imoca",
-    "ancre": "imoca-mat",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-mat",
+    "bateau": "iqfoil",
+    "ancre": "iqfoil-mat",
     "niveau": "essentiel"
    }
   ],
@@ -881,16 +695,6 @@
     "bateau": "x35",
     "ancre": "x35-pont",
     "niveau": "tout"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-pont",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-pont",
-    "niveau": "tout"
    }
   ],
   "poulie": [
@@ -904,11 +708,6 @@
    {
     "bateau": "x35",
     "ancre": "x35-quille",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-quille",
     "niveau": "essentiel"
    }
   ],
@@ -943,16 +742,6 @@
    {
     "bateau": "x35",
     "ancre": "x35-safran",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-safran",
-    "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-safran",
     "niveau": "essentiel"
    }
   ],
@@ -1021,11 +810,6 @@
     "bateau": "hobie16",
     "ancre": "hobie16-trampoline",
     "niveau": "essentiel"
-   },
-   {
-    "bateau": "ultim",
-    "ancre": "ultim-trampoline",
-    "niveau": "tout"
    }
   ],
   "trapeze": [
@@ -1058,11 +842,6 @@
    {
     "bateau": "x35",
     "ancre": "x35-winch",
-    "niveau": "tout"
-   },
-   {
-    "bateau": "imoca",
-    "ancre": "imoca-winch",
     "niveau": "tout"
    }
   ],

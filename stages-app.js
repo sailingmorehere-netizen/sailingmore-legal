@@ -464,8 +464,9 @@ function mois(iso){
   var t=(N[L]||N.fr)[m-1];
   return t.charAt(0).toUpperCase()+t.slice(1)+' '+y;
 }
+function sansDate(o){return t(o.sur_demande?'sur_demande':'dates_ecole')}
 function carteHtml(o){
-    var dates=!o.debut?t('dates_ecole'):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
+    var dates=!o.debut?sansDate(o):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
     var ou=o.lieu?(o.lieu===o.pays_nom?o.lieu:o.lieu+' · '+o.pays_nom):(o.region||o.pays_nom);
     /* Langue : on n'affiche que ce qui est certain (Nicolas, 25/11/2026 : « si t'es pas sûr de la
        langue, affiche rien »). Les 801 offres actuelles ont une langue déduite de l'école
@@ -481,7 +482,7 @@ function carteHtml(o){
       +'<div class="ecole"><a href="ecole-'+esc(o.ecole_slug||'ecole')+'.html">'+esc(o.ecole)+'</a>'
       +(o.ecole_pays_nom?' · '+esc(o.ecole_pays_nom):'')+'</div></div></div>'
       +'<div class="prix">'+(o.prix!=null?o.prix.toLocaleString(L)+' '+sym(o.devise):'<span style="font-weight:400;font-size:.85rem">'+t('prix_vide')+'</span>')+'</div>' 
-      +'<div class="dates">'+esc(dates)+(o.duree_jours?' · '+o.duree_jours+' '+(o.duree_jours===1?c('jour'):t('jours')):'')+'</div>'
+      +'<div class="dates">'+esc(dates)+(duree(o)?' · '+esc(duree(o)):'')+'</div>'
       +'<div class="ligne"><span>'+esc(ou)+loin+'</span>' 
       +'<span>'+esc(lng)+marque+'</span>'
       +(o.niveau?'<span>'+t(o.niveau)+'</span>':'')+'</div>'
@@ -512,7 +513,7 @@ function dessinerUne(liste){
   var vus=[],ecoles={};
   l.forEach(function(o){var k=o.ecole_slug||o.ecole;if(vus.length<5&&!ecoles[k]){ecoles[k]=1;vus.push(o)}});
   function lien(o,classe){
-    var quand=o.debut?dt(o.debut):t('dates_ecole');
+    var quand=o.debut?dt(o.debut):sansDate(o);
     var gros=proche?Math.round(distance(o)).toLocaleString(L)+' km':quand;
     var infos=[o.ecole,o.lieu||o.pays_nom,proche?quand:'',
       o.prix!=null?o.prix.toLocaleString(L)+' '+sym(o.devise):t('prix_vide')].filter(Boolean).join(' · ');
@@ -603,7 +604,7 @@ function plus(s,n){var t=new Date(s+'T12:00:00');t.setDate(t.getDate()+n);return
   if(!window.carteStages)window.carteStages=CarteEpreuves.creer({textes:MT});
   var dlong=function(s){try{return new Intl.DateTimeFormat(L,{day:'numeric',month:'long',year:'numeric'}).format(new Date(s+'T12:00:00'))}catch(x){return s}};
   window.carteStages.montre(vus.filter(function(o){return o.lat!=null&&o.lon!=null}).map(function(o){
-    var dates=!o.debut?t('dates_ecole'):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
+    var dates=!o.debut?sansDate(o):(o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut));
     var ou=o.lieu?(o.lieu===o.pays_nom?o.lieu:o.lieu+' · '+o.pays_nom):(o.region||o.pays_nom);
     return {lat:o.lat,lon:o.lon,ap:o.precision==='pays',champ:false,
       label:o.titre+', '+(o.lieu||o.pays_nom||'')+(o.debut?', '+dlong(o.debut):''),
@@ -687,9 +688,11 @@ function cmpLibelle(i){var p=cmpPos(i);return p>=0?'✓ '+(p+1)+' · '+c('dans')
 function cmpPos(i){for(var k=0;k<CMP.length;k++)if(CMP[k]===i)return k;return -1}
 function cmpBascule(i){var p=cmpPos(i);if(p>=0){CMP.splice(p,1);return true}
   if(CMP.length>=4)return false;CMP.push(i);return true}
+function duree(o){if(o.duree_jours)return o.duree_jours+' '+(o.duree_jours===1?c('jour'):t('jours'));
+  return /^[0-9]+–[0-9]+$/.test(o.duree_texte||'')?o.duree_texte+' '+t('jours'):''}
 function parJour(o){var p=(o.prix_eur!=null?o.prix_eur:null),d=o.duree_jours;if(p==null||!d)return null;return p/d}
 function cmpPrix(o){return o.prix!=null?o.prix.toLocaleString(L)+' '+sym(o.devise):c('np')}
-function cmpDates(o){if(!o.debut)return t('dates_ecole');
+function cmpDates(o){if(!o.debut)return sansDate(o);
   return o.fin&&o.fin!==o.debut?t('du')+' '+dt(o.debut)+' '+t('au')+' '+dt(o.fin):dt(o.debut)}
 function cmpLieu(o){return o.lieu?(o.lieu===o.pays_nom?o.lieu:o.lieu+' · '+o.pays_nom):(o.region||o.pays_nom||'')}
 function cmpLigne(lab,fn,mieux){
@@ -718,7 +721,7 @@ function dessinerCmp(){
       +cmpLigne(c('prix'),function(o){return cmpPrix(o)})
       +cmpLigne(c('prix_jour'),function(o){var v=parJour(o);
           return v==null?null:Math.round(v).toLocaleString(L)+' €'},function(k){return k===best&&CMP.length>1})
-      +cmpLigne(c('duree'),function(o){return o.duree_jours?(o.duree_jours+' '+(o.duree_jours===1?c('jour'):t('jours'))):null})
+      +cmpLigne(c('duree'),function(o){return esc(duree(o))})
       +cmpLigne(c('dates'),function(o){return esc(cmpDates(o))})
       +cmpLigne(c('lieu'),function(o){return esc(cmpLieu(o))})
       +cmpLigne(c('langue'),function(o){return o.langue?(D.langues[o.langue]||o.langue.toUpperCase()):null})
