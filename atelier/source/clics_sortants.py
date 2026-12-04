@@ -87,6 +87,8 @@ ANCIENNES_ADRESSES = {
     "https://www.oltremare.it/corso-spinnaker/": "https://www.oltremare.it/corsi-di-vela-in-adriatico/",
     "https://proyacht.sk/kapitanske-kurzy/vodca-maleho-plavidla/":
         "https://proyacht.sk/?pagename=kapitanske-kurzy/vodca-maleho-plavidla",
+    # tarifs.php répond 404 (vu le 04/12/2026) : la page des stages d'été de l'école liste les mêmes stages
+    "https://www.edvcourseulles.fr/tarifs.php": "https://www.edvcourseulles.fr/stage-ete.php",
 }
 
 
