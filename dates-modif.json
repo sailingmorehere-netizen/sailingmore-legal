@@ -11,7 +11,7 @@
 },
 "bateaux.html": {
 "date": "2026-12-04",
-"empreinte": "e28723f6fd619fef",
+"empreinte": "2a89b514ae3ebf9b",
 "v": 2
 },
 "bateaux/11-metre-one-design.html": {
@@ -85,8 +85,8 @@
 "v": 2
 },
 "bateaux/6-meter-klasse.html": {
-"date": "2026-12-03",
-"empreinte": "317ed0ccce58151c",
+"date": "2026-12-04",
+"empreinte": "5d9c1bab044d08e7",
 "v": 2
 },
 "bateaux/707.html": {
@@ -110,18 +110,18 @@
 "v": 2
 },
 "bateaux/ac40.html": {
-"date": "2026-12-01",
-"empreinte": "0f016b881b77802d",
+"date": "2026-12-04",
+"empreinte": "df73f9bf6371537c",
 "v": 2
 },
 "bateaux/ac72.html": {
 "date": "2026-12-04",
-"empreinte": "9c51bf739a1bf55a",
+"empreinte": "9191e6a137499477",
 "v": 2
 },
 "bateaux/ac75.html": {
 "date": "2026-12-04",
-"empreinte": "687af6559d5fb66b",
+"empreinte": "4b8cd243c1997127",
 "v": 2
 },
 "bateaux/accent-26.html": {
@@ -215,8 +215,8 @@
 "v": 2
 },
 "bateaux/alden-44.html": {
-"date": "2026-12-01",
-"empreinte": "b208913d6ac2adb0",
+"date": "2026-12-04",
+"empreinte": "4334434e03a38907",
 "v": 2
 },
 "bateaux/alden-triangle.html": {
@@ -225,8 +225,8 @@
 "v": 2
 },
 "bateaux/alegria-67.html": {
-"date": "2026-12-01",
-"empreinte": "0af9feb352e4a679",
+"date": "2026-12-04",
+"empreinte": "73e4ce1b4daad883",
 "v": 2
 },
 "bateaux/alerion-express-19.html": {
@@ -294,6 +294,11 @@
 "empreinte": "919fc042ac2ccc22",
 "v": 2
 },
+"bateaux/amel-50-2.html": {
+"date": "2026-12-04",
+"empreinte": "fa38d3f0ae8adb48",
+"v": 2
+},
 "bateaux/american-14-6.html": {
 "date": "2026-12-04",
 "empreinte": "d732826233507310",
@@ -330,8 +335,8 @@
 "v": 2
 },
 "bateaux/aphrodite-101.html": {
-"date": "2026-12-03",
-"empreinte": "6a9fc1c7b5d3f9ea",
+"date": "2026-12-04",
+"empreinte": "06db68116a0291f6",
 "v": 2
 },
 "bateaux/aquarius-21.html": {
@@ -360,8 +365,8 @@
 "v": 2
 },
 "bateaux/arcadia-30.html": {
-"date": "2026-12-03",
-"empreinte": "67a396515ebe97ee",
+"date": "2026-12-04",
+"empreinte": "dca9064ed5bd2884",
 "v": 2
 },
 "bateaux/archambault-a13.html": {
@@ -480,8 +485,8 @@
 "v": 2
 },
 "bateaux/avalon-9.html": {
-"date": "2026-12-03",
-"empreinte": "b5f59df2aab62b61",
+"date": "2026-12-04",
+"empreinte": "b5fe83e3e6e9b6b8",
 "v": 2
 },
 "bateaux/b-boats-b-32.html": {
@@ -544,24 +549,354 @@
 "empreinte": "33470eb2c6a54099",
 "v": 2
 },
+"bateaux/bali-4-2.html": {
+"date": "2026-12-04",
+"empreinte": "8cc107b1f4884e97",
+"v": 2
+},
+"bateaux/bali-4-3.html": {
+"date": "2026-12-04",
+"empreinte": "995f0585ca6de1a3",
+"v": 2
+},
+"bateaux/bali-4-4.html": {
+"date": "2026-12-04",
+"empreinte": "c6c51c3a8a417e6a",
+"v": 2
+},
+"bateaux/bali-4-6.html": {
+"date": "2026-12-04",
+"empreinte": "bfd81e551ed88de9",
+"v": 2
+},
+"bateaux/bali-5-2.html": {
+"date": "2026-12-04",
+"empreinte": "957f5a3551fae8f6",
+"v": 2
+},
+"bateaux/bali-5-8.html": {
+"date": "2026-12-04",
+"empreinte": "09b9cdda52ed6662",
+"v": 2
+},
+"bateaux/bali-7-0.html": {
+"date": "2026-12-04",
+"empreinte": "3aac8981ec475eaf",
+"v": 2
+},
+"bateaux/bali-catsmart.html": {
+"date": "2026-12-04",
+"empreinte": "c6d5913071f34b1b",
+"v": 2
+},
+"bateaux/bali-catspace.html": {
+"date": "2026-12-04",
+"empreinte": "732007bf1520b025",
+"v": 2
+},
 "bateaux/ballad-30.html": {
 "date": "2026-12-04",
 "empreinte": "a90e8b19c46d9b2a",
 "v": 2
 },
+"bateaux/baltic-107-inukshuk.html": {
+"date": "2026-12-04",
+"empreinte": "a75bf78258bad0fa",
+"v": 2
+},
+"bateaux/baltic-108-winwin.html": {
+"date": "2026-12-04",
+"empreinte": "ed0c67f43b17ad1b",
+"v": 2
+},
+"bateaux/baltic-112-canova.html": {
+"date": "2026-12-04",
+"empreinte": "6285bd81cd09183b",
+"v": 2
+},
+"bateaux/baltic-115-nikata.html": {
+"date": "2026-12-04",
+"empreinte": "489ec5ef4d12307e",
+"v": 2
+},
+"bateaux/baltic-116-doryan.html": {
+"date": "2026-12-04",
+"empreinte": "e0002124a3632dca",
+"v": 2
+},
+"bateaux/baltic-141-canica.html": {
+"date": "2026-12-04",
+"empreinte": "eb791d0558b0df00",
+"v": 2
+},
 "bateaux/baltic-37.html": {
-"date": "2026-12-01",
-"empreinte": "ed9a82dda9fe7d12",
+"date": "2026-12-04",
+"empreinte": "9ea7ba4fbd17422a",
+"v": 2
+},
+"bateaux/baltic-38-stajon.html": {
+"date": "2026-12-04",
+"empreinte": "e18547843ca3589d",
 "v": 2
 },
 "bateaux/baltic-40.html": {
-"date": "2026-12-01",
-"empreinte": "f78c63ca31e073e3",
+"date": "2026-12-04",
+"empreinte": "a9b887af9c08519c",
+"v": 2
+},
+"bateaux/baltic-42-tina-i-punkt.html": {
+"date": "2026-12-04",
+"empreinte": "66fa01c1b64ece7e",
+"v": 2
+},
+"bateaux/baltic-42dp.html": {
+"date": "2026-12-04",
+"empreinte": "e2a28ab534433ddb",
+"v": 2
+},
+"bateaux/baltic-43-ice.html": {
+"date": "2026-12-04",
+"empreinte": "387ea6119881801a",
+"v": 2
+},
+"bateaux/baltic-45-bodacious3.html": {
+"date": "2026-12-04",
+"empreinte": "938194c89b548c7a",
+"v": 2
+},
+"bateaux/baltic-45-talisman.html": {
+"date": "2026-12-04",
+"empreinte": "7d1c8be0e869b2cc",
+"v": 2
+},
+"bateaux/baltic-46-queen-anne.html": {
+"date": "2026-12-04",
+"empreinte": "3fc054f9672572bd",
+"v": 2
+},
+"bateaux/baltic-47-elsa.html": {
+"date": "2026-12-04",
+"empreinte": "962c5d2264834966",
+"v": 2
+},
+"bateaux/baltic-48dp.html": {
+"date": "2026-12-04",
+"empreinte": "cdf51d4ab6783684",
+"v": 2
+},
+"bateaux/baltic-50-bully.html": {
+"date": "2026-12-04",
+"empreinte": "0751930e6ceea265",
+"v": 2
+},
+"bateaux/baltic-50-sc.html": {
+"date": "2026-12-04",
+"empreinte": "380d1d240d21a255",
+"v": 2
+},
+"bateaux/baltic-55dp.html": {
+"date": "2026-12-04",
+"empreinte": "d38af81e1bf51196",
+"v": 2
+},
+"bateaux/baltic-56-01.html": {
+"date": "2026-12-04",
+"empreinte": "27f88db6b9956388",
+"v": 2
+},
+"bateaux/baltic-56-02.html": {
+"date": "2026-12-04",
+"empreinte": "aa5716c4e0a6efd9",
+"v": 2
+},
+"bateaux/baltic-56-03.html": {
+"date": "2026-12-04",
+"empreinte": "7f13d69f279a0612",
+"v": 2
+},
+"bateaux/baltic-56-04.html": {
+"date": "2026-12-04",
+"empreinte": "ea94b1c9abe5ee20",
+"v": 2
+},
+"bateaux/baltic-56-05.html": {
+"date": "2026-12-04",
+"empreinte": "4f5d10a0c4ffdc76",
+"v": 2
+},
+"bateaux/baltic-56-06.html": {
+"date": "2026-12-04",
+"empreinte": "5b11830c735e8eea",
+"v": 2
+},
+"bateaux/baltic-58-lady-be-good.html": {
+"date": "2026-12-04",
+"empreinte": "beca42b7cf1151c7",
+"v": 2
+},
+"bateaux/baltic-58.html": {
+"date": "2026-12-04",
+"empreinte": "cc848ac220db3b02",
+"v": 2
+},
+"bateaux/baltic-60-mattone.html": {
+"date": "2026-12-04",
+"empreinte": "0cff9f4a3e3f0154",
+"v": 2
+},
+"bateaux/baltic-60-ops-5.html": {
+"date": "2026-12-04",
+"empreinte": "1cdf3724fa2fbcb1",
+"v": 2
+},
+"bateaux/baltic-60-ultimate-third.html": {
+"date": "2026-12-04",
+"empreinte": "19950a9e1f1e908a",
+"v": 2
+},
+"bateaux/baltic-61-aledoa.html": {
+"date": "2026-12-04",
+"empreinte": "ecb28de17fb141ea",
+"v": 2
+},
+"bateaux/baltic-62-easy-blue.html": {
+"date": "2026-12-04",
+"empreinte": "1fcf2e00bb8e65ac",
+"v": 2
+},
+"bateaux/baltic-63-sisisi.html": {
+"date": "2026-12-04",
+"empreinte": "4e9702068563e462",
+"v": 2
+},
+"bateaux/baltic-65-stig.html": {
+"date": "2026-12-04",
+"empreinte": "5d0464a6efc24845",
+"v": 2
+},
+"bateaux/baltic-66-01.html": {
+"date": "2026-12-04",
+"empreinte": "d74e74fb21b0cb49",
+"v": 2
+},
+"bateaux/baltic-66-02.html": {
+"date": "2026-12-04",
+"empreinte": "820e85bab458c103",
+"v": 2
+},
+"bateaux/baltic-67-aledoa.html": {
+"date": "2026-12-04",
+"empreinte": "57aa0b46bf2194b1",
+"v": 2
+},
+"bateaux/baltic-67pc-03-freedom.html": {
+"date": "2026-12-04",
+"empreinte": "8508c6c67bd707cf",
+"v": 2
+},
+"bateaux/baltic-68-cafe-racer-ganesha.html": {
+"date": "2026-12-04",
+"empreinte": "0a2633f6699ef50d",
+"v": 2
+},
+"bateaux/baltic-68-cafe-racer-pink-gin-verde.html": {
+"date": "2026-12-04",
+"empreinte": "0eb48c668df43baf",
+"v": 2
+},
+"bateaux/baltic-68-cafe-racer-scorpione-hormar.html": {
+"date": "2026-12-04",
+"empreinte": "a0dec678a2cfab55",
+"v": 2
+},
+"bateaux/baltic-68-claude.html": {
+"date": "2026-12-04",
+"empreinte": "25769190fc953186",
+"v": 2
+},
+"bateaux/baltic-70-loftfari.html": {
+"date": "2026-12-04",
+"empreinte": "ad310db549d35c29",
+"v": 2
+},
+"bateaux/baltic-70-vittfarne.html": {
+"date": "2026-12-04",
+"empreinte": "7a661fc29e0130b3",
+"v": 2
+},
+"bateaux/baltic-73-canica.html": {
+"date": "2026-12-04",
+"empreinte": "a77bc6fdd2cbd180",
+"v": 2
+},
+"bateaux/baltic-75-tabasco-v.html": {
+"date": "2026-12-04",
+"empreinte": "cb5f70396803e3b2",
+"v": 2
+},
+"bateaux/baltic-77-black-pearl.html": {
+"date": "2026-12-04",
+"empreinte": "ceb9119bd225c253",
+"v": 2
+},
+"bateaux/baltic-78-antonia.html": {
+"date": "2026-12-04",
+"empreinte": "91440b1e7d809249",
+"v": 2
+},
+"bateaux/baltic-78-laetitia.html": {
+"date": "2026-12-04",
+"empreinte": "6ea3c616815b39a7",
+"v": 2
+},
+"bateaux/baltic-78-super-baltic-5.html": {
+"date": "2026-12-04",
+"empreinte": "4a2164068df0e7a7",
+"v": 2
+},
+"bateaux/baltic-79-lady-g.html": {
+"date": "2026-12-04",
+"empreinte": "78d155de04ae289e",
+"v": 2
+},
+"bateaux/baltic-80-midnight-sun.html": {
+"date": "2026-12-04",
+"empreinte": "b57773277127ce16",
+"v": 2
+},
+"bateaux/baltic-83-gof.html": {
+"date": "2026-12-04",
+"empreinte": "bcb83ce8ec05aa35",
+"v": 2
+},
+"bateaux/baltic-83-naos.html": {
+"date": "2026-12-04",
+"empreinte": "b422e759df909101",
+"v": 2
+},
+"bateaux/baltic-85-mini-y.html": {
+"date": "2026-12-04",
+"empreinte": "31b89ae4e0a2a5c3",
+"v": 2
+},
+"bateaux/baltic-87-anny.html": {
+"date": "2026-12-04",
+"empreinte": "a9f5e754cd9e7a23",
+"v": 2
+},
+"bateaux/baltic-97-pink-gin.html": {
+"date": "2026-12-04",
+"empreinte": "0915f1f91bcfa73d",
+"v": 2
+},
+"bateaux/baltic-m48-far-niente.html": {
+"date": "2026-12-04",
+"empreinte": "5dfcab9a00ad1ffe",
 "v": 2
 },
 "bateaux/banner-30.html": {
-"date": "2026-12-03",
-"empreinte": "9c1d85e767ab9896",
+"date": "2026-12-04",
+"empreinte": "898daf644c8b8152",
 "v": 2
 },
 "bateaux/banner-32.html": {
@@ -590,8 +925,8 @@
 "v": 2
 },
 "bateaux/bavaria-c42.html": {
-"date": "2026-12-01",
-"empreinte": "718f654ae9b5f86b",
+"date": "2026-12-04",
+"empreinte": "67c39bc21767e362",
 "v": 2
 },
 "bateaux/bavaria-c50.html": {
@@ -600,8 +935,8 @@
 "v": 2
 },
 "bateaux/bavaria-c57.html": {
-"date": "2026-12-01",
-"empreinte": "1a4095e200dcf299",
+"date": "2026-12-04",
+"empreinte": "7df6bb8edbd5b021",
 "v": 2
 },
 "bateaux/bavaria-cruiser-33.html": {
@@ -625,8 +960,8 @@
 "v": 2
 },
 "bateaux/bavaria-cruiser-46.html": {
-"date": "2026-12-01",
-"empreinte": "6ff3b04140309427",
+"date": "2026-12-04",
+"empreinte": "1e377e9d2265abab",
 "v": 2
 },
 "bateaux/bay-hen-21.html": {
@@ -665,8 +1000,8 @@
 "v": 2
 },
 "bateaux/bb-10.html": {
-"date": "2026-12-03",
-"empreinte": "e485102ac3f2fe5c",
+"date": "2026-12-04",
+"empreinte": "2e55e4e74f269153",
 "v": 2
 },
 "bateaux/beachcomber-25.html": {
@@ -711,7 +1046,7 @@
 },
 "bateaux/beneteau-331.html": {
 "date": "2026-12-04",
-"empreinte": "48f92093e3f94add",
+"empreinte": "16b5dc77aec269b7",
 "v": 2
 },
 "bateaux/beneteau-343.html": {
@@ -725,13 +1060,13 @@
 "v": 2
 },
 "bateaux/beneteau-373.html": {
-"date": "2026-12-01",
-"empreinte": "721cbc27cb987d10",
+"date": "2026-12-04",
+"empreinte": "78709af4735fdbe6",
 "v": 2
 },
 "bateaux/beneteau-393.html": {
-"date": "2026-12-01",
-"empreinte": "1cdf2405cd65bd44",
+"date": "2026-12-04",
+"empreinte": "7711b8b723b5ab17",
 "v": 2
 },
 "bateaux/beneteau-40.html": {
@@ -760,18 +1095,18 @@
 "v": 2
 },
 "bateaux/beneteau-46.html": {
-"date": "2026-12-01",
-"empreinte": "05a572d6acf723b5",
+"date": "2026-12-04",
+"empreinte": "b49edbefa4163ae8",
 "v": 2
 },
 "bateaux/beneteau-461.html": {
-"date": "2026-12-01",
-"empreinte": "06a95089280ea263",
+"date": "2026-12-04",
+"empreinte": "6daf7111bfaadf54",
 "v": 2
 },
 "bateaux/beneteau-473.html": {
 "date": "2026-12-04",
-"empreinte": "8aaf0a8c02d0b955",
+"empreinte": "619a062d52700bc9",
 "v": 2
 },
 "bateaux/beneteau-49.html": {
@@ -790,8 +1125,8 @@
 "v": 2
 },
 "bateaux/beneteau-57.html": {
-"date": "2026-12-01",
-"empreinte": "cc99161b74269a0f",
+"date": "2026-12-04",
+"empreinte": "d0e0480981477aac",
 "v": 2
 },
 "bateaux/beneteau-62.html": {
@@ -850,13 +1185,13 @@
 "v": 2
 },
 "bateaux/beneteau-cyclades-50-5.html": {
-"date": "2026-12-03",
-"empreinte": "bb95068627d8471c",
+"date": "2026-12-04",
+"empreinte": "9be5ccf26a83e907",
 "v": 2
 },
 "bateaux/beneteau-cyclades-51-5.html": {
-"date": "2026-12-01",
-"empreinte": "05b74a03239938fc",
+"date": "2026-12-04",
+"empreinte": "7d978cc15d2a2821",
 "v": 2
 },
 "bateaux/beneteau-escapade.html": {
@@ -890,13 +1225,13 @@
 "v": 2
 },
 "bateaux/beneteau-evasion-34.html": {
-"date": "2026-12-01",
-"empreinte": "e9084c55b7f6f84b",
+"date": "2026-12-04",
+"empreinte": "f2da62cec94dee77",
 "v": 2
 },
 "bateaux/beneteau-evasion-36.html": {
-"date": "2026-12-01",
-"empreinte": "b631cb02ecdd43c0",
+"date": "2026-12-04",
+"empreinte": "07255d3aeef9fae8",
 "v": 2
 },
 "bateaux/beneteau-evasion-37.html": {
@@ -1005,8 +1340,8 @@
 "v": 2
 },
 "bateaux/beneteau-first-36-7.html": {
-"date": "2026-12-01",
-"empreinte": "6cff6bb5b8d7dc2d",
+"date": "2026-12-04",
+"empreinte": "76df4cdb10ba1c2e",
 "v": 2
 },
 "bateaux/beneteau-first-36-se.html": {
@@ -1025,18 +1360,18 @@
 "v": 2
 },
 "bateaux/beneteau-first-44.html": {
-"date": "2026-12-01",
-"empreinte": "17b1b0f02a0b43f0",
+"date": "2026-12-04",
+"empreinte": "3c6022253d5a536d",
 "v": 2
 },
 "bateaux/beneteau-first-53.html": {
-"date": "2026-12-01",
-"empreinte": "a3049ba28356fb36",
+"date": "2026-12-04",
+"empreinte": "7858e04da3f5a801",
 "v": 2
 },
 "bateaux/beneteau-first-class-10.html": {
 "date": "2026-12-04",
-"empreinte": "fcb6f6d937589643",
+"empreinte": "df6f59290b2927d5",
 "v": 2
 },
 "bateaux/beneteau-oceanis-281.html": {
@@ -1056,7 +1391,7 @@
 },
 "bateaux/beneteau-oceanis-321.html": {
 "date": "2026-12-04",
-"empreinte": "459639cbb62f0f31",
+"empreinte": "bf5a8a536c251a27",
 "v": 2
 },
 "bateaux/beneteau-oceanis-34-1.html": {
@@ -1065,13 +1400,13 @@
 "v": 2
 },
 "bateaux/beneteau-oceanis-34.html": {
-"date": "2026-12-01",
-"empreinte": "c35126ad8ab0cc87",
+"date": "2026-12-04",
+"empreinte": "d9075c577b7ad5ac",
 "v": 2
 },
 "bateaux/beneteau-oceanis-35-1.html": {
-"date": "2026-12-01",
-"empreinte": "e66af61dac849143",
+"date": "2026-12-04",
+"empreinte": "b96f158fe99f73dc",
 "v": 2
 },
 "bateaux/beneteau-oceanis-37-1.html": {
@@ -1080,13 +1415,13 @@
 "v": 2
 },
 "bateaux/beneteau-oceanis-37.html": {
-"date": "2026-12-03",
-"empreinte": "5eadd640b01dbaaf",
+"date": "2026-12-04",
+"empreinte": "d6668d4b31d6d8a9",
 "v": 2
 },
 "bateaux/beneteau-oceanis-42.html": {
-"date": "2026-12-01",
-"empreinte": "977500a997387de8",
+"date": "2026-12-04",
+"empreinte": "cadeb671eedc61d1",
 "v": 2
 },
 "bateaux/beneteau-oceanis-47.html": {
@@ -1100,8 +1435,8 @@
 "v": 2
 },
 "bateaux/beneteau-oceanis-yacht-54.html": {
-"date": "2026-12-01",
-"empreinte": "41e7702513dd611a",
+"date": "2026-12-04",
+"empreinte": "eee65d468de95fa0",
 "v": 2
 },
 "bateaux/beneteau-oceanis-yacht-60.html": {
@@ -1221,7 +1556,7 @@
 },
 "bateaux/bristol-45-5.html": {
 "date": "2026-12-04",
-"empreinte": "270c2470a24326a5",
+"empreinte": "5bfdafdfcc119ddd",
 "v": 2
 },
 "bateaux/bristol-caravel-22.html": {
@@ -1285,8 +1620,8 @@
 "v": 2
 },
 "bateaux/c-c-101.html": {
-"date": "2026-12-03",
-"empreinte": "c2fdf01ff8e9a2e0",
+"date": "2026-12-04",
+"empreinte": "ac8894e3bd69d250",
 "v": 2
 },
 "bateaux/c-c-110.html": {
@@ -1365,8 +1700,8 @@
 "v": 2
 },
 "bateaux/c-c-32.html": {
-"date": "2026-12-03",
-"empreinte": "eb10400a12ae9e2a",
+"date": "2026-12-04",
+"empreinte": "fac8dcb3f4cd30fc",
 "v": 2
 },
 "bateaux/c-c-33.html": {
@@ -1405,23 +1740,23 @@
 "v": 2
 },
 "bateaux/c-c-37.html": {
-"date": "2026-12-01",
-"empreinte": "59e895bb6306ae1c",
+"date": "2026-12-04",
+"empreinte": "42137c807d0d8895",
 "v": 2
 },
 "bateaux/c-c-38.html": {
-"date": "2026-12-01",
-"empreinte": "42e245f4f8f8b92f",
+"date": "2026-12-04",
+"empreinte": "87c5e9ceba803e94",
 "v": 2
 },
 "bateaux/c-c-39.html": {
-"date": "2026-12-03",
-"empreinte": "56c3ebd6ef7e2ad4",
+"date": "2026-12-04",
+"empreinte": "7a8af76d738318c6",
 "v": 2
 },
 "bateaux/c-c-40.html": {
-"date": "2026-12-01",
-"empreinte": "b1a5946cde0475cb",
+"date": "2026-12-04",
+"empreinte": "58e95ae21e6118d4",
 "v": 2
 },
 "bateaux/c-c-41.html": {
@@ -1450,8 +1785,8 @@
 "v": 2
 },
 "bateaux/c-c-45.html": {
-"date": "2026-12-03",
-"empreinte": "f9d5a9ab828bcdf4",
+"date": "2026-12-04",
+"empreinte": "f547be9c16c3b331",
 "v": 2
 },
 "bateaux/c-c-46.html": {
@@ -1460,18 +1795,18 @@
 "v": 2
 },
 "bateaux/c-c-48-custom.html": {
-"date": "2026-12-01",
-"empreinte": "03e913b80def4e4f",
+"date": "2026-12-04",
+"empreinte": "ee75bed122933221",
 "v": 2
 },
 "bateaux/c-c-50.html": {
-"date": "2026-12-01",
-"empreinte": "7e0edba862adb641",
+"date": "2026-12-04",
+"empreinte": "c07e491a5aeabf2d",
 "v": 2
 },
 "bateaux/c-c-51-custom.html": {
-"date": "2026-12-03",
-"empreinte": "a0203f3f679f1470",
+"date": "2026-12-04",
+"empreinte": "4f13484b4cf32d2b",
 "v": 2
 },
 "bateaux/c-c-53.html": {
@@ -1480,13 +1815,13 @@
 "v": 2
 },
 "bateaux/c-c-57.html": {
-"date": "2026-12-01",
-"empreinte": "9d00d21d0c668b0f",
+"date": "2026-12-04",
+"empreinte": "351957352d53019b",
 "v": 2
 },
 "bateaux/c-c-61.html": {
-"date": "2026-12-01",
-"empreinte": "9b34ea4e5372edac",
+"date": "2026-12-04",
+"empreinte": "cf9da8b12596a92c",
 "v": 2
 },
 "bateaux/c-c-99.html": {
@@ -1501,12 +1836,12 @@
 },
 "bateaux/c-c-custom-67.html": {
 "date": "2026-12-04",
-"empreinte": "503be4dc2a9a2b9e",
+"empreinte": "08ce7455dec6ae07",
 "v": 2
 },
 "bateaux/c-c-landfall-39.html": {
-"date": "2026-12-01",
-"empreinte": "6710339ee8e49710",
+"date": "2026-12-04",
+"empreinte": "25a6792e8184f2db",
 "v": 2
 },
 "bateaux/c-c-mega-30-one-design.html": {
@@ -1635,8 +1970,8 @@
 "v": 2
 },
 "bateaux/cal-39.html": {
-"date": "2026-12-01",
-"empreinte": "46b91ddf570c976c",
+"date": "2026-12-04",
+"empreinte": "ac29090fb132f89e",
 "v": 2
 },
 "bateaux/cal-40.html": {
@@ -1831,7 +2166,7 @@
 },
 "bateaux/catalina-309.html": {
 "date": "2026-12-04",
-"empreinte": "8275d02bda88fc15",
+"empreinte": "d1207f2d63d50021",
 "v": 2
 },
 "bateaux/catalina-310.html": {
@@ -1865,8 +2200,8 @@
 "v": 2
 },
 "bateaux/catalina-470.html": {
-"date": "2026-12-01",
-"empreinte": "221e813f59217fb1",
+"date": "2026-12-04",
+"empreinte": "913973b455641398",
 "v": 2
 },
 "bateaux/catalina-catamaran.html": {
@@ -1891,7 +2226,7 @@
 },
 "bateaux/chance-32-28.html": {
 "date": "2026-12-04",
-"empreinte": "6ddcd40e2049774f",
+"empreinte": "3768e79d24be6f31",
 "v": 2
 },
 "bateaux/chaser-29.html": {
@@ -1970,38 +2305,38 @@
 "v": 2
 },
 "bateaux/clubswan-125.html": {
-"date": "2026-12-01",
-"empreinte": "7f23a56800582d8c",
+"date": "2026-12-04",
+"empreinte": "5269b280c58d1069",
 "v": 2
 },
 "bateaux/clubswan-36.html": {
-"date": "2026-12-03",
-"empreinte": "1b93b1d5e2914502",
+"date": "2026-12-04",
+"empreinte": "7004039dbb94462d",
 "v": 2
 },
 "bateaux/clubswan-42.html": {
 "date": "2026-12-04",
-"empreinte": "5202dc1552ab6f9a",
+"empreinte": "933b10ed5db2a7e6",
 "v": 2
 },
 "bateaux/clubswan-43.html": {
-"date": "2026-12-01",
-"empreinte": "f189b6a0a4b677e9",
+"date": "2026-12-04",
+"empreinte": "fed91bfcd2ab83a8",
 "v": 2
 },
 "bateaux/clubswan-50.html": {
-"date": "2026-12-01",
-"empreinte": "0e99050650ca90c4",
+"date": "2026-12-04",
+"empreinte": "6c6beaacb0684695",
 "v": 2
 },
 "bateaux/clubswan-80.html": {
-"date": "2026-12-01",
-"empreinte": "7357158c20f55ee0",
+"date": "2026-12-04",
+"empreinte": "821125d682c8e0bd",
 "v": 2
 },
 "bateaux/coast-34.html": {
-"date": "2026-12-01",
-"empreinte": "82b96896d479c99e",
+"date": "2026-12-04",
+"empreinte": "df27e586b511dc79",
 "v": 2
 },
 "bateaux/colgate-26.html": {
@@ -2030,8 +2365,8 @@
 "v": 2
 },
 "bateaux/columbia-32.html": {
-"date": "2026-12-01",
-"empreinte": "6666baef39f1c4f5",
+"date": "2026-12-04",
+"empreinte": "0462fc3d41cf77d2",
 "v": 2
 },
 "bateaux/columbia-33-caribbean.html": {
@@ -2065,8 +2400,8 @@
 "v": 2
 },
 "bateaux/columbia-7-6.html": {
-"date": "2026-12-01",
-"empreinte": "6ae79d360c0cbee5",
+"date": "2026-12-04",
+"empreinte": "26e6bab3992b5822",
 "v": 2
 },
 "bateaux/columbia-8-3.html": {
@@ -2280,8 +2615,8 @@
 "v": 2
 },
 "bateaux/crealock-37.html": {
-"date": "2026-12-01",
-"empreinte": "53a26e21bed947bb",
+"date": "2026-12-04",
+"empreinte": "bf4db8d49238ca75",
 "v": 2
 },
 "bateaux/creekmore-34.html": {
@@ -2355,8 +2690,8 @@
 "v": 2
 },
 "bateaux/cs-40.html": {
-"date": "2026-12-03",
-"empreinte": "c77883f2a06ff6c4",
+"date": "2026-12-04",
+"empreinte": "0d5166ce25dba59a",
 "v": 2
 },
 "bateaux/cs-44.html": {
@@ -2365,8 +2700,8 @@
 "v": 2
 },
 "bateaux/cs-50.html": {
-"date": "2026-12-01",
-"empreinte": "1eebf2477f93e6ca",
+"date": "2026-12-04",
+"empreinte": "6839069f9d06ece1",
 "v": 2
 },
 "bateaux/cumulus-28.html": {
@@ -2440,8 +2775,8 @@
 "v": 2
 },
 "bateaux/dehler-60.html": {
-"date": "2026-12-03",
-"empreinte": "2acd138c87dbcc08",
+"date": "2026-12-04",
+"empreinte": "547910976c090e8b",
 "v": 2
 },
 "bateaux/delta-31.html": {
@@ -2506,7 +2841,7 @@
 },
 "bateaux/douglas-32.html": {
 "date": "2026-12-04",
-"empreinte": "8cbb5bb376ea7f52",
+"empreinte": "b36743cc9a748e41",
 "v": 2
 },
 "bateaux/dovekie-21.html": {
@@ -2517,6 +2852,46 @@
 "bateaux/dragon.html": {
 "date": "2026-12-01",
 "empreinte": "159cf1c539ec682f",
+"v": 2
+},
+"bateaux/dragonfly-1000.html": {
+"date": "2026-12-04",
+"empreinte": "5f9cea560bb100fa",
+"v": 2
+},
+"bateaux/dragonfly-1200.html": {
+"date": "2026-12-04",
+"empreinte": "0a61de4cef927f02",
+"v": 2
+},
+"bateaux/dragonfly-25.html": {
+"date": "2026-12-04",
+"empreinte": "aab11772dc4a636f",
+"v": 2
+},
+"bateaux/dragonfly-28.html": {
+"date": "2026-12-04",
+"empreinte": "2fb705fc726d99ac",
+"v": 2
+},
+"bateaux/dragonfly-32.html": {
+"date": "2026-12-04",
+"empreinte": "7aa644ad7c944890",
+"v": 2
+},
+"bateaux/dragonfly-36.html": {
+"date": "2026-12-04",
+"empreinte": "fdb88a58eaffa616",
+"v": 2
+},
+"bateaux/dragonfly-40.html": {
+"date": "2026-12-04",
+"empreinte": "840bef4b59cfd683",
+"v": 2
+},
+"bateaux/dragonfly-920.html": {
+"date": "2026-12-04",
+"empreinte": "a6e0339ef4c69efe",
 "v": 2
 },
 "bateaux/drascombe-lugger.html": {
@@ -2541,12 +2916,12 @@
 },
 "bateaux/ds-37-match-racer.html": {
 "date": "2026-12-04",
-"empreinte": "e08972790298cb8e",
+"empreinte": "717299ea38d35151",
 "v": 2
 },
 "bateaux/dufour-1800.html": {
-"date": "2026-12-01",
-"empreinte": "aae8b27a3f975e01",
+"date": "2026-12-04",
+"empreinte": "0820848fa79359b8",
 "v": 2
 },
 "bateaux/dufour-24.html": {
@@ -2585,13 +2960,13 @@
 "v": 2
 },
 "bateaux/dufour-41.html": {
-"date": "2026-12-03",
-"empreinte": "7cd2d9e61f8cb27c",
+"date": "2026-12-04",
+"empreinte": "3d497549980c8050",
 "v": 2
 },
 "bateaux/dufour-44.html": {
-"date": "2026-12-03",
-"empreinte": "6af20fbe0effbd36",
+"date": "2026-12-04",
+"empreinte": "8f1b4ec00c6964be",
 "v": 2
 },
 "bateaux/dufour-455-grand-large.html": {
@@ -2600,8 +2975,8 @@
 "v": 2
 },
 "bateaux/dufour-48.html": {
-"date": "2026-12-03",
-"empreinte": "fba5cd7d11c1d052",
+"date": "2026-12-04",
+"empreinte": "415eeae71be21405",
 "v": 2
 },
 "bateaux/dufour-54.html": {
@@ -2620,8 +2995,8 @@
 "v": 2
 },
 "bateaux/dynamic-35.html": {
-"date": "2026-12-03",
-"empreinte": "c0e67c8b7d7a7041",
+"date": "2026-12-04",
+"empreinte": "a38e66012adda36c",
 "v": 2
 },
 "bateaux/e-scow.html": {
@@ -2631,7 +3006,7 @@
 },
 "bateaux/eagle-38.html": {
 "date": "2026-12-04",
-"empreinte": "e792d01bcbd3820f",
+"empreinte": "76f500066a0411a4",
 "v": 2
 },
 "bateaux/eastsail-25.html": {
@@ -2710,8 +3085,8 @@
 "v": 2
 },
 "bateaux/elan-e5.html": {
-"date": "2026-12-03",
-"empreinte": "4781067cbeb4249b",
+"date": "2026-12-04",
+"empreinte": "c435526e5daa6cca",
 "v": 2
 },
 "bateaux/elan-e6.html": {
@@ -2725,8 +3100,8 @@
 "v": 2
 },
 "bateaux/elan-gt6.html": {
-"date": "2026-12-03",
-"empreinte": "ed04a3258450ab7b",
+"date": "2026-12-04",
+"empreinte": "4d686c3add6a7da9",
 "v": 2
 },
 "bateaux/elite-25.html": {
@@ -2805,13 +3180,13 @@
 "v": 2
 },
 "bateaux/espace-1100.html": {
-"date": "2026-12-03",
-"empreinte": "6e816704727eb9f4",
+"date": "2026-12-04",
+"empreinte": "9241f9ff33f576be",
 "v": 2
 },
 "bateaux/espace-1300.html": {
-"date": "2026-12-01",
-"empreinte": "fbd30a8772caa733",
+"date": "2026-12-04",
+"empreinte": "0bbab2e7969ab131",
 "v": 2
 },
 "bateaux/espace-620.html": {
@@ -2865,8 +3240,8 @@
 "v": 2
 },
 "bateaux/etap-23i.html": {
-"date": "2026-12-01",
-"empreinte": "78d6244643e8cf27",
+"date": "2026-12-04",
+"empreinte": "df3b22691bd8a7e8",
 "v": 2
 },
 "bateaux/etap-23il.html": {
@@ -2981,7 +3356,12 @@
 },
 "bateaux/everson-33.html": {
 "date": "2026-12-04",
-"empreinte": "60194ede5beee917",
+"empreinte": "a4d1da0245debb74",
+"v": 2
+},
+"bateaux/excess-11.html": {
+"date": "2026-12-04",
+"empreinte": "ef9ee939a07332ce",
 "v": 2
 },
 "bateaux/express-27.html": {
@@ -3071,7 +3451,7 @@
 },
 "bateaux/farr-38.html": {
 "date": "2026-12-04",
-"empreinte": "f174057c663b8cb4",
+"empreinte": "0b2ebafe89ddaf62",
 "v": 2
 },
 "bateaux/farr-727.html": {
@@ -3097,6 +3477,46 @@
 "bateaux/farrier-trailertri-720.html": {
 "date": "2026-12-01",
 "empreinte": "819dade9b935bc7a",
+"v": 2
+},
+"bateaux/faurby-335.html": {
+"date": "2026-12-04",
+"empreinte": "2bee9453f3bc66e7",
+"v": 2
+},
+"bateaux/faurby-360-ds.html": {
+"date": "2026-12-04",
+"empreinte": "1944c28432ee8475",
+"v": 2
+},
+"bateaux/faurby-360.html": {
+"date": "2026-12-04",
+"empreinte": "2c5ba45aa26a8d3f",
+"v": 2
+},
+"bateaux/faurby-420-ds.html": {
+"date": "2026-12-04",
+"empreinte": "8dec88e4366f2e42",
+"v": 2
+},
+"bateaux/faurby-450-ds.html": {
+"date": "2026-12-04",
+"empreinte": "52486788227a242b",
+"v": 2
+},
+"bateaux/faurby-460.html": {
+"date": "2026-12-04",
+"empreinte": "ceebb104d30e3fd0",
+"v": 2
+},
+"bateaux/faurby-500-ds.html": {
+"date": "2026-12-04",
+"empreinte": "21b28dba8f402dcd",
+"v": 2
+},
+"bateaux/faurby-570-ds.html": {
+"date": "2026-12-04",
+"empreinte": "da9762793fded760",
 "v": 2
 },
 "bateaux/figaro.html": {
@@ -3170,8 +3590,8 @@
 "v": 2
 },
 "bateaux/flying-dutchman.html": {
-"date": "2026-12-01",
-"empreinte": "9449c2c72257baba",
+"date": "2026-12-04",
+"empreinte": "c101bc27f71ef947",
 "v": 2
 },
 "bateaux/flying-fifteen.html": {
@@ -3195,8 +3615,8 @@
 "v": 2
 },
 "bateaux/flying-tiger-10-m.html": {
-"date": "2026-12-03",
-"empreinte": "eda99fce06b39fdc",
+"date": "2026-12-04",
+"empreinte": "b145f223be370f1a",
 "v": 2
 },
 "bateaux/flying-tiger-7-5.html": {
@@ -3245,8 +3665,8 @@
 "v": 2
 },
 "bateaux/freedom-35.html": {
-"date": "2026-12-01",
-"empreinte": "6cbab913e8a466b0",
+"date": "2026-12-04",
+"empreinte": "b23ea2c26432b6f2",
 "v": 2
 },
 "bateaux/freedom-36-cat-ketch.html": {
@@ -3275,8 +3695,8 @@
 "v": 2
 },
 "bateaux/freedom-42.html": {
-"date": "2026-12-01",
-"empreinte": "32feb53016b6f8b3",
+"date": "2026-12-04",
+"empreinte": "5eda566a151cae8d",
 "v": 2
 },
 "bateaux/freedom-45.html": {
@@ -3325,8 +3745,8 @@
 "v": 2
 },
 "bateaux/ganbare-35.html": {
-"date": "2026-12-01",
-"empreinte": "8c34b91463b60d31",
+"date": "2026-12-04",
+"empreinte": "3f48ef8d2517c4ab",
 "v": 2
 },
 "bateaux/gc32.html": {
@@ -3340,8 +3760,8 @@
 "v": 2
 },
 "bateaux/gin-fizz-37.html": {
-"date": "2026-12-01",
-"empreinte": "5fc21c4512fbbb47",
+"date": "2026-12-04",
+"empreinte": "57d975b801d6a2b8",
 "v": 2
 },
 "bateaux/gladiator-24.html": {
@@ -3451,7 +3871,7 @@
 },
 "bateaux/gulfstar-43.html": {
 "date": "2026-12-04",
-"empreinte": "a3faee78b93fc491",
+"empreinte": "b871fcfa74a53abe",
 "v": 2
 },
 "bateaux/gull.html": {
@@ -3470,8 +3890,8 @@
 "v": 2
 },
 "bateaux/hai.html": {
-"date": "2026-12-03",
-"empreinte": "200cb911a363ca7d",
+"date": "2026-12-04",
+"empreinte": "4311b3b2a01f32c1",
 "v": 2
 },
 "bateaux/halcyon-23.html": {
@@ -3570,13 +3990,13 @@
 "v": 2
 },
 "bateaux/hallberg-rassy-40-mk-ii.html": {
-"date": "2026-12-01",
-"empreinte": "598f9a92e5506a1f",
+"date": "2026-12-04",
+"empreinte": "90f547a727eda702",
 "v": 2
 },
 "bateaux/hallberg-rassy-40.html": {
 "date": "2026-12-04",
-"empreinte": "bef45a2be5a72830",
+"empreinte": "3ef98a846f493d9f",
 "v": 2
 },
 "bateaux/hallberg-rassy-400.html": {
@@ -3595,13 +4015,13 @@
 "v": 2
 },
 "bateaux/hallberg-rassy-412.html": {
-"date": "2026-12-01",
-"empreinte": "78ba5e5274d019e7",
+"date": "2026-12-04",
+"empreinte": "ea1eabe530079b4d",
 "v": 2
 },
 "bateaux/hallberg-rassy-42e.html": {
-"date": "2026-12-01",
-"empreinte": "c388fb28baaa0d54",
+"date": "2026-12-04",
+"empreinte": "580b892db63594e5",
 "v": 2
 },
 "bateaux/hallberg-rassy-42f-mk-i.html": {
@@ -3610,8 +4030,8 @@
 "v": 2
 },
 "bateaux/hallberg-rassy-42f-mk-ii.html": {
-"date": "2026-12-01",
-"empreinte": "3269189062457a83",
+"date": "2026-12-04",
+"empreinte": "7afcaf4bad204493",
 "v": 2
 },
 "bateaux/hallberg-rassy-43-mk-i.html": {
@@ -3641,12 +4061,12 @@
 },
 "bateaux/hallberg-rassy-45.html": {
 "date": "2026-12-04",
-"empreinte": "a343727b48cf7c26",
+"empreinte": "9696ce4d6dd29ff1",
 "v": 2
 },
 "bateaux/hallberg-rassy-46.html": {
 "date": "2026-12-04",
-"empreinte": "024ddd51f03819f6",
+"empreinte": "69fc8f4f19b3b47a",
 "v": 2
 },
 "bateaux/hallberg-rassy-48-mk-i.html": {
@@ -3660,18 +4080,18 @@
 "v": 2
 },
 "bateaux/hallberg-rassy-49.html": {
-"date": "2026-12-01",
-"empreinte": "d89e432f869e5af1",
+"date": "2026-12-04",
+"empreinte": "96692217b3b2d498",
 "v": 2
 },
 "bateaux/hallberg-rassy-50.html": {
-"date": "2026-12-01",
-"empreinte": "f3b39369ee34c9e0",
+"date": "2026-12-04",
+"empreinte": "f0feba4beb57c55b",
 "v": 2
 },
 "bateaux/hallberg-rassy-53.html": {
-"date": "2026-12-01",
-"empreinte": "00ae98976e434d2e",
+"date": "2026-12-04",
+"empreinte": "293d4a40b205d652",
 "v": 2
 },
 "bateaux/hallberg-rassy-54.html": {
@@ -3680,13 +4100,13 @@
 "v": 2
 },
 "bateaux/hallberg-rassy-55.html": {
-"date": "2026-12-01",
-"empreinte": "59a32bda2ab926d9",
+"date": "2026-12-04",
+"empreinte": "fddbcb37321e43a6",
 "v": 2
 },
 "bateaux/hallberg-rassy-57.html": {
-"date": "2026-12-03",
-"empreinte": "a876ec72ca12c4ec",
+"date": "2026-12-04",
+"empreinte": "e83e81ccb1cb9853",
 "v": 2
 },
 "bateaux/hallberg-rassy-62.html": {
@@ -3695,13 +4115,13 @@
 "v": 2
 },
 "bateaux/hallberg-rassy-64.html": {
-"date": "2026-12-01",
-"empreinte": "c877993d8d5978c6",
+"date": "2026-12-04",
+"empreinte": "041979fd2eb85a7a",
 "v": 2
 },
 "bateaux/hallberg-rassy-69.html": {
-"date": "2026-12-03",
-"empreinte": "20109b8e2a7c9515",
+"date": "2026-12-04",
+"empreinte": "e0ad2608d63da01e",
 "v": 2
 },
 "bateaux/hallberg-rassy-94-kutter.html": {
@@ -3845,8 +4265,8 @@
 "v": 2
 },
 "bateaux/heritage-35.html": {
-"date": "2026-12-03",
-"empreinte": "e0aed1d22439bd91",
+"date": "2026-12-04",
+"empreinte": "49dd6b53bbd2e6af",
 "v": 2
 },
 "bateaux/hermann-19.html": {
@@ -3910,13 +4330,13 @@
 "v": 2
 },
 "bateaux/hinckley-38.html": {
-"date": "2026-12-01",
-"empreinte": "b18258456a5ec862",
+"date": "2026-12-04",
+"empreinte": "5e84ea74118253c2",
 "v": 2
 },
 "bateaux/hinckley-42-competition.html": {
-"date": "2026-12-01",
-"empreinte": "61adf067799f58c0",
+"date": "2026-12-04",
+"empreinte": "aac738a53a214473",
 "v": 2
 },
 "bateaux/hinckley-43-hood-2.html": {
@@ -4050,13 +4470,13 @@
 "v": 2
 },
 "bateaux/hughes-38-3.html": {
-"date": "2026-12-01",
-"empreinte": "333d89cf6415b793",
+"date": "2026-12-04",
+"empreinte": "5fcccb320d03d6ea",
 "v": 2
 },
 "bateaux/hughes-48.html": {
-"date": "2026-12-01",
-"empreinte": "996a318b98b7ce47",
+"date": "2026-12-04",
+"empreinte": "3396163cc0aff554",
 "v": 2
 },
 "bateaux/hughes-columbia-27.html": {
@@ -4355,8 +4775,8 @@
 "v": 2
 },
 "bateaux/hunter-37-legend.html": {
-"date": "2026-12-01",
-"empreinte": "2adefbdae47f4a29",
+"date": "2026-12-04",
+"empreinte": "64a10556588d7acc",
 "v": 2
 },
 "bateaux/hunter-37.html": {
@@ -4370,8 +4790,8 @@
 "v": 2
 },
 "bateaux/hunter-38.html": {
-"date": "2026-12-01",
-"empreinte": "daee503bd0302238",
+"date": "2026-12-04",
+"empreinte": "d55535e74b9f9b40",
 "v": 2
 },
 "bateaux/hunter-380.html": {
@@ -4395,8 +4815,8 @@
 "v": 2
 },
 "bateaux/hunter-40.html": {
-"date": "2026-12-01",
-"empreinte": "294538c5cd6fbe8d",
+"date": "2026-12-04",
+"empreinte": "9e82cb8cc84b906d",
 "v": 2
 },
 "bateaux/hunter-41.html": {
@@ -4406,17 +4826,17 @@
 },
 "bateaux/hunter-410.html": {
 "date": "2026-12-04",
-"empreinte": "a2f946c14ae14067",
+"empreinte": "e108953dff2dd202",
 "v": 2
 },
 "bateaux/hunter-420.html": {
-"date": "2026-12-01",
-"empreinte": "449f816560cf9c6c",
+"date": "2026-12-04",
+"empreinte": "c95bfce5fd28a9c5",
 "v": 2
 },
 "bateaux/hunter-426.html": {
-"date": "2026-12-01",
-"empreinte": "9684bae88662b108",
+"date": "2026-12-04",
+"empreinte": "0afda184cb338b4e",
 "v": 2
 },
 "bateaux/hunter-43-legend.html": {
@@ -4440,8 +4860,8 @@
 "v": 2
 },
 "bateaux/hunter-45.html": {
-"date": "2026-12-01",
-"empreinte": "8517ead2b9e5b40a",
+"date": "2026-12-04",
+"empreinte": "230da9310ffdcaa3",
 "v": 2
 },
 "bateaux/hunter-456.html": {
@@ -4460,18 +4880,18 @@
 "v": 2
 },
 "bateaux/hunter-49.html": {
-"date": "2026-12-01",
-"empreinte": "0f3f6683c48e32be",
+"date": "2026-12-04",
+"empreinte": "6c07da3b9bf5d0ab",
 "v": 2
 },
 "bateaux/hunter-54.html": {
-"date": "2026-12-01",
-"empreinte": "e934ee4f7a814d5b",
+"date": "2026-12-04",
+"empreinte": "b1a7bf7483b2b416",
 "v": 2
 },
 "bateaux/hunter-hc-50.html": {
-"date": "2026-12-01",
-"empreinte": "d5f4b7c6965953aa",
+"date": "2026-12-04",
+"empreinte": "e15e9ac934e55287",
 "v": 2
 },
 "bateaux/hunter-passage-42.html": {
@@ -4480,8 +4900,8 @@
 "v": 2
 },
 "bateaux/hunter-passage-450.html": {
-"date": "2026-12-01",
-"empreinte": "71b311e5d4f4fa4f",
+"date": "2026-12-04",
+"empreinte": "3de368a643ea2871",
 "v": 2
 },
 "bateaux/hunter-xcite.html": {
@@ -4505,8 +4925,8 @@
 "v": 2
 },
 "bateaux/hydroptere.html": {
-"date": "2026-12-03",
-"empreinte": "355c2718f2292071",
+"date": "2026-12-04",
+"empreinte": "e7cf18e889744846",
 "v": 2
 },
 "bateaux/ideal-18.html": {
@@ -4525,8 +4945,8 @@
 "v": 2
 },
 "bateaux/imoca.html": {
-"date": "2026-12-03",
-"empreinte": "7ee29c7cfe76b2a6",
+"date": "2026-12-04",
+"empreinte": "94e1155b5c2e19f3",
 "v": 2
 },
 "bateaux/imperial-23.html": {
@@ -4555,8 +4975,8 @@
 "v": 2
 },
 "bateaux/index.html": {
-"date": "2026-12-03",
-"empreinte": "7e0772769001cc44",
+"date": "2026-12-04",
+"empreinte": "1c522bd89738dadf",
 "v": 2
 },
 "bateaux/inferno-29.html": {
@@ -4585,8 +5005,8 @@
 "v": 2
 },
 "bateaux/international-50.html": {
-"date": "2026-12-03",
-"empreinte": "2ba3ffcdcddf69ee",
+"date": "2026-12-04",
+"empreinte": "abefb13fee044bb1",
 "v": 2
 },
 "bateaux/international-806.html": {
@@ -4605,8 +5025,8 @@
 "v": 2
 },
 "bateaux/invader-36.html": {
-"date": "2026-12-01",
-"empreinte": "9f481971c3f3d398",
+"date": "2026-12-04",
+"empreinte": "ac912d2d99ff3219",
 "v": 2
 },
 "bateaux/invicta.html": {
@@ -4681,12 +5101,12 @@
 },
 "bateaux/islander-36.html": {
 "date": "2026-12-04",
-"empreinte": "422c37de9b1e289d",
+"empreinte": "5b15348a3f3016e7",
 "v": 2
 },
 "bateaux/islander-40.html": {
-"date": "2026-12-01",
-"empreinte": "aebccade7096eb8e",
+"date": "2026-12-04",
+"empreinte": "d1913516932125c1",
 "v": 2
 },
 "bateaux/isotope.html": {
@@ -4845,8 +5265,8 @@
 "v": 2
 },
 "bateaux/jeanneau-sun-odyssey-349.html": {
-"date": "2026-12-01",
-"empreinte": "23d6117679ef8279",
+"date": "2026-12-04",
+"empreinte": "9ce3318b920540e5",
 "v": 2
 },
 "bateaux/jeanneau-sun-odyssey-36i.html": {
@@ -4880,13 +5300,13 @@
 "v": 2
 },
 "bateaux/jeanneau-yachts-57.html": {
-"date": "2026-12-01",
-"empreinte": "4038874907f83a26",
+"date": "2026-12-04",
+"empreinte": "ae4e5b76732a7d36",
 "v": 2
 },
 "bateaux/jeanneau-yachts-58.html": {
-"date": "2026-12-01",
-"empreinte": "965ca3996cc75b29",
+"date": "2026-12-04",
+"empreinte": "394866df74eea6c9",
 "v": 2
 },
 "bateaux/jeanneau-yachts-60.html": {
@@ -4926,12 +5346,57 @@
 },
 "bateaux/jolie-brise.html": {
 "date": "2026-12-04",
-"empreinte": "9376b2726a7c985a",
+"empreinte": "2062904640757dca",
 "v": 2
 },
 "bateaux/jouet-760.html": {
 "date": "2026-12-04",
 "empreinte": "d1fbcc7940e69400",
+"v": 2
+},
+"bateaux/jpk-1010.html": {
+"date": "2026-12-04",
+"empreinte": "b01b28aa5e2431a3",
+"v": 2
+},
+"bateaux/jpk-1030.html": {
+"date": "2026-12-04",
+"empreinte": "dcc0f0665ce7a586",
+"v": 2
+},
+"bateaux/jpk-1050.html": {
+"date": "2026-12-04",
+"empreinte": "2cebde973234e1fc",
+"v": 2
+},
+"bateaux/jpk-1080.html": {
+"date": "2026-12-04",
+"empreinte": "6e7a9ed5a553350b",
+"v": 2
+},
+"bateaux/jpk-110.html": {
+"date": "2026-12-04",
+"empreinte": "b3a533a8a05eae85",
+"v": 2
+},
+"bateaux/jpk-1150.html": {
+"date": "2026-12-04",
+"empreinte": "5a50c31133fdfc18",
+"v": 2
+},
+"bateaux/jpk-1180.html": {
+"date": "2026-12-04",
+"empreinte": "b5237adb4c0a5759",
+"v": 2
+},
+"bateaux/jpk-48-fc.html": {
+"date": "2026-12-04",
+"empreinte": "81c10fb0ee488d7b",
+"v": 2
+},
+"bateaux/jpk-960.html": {
+"date": "2026-12-04",
+"empreinte": "9e2d88a2241e1a8e",
 "v": 2
 },
 "bateaux/jy15.html": {
@@ -4945,13 +5410,13 @@
 "v": 2
 },
 "bateaux/kalik-40.html": {
-"date": "2026-12-01",
-"empreinte": "5d7350227cb3a01b",
+"date": "2026-12-04",
+"empreinte": "1bd9417f85d10047",
 "v": 2
 },
 "bateaux/kalik-44.html": {
-"date": "2026-12-01",
-"empreinte": "44c2ee09ac9a4fe4",
+"date": "2026-12-04",
+"empreinte": "08bc526e7ac690cc",
 "v": 2
 },
 "bateaux/kelt-7-6.html": {
@@ -5025,8 +5490,8 @@
 "v": 2
 },
 "bateaux/l-boot.html": {
-"date": "2026-12-03",
-"empreinte": "621822e2baf3c553",
+"date": "2026-12-04",
+"empreinte": "0b3db5e3e752ce7e",
 "v": 2
 },
 "bateaux/l-equipe.html": {
@@ -5056,7 +5521,7 @@
 },
 "bateaux/lagoon-380.html": {
 "date": "2026-12-04",
-"empreinte": "66b5f303a7d4ceca",
+"empreinte": "951450c52237ff9d",
 "v": 2
 },
 "bateaux/lagoon-39.html": {
@@ -5080,8 +5545,13 @@
 "v": 2
 },
 "bateaux/lagoon-42-2.html": {
-"date": "2026-12-01",
-"empreinte": "0e01a7665951501e",
+"date": "2026-12-04",
+"empreinte": "49f3ff2523d44eaf",
+"v": 2
+},
+"bateaux/lagoon-42-millenium.html": {
+"date": "2026-12-04",
+"empreinte": "517de14ced1f8f5a",
 "v": 2
 },
 "bateaux/lagoon-42.html": {
@@ -5090,53 +5560,78 @@
 "v": 2
 },
 "bateaux/lagoon-420.html": {
-"date": "2026-12-01",
-"empreinte": "4582a1b462465863",
+"date": "2026-12-04",
+"empreinte": "c063c2571c6b6b37",
 "v": 2
 },
 "bateaux/lagoon-440.html": {
-"date": "2026-12-01",
-"empreinte": "999a7d5ef46f4fc8",
+"date": "2026-12-04",
+"empreinte": "860464010ffe4e26",
 "v": 2
 },
 "bateaux/lagoon-450.html": {
 "date": "2026-12-04",
-"empreinte": "3b9309105d2b85ec",
+"empreinte": "ae6cf033dff0f564",
+"v": 2
+},
+"bateaux/lagoon-450f.html": {
+"date": "2026-12-04",
+"empreinte": "5da9238f3fb81efe",
+"v": 2
+},
+"bateaux/lagoon-46-iconic.html": {
+"date": "2026-12-04",
+"empreinte": "36f6ab8df375d92a",
 "v": 2
 },
 "bateaux/lagoon-46.html": {
-"date": "2026-12-01",
-"empreinte": "6e86452a9e0a55d4",
+"date": "2026-12-04",
+"empreinte": "a4da4476bdd057f3",
 "v": 2
 },
 "bateaux/lagoon-47.html": {
-"date": "2026-12-01",
-"empreinte": "132cd730c9d7c7ea",
+"date": "2026-12-04",
+"empreinte": "3e43497d726cdfa5",
 "v": 2
 },
 "bateaux/lagoon-470.html": {
-"date": "2026-12-01",
-"empreinte": "ddf7bac22245f02e",
+"date": "2026-12-04",
+"empreinte": "7467e2330f632fc1",
 "v": 2
 },
 "bateaux/lagoon-50.html": {
-"date": "2026-12-01",
-"empreinte": "119081af953e0d26",
+"date": "2026-12-04",
+"empreinte": "54d762770699e92f",
 "v": 2
 },
 "bateaux/lagoon-500.html": {
 "date": "2026-12-04",
-"empreinte": "4a08a631fc6adb20",
+"empreinte": "e5b53464c846c909",
+"v": 2
+},
+"bateaux/lagoon-51-iconic.html": {
+"date": "2026-12-04",
+"empreinte": "8322d4eeb5f6d058",
 "v": 2
 },
 "bateaux/lagoon-51.html": {
-"date": "2026-12-01",
-"empreinte": "d82c330d0fb46589",
+"date": "2026-12-04",
+"empreinte": "559da99300f33206",
+"v": 2
+},
+"bateaux/lagoon-52-f.html": {
+"date": "2026-12-04",
+"empreinte": "07029b0844881307",
+"v": 2
+},
+"bateaux/lagoon-52-s.html": {
+"date": "2026-12-04",
+"empreinte": "cafc83855fdd9d98",
 "v": 2
 },
 "bateaux/lagoon-52.html": {
-"date": "2026-12-03",
-"empreinte": "1f9cf18122a21b79",
+"date": "2026-12-04",
+"empreinte": "172d92b7f2e13e51",
 "v": 2
 },
 "bateaux/lagoon-55.html": {
@@ -5146,27 +5641,42 @@
 },
 "bateaux/lagoon-560.html": {
 "date": "2026-12-04",
-"empreinte": "85196fe77f40b916",
+"empreinte": "88b1989c14239e72",
 "v": 2
 },
 "bateaux/lagoon-570.html": {
-"date": "2026-12-01",
-"empreinte": "fd896f06271a2605",
+"date": "2026-12-04",
+"empreinte": "177d7e6c9f4cadf9",
 "v": 2
 },
 "bateaux/lagoon-620.html": {
 "date": "2026-12-04",
-"empreinte": "5c74289a67040d6a",
+"empreinte": "0e948c5a3fa9bcb5",
 "v": 2
 },
 "bateaux/lagoon-65.html": {
-"date": "2026-12-03",
-"empreinte": "9541fe0a1b8c6a4b",
+"date": "2026-12-04",
+"empreinte": "c07fe0c35ed7eab5",
 "v": 2
 },
 "bateaux/lagoon-77.html": {
 "date": "2026-12-04",
-"empreinte": "6091a904af7b267e",
+"empreinte": "834f4e00a27cce4a",
+"v": 2
+},
+"bateaux/lagoon-eighty-2.html": {
+"date": "2026-12-04",
+"empreinte": "096653d61ef018c9",
+"v": 2
+},
+"bateaux/lagoon-seventy-7.html": {
+"date": "2026-12-04",
+"empreinte": "c284677f1536d270",
+"v": 2
+},
+"bateaux/lagoon-sixty-5.html": {
+"date": "2026-12-04",
+"empreinte": "6f247bb03be87059",
 "v": 2
 },
 "bateaux/laguna-16.html": {
@@ -5285,8 +5795,8 @@
 "v": 2
 },
 "bateaux/lancer-42.html": {
-"date": "2026-12-01",
-"empreinte": "98ff47bdd690db2c",
+"date": "2026-12-04",
+"empreinte": "5944561d038e09c3",
 "v": 2
 },
 "bateaux/lancer-44.html": {
@@ -5305,8 +5815,8 @@
 "v": 2
 },
 "bateaux/landfall-38.html": {
-"date": "2026-12-01",
-"empreinte": "c363f4fae4524cf6",
+"date": "2026-12-04",
+"empreinte": "018aae3c71c0b9ee",
 "v": 2
 },
 "bateaux/landfall-39-amy.html": {
@@ -5320,13 +5830,13 @@
 "v": 2
 },
 "bateaux/landfall-43.html": {
-"date": "2026-12-01",
-"empreinte": "d31fd342315a21a2",
+"date": "2026-12-04",
+"empreinte": "3be402840b787bb7",
 "v": 2
 },
 "bateaux/landfall-48.html": {
-"date": "2026-12-01",
-"empreinte": "34dcb152cc35268a",
+"date": "2026-12-04",
+"empreinte": "22659e009440b258",
 "v": 2
 },
 "bateaux/lapworth-24.html": {
@@ -5390,8 +5900,8 @@
 "v": 2
 },
 "bateaux/legend.html": {
-"date": "2026-12-03",
-"empreinte": "36a16405780fb2b4",
+"date": "2026-12-04",
+"empreinte": "6e01e5b2f0cb463c",
 "v": 2
 },
 "bateaux/legende-1-ton.html": {
@@ -5440,8 +5950,8 @@
 "v": 2
 },
 "bateaux/little-harbor-44.html": {
-"date": "2026-12-01",
-"empreinte": "44abcef938dec7b3",
+"date": "2026-12-04",
+"empreinte": "e5c13531af5307ed",
 "v": 2
 },
 "bateaux/lm-27.html": {
@@ -5530,8 +6040,8 @@
 "v": 2
 },
 "bateaux/maple-leaf-42.html": {
-"date": "2026-12-01",
-"empreinte": "a7b5b361cecf316d",
+"date": "2026-12-04",
+"empreinte": "d20f72a1e3985a44",
 "v": 2
 },
 "bateaux/maple-leaf-45.html": {
@@ -5540,8 +6050,8 @@
 "v": 2
 },
 "bateaux/maple-leaf-48.html": {
-"date": "2026-12-01",
-"empreinte": "40426bcf84b84222",
+"date": "2026-12-04",
+"empreinte": "9d264da174c180e1",
 "v": 2
 },
 "bateaux/maple-leaf-54.html": {
@@ -5615,13 +6125,13 @@
 "v": 2
 },
 "bateaux/marlow-hunter-50-center-cockpit.html": {
-"date": "2026-12-01",
-"empreinte": "588041074bff106d",
+"date": "2026-12-04",
+"empreinte": "bbde3e43c4ca796a",
 "v": 2
 },
 "bateaux/marlow-hunter-50.html": {
-"date": "2026-12-01",
-"empreinte": "66160d5b31919b38",
+"date": "2026-12-04",
+"empreinte": "689f19d3146e4f8d",
 "v": 2
 },
 "bateaux/marsh-hen.html": {
@@ -5660,13 +6170,13 @@
 "v": 2
 },
 "bateaux/maxi-trimaran.html": {
-"date": "2026-12-01",
-"empreinte": "0f448674dc6dbf6b",
+"date": "2026-12-04",
+"empreinte": "e468f1fde0559bc8",
 "v": 2
 },
 "bateaux/mayan-schooner.html": {
-"date": "2026-12-03",
-"empreinte": "b606fda28fd97566",
+"date": "2026-12-04",
+"empreinte": "304e5c5bed8e8ba1",
 "v": 2
 },
 "bateaux/mc-scow.html": {
@@ -5750,8 +6260,8 @@
 "v": 2
 },
 "bateaux/mercer-44.html": {
-"date": "2026-12-01",
-"empreinte": "5fa814fa8af4cab6",
+"date": "2026-12-04",
+"empreinte": "26e01482ba23f247",
 "v": 2
 },
 "bateaux/mercury-18.html": {
@@ -5806,7 +6316,7 @@
 },
 "bateaux/mirabella-yacht.html": {
 "date": "2026-12-04",
-"empreinte": "4a3b47d21aa93984",
+"empreinte": "06b7a7d23051456e",
 "v": 2
 },
 "bateaux/miracle.html": {
@@ -5975,13 +6485,13 @@
 "v": 2
 },
 "bateaux/moorings-335.html": {
-"date": "2026-12-03",
-"empreinte": "66a8f359bee3e485",
+"date": "2026-12-04",
+"empreinte": "906648dda3c03c82",
 "v": 2
 },
 "bateaux/moorings-51-5.html": {
-"date": "2026-12-01",
-"empreinte": "3e57f3d4dc4d4f78",
+"date": "2026-12-04",
+"empreinte": "2686d84b73dacea9",
 "v": 2
 },
 "bateaux/morgan-22.html": {
@@ -6071,7 +6581,12 @@
 },
 "bateaux/nauticat-44.html": {
 "date": "2026-12-04",
-"empreinte": "842a5426fefb5080",
+"empreinte": "413e029cc4061c3d",
+"v": 2
+},
+"bateaux/nautitech-41-type-s.html": {
+"date": "2026-12-04",
+"empreinte": "5af79bc792819b11",
 "v": 2
 },
 "bateaux/nautor-39.html": {
@@ -6085,8 +6600,8 @@
 "v": 2
 },
 "bateaux/nautor-50.html": {
-"date": "2026-12-03",
-"empreinte": "1bbcc2e99c309499",
+"date": "2026-12-04",
+"empreinte": "de50cd8d2376045e",
 "v": 2
 },
 "bateaux/navy-44-m-r.html": {
@@ -6101,7 +6616,7 @@
 },
 "bateaux/neptunkryssare.html": {
 "date": "2026-12-04",
-"empreinte": "2e1ae82ad00e1178",
+"empreinte": "1a929fbb605abd6f",
 "v": 2
 },
 "bateaux/new-horizons-26.html": {
@@ -6275,8 +6790,8 @@
 "v": 2
 },
 "bateaux/nordic-40.html": {
-"date": "2026-12-01",
-"empreinte": "d58a7356f6ad6297",
+"date": "2026-12-04",
+"empreinte": "0cab7cf10daefb55",
 "v": 2
 },
 "bateaux/nordic-44.html": {
@@ -6425,13 +6940,13 @@
 "v": 2
 },
 "bateaux/o-day-39.html": {
-"date": "2026-12-01",
-"empreinte": "32226b65c6f1e436",
+"date": "2026-12-04",
+"empreinte": "889da0923aa91486",
 "v": 2
 },
 "bateaux/o-day-40.html": {
-"date": "2026-12-01",
-"empreinte": "8b2095aadf503ff6",
+"date": "2026-12-04",
+"empreinte": "62d745b3e441872a",
 "v": 2
 },
 "bateaux/o-pen-skiff.html": {
@@ -6515,13 +7030,13 @@
 "v": 2
 },
 "bateaux/ovni-490.html": {
-"date": "2026-12-03",
-"empreinte": "a1788bd5aec3adeb",
+"date": "2026-12-04",
+"empreinte": "d6e18f46689392b4",
 "v": 2
 },
 "bateaux/ovni-650.html": {
-"date": "2026-12-03",
-"empreinte": "011ba6746ca99faf",
+"date": "2026-12-04",
+"empreinte": "c27980cd50961fcc",
 "v": 2
 },
 "bateaux/p-boot.html": {
@@ -6700,8 +7215,8 @@
 "v": 2
 },
 "bateaux/pilot-35.html": {
-"date": "2026-12-01",
-"empreinte": "14f719fc89d7de7d",
+"date": "2026-12-04",
+"empreinte": "0db40b2d0096becc",
 "v": 2
 },
 "bateaux/piraatjol.html": {
@@ -6827,6 +7342,21 @@
 "bateaux/prindle-18.html": {
 "date": "2026-12-01",
 "empreinte": "37b68d02843cd23d",
+"v": 2
+},
+"bateaux/privilege-510.html": {
+"date": "2026-12-04",
+"empreinte": "8026d75124dc709b",
+"v": 2
+},
+"bateaux/privilege-600.html": {
+"date": "2026-12-04",
+"empreinte": "84dd98c4b362c5b1",
+"v": 2
+},
+"bateaux/privilege-650.html": {
+"date": "2026-12-04",
+"empreinte": "732a5f81aea4b65a",
 "v": 2
 },
 "bateaux/prospect-900.html": {
@@ -6965,8 +7495,8 @@
 "v": 2
 },
 "bateaux/redline-41.html": {
-"date": "2026-12-01",
-"empreinte": "efe8bea93a712ae4",
+"date": "2026-12-04",
+"empreinte": "39c5e4837816f8d2",
 "v": 2
 },
 "bateaux/reedling.html": {
@@ -7000,8 +7530,8 @@
 "v": 2
 },
 "bateaux/rhodes-77.html": {
-"date": "2026-12-01",
-"empreinte": "4e8a46b1906198a9",
+"date": "2026-12-04",
+"empreinte": "b6b08d3b722466af",
 "v": 2
 },
 "bateaux/rhodes-bantam.html": {
@@ -7022,6 +7552,26 @@
 "bateaux/rk-21.html": {
 "date": "2026-12-01",
 "empreinte": "bf5971b1bd44ce9e",
+"v": 2
+},
+"bateaux/rm-1070.html": {
+"date": "2026-12-04",
+"empreinte": "fe5e66084015e125",
+"v": 2
+},
+"bateaux/rm-1180.html": {
+"date": "2026-12-04",
+"empreinte": "9bccdd8e66036fa0",
+"v": 2
+},
+"bateaux/rm-1380.html": {
+"date": "2026-12-04",
+"empreinte": "863815814704cd75",
+"v": 2
+},
+"bateaux/rm-970.html": {
+"date": "2026-12-04",
+"empreinte": "0bfe273ae6b3554a",
 "v": 2
 },
 "bateaux/rob-roy-23.html": {
@@ -7335,8 +7885,8 @@
 "v": 2
 },
 "bateaux/santana-37.html": {
-"date": "2026-12-03",
-"empreinte": "987467bb5963efd3",
+"date": "2026-12-04",
+"empreinte": "72a7c32e2cc0fafd",
 "v": 2
 },
 "bateaux/santana-39.html": {
@@ -7405,8 +7955,8 @@
 "v": 2
 },
 "bateaux/schock-55.html": {
-"date": "2026-12-01",
-"empreinte": "c23abfe47f83fdec",
+"date": "2026-12-04",
+"empreinte": "0653c942ee706413",
 "v": 2
 },
 "bateaux/scholtz-22.html": {
@@ -7525,13 +8075,13 @@
 "v": 2
 },
 "bateaux/seafarer-46.html": {
-"date": "2026-12-01",
-"empreinte": "528abdd3b59a0c96",
+"date": "2026-12-04",
+"empreinte": "cfa9fe1186e25a2e",
 "v": 2
 },
 "bateaux/seafarer-48.html": {
-"date": "2026-12-01",
-"empreinte": "11f625c8acff23f1",
+"date": "2026-12-04",
+"empreinte": "f111719c7d5d85fc",
 "v": 2
 },
 "bateaux/seafarer-bahama-35-ms.html": {
@@ -7585,8 +8135,8 @@
 "v": 2
 },
 "bateaux/seaward-46rk.html": {
-"date": "2026-12-01",
-"empreinte": "323b8468f9ea11a1",
+"date": "2026-12-04",
+"empreinte": "d46f7c042a100106",
 "v": 2
 },
 "bateaux/seaward-eagle.html": {
@@ -7660,8 +8210,8 @@
 "v": 2
 },
 "bateaux/senorita-helmsman.html": {
-"date": "2026-12-03",
-"empreinte": "393fdbfa8c770744",
+"date": "2026-12-04",
+"empreinte": "36426b5bb61977f2",
 "v": 2
 },
 "bateaux/sessan-cup.html": {
@@ -7690,8 +8240,8 @@
 "v": 2
 },
 "bateaux/shields.html": {
-"date": "2026-12-03",
-"empreinte": "a7060b91b68a4ec2",
+"date": "2026-12-04",
+"empreinte": "502333cbeabbf47d",
 "v": 2
 },
 "bateaux/shipman-28.html": {
@@ -7815,18 +8365,18 @@
 "v": 2
 },
 "bateaux/sou-wester-51-cc.html": {
-"date": "2026-12-01",
-"empreinte": "52a36388b08f31bd",
+"date": "2026-12-04",
+"empreinte": "9a50cd365699196e",
 "v": 2
 },
 "bateaux/sou-wester-51.html": {
-"date": "2026-12-01",
-"empreinte": "e87599bc0e798d9a",
+"date": "2026-12-04",
+"empreinte": "514dfcbe318eb3f8",
 "v": 2
 },
 "bateaux/sou-wester-59.html": {
-"date": "2026-12-01",
-"empreinte": "492c245f1ced26bc",
+"date": "2026-12-04",
+"empreinte": "02382a8bc3605792",
 "v": 2
 },
 "bateaux/south-coast-21.html": {
@@ -7937,6 +8487,56 @@
 "bateaux/spirit-23.html": {
 "date": "2026-12-01",
 "empreinte": "dfaffa63de1142cc",
+"v": 2
+},
+"bateaux/spirit-c65.html": {
+"date": "2026-12-04",
+"empreinte": "8a31fd4155476a24",
+"v": 2
+},
+"bateaux/spirit-c72.html": {
+"date": "2026-12-04",
+"empreinte": "60b465acf040e676",
+"v": 2
+},
+"bateaux/spirit-p35-ef.html": {
+"date": "2026-12-04",
+"empreinte": "1a816f58c65679ca",
+"v": 2
+},
+"bateaux/spirit-p70.html": {
+"date": "2026-12-04",
+"empreinte": "3a5a8d2146b6b07a",
+"v": 2
+},
+"bateaux/spirit-r30.html": {
+"date": "2026-12-04",
+"empreinte": "57c578dde95c4f75",
+"v": 2
+},
+"bateaux/spirit-r46.html": {
+"date": "2026-12-04",
+"empreinte": "edde73ac2ae8716c",
+"v": 2
+},
+"bateaux/spirit-r52.html": {
+"date": "2026-12-04",
+"empreinte": "406da15826fbceb3",
+"v": 2
+},
+"bateaux/spirit-r74.html": {
+"date": "2026-12-04",
+"empreinte": "d6d97f8ed63e7ca8",
+"v": 2
+},
+"bateaux/spirit-sy100.html": {
+"date": "2026-12-04",
+"empreinte": "d8de5be5d99d31f2",
+"v": 2
+},
+"bateaux/spirit-sy111.html": {
+"date": "2026-12-04",
+"empreinte": "f3915aba44e877cb",
 "v": 2
 },
 "bateaux/splash.html": {
@@ -8080,8 +8680,8 @@
 "v": 2
 },
 "bateaux/sun-fast-32i.html": {
-"date": "2026-12-03",
-"empreinte": "5363418e05973f47",
+"date": "2026-12-04",
+"empreinte": "649e889d4878464c",
 "v": 2
 },
 "bateaux/sun-fast-3300.html": {
@@ -8100,8 +8700,8 @@
 "v": 2
 },
 "bateaux/sun-fast-37.html": {
-"date": "2026-12-01",
-"empreinte": "1cc06bbeb4f7bafc",
+"date": "2026-12-04",
+"empreinte": "7076a6095e78b82c",
 "v": 2
 },
 "bateaux/sun-fast-39.html": {
@@ -8140,8 +8740,8 @@
 "v": 2
 },
 "bateaux/sun-fizz-40.html": {
-"date": "2026-12-03",
-"empreinte": "d9e0b51f4c96afdd",
+"date": "2026-12-04",
+"empreinte": "bad5ae9bf4ccb6d3",
 "v": 2
 },
 "bateaux/sun-kiss-45.html": {
@@ -8160,8 +8760,8 @@
 "v": 2
 },
 "bateaux/sun-liberty-34.html": {
-"date": "2026-12-01",
-"empreinte": "73990e304863f604",
+"date": "2026-12-04",
+"empreinte": "d5c4b6bf55054565",
 "v": 2
 },
 "bateaux/sun-light-30.html": {
@@ -8220,13 +8820,13 @@
 "v": 2
 },
 "bateaux/sun-odyssey-32.html": {
-"date": "2026-12-03",
-"empreinte": "b0f04cbf4a62fce9",
+"date": "2026-12-04",
+"empreinte": "51ef701d1f6b2d70",
 "v": 2
 },
 "bateaux/sun-odyssey-32i.html": {
-"date": "2026-12-03",
-"empreinte": "9fb0af07fb0fb6c8",
+"date": "2026-12-04",
+"empreinte": "8a5008df7d669c31",
 "v": 2
 },
 "bateaux/sun-odyssey-33.html": {
@@ -8255,18 +8855,18 @@
 "v": 2
 },
 "bateaux/sun-odyssey-36.html": {
-"date": "2026-12-03",
-"empreinte": "e68b58ea988c7b44",
+"date": "2026-12-04",
+"empreinte": "b68a0be59a6ddb8f",
 "v": 2
 },
 "bateaux/sun-odyssey-37-1.html": {
-"date": "2026-12-01",
-"empreinte": "d2ebcb6d8c943745",
+"date": "2026-12-04",
+"empreinte": "f1e82c99c96e8e4d",
 "v": 2
 },
 "bateaux/sun-odyssey-37.html": {
-"date": "2026-12-01",
-"empreinte": "231b77e2ec511032",
+"date": "2026-12-04",
+"empreinte": "9c2d008841551b40",
 "v": 2
 },
 "bateaux/sun-odyssey-380.html": {
@@ -8310,13 +8910,13 @@
 "v": 2
 },
 "bateaux/sun-odyssey-409.html": {
-"date": "2026-12-03",
-"empreinte": "6640b5d21cc2c4ae",
+"date": "2026-12-04",
+"empreinte": "7168e5f983810f74",
 "v": 2
 },
 "bateaux/sun-odyssey-41-ds.html": {
-"date": "2026-12-03",
-"empreinte": "fa2f8071a4e5c891",
+"date": "2026-12-04",
+"empreinte": "8785cc53145e09e5",
 "v": 2
 },
 "bateaux/sun-odyssey-410.html": {
@@ -8325,28 +8925,28 @@
 "v": 2
 },
 "bateaux/sun-odyssey-419.html": {
-"date": "2026-12-01",
-"empreinte": "9575ce5de9e682ee",
+"date": "2026-12-04",
+"empreinte": "bc2e59b526ba5ad7",
 "v": 2
 },
 "bateaux/sun-odyssey-42-1.html": {
-"date": "2026-12-01",
-"empreinte": "52776401f1e98124",
+"date": "2026-12-04",
+"empreinte": "ffbf7e88cf7497a5",
 "v": 2
 },
 "bateaux/sun-odyssey-42-2.html": {
-"date": "2026-12-01",
-"empreinte": "22a1e0d7a2307c48",
+"date": "2026-12-04",
+"empreinte": "6bda33951ecd505d",
 "v": 2
 },
 "bateaux/sun-odyssey-42-cc.html": {
-"date": "2026-12-01",
-"empreinte": "b43606b99ed264f6",
+"date": "2026-12-04",
+"empreinte": "593d9f4e615fd552",
 "v": 2
 },
 "bateaux/sun-odyssey-42-ds.html": {
-"date": "2026-12-01",
-"empreinte": "d043d6d24ac36d7a",
+"date": "2026-12-04",
+"empreinte": "ad5f1e7844d9042b",
 "v": 2
 },
 "bateaux/sun-odyssey-42.html": {
@@ -8355,13 +8955,13 @@
 "v": 2
 },
 "bateaux/sun-odyssey-42i.html": {
-"date": "2026-12-01",
-"empreinte": "e4157cb9bd4b8177",
+"date": "2026-12-04",
+"empreinte": "1bb2d0dbddedc2c4",
 "v": 2
 },
 "bateaux/sun-odyssey-43-ds.html": {
-"date": "2026-12-01",
-"empreinte": "ec84996a4eb01d9c",
+"date": "2026-12-04",
+"empreinte": "82a0f00b3fdab253",
 "v": 2
 },
 "bateaux/sun-odyssey-43.html": {
@@ -8381,7 +8981,7 @@
 },
 "bateaux/sun-odyssey-440.html": {
 "date": "2026-12-04",
-"empreinte": "354bd3d221a613b8",
+"empreinte": "cec09dc4b9bdbbca",
 "v": 2
 },
 "bateaux/sun-odyssey-449.html": {
@@ -8420,8 +9020,8 @@
 "v": 2
 },
 "bateaux/sun-odyssey-47.html": {
-"date": "2026-12-01",
-"empreinte": "ed919dfbdb9d9ab4",
+"date": "2026-12-04",
+"empreinte": "f429042c239b30e2",
 "v": 2
 },
 "bateaux/sun-odyssey-49-ds.html": {
@@ -8435,8 +9035,8 @@
 "v": 2
 },
 "bateaux/sun-odyssey-490.html": {
-"date": "2026-12-01",
-"empreinte": "df547342cc6d92da",
+"date": "2026-12-04",
+"empreinte": "16e1a884de2d1b65",
 "v": 2
 },
 "bateaux/sun-odyssey-49i.html": {
@@ -8460,8 +9060,8 @@
 "v": 2
 },
 "bateaux/sun-odyssey-519.html": {
-"date": "2026-12-03",
-"empreinte": "e61447a32064e5a1",
+"date": "2026-12-04",
+"empreinte": "a4f4b834117562aa",
 "v": 2
 },
 "bateaux/sun-odyssey-52-2.html": {
@@ -8504,6 +9104,26 @@
 "empreinte": "f1e35549fb92baa7",
 "v": 2
 },
+"bateaux/sunbeam-22-1.html": {
+"date": "2026-12-04",
+"empreinte": "d35f4b32bd158361",
+"v": 2
+},
+"bateaux/sunbeam-29-1-gt.html": {
+"date": "2026-12-04",
+"empreinte": "7ca8d64318aba445",
+"v": 2
+},
+"bateaux/sunbeam-29-1.html": {
+"date": "2026-12-04",
+"empreinte": "399cafe1c109a420",
+"v": 2
+},
+"bateaux/sunbeam-32-1.html": {
+"date": "2026-12-04",
+"empreinte": "3670a13c6fa10097",
+"v": 2
+},
 "bateaux/sunfish.html": {
 "date": "2026-12-04",
 "empreinte": "4b375b292462ad27",
@@ -8521,7 +9141,7 @@
 },
 "bateaux/surprise-25.html": {
 "date": "2026-12-04",
-"empreinte": "8569ab2677d6f435",
+"empreinte": "ad3f1911e955abba",
 "v": 2
 },
 "bateaux/suspens.html": {
@@ -8530,23 +9150,23 @@
 "v": 2
 },
 "bateaux/swan-105-rs.html": {
-"date": "2026-12-01",
-"empreinte": "2daa16e06bdf3765",
+"date": "2026-12-04",
+"empreinte": "7201bdce468ba4d0",
 "v": 2
 },
 "bateaux/swan-108.html": {
-"date": "2026-12-01",
-"empreinte": "4d6c5b53a4dcd222",
+"date": "2026-12-04",
+"empreinte": "237ec3721635ccb2",
 "v": 2
 },
 "bateaux/swan-115.html": {
-"date": "2026-12-01",
-"empreinte": "f25e40d3e08c9c5b",
+"date": "2026-12-04",
+"empreinte": "5577f5c6294deaae",
 "v": 2
 },
 "bateaux/swan-120.html": {
-"date": "2026-12-01",
-"empreinte": "b7e99ee3d2485db9",
+"date": "2026-12-04",
+"empreinte": "3e1d3672ce819a0a",
 "v": 2
 },
 "bateaux/swan-36-2.html": {
@@ -8601,7 +9221,7 @@
 },
 "bateaux/swan-42.html": {
 "date": "2026-12-04",
-"empreinte": "f27b2daffc7dca42",
+"empreinte": "d771e14ad1cb9a1f",
 "v": 2
 },
 "bateaux/swan-43-holland.html": {
@@ -8631,7 +9251,7 @@
 },
 "bateaux/swan-441.html": {
 "date": "2026-12-04",
-"empreinte": "4c82ba84c35e66ca",
+"empreinte": "2868929300446b21",
 "v": 2
 },
 "bateaux/swan-45.html": {
@@ -8640,33 +9260,33 @@
 "v": 2
 },
 "bateaux/swan-46-mk-i.html": {
-"date": "2026-12-01",
-"empreinte": "12ee72e455245ab9",
+"date": "2026-12-04",
+"empreinte": "57968abef8967d14",
 "v": 2
 },
 "bateaux/swan-46-mk-ii.html": {
-"date": "2026-12-01",
-"empreinte": "bb394431459f10ef",
+"date": "2026-12-04",
+"empreinte": "8fd5d54052864c20",
 "v": 2
 },
 "bateaux/swan-46-mk-iii.html": {
 "date": "2026-12-04",
-"empreinte": "1abef48ed8565a92",
+"empreinte": "769d54566e32c179",
 "v": 2
 },
 "bateaux/swan-47-2.html": {
-"date": "2026-12-01",
-"empreinte": "ca4eb61a6cb973c8",
+"date": "2026-12-04",
+"empreinte": "793fa3e7b8476075",
 "v": 2
 },
 "bateaux/swan-47.html": {
-"date": "2026-12-01",
-"empreinte": "26c036cf835aeef6",
+"date": "2026-12-04",
+"empreinte": "9f89baa3db909a4b",
 "v": 2
 },
 "bateaux/swan-48-3-frers.html": {
 "date": "2026-12-04",
-"empreinte": "fe7201ef15ddd1c4",
+"empreinte": "6468d05e5ada6aa5",
 "v": 2
 },
 "bateaux/swan-48-frers.html": {
@@ -8674,14 +9294,19 @@
 "empreinte": "3a5a5d7849793dfd",
 "v": 2
 },
+"bateaux/swan-48-mk-ii.html": {
+"date": "2026-12-04",
+"empreinte": "a9efda58ff6c260a",
+"v": 2
+},
 "bateaux/swan-48.html": {
 "date": "2026-12-04",
-"empreinte": "fe328ac6fe0c31e8",
+"empreinte": "6d4f007a37c3e6e4",
 "v": 2
 },
 "bateaux/swan-51.html": {
 "date": "2026-12-04",
-"empreinte": "29864614d892adcb",
+"empreinte": "34459241854a95da",
 "v": 2
 },
 "bateaux/swan-53-mk-i.html": {
@@ -8691,12 +9316,12 @@
 },
 "bateaux/swan-53-mk-ii.html": {
 "date": "2026-12-04",
-"empreinte": "29f2767c4216104f",
+"empreinte": "3d6c8147ad7613ec",
 "v": 2
 },
 "bateaux/swan-54.html": {
-"date": "2026-12-01",
-"empreinte": "87435644d5b81ab7",
+"date": "2026-12-04",
+"empreinte": "71512cadf6291a9c",
 "v": 2
 },
 "bateaux/swan-55-frers.html": {
@@ -8706,7 +9331,7 @@
 },
 "bateaux/swan-55.html": {
 "date": "2026-12-04",
-"empreinte": "8b65670987b739bc",
+"empreinte": "b93db2205fe2bb60",
 "v": 2
 },
 "bateaux/swan-55cc-frers.html": {
@@ -8716,27 +9341,27 @@
 },
 "bateaux/swan-56.html": {
 "date": "2026-12-04",
-"empreinte": "067d6202c1098a74",
+"empreinte": "c6db290869020e4d",
 "v": 2
 },
 "bateaux/swan-57-rs.html": {
-"date": "2026-12-03",
-"empreinte": "fc59131e0a470790",
+"date": "2026-12-04",
+"empreinte": "f4b0db4f8dcc2ea9",
 "v": 2
 },
 "bateaux/swan-57.html": {
 "date": "2026-12-04",
-"empreinte": "aa5234dcb87616b9",
+"empreinte": "5dc889252061173d",
 "v": 2
 },
 "bateaux/swan-58.html": {
-"date": "2026-12-01",
-"empreinte": "c08467fa4ac0dc5c",
+"date": "2026-12-04",
+"empreinte": "4f33446e4cf35221",
 "v": 2
 },
 "bateaux/swan-59.html": {
-"date": "2026-12-01",
-"empreinte": "9344016b081c3984",
+"date": "2026-12-04",
+"empreinte": "298b51e8f64a7e6c",
 "v": 2
 },
 "bateaux/swan-60-fd.html": {
@@ -8750,13 +9375,18 @@
 "v": 2
 },
 "bateaux/swan-61.html": {
-"date": "2026-12-03",
-"empreinte": "a2b5036a0e08179a",
+"date": "2026-12-04",
+"empreinte": "012e8ffc69f64ffc",
 "v": 2
 },
 "bateaux/swan-65-frers.html": {
 "date": "2026-12-01",
 "empreinte": "614484f48cf2bdeb",
+"v": 2
+},
+"bateaux/swan-65.html": {
+"date": "2026-12-04",
+"empreinte": "600b49398a81377e",
 "v": 2
 },
 "bateaux/swan-651.html": {
@@ -8770,63 +9400,68 @@
 "v": 2
 },
 "bateaux/swan-68.html": {
-"date": "2026-12-03",
-"empreinte": "62cff54b3cfb728e",
+"date": "2026-12-04",
+"empreinte": "c501a337c822f1fb",
 "v": 2
 },
 "bateaux/swan-70.html": {
-"date": "2026-12-03",
-"empreinte": "af43b90f4a0aefe6",
+"date": "2026-12-04",
+"empreinte": "2a67061637ea3f2a",
+"v": 2
+},
+"bateaux/swan-73.html": {
+"date": "2026-12-04",
+"empreinte": "7f0826ea12f35fad",
 "v": 2
 },
 "bateaux/swan-76.html": {
-"date": "2026-12-01",
-"empreinte": "4acaf70451251c41",
+"date": "2026-12-04",
+"empreinte": "70b4815d8f2e1930",
 "v": 2
 },
 "bateaux/swan-77.html": {
-"date": "2026-12-01",
-"empreinte": "912bbb76655784d0",
+"date": "2026-12-04",
+"empreinte": "b860c0c38236b848",
 "v": 2
 },
 "bateaux/swan-78.html": {
-"date": "2026-12-01",
-"empreinte": "37590b6cbf023428",
+"date": "2026-12-04",
+"empreinte": "def7d25c0f92443b",
 "v": 2
 },
 "bateaux/swan-80-2.html": {
-"date": "2026-12-01",
-"empreinte": "1842975b1686dfda",
+"date": "2026-12-04",
+"empreinte": "9e4f1e7f7b3469e6",
 "v": 2
 },
 "bateaux/swan-80.html": {
-"date": "2026-12-01",
-"empreinte": "dd7d34ee7abba934",
+"date": "2026-12-04",
+"empreinte": "f9b1b3f594feb8a9",
 "v": 2
 },
 "bateaux/swan-82.html": {
-"date": "2026-12-01",
-"empreinte": "63e93fb3900b37cb",
+"date": "2026-12-04",
+"empreinte": "fd52e5ccdc1a08d6",
 "v": 2
 },
 "bateaux/swan-86.html": {
-"date": "2026-12-01",
-"empreinte": "d89429bf7884a820",
+"date": "2026-12-04",
+"empreinte": "17107fb52335bd6f",
 "v": 2
 },
 "bateaux/swan-88.html": {
-"date": "2026-12-01",
-"empreinte": "e89f631a1e269a1e",
+"date": "2026-12-04",
+"empreinte": "36addbaa9acc4cbe",
 "v": 2
 },
 "bateaux/swan-90.html": {
-"date": "2026-12-01",
-"empreinte": "15e1bab78bcd1fd8",
+"date": "2026-12-04",
+"empreinte": "e4809ed571c29a28",
 "v": 2
 },
 "bateaux/swan-98.html": {
-"date": "2026-12-01",
-"empreinte": "c6ddf79c448902b5",
+"date": "2026-12-04",
+"empreinte": "5d0254603fa66722",
 "v": 2
 },
 "bateaux/swede-55.html": {
@@ -8871,7 +9506,7 @@
 },
 "bateaux/tanzer-22.html": {
 "date": "2026-12-04",
-"empreinte": "33f24073dc9bee4a",
+"empreinte": "c4419f8886335bcc",
 "v": 2
 },
 "bateaux/tanzer-25.html": {
@@ -8995,8 +9630,8 @@
 "v": 2
 },
 "bateaux/thomas-35.html": {
-"date": "2026-12-01",
-"empreinte": "b89b87079527738e",
+"date": "2026-12-04",
+"empreinte": "b4094440a5459b97",
 "v": 2
 },
 "bateaux/thunderbird-26.html": {
@@ -9005,8 +9640,8 @@
 "v": 2
 },
 "bateaux/tiger-25.html": {
-"date": "2026-12-01",
-"empreinte": "fbb5bd9e00f412a6",
+"date": "2026-12-04",
+"empreinte": "0aa76a79c1cbaa26",
 "v": 2
 },
 "bateaux/tirion.html": {
@@ -9050,8 +9685,8 @@
 "v": 2
 },
 "bateaux/tp52.html": {
-"date": "2026-12-03",
-"empreinte": "580b71d61d1eeea3",
+"date": "2026-12-04",
+"empreinte": "4ab167fbad91cc7f",
 "v": 2
 },
 "bateaux/trac-14.html": {
@@ -9075,13 +9710,13 @@
 "v": 2
 },
 "bateaux/trias.html": {
-"date": "2026-12-03",
-"empreinte": "3998ac98b38be437",
+"date": "2026-12-04",
+"empreinte": "5e8f0b72b0c8c48a",
 "v": 2
 },
 "bateaux/trinidad-48.html": {
-"date": "2026-12-01",
-"empreinte": "99fd16995216b1a2",
+"date": "2026-12-04",
+"empreinte": "b08e5c1f935c863d",
 "v": 2
 },
 "bateaux/tripp-30.html": {
@@ -9150,8 +9785,8 @@
 "v": 2
 },
 "bateaux/typhoon-senior.html": {
-"date": "2026-12-01",
-"empreinte": "111cd481110fb115",
+"date": "2026-12-04",
+"empreinte": "89e51340d7a86397",
 "v": 2
 },
 "bateaux/ufo-22.html": {
@@ -9160,8 +9795,8 @@
 "v": 2
 },
 "bateaux/ultim.html": {
-"date": "2026-12-01",
-"empreinte": "26a46cec08d7cfba",
+"date": "2026-12-04",
+"empreinte": "eb9109e5f037d467",
 "v": 2
 },
 "bateaux/ultimate-20.html": {
@@ -9245,8 +9880,8 @@
 "v": 2
 },
 "bateaux/vagspel.html": {
-"date": "2026-12-03",
-"empreinte": "962296723d5212f4",
+"date": "2026-12-04",
+"empreinte": "d17d985bd1793b43",
 "v": 2
 },
 "bateaux/valk.html": {
@@ -9350,13 +9985,13 @@
 "v": 2
 },
 "bateaux/volvo-ocean-65.html": {
-"date": "2026-12-03",
-"empreinte": "0def25f79d0f8240",
+"date": "2026-12-04",
+"empreinte": "063607a41396b5ea",
 "v": 2
 },
 "bateaux/volvo-open-70.html": {
 "date": "2026-12-04",
-"empreinte": "61593166c06fe5e1",
+"empreinte": "b569ef037700a57a",
 "v": 2
 },
 "bateaux/voyage-11-2.html": {
@@ -9435,13 +10070,13 @@
 "v": 2
 },
 "bateaux/wauquiez-55.html": {
-"date": "2026-12-03",
-"empreinte": "2df08c7b6e940ddd",
+"date": "2026-12-04",
+"empreinte": "9cb510ba5f7a7f78",
 "v": 2
 },
 "bateaux/wauquiez-pilot-saloon-48e.html": {
-"date": "2026-12-03",
-"empreinte": "f49d03bacf6b2946",
+"date": "2026-12-04",
+"empreinte": "10df06af810a8759",
 "v": 2
 },
 "bateaux/wavelength-24.html": {
@@ -9555,8 +10190,8 @@
 "v": 2
 },
 "bateaux/worldcruiser-44.html": {
-"date": "2026-12-01",
-"empreinte": "9c0184e31d587c9b",
+"date": "2026-12-04",
+"empreinte": "5034e5ea5d8aaf0b",
 "v": 2
 },
 "bateaux/wylie-wabbit-24.html": {
@@ -9585,8 +10220,8 @@
 "v": 2
 },
 "bateaux/x-99.html": {
-"date": "2026-12-03",
-"empreinte": "34bd71775c64a49f",
+"date": "2026-12-04",
+"empreinte": "907a187b8164a98b",
 "v": 2
 },
 "bateaux/x-boat.html": {
@@ -9600,38 +10235,68 @@
 "v": 2
 },
 "bateaux/x-yachts-x43-mkii.html": {
-"date": "2026-12-01",
-"empreinte": "3b0b6626c3476d81",
+"date": "2026-12-04",
+"empreinte": "58278ebe8a2809ea",
 "v": 2
 },
 "bateaux/x-yachts-x46-mkii.html": {
-"date": "2026-12-01",
-"empreinte": "592fc59d1962a197",
+"date": "2026-12-04",
+"empreinte": "1ee15c072b9aced7",
 "v": 2
 },
 "bateaux/x-yachts-x49-mkii.html": {
-"date": "2026-12-01",
-"empreinte": "6c0dcc9dd38b58c9",
+"date": "2026-12-04",
+"empreinte": "28721f849cc6dc45",
 "v": 2
 },
 "bateaux/x-yachts-x56.html": {
-"date": "2026-12-01",
-"empreinte": "09bdb612061c0c11",
+"date": "2026-12-04",
+"empreinte": "e4d132e885274d4a",
 "v": 2
 },
 "bateaux/x-yachts-xc-47.html": {
-"date": "2026-12-01",
-"empreinte": "ffa873d21cd96fe0",
+"date": "2026-12-04",
+"empreinte": "0d6e64a9aed2d7e3",
 "v": 2
 },
 "bateaux/x-yachts-xr-41-race.html": {
-"date": "2026-12-01",
-"empreinte": "5e385eb47b3de9e8",
+"date": "2026-12-04",
+"empreinte": "fba3ee1ad15d320d",
 "v": 2
 },
 "bateaux/x-yachts-xr-41-sport.html": {
-"date": "2026-12-03",
-"empreinte": "3bfb4fb965462075",
+"date": "2026-12-04",
+"empreinte": "32b52b1a4ec791fb",
+"v": 2
+},
+"bateaux/x4-6-mk-ii.html": {
+"date": "2026-12-04",
+"empreinte": "cc02a6acde01f4ef",
+"v": 2
+},
+"bateaux/x4-9-mk-ii.html": {
+"date": "2026-12-04",
+"empreinte": "533f9c1aff0ccbf9",
+"v": 2
+},
+"bateaux/x5-6.html": {
+"date": "2026-12-04",
+"empreinte": "b96259e0abdda00c",
+"v": 2
+},
+"bateaux/xc-47.html": {
+"date": "2026-12-04",
+"empreinte": "05ef2491d98bddcd",
+"v": 2
+},
+"bateaux/xr-41-sport.html": {
+"date": "2026-12-04",
+"empreinte": "a9a02ff96e518d7c",
+"v": 2
+},
+"bateaux/xr-41.html": {
+"date": "2026-12-04",
+"empreinte": "1a1137bb51ee5132",
 "v": 2
 },
 "bateaux/y-flyer.html": {
@@ -9650,8 +10315,8 @@
 "v": 2
 },
 "bateaux/yankee-38.html": {
-"date": "2026-12-01",
-"empreinte": "d1c758e06df3fda7",
+"date": "2026-12-04",
+"empreinte": "0df5512961c81055",
 "v": 2
 },
 "bateaux/ylva.html": {
@@ -11321,12 +11986,12 @@
 },
 "de/bateaux.html": {
 "date": "2026-12-04",
-"empreinte": "2504c5cdce71db79",
+"empreinte": "27b28a2ba539dc1b",
 "v": 2
 },
 "de/bateaux/index.html": {
-"date": "2026-12-03",
-"empreinte": "d3be14967e181247",
+"date": "2026-12-04",
+"empreinte": "572cb87acd580d2f",
 "v": 2
 },
 "de/bourse-equipiers.html": {
@@ -11376,7 +12041,7 @@
 },
 "de/index.html": {
 "date": "2026-12-04",
-"empreinte": "f9257c77588531f1",
+"empreinte": "1bae11e1dd4b3641",
 "v": 2
 },
 "de/lexique.html": {
@@ -11400,8 +12065,8 @@
 "v": 2
 },
 "de/regates.html": {
-"date": "2026-12-03",
-"empreinte": "7a4497b1bf14ccc4",
+"date": "2026-12-04",
+"empreinte": "7d17923c9c0852e4",
 "v": 2
 },
 "de/regles-de-course.html": {
@@ -12286,12 +12951,12 @@
 },
 "en/bateaux.html": {
 "date": "2026-12-04",
-"empreinte": "e8d6d7b483632cb7",
+"empreinte": "8510f646b73b09f4",
 "v": 2
 },
 "en/bateaux/index.html": {
-"date": "2026-12-03",
-"empreinte": "715b456833e61ff8",
+"date": "2026-12-04",
+"empreinte": "5008891b0a6c6495",
 "v": 2
 },
 "en/bourse-equipiers.html": {
@@ -12341,7 +13006,7 @@
 },
 "en/index.html": {
 "date": "2026-12-04",
-"empreinte": "0c26d3c2e16100cc",
+"empreinte": "efb6246c8bf2fffb",
 "v": 2
 },
 "en/lexique.html": {
@@ -12365,8 +13030,8 @@
 "v": 2
 },
 "en/regates.html": {
-"date": "2026-12-03",
-"empreinte": "57453578cb786cd8",
+"date": "2026-12-04",
+"empreinte": "acb9209b3e531179",
 "v": 2
 },
 "en/regles-de-course.html": {
@@ -12396,12 +13061,12 @@
 },
 "es/bateaux.html": {
 "date": "2026-12-04",
-"empreinte": "b7d82b962895bd9b",
+"empreinte": "7f894fb7fadddcf0",
 "v": 2
 },
 "es/bateaux/index.html": {
-"date": "2026-12-03",
-"empreinte": "936c3d08e5392608",
+"date": "2026-12-04",
+"empreinte": "7f4fcf78b2a2c39b",
 "v": 2
 },
 "es/bourse-equipiers.html": {
@@ -12451,7 +13116,7 @@
 },
 "es/index.html": {
 "date": "2026-12-04",
-"empreinte": "0f79ad5d5de05151",
+"empreinte": "208499cf03acb035",
 "v": 2
 },
 "es/lexique.html": {
@@ -12475,8 +13140,8 @@
 "v": 2
 },
 "es/regates.html": {
-"date": "2026-12-03",
-"empreinte": "63958f1ded2ea0d5",
+"date": "2026-12-04",
+"empreinte": "0c2081683099d37b",
 "v": 2
 },
 "es/regles-de-course.html": {
@@ -12501,7 +13166,7 @@
 },
 "index.html": {
 "date": "2026-12-04",
-"empreinte": "f9d66b33eb71e21a",
+"empreinte": "fd9d45c83c1bd117",
 "v": 2
 },
 "it/annonceurs.html": {
@@ -12511,12 +13176,12 @@
 },
 "it/bateaux.html": {
 "date": "2026-12-04",
-"empreinte": "b2402e136f0c3a03",
+"empreinte": "51b5b5b49d63e891",
 "v": 2
 },
 "it/bateaux/index.html": {
-"date": "2026-12-03",
-"empreinte": "88e07f9e9333d1f2",
+"date": "2026-12-04",
+"empreinte": "01ee5ce8e8a0923d",
 "v": 2
 },
 "it/bourse-equipiers.html": {
@@ -12566,7 +13231,7 @@
 },
 "it/index.html": {
 "date": "2026-12-04",
-"empreinte": "babcf0d8fce00aa1",
+"empreinte": "fb7828a7795036c5",
 "v": 2
 },
 "it/lexique.html": {
@@ -12590,8 +13255,8 @@
 "v": 2
 },
 "it/regates.html": {
-"date": "2026-12-03",
-"empreinte": "975f48e77e35c0e4",
+"date": "2026-12-04",
+"empreinte": "1547ef3b9cfe69e5",
 "v": 2
 },
 "it/regles-de-course.html": {
@@ -23501,12 +24166,12 @@
 },
 "pt/bateaux.html": {
 "date": "2026-12-04",
-"empreinte": "b6a64e189a75ba86",
+"empreinte": "df46b971afc821df",
 "v": 2
 },
 "pt/bateaux/index.html": {
-"date": "2026-12-03",
-"empreinte": "bb7cd39697688abc",
+"date": "2026-12-04",
+"empreinte": "27dcde3c98576f52",
 "v": 2
 },
 "pt/bourse-equipiers.html": {
@@ -23556,7 +24221,7 @@
 },
 "pt/index.html": {
 "date": "2026-12-04",
-"empreinte": "7ec807a46b164b21",
+"empreinte": "658fcb378390e460",
 "v": 2
 },
 "pt/lexique.html": {
@@ -23580,8 +24245,8 @@
 "v": 2
 },
 "pt/regates.html": {
-"date": "2026-12-03",
-"empreinte": "0bfae034fd2b35e3",
+"date": "2026-12-04",
+"empreinte": "e02f480dae985753",
 "v": 2
 },
 "pt/regles-de-course.html": {
@@ -23640,23 +24305,23 @@
 "v": 2
 },
 "stages-2.html": {
-"date": "2026-12-03",
-"empreinte": "404d2651e1007fcd",
+"date": "2026-12-04",
+"empreinte": "238f2f48a672d509",
 "v": 2
 },
 "stages-3.html": {
-"date": "2026-12-03",
-"empreinte": "fe207e55743b335c",
+"date": "2026-12-04",
+"empreinte": "5580d428c67f5c32",
 "v": 2
 },
 "stages-4.html": {
-"date": "2026-12-03",
-"empreinte": "5dfe9758619ed44d",
+"date": "2026-12-04",
+"empreinte": "3f800e4cd8556813",
 "v": 2
 },
 "stages-5.html": {
-"date": "2026-12-03",
-"empreinte": "c5a7faef85a43826",
+"date": "2026-12-04",
+"empreinte": "170fd633d83fa299",
 "v": 2
 },
 "stages.html": {
