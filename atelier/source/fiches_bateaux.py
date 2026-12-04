@@ -45,7 +45,7 @@ LANGUES = site_blocks.LANGUES
 OG = {"fr": "fr_FR", "en": "en_GB", "de": "de_DE", "it": "it_IT", "es": "es_ES", "pt": "pt_PT"}
 CLASSE_MIN = 3
 URL = "https://sailingmore.fr"
-DATE = "2026-12-03"
+DATE = "2026-12-04"
 COTES = ["loa_m", "hull_length_m", "lwl_m", "beam_m", "draft_min_m", "draft_max_m", "deplacement_kg", "lest_kg",
          "tirant_air_m", "voilure_m2", "gv_m2", "genoese_m2",
          "poids_coque_kg", "voilure_pres_m2", "spi_m2"]
