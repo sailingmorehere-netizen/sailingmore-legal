@@ -5,11 +5,25 @@
   <link>https://sailingmore.fr/</link>
   <description>Stages de voile, calendrier des régates d&#x27;Europe, cours théoriques, règles de course : les pages de Sailing More, mises à jour au fil de l&#x27;eau.</description>
   <language>fr-fr</language>
-  <lastBuildDate>Fri, 04 Dec 2026 21:27:34 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 03:31:18 +0000</lastBuildDate>
   <atom:link href="https://sailingmore.fr/feed.xml" rel="self" type="application/rss+xml"/>
   <ttl>720</ttl>
   <copyright>Sailing More</copyright>
   <generator>sailingmore.fr/feed_rss.py</generator>
+  <item>
+    <title>Stages de voile en Europe, prix publiés | Sailing More</title>
+    <link>https://sailingmore.fr/stages.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/stages.html</guid>
+    <pubDate>Sat, 05 Dec 2026 03:31:18 +0000</pubDate>
+    <description>Comparez 850 stages de voile de 167 écoles dans 31 pays : croisière, dériveur, RYA ou FFVoile. Prix, dates et niveau affichés, lien direct vers l&#x27;école.</description>
+  </item>
+  <item>
+    <title>Calendrier des régates : Léman, France, monde | Sailing More</title>
+    <link>https://sailingmore.fr/regates.html</link>
+    <guid isPermaLink="true">https://sailingmore.fr/regates.html</guid>
+    <pubDate>Sat, 05 Dec 2026 03:30:31 +0000</pubDate>
+    <description>2498 régates à venir dans 46 pays : dates, lieux, clubs et classes. Filtrez le Léman, la France ou le monde et trouvez votre prochaine course.</description>
+  </item>
   <item>
     <title>Stages, régates et cours de voile en Europe | Sailing More</title>
     <link>https://sailingmore.fr/</link>
@@ -30,13 +44,6 @@
     <guid isPermaLink="true">https://sailingmore.fr/lexique.html</guid>
     <pubDate>Fri, 04 Dec 2026 11:15:56 +0000</pubDate>
     <description>Bôme, choquer, lofer, empanner : 505 mots de la voile définis en une phrase, classés par thème, en six langues, chacune avec le chapitre du cours et le stage qui vont avec.</description>
-  </item>
-  <item>
-    <title>Stages de voile en Europe, prix publiés | Sailing More</title>
-    <link>https://sailingmore.fr/stages.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/stages.html</guid>
-    <pubDate>Fri, 04 Dec 2026 07:13:40 +0000</pubDate>
-    <description>Comparez 856 stages de voile de 167 écoles dans 31 pays : croisière, dériveur, RYA ou FFVoile. Prix, dates et niveau affichés, lien direct vers l&#x27;école.</description>
   </item>
   <item>
     <title>Nomenclature des voiliers, pièce par pièce | Sailing More</title>
@@ -72,13 +79,6 @@
     <guid isPermaLink="true">https://sailingmore.fr/annonceurs.html</guid>
     <pubDate>Fri, 04 Dec 2026 06:45:55 +0000</pubDate>
     <description>Touchez les abonnés voile de Sailing More sur Facebook et Instagram : formules de 390 à 1 290 € HT, rapport de portée sous 72 h.</description>
-  </item>
-  <item>
-    <title>Calendrier des régates : Léman, France, monde | Sailing More</title>
-    <link>https://sailingmore.fr/regates.html</link>
-    <guid isPermaLink="true">https://sailingmore.fr/regates.html</guid>
-    <pubDate>Fri, 04 Dec 2026 06:45:19 +0000</pubDate>
-    <description>2500 régates à venir dans 46 pays : dates, lieux, clubs et classes. Filtrez le Léman, la France ou le monde et trouvez votre prochaine course.</description>
   </item>
 </channel>
 </rss>
